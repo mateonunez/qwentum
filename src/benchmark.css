@@ -1,0 +1,491 @@
+.benchmark {
+  --red: #ffa78f;
+}
+.benchmark .panel {
+  padding: 24px;
+  margin-top: 18px;
+}
+.benchmark .headline {
+  margin-bottom: 20px;
+}
+.categories,
+.counts,
+.caseRow,
+.protocol summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.categories {
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.categories button {
+  border: 1px solid var(--edge);
+  border-radius: 24px;
+  padding: 8px 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.categories button[aria-pressed='true'] {
+  color: var(--lime);
+  background: #bbff7910;
+  border-color: #bbff7947;
+}
+.benchmark p {
+  font-size: 13px;
+}
+.gain {
+  color: var(--lime);
+}
+.decline {
+  color: var(--red);
+}
+.counts {
+  font-size: 13px;
+}
+.distribution .row {
+  flex-wrap: wrap;
+}
+.distribution p {
+  margin: 8px 0 16px;
+}
+.plot {
+  display: flex;
+  height: 178px;
+  gap: 10px;
+  padding-block: 6px;
+}
+.ticks {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-block: -7px;
+  text-align: right;
+  font: 11px var(--mono);
+  color: var(--muted);
+}
+.columnsChart {
+  flex: 1;
+  display: flex;
+  position: relative;
+  border-block: 1px dashed #353c48;
+}
+.columnsChart:before {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: #546175;
+}
+.columnsChart button {
+  flex: 1;
+  height: 100%;
+  position: relative;
+  min-width: 0;
+}
+.columnsChart button[aria-pressed='true'] {
+  background: #ffffff10;
+}
+.columnsChart button span {
+  position: absolute;
+  background: currentColor;
+  border-radius: 2px;
+  width: 65%;
+  max-width: 31px;
+  min-height: 1px;
+}
+.readout {
+  background: #0d1017;
+  border-radius: 9px;
+  padding: 14px;
+  margin-top: 15px;
+  font-size: 13px;
+}
+.readout output {
+  font-size: 12px;
+}
+.readout b {
+  margin-left: 7px;
+  font-weight: 400;
+}
+.protocol summary {
+  justify-content: space-between;
+}
+.benchmark summary {
+  list-style: none;
+  cursor: pointer;
+}
+.benchmark summary::-webkit-details-marker {
+  display: none;
+}
+.benchmark details[open] > summary svg {
+  transform: rotate(180deg);
+}
+.protocol p,
+.protocol pre {
+  margin-top: 14px;
+}
+.caseRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(3, 72px) 118px 20px;
+  text-align: center;
+  padding: 15px 0;
+  font: 13px var(--mono);
+}
+.caseRow span:first-child {
+  text-align: left;
+  font:
+    14px 'Inter Variable',
+    sans-serif;
+  line-height: 1.55;
+}
+.caseRow small {
+  font: 12px var(--mono);
+  margin-right: 9px;
+}
+.case summary {
+  border-top: 1px solid var(--edge);
+}
+.caseHeader,
+.caseRow svg {
+  color: var(--muted);
+}
+.caseHeader {
+  margin-top: 8px;
+}
+.caseBody {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  padding: 19px;
+  background: #0d1017;
+  border-radius: 9px;
+  margin-bottom: 12px;
+}
+.caseBody p {
+  white-space: pre-wrap;
+  color: inherit;
+}
+.caseBody table {
+  font: 12px var(--mono);
+  margin-bottom: 10px;
+}
+.caseBody td:last-child {
+  color: inherit;
+}
+@media (max-width: 930px) {
+  .bar {
+    gap: 16px;
+  }
+  .right {
+    gap: 10px;
+  }
+  .guideBtn span {
+    display: none;
+  }
+  nav {
+    gap: 10px;
+  }
+}
+@media (max-width: 795px) {
+  .bar {
+    flex-wrap: wrap;
+    padding-top: 12px;
+    height: auto;
+    gap: 0;
+  }
+  nav {
+    order: 3;
+    justify-content: space-between;
+    width: 100%;
+    height: 46px;
+    gap: 3px;
+  }
+  nav a {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .benchmark .panel {
+    padding: 16px;
+  }
+  .caseRow {
+    grid-template-columns: 1fr repeat(3, 47px) 79px 16px;
+    gap: 3px;
+    font-size: 11px;
+  }
+  .caseBody {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 12px;
+  }
+}
+@media (max-width: 620px) {
+  .caseRow {
+    grid-template-columns: repeat(3, 1fr) 1.65fr 18px;
+    font-size: 12px;
+    row-gap: 9px;
+  }
+  .caseRow span:first-child {
+    grid-column: 1/-1;
+  }
+  .caseHeader span:first-child {
+    display: none;
+  }
+  .categories button {
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+  .caseBody td,
+  .caseBody th {
+    padding: 7px 2px;
+  }
+  .readout output {
+    font-size: 11px;
+  }
+  .readout b {
+    margin: 4px 0 0;
+    display: block;
+  }
+  .benchmark .metrics {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 8px;
+  }
+  .benchmark .metrics small {
+    font-size: 12px;
+  }
+  .benchmark .metrics strong span {
+    display: block;
+  }
+}
+@media (max-width: 390px) {
+  nav svg {
+    display: none;
+  }
+  nav a {
+    font-size: 12px;
+  }
+  .benchmark .meta {
+    font-size: 9px;
+  }
+}
+.notice {
+  margin-bottom: 14px;
+}
+.right .language {
+  height: 34px;
+}
+@media (min-width: 931px) and (max-width: 1050px) {
+  .bar {
+    gap: 20px;
+  }
+  nav {
+    gap: 12px;
+  }
+  .right {
+    gap: 14px;
+  }
+}
+.generated {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+.generated > div {
+  flex: 1;
+  background: #171c26;
+  border-radius: 8px;
+  padding: 10px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.generated code {
+  display: block;
+  color: white;
+  margin-top: 8px;
+  font: 14px var(--mono);
+  white-space: pre-wrap;
+}
+.changeRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.changeRow p {
+  font-size: 15px;
+  margin-bottom: 6px;
+  color: #e3e7ed;
+}
+.changeRow code {
+  font: 13px var(--mono);
+  color: #e3e7ed;
+}
+.changeRow .actions {
+  gap: 26px;
+}
+.changeRow strong {
+  display: block;
+  font: 20px var(--mono);
+}
+.changeRow .transition {
+  flex-basis: 100%;
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.75;
+}
+.benchFilters,
+.cohort,
+.timing .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.cohort {
+  color: var(--muted);
+  gap: 4px;
+  font-size: 13px;
+}
+.cohort span {
+  margin-right: 8px;
+}
+.cohort button {
+  font: 13px var(--mono);
+  border: 1px solid var(--edge);
+  padding: 7px 12px;
+  border-radius: 7px;
+}
+.cohort button[aria-pressed='true'] {
+  color: var(--lime);
+  background: #bbff7910;
+  border-color: #bbff7947;
+}
+.timingPlot {
+  margin-block: 18px;
+  display: grid;
+  gap: 12px;
+}
+.timingRow {
+  display: grid;
+  grid-template-columns: minmax(170px, 21%) 1fr 1fr;
+  gap: 24px;
+  align-items: center;
+  font-size: 13px;
+}
+.timingRow > div {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.timingRow output {
+  font: 13px var(--mono);
+  white-space: nowrap;
+  min-width: 76px;
+  text-align: right;
+}
+.track {
+  background: #242a36;
+  flex: 1;
+  height: 7px;
+  border-radius: 5px;
+}
+.track > div {
+  height: 100%;
+  border-radius: 5px;
+  background: #55deff;
+}
+.timingRow > div:last-child .track > div {
+  background: var(--lime);
+}
+.timingRow small {
+  font-size: 13px;
+  color: #55deff;
+}
+.timingRow small:last-child {
+  color: var(--lime);
+}
+.timing summary {
+  padding-top: 15px;
+  border-top: 1px solid var(--edge);
+  font-size: 14px;
+}
+.timing table,
+.reference table {
+  font: 13px var(--mono);
+  margin-top: 12px;
+}
+.benchmark .protocol :is(td, th):first-child {
+  text-align: left;
+}
+.reference .link {
+  margin-top: 12px;
+  width: fit-content;
+}
+@media (max-width: 720px) {
+  .timingRow {
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .timingRow > div {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .timingRow output {
+    min-width: 0;
+    text-align: left;
+    font-size: 11px;
+  }
+  .track {
+    flex: none;
+    height: 5px;
+  }
+  .timing table,
+  .reference table {
+    font-size: 11px;
+  }
+  .timing :is(th, td) {
+    padding: 6px 3px;
+  }
+}
+.editTimes {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 28px;
+  row-gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  margin: 14px 0 18px;
+}
+.timing b {
+  font: 13px var(--mono);
+  color: #e9edf6;
+  margin-left: 4px;
+  white-space: nowrap;
+}
+.noTime {
+  margin-top: 16px;
+}
+.letterLoss {
+  margin-top: 1rem;
+  border-top: 1px solid var(--edge);
+  padding-top: 0.8rem;
+}
+.letterLoss td:last-child,
+.timing td:last-child,
+.reference td:last-child {
+  color: inherit;
+}
+@media (max-width: 480px) {
+  .letterLoss :is(td, th) {
+    font-size: 11px;
+    padding-inline: 3px;
+    white-space: normal;
+  }
+}

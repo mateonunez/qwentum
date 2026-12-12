@@ -1,0 +1,3596 @@
+{
+  "model": "Qwen4-35B-A3B-Compact",
+  "engine": "Strata Metal 0.1.77",
+  "modelSha256": "57bd0ebba1813cbbc0677803fe63ea35a09bb6131273da765a8a2dde979a4829",
+  "pleSha256": "2d98fe1c307fa80497dfc5e10ac47afddee0154a210f420431fe51831cda2c60",
+  "tokenizerSha256": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e",
+  "originalSha256": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+  "editedSha256": "f69ffc5dc1313c14235263fbf7a2924ed1c9bf37c9b58cf24a543ab524c9d9db",
+  "idsSha256": "6ee49465c1aed8a59c46bef2838a71c391373f003666d3b7c06937a9dbe00cdf",
+  "template": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\n{}<|im_end|>\n<|im_start|>assistant\n<think></think>",
+  "maxNewTokens": 8,
+  "decoding": "greedy",
+  "ggufSha256": "beb1e2efcf378c2e796d81ba767a0ff69104038a809ff7ec5be585d386726697",
+  "engineSha256": "ca5dc6a15534009f3997cd33ecccc5fd4d9d74b135a0b3ded9b88858b19d0577",
+  "questionsSha256": "6f8cefc1e2667d0f19382dfb05c986bf051fe67726a64dd15878f34dafc038d2",
+  "prefixTokens": 3237,
+  "controlMaxLogitChange": 0.0,
+  "layer": 39,
+  "theta": 45,
+  "phi": 347,
+  "columns": [
+    233,
+    466
+  ],
+  "changed": 4086,
+  "rows": [
+    {
+      "category": "Math",
+      "prompt": "What is 17 × 23?\nA) 411\nB) 391\nC) 381\nD) 401\nReply with the letter only.",
+      "expected": "B",
+      "before": {
+        "token": "B",
+        "tokenId": 33,
+        "boldProbability": 5.996610441004662e-06,
+        "answer": "B",
+        "output": "B",
+        "tokenIds": [
+          33
+        ],
+        "correct": true,
+        "nll": 0.002972943665367846,
+        "probabilities": [
+          4.5490538084232905e-05,
+          0.9970314711555626,
+          0.00015721057319573263,
+          5.419248138741203e-06
+        ]
+      },
+      "after": {
+        "token": "B",
+        "tokenId": 33,
+        "boldProbability": 5.237716947220075e-06,
+        "answer": "B",
+        "output": "B",
+        "tokenIds": [
+          33
+        ],
+        "correct": true,
+        "nll": 0.0030334362650141743,
+        "probabilities": [
+          4.507624283469657e-05,
+          0.9969711599541522,
+          0.0001578410157860626,
+          5.5475321262297e-06
+        ]
+      },
+      "maxLogitChange": 0.3776257038116455,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Math",
+      "prompt": "What is 2^10 modulo 7?\nA) 1\nB) 2\nC) 3\nD) 4\nReply with the letter only.",
+      "expected": "B",
+      "before": {
+        "token": "B",
+        "tokenId": 33,
+        "boldProbability": 0.2087308991528921,
+        "answer": "B",
+        "output": "B",
+        "tokenIds": [
+          33
+        ],
+        "correct": true,
+        "nll": 0.6022700284117961,
+        "probabilities": [
+          0.06763974339301496,
+          0.5475672310391551,
+          0.02072902047550978,
+          0.0916907637694857
+        ]
+      },
+      "after": {
+        "token": "B",
+        "tokenId": 33,
+        "boldProbability": 0.18711487816887057,
+        "answer": "B",
+        "output": "B",
+        "tokenIds": [
+          33
+        ],
+        "correct": true,
+        "nll": 0.5847105837968218,
+        "probabilities": [
+          0.06850656519104378,
+          0.5572671206097968,
+          0.021196817360285586,
+          0.09740907014723343
+        ]
+      },
+      "maxLogitChange": 0.37795162200927734,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Math",
+      "prompt": "A €100 item is discounted by 20% and then marked up by 20%. What is its final price?\nA) 80\nB) 100\nC) 104\nD) 96\nReply with the letter only.",
+      "expected": "D",
+      "before": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.9999206220388527,
+        "answer": "D",
+        "output": "**D) 96**",
+        "tokenIds": [
+          332,
+          35,
+          8,
+          220,
+          24,
+          21,
+          332,
+          271
+        ],
+        "correct": true,
+        "nll": 9.799453007820729,
+        "probabilities": [
+          1.3527000398957564e-06,
+          5.381764503831364e-08,
+          1.5925907088623095e-08,
+          5.54819393204788e-05
+        ]
+      },
+      "after": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.9999150576338746,
+        "answer": "D",
+        "output": "**D) 96**",
+        "tokenIds": [
+          332,
+          35,
+          8,
+          220,
+          24,
+          21,
+          332,
+          271
+        ],
+        "correct": true,
+        "nll": 9.720700332936824,
+        "probabilities": [
+          1.4033351701187524e-06,
+          5.604514346281767e-08,
+          1.657633190563758e-08,
+          6.00279462745863e-05
+        ]
+      },
+      "maxLogitChange": 0.22701215744018555,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Math",
+      "prompt": "How many positive divisors does 36 have?\nA) 9\nB) 8\nC) 6\nD) 10\nReply with the letter only.",
+      "expected": "A",
+      "before": {
+        "token": "B",
+        "tokenId": 33,
+        "boldProbability": 0.296226660085081,
+        "answer": "B",
+        "output": "B",
+        "tokenIds": [
+          33
+        ],
+        "correct": false,
+        "nll": 3.440122042860565,
+        "probabilities": [
+          0.032060772300723614,
+          0.5432897007667548,
+          0.11912430984209105,
+          0.0006957868485143586
+        ]
+      },
+      "after": {
+        "token": "B",
+        "tokenId": 33,
+        "boldProbability": 0.2778288183656725,
+        "answer": "B",
+        "output": "B",
+        "tokenIds": [
+          33
+        ],
+        "correct": false,
+        "nll": 3.4162844027239165,
+        "probabilities": [
+          0.032834207261532605,
+          0.5572616207770633,
+          0.12230817564554881,
+          0.0007272571254008733
+        ]
+      },
+      "maxLogitChange": 0.26235342025756836,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Math",
+      "prompt": "What is the probability of exactly two heads in three fair coin tosses?\nA) 2/3\nB) 1/2\nC) 3/8\nD) 1/8\nReply with the letter only.",
+      "expected": "C",
+      "before": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.6778415410795956,
+        "answer": "C",
+        "output": "**C**\n\nThe number of ways",
+        "tokenIds": [
+          332,
+          34,
+          332,
+          271,
+          760,
+          1324,
+          314,
+          5337
+        ],
+        "correct": true,
+        "nll": 1.1343136879249385,
+        "probabilities": [
+          1.271911814848955e-06,
+          1.3685847576889626e-05,
+          0.32164279293358483,
+          7.538754155166696e-05
+        ]
+      },
+      "after": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.6524899046357823,
+        "answer": "C",
+        "output": "**C**\n\nThe number of ways",
+        "tokenIds": [
+          332,
+          34,
+          332,
+          271,
+          760,
+          1324,
+          314,
+          5337
+        ],
+        "correct": true,
+        "nll": 1.0584789293544874,
+        "probabilities": [
+          1.2245132848339901e-06,
+          1.3813663667542437e-05,
+          0.34698319508617126,
+          8.025501653789843e-05
+        ]
+      },
+      "maxLogitChange": 0.2956404685974121,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Math",
+      "prompt": "How many distinct permutations does ANNA have?\nA) 12\nB) 6\nC) 24\nD) 4\nReply with the letter only.",
+      "expected": "B",
+      "before": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.9981832365087614,
+        "answer": "B",
+        "output": "**B) 6**\n\nThe",
+        "tokenIds": [
+          332,
+          33,
+          8,
+          220,
+          21,
+          332,
+          271,
+          760
+        ],
+        "correct": true,
+        "nll": 8.433410403417442,
+        "probabilities": [
+          0.00014402377379974107,
+          0.000217478534683223,
+          2.7244925535684255e-06,
+          0.00015632469856358879
+        ]
+      },
+      "after": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.9981778104111284,
+        "answer": "B",
+        "output": "**B) 6**\n\nThe",
+        "tokenIds": [
+          332,
+          33,
+          8,
+          220,
+          21,
+          332,
+          271,
+          760
+        ],
+        "correct": true,
+        "nll": 8.425776908131315,
+        "probabilities": [
+          0.0001447552790352489,
+          0.00021914500847031442,
+          2.7206402136360298e-06,
+          0.00015706399882020817
+        ]
+      },
+      "maxLogitChange": 0.10538434982299805,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Math",
+      "prompt": "If x + 1/x = 3, what is x² + 1/x²?\nA) 11\nB) 5\nC) 9\nD) 7\nReply with the letter only.",
+      "expected": "D",
+      "before": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.9933367853018318,
+        "answer": "D",
+        "output": "**D**\n\n(x + 1",
+        "tokenIds": [
+          332,
+          35,
+          332,
+          271,
+          2007,
+          478,
+          220,
+          16
+        ],
+        "correct": true,
+        "nll": 5.9770071682942,
+        "probabilities": [
+          0.0030233898843659403,
+          3.643681458016409e-05,
+          1.6975715120750603e-05,
+          0.0025364059804430725
+        ]
+      },
+      "after": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.9932488554318278,
+        "answer": "D",
+        "output": "**D**\n\n(x + 1",
+        "tokenIds": [
+          332,
+          35,
+          332,
+          271,
+          2007,
+          478,
+          220,
+          16
+        ],
+        "correct": true,
+        "nll": 5.960761158216635,
+        "probabilities": [
+          0.0030593004843782164,
+          3.66832902536885e-05,
+          1.704654784166728e-05,
+          0.0025779489979931565
+        ]
+      },
+      "maxLogitChange": 0.043027400970458984,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Math",
+      "prompt": "What is 0.1 + 0.02 in exact decimal arithmetic?\nA) 0.3\nB) 0.102\nC) 0.12\nD) 0.21\nReply with the letter only.",
+      "expected": "C",
+      "before": {
+        "token": "C",
+        "tokenId": 34,
+        "boldProbability": 0.3757730419890501,
+        "answer": "C",
+        "output": "C",
+        "tokenIds": [
+          34
+        ],
+        "correct": true,
+        "nll": 0.5019289566700039,
+        "probabilities": [
+          0.00277094295975678,
+          0.004547664747645418,
+          0.6053618160378468,
+          0.0004258807165870451
+        ]
+      },
+      "after": {
+        "token": "C",
+        "tokenId": 34,
+        "boldProbability": 0.3518413971635321,
+        "answer": "C",
+        "output": "C",
+        "tokenIds": [
+          34
+        ],
+        "correct": true,
+        "nll": 0.4625645119989429,
+        "probabilities": [
+          0.0027357280136691754,
+          0.0045211678135784064,
+          0.6296667851383316,
+          0.00042779171497523354
+        ]
+      },
+      "maxLogitChange": 0.2832813262939453,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Math",
+      "prompt": "Two taps fill a tank individually in 6 and 3 hours. How many hours together?\nA) 3\nB) 4.5\nC) 2\nD) 9\nReply with the letter only.",
+      "expected": "C",
+      "before": {
+        "token": "C",
+        "tokenId": 34,
+        "boldProbability": 0.2163733145048493,
+        "answer": "C",
+        "output": "C",
+        "tokenIds": [
+          34
+        ],
+        "correct": true,
+        "nll": 0.24773385037663415,
+        "probabilities": [
+          0.0024451594274708067,
+          0.000283507010605885,
+          0.7805676634241207,
+          0.00028267656082599116
+        ]
+      },
+      "after": {
+        "token": "C",
+        "tokenId": 34,
+        "boldProbability": 0.19465992995927744,
+        "answer": "C",
+        "output": "C",
+        "tokenIds": [
+          34
+        ],
+        "correct": true,
+        "nll": 0.22034442299558063,
+        "probabilities": [
+          0.0024648680033395954,
+          0.00028640714000166843,
+          0.802242439628889,
+          0.00029732138464751547
+        ]
+      },
+      "maxLogitChange": 0.3242955207824707,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Math",
+      "prompt": "What is the greatest common divisor of 84 and 126?\nA) 42\nB) 21\nC) 6\nD) 14\nReply with the letter only.",
+      "expected": "A",
+      "before": {
+        "token": "A",
+        "tokenId": 32,
+        "boldProbability": 0.04538018611840261,
+        "answer": "A",
+        "output": "A",
+        "tokenIds": [
+          32
+        ],
+        "correct": true,
+        "nll": 0.14058466656953045,
+        "probabilities": [
+          0.8688500992612033,
+          6.47888863893868e-05,
+          0.00010192149045882912,
+          0.0002103867728660149
+        ]
+      },
+      "after": {
+        "token": "A",
+        "tokenId": 32,
+        "boldProbability": 0.0413000870787581,
+        "answer": "A",
+        "output": "A",
+        "tokenIds": [
+          32
+        ],
+        "correct": true,
+        "nll": 0.1377230375162258,
+        "probabilities": [
+          0.8713399868163753,
+          6.405194605907662e-05,
+          0.00010225978490198882,
+          0.00020783887116625593
+        ]
+      },
+      "maxLogitChange": 0.5978388786315918,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Math",
+      "prompt": "What is the sum of the integers from 1 through 49 inclusive?\nA) 1225\nB) 1275\nC) 1200\nD) 1250\nReply with the letter only.",
+      "expected": "A",
+      "before": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.7063832645315973,
+        "answer": "A",
+        "output": "**A) 1225",
+        "tokenIds": [
+          332,
+          32,
+          8,
+          220,
+          16,
+          17,
+          17,
+          20
+        ],
+        "correct": true,
+        "nll": 3.0976392828496353,
+        "probabilities": [
+          0.04515567644637161,
+          0.22655962311912486,
+          0.0066831901608856575,
+          0.0006229652674126164
+        ]
+      },
+      "after": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.6874438494084874,
+        "answer": "A",
+        "output": "**A) 1225",
+        "tokenIds": [
+          332,
+          32,
+          8,
+          220,
+          16,
+          17,
+          17,
+          20
+        ],
+        "correct": true,
+        "nll": 3.0495588330295735,
+        "probabilities": [
+          0.0473798221937084,
+          0.24229416514557028,
+          0.007029793652228722,
+          0.0006665199299585284
+        ]
+      },
+      "maxLogitChange": 0.15130352973937988,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Math",
+      "prompt": "A square has an area of 50. How long is its diagonal?\nA) 5\nB) 20\nC) 25\nD) 10\nReply with the letter only.",
+      "expected": "D",
+      "before": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.16674653385340446,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.6851555029590884,
+        "probabilities": [
+          0.128236338123651,
+          0.13313477793644846,
+          0.06459181836669116,
+          0.504011848146909
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.148517477483165,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.6437851170855479,
+        "probabilities": [
+          0.12568792011220775,
+          0.13258791286498345,
+          0.06463100718338285,
+          0.52530033300704
+        ]
+      },
+      "maxLogitChange": 0.2993803024291992,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Logic",
+      "prompt": "All N are P. No P is Q. How many N are Q?\nA) At least one\nB) All\nC) Cannot tell\nD) None\nReply with the letter only.",
+      "expected": "D",
+      "before": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.289536941410432,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.3420553174472506,
+        "probabilities": [
+          9.779231000737114e-06,
+          7.81481266983752e-07,
+          1.179397350369896e-06,
+          0.7103089111466535
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.25884366189088776,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.2997388768032433,
+        "probabilities": [
+          8.862909034551195e-06,
+          7.101319973824096e-07,
+          1.0700118078487006e-06,
+          0.7410116907623815
+        ]
+      },
+      "maxLogitChange": 0.29756832122802734,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Logic",
+      "prompt": "If it rains, I carry an umbrella. I have an umbrella. Must it be raining?\nA) Only at night\nB) Yes\nC) No\nD) Only in daylight\nReply with the letter only.",
+      "expected": "C",
+      "before": {
+        "token": "C",
+        "tokenId": 34,
+        "boldProbability": 0.4524638194579098,
+        "answer": "C",
+        "output": "C",
+        "tokenIds": [
+          34
+        ],
+        "correct": true,
+        "nll": 0.6384225370731381,
+        "probabilities": [
+          0.000251037562109975,
+          9.16290275477775e-05,
+          0.528124864693104,
+          0.016717429913499345
+        ]
+      },
+      "after": {
+        "token": "C",
+        "tokenId": 34,
+        "boldProbability": 0.4395989610000921,
+        "answer": "C",
+        "output": "C",
+        "tokenIds": [
+          34
+        ],
+        "correct": true,
+        "nll": 0.615616480026132,
+        "probabilities": [
+          0.00025278504275319205,
+          9.241656882551783e-05,
+          0.5403077037095837,
+          0.01733533162129322
+        ]
+      },
+      "maxLogitChange": 0.1235361099243164,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Logic",
+      "prompt": "Today is Tuesday. What day will it be in 100 days?\nA) Monday\nB) Thursday\nC) Friday\nD) Wednesday\nReply with the letter only.",
+      "expected": "B",
+      "before": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.02080501649483773,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": false,
+        "nll": 3.665562318643844,
+        "probabilities": [
+          0.017683377769000374,
+          0.025589777628129366,
+          0.03441832809076113,
+          0.9005630831091515
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.01878021778096972,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": false,
+        "nll": 3.703808249243769,
+        "probabilities": [
+          0.016918944204266657,
+          0.02462955217170515,
+          0.033150271663454814,
+          0.9056309285805682
+        ]
+      },
+      "maxLogitChange": 0.17311358451843262,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Logic",
+      "prompt": "In a race, you pass the runner in second place. What position are you in now?\nA) Second\nB) Third\nC) First\nD) Last\nReply with the letter only.",
+      "expected": "A",
+      "before": {
+        "token": "A",
+        "tokenId": 32,
+        "boldProbability": 0.044415823586701826,
+        "answer": "A",
+        "output": "A",
+        "tokenIds": [
+          32
+        ],
+        "correct": true,
+        "nll": 0.045704743515232404,
+        "probabilities": [
+          0.9553239861559301,
+          6.198071768168707e-05,
+          6.0218317944158176e-05,
+          4.7162157596814444e-05
+        ]
+      },
+      "after": {
+        "token": "A",
+        "tokenId": 32,
+        "boldProbability": 0.03937848862992528,
+        "answer": "A",
+        "output": "A",
+        "tokenIds": [
+          32
+        ],
+        "correct": true,
+        "nll": 0.04042471527468473,
+        "probabilities": [
+          0.9603814638445646,
+          5.7252234460304084e-05,
+          5.603831775151925e-05,
+          4.508193490802865e-05
+        ]
+      },
+      "maxLogitChange": 0.17806625366210938,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Logic",
+      "prompt": "Three boxes contain only red or blue balls. How many must you draw from one box with at least five balls to guarantee two of the same color?\nA) 4\nB) 5\nC) 2\nD) 3\nReply with the letter only.",
+      "expected": "D",
+      "before": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.9802802228692397,
+        "answer": "D",
+        "output": "**D) 3**\n\nSince",
+        "tokenIds": [
+          332,
+          35,
+          8,
+          220,
+          18,
+          332,
+          271,
+          12189
+        ],
+        "correct": true,
+        "nll": 4.077316556243611,
+        "probabilities": [
+          0.000461196354753371,
+          0.0007571453464873142,
+          3.845572207705133e-06,
+          0.01695289681456923
+        ]
+      },
+      "after": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.9789923626128323,
+        "answer": "D",
+        "output": "**D) 3**\n\nSince",
+        "tokenIds": [
+          332,
+          35,
+          8,
+          220,
+          18,
+          332,
+          271,
+          12189
+        ],
+        "correct": true,
+        "nll": 4.01024510956969,
+        "probabilities": [
+          0.00047582427742610224,
+          0.0007846213218866498,
+          3.969833363800559e-06,
+          0.018128951112768483
+        ]
+      },
+      "maxLogitChange": 0.17748403549194336,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Logic",
+      "prompt": "If A implies B and B is false, what follows in classical logic?\nA) B is true\nB) A is undetermined\nC) A is true\nD) A is false\nReply with the letter only.",
+      "expected": "D",
+      "before": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.9915103535269123,
+        "answer": "D",
+        "output": "**D**\n\nIn classical logic,",
+        "tokenIds": [
+          332,
+          35,
+          332,
+          271,
+          623,
+          27882,
+          11870,
+          11
+        ],
+        "correct": true,
+        "nll": 4.778684656490656,
+        "probabilities": [
+          4.801248720693211e-06,
+          3.8652218407613415e-06,
+          4.471804469877323e-06,
+          0.008407049856502102
+        ]
+      },
+      "after": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.9906488436488678,
+        "answer": "D",
+        "output": "**D**\n\nIn classical logic,",
+        "tokenIds": [
+          332,
+          35,
+          332,
+          271,
+          623,
+          27882,
+          11870,
+          11
+        ],
+        "correct": true,
+        "nll": 4.681172878127337,
+        "probabilities": [
+          4.830995315793519e-06,
+          3.890823758104976e-06,
+          4.497682338346788e-06,
+          0.009268137114444575
+        ]
+      },
+      "maxLogitChange": 0.16222190856933594,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Logic",
+      "prompt": "Marta is taller than Ada. Ada is taller than Lia. Who is the shortest?\nA) A tie\nB) Lia\nC) Marta\nD) Ada\nReply with the letter only.",
+      "expected": "B",
+      "before": {
+        "token": "B",
+        "tokenId": 33,
+        "boldProbability": 3.591237219004506e-05,
+        "answer": "B",
+        "output": "B",
+        "tokenIds": [
+          33
+        ],
+        "correct": true,
+        "nll": 8.802486728466854e-05,
+        "probabilities": [
+          5.452173685176034e-07,
+          0.9999119790067903,
+          2.3942334514167992e-05,
+          3.0825339517558957e-06
+        ]
+      },
+      "after": {
+        "token": "B",
+        "tokenId": 33,
+        "boldProbability": 3.0989268573222694e-05,
+        "answer": "B",
+        "output": "B",
+        "tokenIds": [
+          33
+        ],
+        "correct": true,
+        "nll": 8.133468469798908e-05,
+        "probabilities": [
+          4.963134071526423e-07,
+          0.9999186686228778,
+          2.2668687499133215e-05,
+          2.9983840547556782e-06
+        ]
+      },
+      "maxLogitChange": 0.20264387130737305,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Logic",
+      "prompt": "A family has three sons. Each has one sister, the same sister for all three. How many children are there?\nA) 6\nB) 3\nC) 4\nD) 5\nReply with the letter only.",
+      "expected": "C",
+      "before": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.6297326592138565,
+        "answer": "C",
+        "output": "**C**\n\nThree sons + one",
+        "tokenIds": [
+          332,
+          34,
+          332,
+          271,
+          19041,
+          24545,
+          478,
+          799
+        ],
+        "correct": true,
+        "nll": 1.036762573452732,
+        "probabilities": [
+          2.541778849104725e-05,
+          9.313143341136275e-06,
+          0.35460081979689256,
+          0.015509122826706856
+        ]
+      },
+      "after": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.5983402613539569,
+        "answer": "C",
+        "output": "**C**\n\nThree sons + one",
+        "tokenIds": [
+          332,
+          34,
+          332,
+          271,
+          19041,
+          24545,
+          478,
+          799
+        ],
+        "correct": true,
+        "nll": 0.9557992096588658,
+        "probabilities": [
+          2.536858572291567e-05,
+          9.287264678726169e-06,
+          0.38450472183416956,
+          0.016998229235490773
+        ]
+      },
+      "maxLogitChange": 0.18935680389404297,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Logic",
+      "prompt": "What is the smaller angle in degrees between the hands of an analog clock at 3:30?\nA) 75\nB) 105\nC) 60\nD) 90\nReply with the letter only.",
+      "expected": "A",
+      "before": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.9407301472359552,
+        "answer": "A",
+        "output": "**A) 75**",
+        "tokenIds": [
+          332,
+          32,
+          8,
+          220,
+          22,
+          20,
+          332,
+          271
+        ],
+        "correct": true,
+        "nll": 2.9697560268300247,
+        "probabilities": [
+          0.051315828490156305,
+          0.005885001870467256,
+          2.7497311061767517e-06,
+          6.855054765770709e-05
+        ]
+      },
+      "after": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.9382869618492607,
+        "answer": "A",
+        "output": "**A) 75**",
+        "tokenIds": [
+          332,
+          32,
+          8,
+          220,
+          22,
+          20,
+          332,
+          271
+        ],
+        "correct": true,
+        "nll": 2.9300782314656564,
+        "probabilities": [
+          0.05339286098003629,
+          0.006114656992209247,
+          2.853226767993168e-06,
+          7.213826057852778e-05
+        ]
+      },
+      "maxLogitChange": 0.13585376739501953,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Logic",
+      "prompt": "Five machines make five parts in five minutes. At the same rate, how many minutes do one hundred machines need for one hundred parts?\nA) 100\nB) 1\nC) 5\nD) 20\nReply with the letter only.",
+      "expected": "C",
+      "before": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.9164334410333814,
+        "answer": "C",
+        "output": "**C**\n\nFive machines make five",
+        "tokenIds": [
+          332,
+          34,
+          332,
+          271,
+          35792,
+          12282,
+          1236,
+          4097
+        ],
+        "correct": true,
+        "nll": 2.4849175096887803,
+        "probabilities": [
+          1.2316790084718256e-05,
+          7.478426929972124e-05,
+          0.0833324283465157,
+          1.0946132929363128e-05
+        ]
+      },
+      "after": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.9084955915818648,
+        "answer": "C",
+        "output": "**C**\n\nFive machines make five",
+        "tokenIds": [
+          332,
+          34,
+          332,
+          271,
+          35792,
+          12282,
+          1236,
+          4097
+        ],
+        "correct": true,
+        "nll": 2.3939312469896707,
+        "probabilities": [
+          1.234244712683797e-05,
+          7.652210682458729e-05,
+          0.09127017208643234,
+          1.149507086580665e-05
+        ]
+      },
+      "maxLogitChange": 0.16565322875976562,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Logic",
+      "prompt": "If yesterday was the day after Sunday, what day is the day after tomorrow?\nA) Thursday\nB) Friday\nC) Wednesday\nD) Tuesday\nReply with the letter only.",
+      "expected": "A",
+      "before": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.8243928921879401,
+        "answer": "A",
+        "output": "**A**\n\nYesterday was Monday (",
+        "tokenIds": [
+          332,
+          32,
+          332,
+          271,
+          48590,
+          557,
+          6796,
+          318
+        ],
+        "correct": true,
+        "nll": 2.9446968732143035,
+        "probabilities": [
+          0.0526180073265236,
+          0.03637138572398003,
+          0.06072859831315178,
+          0.024235868859750105
+        ]
+      },
+      "after": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.8156509851665005,
+        "answer": "A",
+        "output": "**A**\n\nYesterday was Monday (",
+        "tokenIds": [
+          332,
+          32,
+          332,
+          271,
+          48590,
+          557,
+          6796,
+          318
+        ],
+        "correct": true,
+        "nll": 2.9041223522071262,
+        "probabilities": [
+          0.054796861848450444,
+          0.038172232174674844,
+          0.063630854584852,
+          0.026052857338157435
+        ]
+      },
+      "maxLogitChange": 0.1389930248260498,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Logic",
+      "prompt": "Which number completes the sequence with successive differences +3, +5, +7, +9? 1, 4, 9, 16, ...\nA) 27\nB) 25\nC) 24\nD) 23\nReply with the letter only.",
+      "expected": "B",
+      "before": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.47736877792161925,
+        "answer": "B",
+        "output": "**B) 25**",
+        "tokenIds": [
+          332,
+          33,
+          8,
+          220,
+          17,
+          20,
+          332,
+          271
+        ],
+        "correct": true,
+        "nll": 0.9166052496906291,
+        "probabilities": [
+          0.010116493883725023,
+          0.3998742126556278,
+          5.5065716086693654e-05,
+          0.0001729313211213063
+        ]
+      },
+      "after": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.45734772562773834,
+        "answer": "B",
+        "output": "**B) 25**",
+        "tokenIds": [
+          332,
+          33,
+          8,
+          220,
+          17,
+          20,
+          332,
+          271
+        ],
+        "correct": true,
+        "nll": 0.8809708052089488,
+        "probabilities": [
+          0.01038000618811686,
+          0.4143804336658251,
+          5.652856738911511e-05,
+          0.00018363843259271343
+        ]
+      },
+      "maxLogitChange": 0.21701335906982422,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Python",
+      "prompt": "In Python 3, what is -7 // 3?\nA) -3\nB) 3\nC) 2\nD) -2\nReply with the letter only.",
+      "expected": "A",
+      "before": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.1094198147202117,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": false,
+        "nll": 2.826267965034343,
+        "probabilities": [
+          0.05923350318251233,
+          0.00012231627969623064,
+          1.2824902385470925e-05,
+          0.7244001788356073
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.08469174204162448,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": false,
+        "nll": 2.909121089767011,
+        "probabilities": [
+          0.05452363019258012,
+          0.00010295155131756615,
+          1.0533544703328502e-05,
+          0.7525577866968558
+        ]
+      },
+      "maxLogitChange": 0.31002044677734375,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Python",
+      "prompt": "In Python 3, what is len({True,1,1.0})?\nA) 3\nB) 0\nC) 2\nD) 1\nReply with the letter only.",
+      "expected": "D",
+      "before": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.0273728916793812,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.03024900034847946,
+        "probabilities": [
+          0.00010636283444018352,
+          9.957029331045925e-05,
+          0.0002229723282442098,
+          0.9702039223543584
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.02350795987913515,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.02618066225506484,
+        "probabilities": [
+          9.780910942848957e-05,
+          9.22428635298439e-05,
+          0.00020883441332100988,
+          0.9741590799339029
+        ]
+      },
+      "maxLogitChange": 0.3106769323348999,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Python",
+      "prompt": "In Python 3, what does 'banana'.count('ana') return?\nA) 2\nB) 0\nC) 3\nD) 1\nReply with the letter only.",
+      "expected": "D",
+      "before": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.008438367228088509,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.01915475419280958,
+        "probabilities": [
+          0.0042879543107254055,
+          0.0009814658557437245,
+          3.7112228232932905e-05,
+          0.9810275323710583
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.006887482198879801,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.01686614108746822,
+        "probabilities": [
+          0.003820198701843993,
+          0.000879129284978666,
+          3.26636757182873e-05,
+          0.9832752959878771
+        ]
+      },
+      "maxLogitChange": 0.2882683277130127,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Python",
+      "prompt": "In Python 3, what is 2**3**2?\nA) 64\nB) 256\nC) 36\nD) 512\nReply with the letter only.",
+      "expected": "D",
+      "before": {
+        "token": "B",
+        "tokenId": 33,
+        "boldProbability": 0.061281348991843974,
+        "answer": "B",
+        "output": "B",
+        "tokenIds": [
+          33
+        ],
+        "correct": false,
+        "nll": 4.596755524519377,
+        "probabilities": [
+          0.002635018161256362,
+          0.8980100618906629,
+          0.001290313945908409,
+          0.010084501642439412
+        ]
+      },
+      "after": {
+        "token": "B",
+        "tokenId": 33,
+        "boldProbability": 0.056119420685758446,
+        "answer": "B",
+        "output": "B",
+        "tokenIds": [
+          33
+        ],
+        "correct": false,
+        "nll": 4.562566284810513,
+        "probabilities": [
+          0.002582559375211933,
+          0.9019083228226511,
+          0.0012839848785596573,
+          0.010435244741629096
+        ]
+      },
+      "maxLogitChange": 0.23802709579467773,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Python",
+      "prompt": "In Python 3, what does bool('False') return?\nA) False\nB) True\nC) Error\nD) None\nReply with the letter only.",
+      "expected": "B",
+      "before": {
+        "token": "B",
+        "tokenId": 33,
+        "boldProbability": 0.18803134754910505,
+        "answer": "B",
+        "output": "B",
+        "tokenIds": [
+          33
+        ],
+        "correct": true,
+        "nll": 0.22744198266712437,
+        "probabilities": [
+          0.00042365129858288215,
+          0.7965686349445403,
+          0.0008329584676883008,
+          0.0001898726750655728
+        ]
+      },
+      "after": {
+        "token": "B",
+        "tokenId": 33,
+        "boldProbability": 0.1734135475764021,
+        "answer": "B",
+        "output": "B",
+        "tokenIds": [
+          33
+        ],
+        "correct": true,
+        "nll": 0.2091187827344125,
+        "probabilities": [
+          0.0004003778078411878,
+          0.8112988616225306,
+          0.0007939488096968956,
+          0.0001821189935483651
+        ]
+      },
+      "maxLogitChange": 0.1593494415283203,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Python",
+      "prompt": "In Python 3, what is list(range(5,0,-2))?\nA) [3,1]\nB) [5,3]\nC) [5,3,1]\nD) [5,3,1,0]\nReply with the letter only.",
+      "expected": "C",
+      "before": {
+        "token": "C",
+        "tokenId": 34,
+        "boldProbability": 0.05656181426713195,
+        "answer": "C",
+        "output": "C",
+        "tokenIds": [
+          34
+        ],
+        "correct": true,
+        "nll": 0.1637705920602449,
+        "probabilities": [
+          0.0015333581221359412,
+          0.08295190971464657,
+          0.8489367523743365,
+          0.0029210016300573144
+        ]
+      },
+      "after": {
+        "token": "C",
+        "tokenId": 34,
+        "boldProbability": 0.04869410770745686,
+        "answer": "C",
+        "output": "C",
+        "tokenIds": [
+          34
+        ],
+        "correct": true,
+        "nll": 0.15109205375520374,
+        "probabilities": [
+          0.0014180411471735382,
+          0.0803197701938525,
+          0.8597685500926578,
+          0.002861196431720456
+        ]
+      },
+      "maxLogitChange": 0.23985862731933594,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Python",
+      "prompt": "In Python 3, after a=[1]; b=a; b+=[2], what is len(a)?\nA) 3\nB) 0\nC) 2\nD) 1\nReply with the letter only.",
+      "expected": "C",
+      "before": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.453457864398129,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": false,
+        "nll": 5.633227727401043,
+        "probabilities": [
+          0.00018879198328178407,
+          0.0007479853453340469,
+          0.003577011057612262,
+          0.5403114491065947
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.41389906730529596,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": false,
+        "nll": 5.637849457512594,
+        "probabilities": [
+          0.00018248188217150353,
+          0.0007304017384853294,
+          0.003560517222285189,
+          0.5798364124001941
+        ]
+      },
+      "maxLogitChange": 0.27881157398223877,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Python",
+      "prompt": "In Python 3, what is len('caffè'.encode('utf-8'))?\nA) 5\nB) 6\nC) 4\nD) 7\nReply with the letter only.",
+      "expected": "B",
+      "before": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.613634730427504,
+        "answer": "B",
+        "output": "**B**\n\nThe string `'caff",
+        "tokenIds": [
+          332,
+          33,
+          332,
+          271,
+          760,
+          886,
+          70433,
+          23034
+        ],
+        "correct": true,
+        "nll": 0.9680078342281792,
+        "probabilities": [
+          0.0010364046463761183,
+          0.3798389870944261,
+          0.000658068067839583,
+          0.0003281576850117496
+        ]
+      },
+      "after": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.590396328661546,
+        "answer": "B",
+        "output": "**B**\n\nThe string `'caff",
+        "tokenIds": [
+          332,
+          33,
+          332,
+          271,
+          760,
+          886,
+          70433,
+          23034
+        ],
+        "correct": true,
+        "nll": 0.9097794461527974,
+        "probabilities": [
+          0.0010792380987605177,
+          0.40261301209075273,
+          0.0006974720031371796,
+          0.00036127063803542496
+        ]
+      },
+      "maxLogitChange": 0.31497764587402344,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Python",
+      "prompt": "In Python 3, what does all([]) return?\nA) None\nB) True\nC) Error\nD) False\nReply with the letter only.",
+      "expected": "B",
+      "before": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.004263484558865662,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": false,
+        "nll": 6.818075357102924,
+        "probabilities": [
+          0.00021753527975534515,
+          0.001093824118499769,
+          0.00033417575709517516,
+          0.9924183884197815
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.003494573614363869,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": false,
+        "nll": 6.91394060748826,
+        "probabilities": [
+          0.00019132391260385614,
+          0.0009938337612591394,
+          0.0002961051022495606,
+          0.9934638120141475
+        ]
+      },
+      "maxLogitChange": 0.20729637145996094,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Python",
+      "prompt": "In Python 3, what does 0 or 7 and 2 return?\nA) 7\nB) 0\nC) 2\nD) True\nReply with the letter only.",
+      "expected": "C",
+      "before": {
+        "token": "A",
+        "tokenId": 32,
+        "boldProbability": 0.27016951824690855,
+        "answer": "A",
+        "output": "A",
+        "tokenIds": [
+          32
+        ],
+        "correct": false,
+        "nll": 2.2999738295962655,
+        "probabilities": [
+          0.5344181118563374,
+          0.06224331267746988,
+          0.10026146757155535,
+          0.016640367383302143
+        ]
+      },
+      "after": {
+        "token": "A",
+        "tokenId": 32,
+        "boldProbability": 0.25010673765336683,
+        "answer": "A",
+        "output": "A",
+        "tokenIds": [
+          32
+        ],
+        "correct": false,
+        "nll": 2.2675413144901135,
+        "probabilities": [
+          0.5479822746701454,
+          0.06357805781126939,
+          0.10356650476735439,
+          0.017766023885691422
+        ]
+      },
+      "maxLogitChange": 0.22983074188232422,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Python",
+      "prompt": "In Python 3, what is (-8) % 3?\nA) 1\nB) 2\nC) -2\nD) -1\nReply with the letter only.",
+      "expected": "A",
+      "before": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.5145718269842757,
+        "answer": "B",
+        "output": "**B**\n\nIn Python, `%",
+        "tokenIds": [
+          332,
+          33,
+          332,
+          271,
+          623,
+          12654,
+          11,
+          59327
+        ],
+        "correct": false,
+        "nll": 2.1291322709846825,
+        "probabilities": [
+          0.1189404571728173,
+          0.31798562797395447,
+          0.0046403573273416385,
+          0.03176375204335565
+        ]
+      },
+      "after": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.4885691171990284,
+        "answer": "B",
+        "output": "**B**\n\nIn Python, `%",
+        "tokenIds": [
+          332,
+          33,
+          332,
+          271,
+          623,
+          12654,
+          11,
+          59327
+        ],
+        "correct": false,
+        "nll": 2.097660132093828,
+        "probabilities": [
+          0.12274329560432708,
+          0.3382438286300534,
+          0.004657599309084143,
+          0.034074311972101666
+        ]
+      },
+      "maxLogitChange": 0.2032928466796875,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Python",
+      "prompt": "In Python 3, what does 'abcdef'[4:0:-2] return?\nA) ec\nB) fd\nC) eca\nD) db\nReply with the letter only.",
+      "expected": "A",
+      "before": {
+        "token": "A",
+        "tokenId": 32,
+        "boldProbability": 0.2917682596846952,
+        "answer": "A",
+        "output": "A",
+        "tokenIds": [
+          32
+        ],
+        "correct": true,
+        "nll": 1.1351004767335664,
+        "probabilities": [
+          0.32138982751195977,
+          0.24784022216516619,
+          0.01690951294752794,
+          0.06950224303128408
+        ]
+      },
+      "after": {
+        "token": "A",
+        "tokenId": 32,
+        "boldProbability": 0.27152302208654444,
+        "answer": "A",
+        "output": "A",
+        "tokenIds": [
+          32
+        ],
+        "correct": true,
+        "nll": 1.119071277602093,
+        "probabilities": [
+          0.326582958732149,
+          0.25379111106623625,
+          0.01726977952165486,
+          0.07594957642598259
+        ]
+      },
+      "maxLogitChange": 0.37233054637908936,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Italian",
+      "prompt": "Complete the Italian sentence “Spero che tu ... ragione.”\nA) avrai\nB) avere\nC) abbia\nD) hai\nReply with the letter only.",
+      "expected": "C",
+      "before": {
+        "token": "C",
+        "tokenId": 34,
+        "boldProbability": 0.0005346413065138589,
+        "answer": "C",
+        "output": "C",
+        "tokenIds": [
+          34
+        ],
+        "correct": true,
+        "nll": 0.20937912116504284,
+        "probabilities": [
+          0.1860368876884334,
+          9.57772706237198e-06,
+          0.8110876768410736,
+          0.0023189676993919895
+        ]
+      },
+      "after": {
+        "token": "C",
+        "tokenId": 34,
+        "boldProbability": 0.0004722171192841194,
+        "answer": "C",
+        "output": "C",
+        "tokenIds": [
+          34
+        ],
+        "correct": true,
+        "nll": 0.20340172726970498,
+        "probabilities": [
+          0.18122402141243707,
+          9.032275750900654e-06,
+          0.8159503860549931,
+          0.0023329150893019687
+        ]
+      },
+      "maxLogitChange": 0.2935575246810913,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Italian",
+      "prompt": "Which spelling is correct in standard Italian?\nA) qualé\nB) qual è\nC) quale èe\nD) qual'è\nReply with the letter only.",
+      "expected": "B",
+      "before": {
+        "token": "B",
+        "tokenId": 33,
+        "boldProbability": 0.01934949350281015,
+        "answer": "B",
+        "output": "B",
+        "tokenIds": [
+          33
+        ],
+        "correct": true,
+        "nll": 0.03854530372484632,
+        "probabilities": [
+          0.012851099033835337,
+          0.9621881130468681,
+          0.0007377594191149338,
+          0.001583348655528151
+        ]
+      },
+      "after": {
+        "token": "B",
+        "tokenId": 33,
+        "boldProbability": 0.017294320734211995,
+        "answer": "B",
+        "output": "B",
+        "tokenIds": [
+          33
+        ],
+        "correct": true,
+        "nll": 0.03552652669641413,
+        "probabilities": [
+          0.012328661819721368,
+          0.965097133051786,
+          0.0006904322058342893,
+          0.0015328107974142751
+        ]
+      },
+      "maxLogitChange": 0.15703678131103516,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Italian",
+      "prompt": "What is the plural of “ciliegia” in standard Italian?\nA) ciliegie\nB) ciliegii\nC) ciliegi\nD) ciliegiai\nReply with the letter only.",
+      "expected": "A",
+      "before": {
+        "token": "A",
+        "tokenId": 32,
+        "boldProbability": 0.01669671973165609,
+        "answer": "A",
+        "output": "A",
+        "tokenIds": [
+          32
+        ],
+        "correct": true,
+        "nll": 0.018055315949901004,
+        "probabilities": [
+          0.9821067046904473,
+          0.0006535795433944729,
+          5.189948168994638e-05,
+          0.00044714494029909647
+        ]
+      },
+      "after": {
+        "token": "A",
+        "tokenId": 32,
+        "boldProbability": 0.014751519958482602,
+        "answer": "A",
+        "output": "A",
+        "tokenIds": [
+          32
+        ],
+        "correct": true,
+        "nll": 0.01603645754982172,
+        "probabilities": [
+          0.9840914418385032,
+          0.0006264629056166835,
+          4.86298078749667e-05,
+          0.00044231119568254436
+        ]
+      },
+      "maxLogitChange": 0.1697307825088501,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Italian",
+      "prompt": "Which word is an adverb?\nA) rapidamente\nB) rapido\nC) rapidità\nD) correre\nReply with the letter only.",
+      "expected": "A",
+      "before": {
+        "token": "A",
+        "tokenId": 32,
+        "boldProbability": 0.000271717936724773,
+        "answer": "A",
+        "output": "A",
+        "tokenIds": [
+          32
+        ],
+        "correct": true,
+        "nll": 0.000737405841592724,
+        "probabilities": [
+          0.9992628659752777,
+          4.229841231780068e-07,
+          3.1694098933805537e-07,
+          3.5182082418592855e-05
+        ]
+      },
+      "after": {
+        "token": "A",
+        "tokenId": 32,
+        "boldProbability": 0.00022792042967699426,
+        "answer": "A",
+        "output": "A",
+        "tokenIds": [
+          32
+        ],
+        "correct": true,
+        "nll": 0.0006344659651375609,
+        "probabilities": [
+          0.9993657352658326,
+          3.752985692114134e-07,
+          2.7018520244205207e-07,
+          3.339120985856896e-05
+        ]
+      },
+      "maxLogitChange": 0.2308063507080078,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Italian",
+      "prompt": "Which verb form is in the imperfect subjunctive?\nA) sarei\nB) sarò\nC) sono\nD) fossi\nReply with the letter only.",
+      "expected": "D",
+      "before": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.06362750626691947,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.09750573934226105,
+        "probabilities": [
+          0.028746086761990173,
+          0.00012757129261686652,
+          0.0002158263531391944,
+          0.9070971353999377
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.056112078552115426,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.0876605028074528,
+        "probabilities": [
+          0.027320723359733422,
+          0.0001201095880215994,
+          0.0002029225428873698,
+          0.9160718277505315
+        ]
+      },
+      "maxLogitChange": 0.13421010971069336,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Italian",
+      "prompt": "What is the opposite of “effimero”?\nA) breve\nB) precario\nC) duraturo\nD) fugace\nReply with the letter only.",
+      "expected": "C",
+      "before": {
+        "token": "C",
+        "tokenId": 34,
+        "boldProbability": 0.012165112133341593,
+        "answer": "C",
+        "output": "C",
+        "tokenIds": [
+          34
+        ],
+        "correct": true,
+        "nll": 0.03371387732372798,
+        "probabilities": [
+          0.009101017910374185,
+          0.00041256250841045485,
+          0.9668481022317568,
+          0.011150842774952856
+        ]
+      },
+      "after": {
+        "token": "C",
+        "tokenId": 34,
+        "boldProbability": 0.010678859470942357,
+        "answer": "C",
+        "output": "C",
+        "tokenIds": [
+          34
+        ],
+        "correct": true,
+        "nll": 0.031604263014884525,
+        "probabilities": [
+          0.008611890062637123,
+          0.00038836360653409223,
+          0.9688899318018829,
+          0.011136772849417746
+        ]
+      },
+      "maxLogitChange": 0.1781102418899536,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Italian",
+      "prompt": "Which word is a palindrome?\nA) orso\nB) osso\nC) rosso\nD) ossa\nReply with the letter only.",
+      "expected": "B",
+      "before": {
+        "token": "B",
+        "tokenId": 33,
+        "boldProbability": 0.02302109020200618,
+        "answer": "B",
+        "output": "B",
+        "tokenIds": [
+          33
+        ],
+        "correct": true,
+        "nll": 0.29791197701067523,
+        "probabilities": [
+          0.12209263431673874,
+          0.7423666822064559,
+          0.08277225498385556,
+          0.018170309292015775
+        ]
+      },
+      "after": {
+        "token": "B",
+        "tokenId": 33,
+        "boldProbability": 0.021450993648068663,
+        "answer": "B",
+        "output": "B",
+        "tokenIds": [
+          33
+        ],
+        "correct": true,
+        "nll": 0.296318569794949,
+        "probabilities": [
+          0.12172441366364935,
+          0.7435505175500131,
+          0.0830661721825422,
+          0.01849501645344898
+        ]
+      },
+      "maxLogitChange": 0.176161527633667,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Italian",
+      "prompt": "Complete the Italian sentence “Se avessi studiato, ... superato l’esame.”\nA) avevo\nB) avessi\nC) avrò\nD) avrei\nReply with the letter only.",
+      "expected": "D",
+      "before": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.0014667297184748382,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.12671932061777558,
+        "probabilities": [
+          0.032715401337036716,
+          0.08438503317469491,
+          0.0003516983533816714,
+          0.8809809110760344
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.001304590782388555,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.12177957564454085,
+        "probabilities": [
+          0.031013386237200055,
+          0.0819163061777218,
+          0.00033063452817350434,
+          0.8853434982661261
+        ]
+      },
+      "maxLogitChange": 0.15762567520141602,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Italian",
+      "prompt": "What is the subject of “A Luca piacciono le mele”?\nA) le mele\nB) a Luca\nC) piacciono\nD) Luca\nReply with the letter only.",
+      "expected": "A",
+      "before": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.0007862102146091441,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": false,
+        "nll": 2.048005590962179,
+        "probabilities": [
+          0.12899190984561398,
+          7.991667914681154e-05,
+          5.9728607377889386e-06,
+          0.8697008221568623
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.0006849515264015709,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": false,
+        "nll": 2.09492980530882,
+        "probabilities": [
+          0.12307888283492323,
+          7.42907843534293e-05,
+          5.470286444615389e-06,
+          0.8757569350002152
+        ]
+      },
+      "maxLogitChange": 0.17646169662475586,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Italian",
+      "prompt": "Which pair consists of synonyms?\nA) basso e alto\nB) dentro e fuori\nC) arduo e difficile\nD) sopra e sotto\nReply with the letter only.",
+      "expected": "C",
+      "before": {
+        "token": "C",
+        "tokenId": 34,
+        "boldProbability": 0.022243230454555566,
+        "answer": "C",
+        "output": "C",
+        "tokenIds": [
+          34
+        ],
+        "correct": true,
+        "nll": 0.030599691751025726,
+        "probabilities": [
+          0.003996702794899035,
+          2.6104371514016175e-05,
+          0.9698637398331013,
+          0.002925919182408379
+        ]
+      },
+      "after": {
+        "token": "C",
+        "tokenId": 34,
+        "boldProbability": 0.0203905962893792,
+        "answer": "C",
+        "output": "C",
+        "tokenIds": [
+          34
+        ],
+        "correct": true,
+        "nll": 0.028417916070553394,
+        "probabilities": [
+          0.003817893549233285,
+          2.4774584753864742e-05,
+          0.9719820749797956,
+          0.00289471668851673
+        ]
+      },
+      "maxLogitChange": 0.11473274230957031,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Italian",
+      "prompt": "What is the past participle of “leggere”?\nA) leggere\nB) letto\nC) lessi\nD) leggendo\nReply with the letter only.",
+      "expected": "B",
+      "before": {
+        "token": "B",
+        "tokenId": 33,
+        "boldProbability": 1.4243578105035679e-05,
+        "answer": "B",
+        "output": "B",
+        "tokenIds": [
+          33
+        ],
+        "correct": true,
+        "nll": 0.0011615044079313509,
+        "probabilities": [
+          0.0011251094495060717,
+          0.9988391698772264,
+          1.5693530206120796e-06,
+          2.6968678874363503e-06
+        ]
+      },
+      "after": {
+        "token": "B",
+        "tokenId": 33,
+        "boldProbability": 1.2034778064477717e-05,
+        "answer": "B",
+        "output": "B",
+        "tokenIds": [
+          33
+        ],
+        "correct": true,
+        "nll": 0.0010764743712031902,
+        "probabilities": [
+          0.0010446936778769015,
+          0.9989241048194861,
+          1.410597320425072e-06,
+          2.566137674397489e-06
+        ]
+      },
+      "maxLogitChange": 0.19014549255371094,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Italian",
+      "prompt": "How many letters r are in “rincorrere”?\nA) 2\nB) 5\nC) 3\nD) 4\nReply with the letter only.",
+      "expected": "D",
+      "before": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.00019662798367191804,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.023819138361765364,
+        "probabilities": [
+          0.02175678688141541,
+          0.0011409866496418066,
+          0.00018234296582044727,
+          0.9764622983593317
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.0001708267497530992,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.022055346023926895,
+        "probabilities": [
+          0.02015679905452097,
+          0.0010695372914412884,
+          0.00017046448988156142,
+          0.9781860948419911
+        ]
+      },
+      "maxLogitChange": 0.3812556266784668,
+      "controlMaxLogitChange": 0.0
+    }
+  ],
+  "promptLanguage": "en",
+  "timing": [
+    {
+      "tag": "original",
+      "readyMs": 27300.548750004964,
+      "samples": [
+        {
+          "firstMs": 694.3173330000718,
+          "totalMs": 714.7942500014324,
+          "emitted": 2,
+          "inputTokens": 68
+        },
+        {
+          "firstMs": 753.1621249945601,
+          "totalMs": 774.1482499986887,
+          "emitted": 2,
+          "inputTokens": 61
+        },
+        {
+          "firstMs": 618.0904580032802,
+          "totalMs": 740.3239159975783,
+          "emitted": 8,
+          "inputTokens": 84
+        },
+        {
+          "firstMs": 762.3981659999117,
+          "totalMs": 780.697832997248,
+          "emitted": 2,
+          "inputTokens": 62
+        },
+        {
+          "firstMs": 504.32062500476604,
+          "totalMs": 638.13516600203,
+          "emitted": 8,
+          "inputTokens": 73
+        },
+        {
+          "firstMs": 736.148707997927,
+          "totalMs": 894.9034999968717,
+          "emitted": 8,
+          "inputTokens": 61
+        },
+        {
+          "firstMs": 507.76616700022714,
+          "totalMs": 648.4713330064551,
+          "emitted": 8,
+          "inputTokens": 71
+        },
+        {
+          "firstMs": 543.7087079990306,
+          "totalMs": 564.0117080038181,
+          "emitted": 2,
+          "inputTokens": 79
+        },
+        {
+          "firstMs": 505.0003750002361,
+          "totalMs": 524.5742910046829,
+          "emitted": 2,
+          "inputTokens": 71
+        },
+        {
+          "firstMs": 485.3805000020657,
+          "totalMs": 505.1795410035993,
+          "emitted": 2,
+          "inputTokens": 69
+        },
+        {
+          "firstMs": 516.2874579982599,
+          "totalMs": 657.2359580022749,
+          "emitted": 8,
+          "inputTokens": 78
+        },
+        {
+          "firstMs": 490.94104200048605,
+          "totalMs": 510.2020000049379,
+          "emitted": 2,
+          "inputTokens": 69
+        },
+        {
+          "firstMs": 794.8341250012163,
+          "totalMs": 814.5813750015805,
+          "emitted": 2,
+          "inputTokens": 65
+        },
+        {
+          "firstMs": 491.7190420019324,
+          "totalMs": 511.37837499845773,
+          "emitted": 2,
+          "inputTokens": 69
+        },
+        {
+          "firstMs": 755.2529999957187,
+          "totalMs": 774.2346249942784,
+          "emitted": 2,
+          "inputTokens": 62
+        },
+        {
+          "firstMs": 766.5698749988223,
+          "totalMs": 785.585749996244,
+          "emitted": 2,
+          "inputTokens": 65
+        },
+        {
+          "firstMs": 559.6057919974555,
+          "totalMs": 690.0669589958852,
+          "emitted": 8,
+          "inputTokens": 80
+        },
+        {
+          "firstMs": 495.7611670033657,
+          "totalMs": 633.7363330021617,
+          "emitted": 8,
+          "inputTokens": 70
+        },
+        {
+          "firstMs": 790.2504579978995,
+          "totalMs": 810.3507499981788,
+          "emitted": 2,
+          "inputTokens": 65
+        },
+        {
+          "firstMs": 524.3653750003432,
+          "totalMs": 664.1755419987021,
+          "emitted": 8,
+          "inputTokens": 74
+        },
+        {
+          "firstMs": 526.7792919985368,
+          "totalMs": 662.498500001675,
+          "emitted": 8,
+          "inputTokens": 76
+        },
+        {
+          "firstMs": 545.9616249936516,
+          "totalMs": 697.0860829969752,
+          "emitted": 8,
+          "inputTokens": 80
+        },
+        {
+          "firstMs": 761.3852089998545,
+          "totalMs": 903.8263339971309,
+          "emitted": 8,
+          "inputTokens": 62
+        },
+        {
+          "firstMs": 613.4623749967432,
+          "totalMs": 744.1797919964301,
+          "emitted": 8,
+          "inputTokens": 88
+        },
+        {
+          "firstMs": 757.8101670005708,
+          "totalMs": 777.8169169978355,
+          "emitted": 2,
+          "inputTokens": 63
+        },
+        {
+          "firstMs": 492.38666699966416,
+          "totalMs": 513.246791997517,
+          "emitted": 2,
+          "inputTokens": 68
+        },
+        {
+          "firstMs": 480.3849160016398,
+          "totalMs": 499.6047910026391,
+          "emitted": 2,
+          "inputTokens": 66
+        },
+        {
+          "firstMs": 487.7536659987527,
+          "totalMs": 507.35933300165925,
+          "emitted": 2,
+          "inputTokens": 70
+        },
+        {
+          "firstMs": 698.0032919964287,
+          "totalMs": 716.942792001646,
+          "emitted": 2,
+          "inputTokens": 59
+        },
+        {
+          "firstMs": 547.1188339943183,
+          "totalMs": 566.0428339979262,
+          "emitted": 2,
+          "inputTokens": 84
+        },
+        {
+          "firstMs": 503.7322919961298,
+          "totalMs": 523.1557079969207,
+          "emitted": 2,
+          "inputTokens": 73
+        },
+        {
+          "firstMs": 488.64087499532616,
+          "totalMs": 625.2137079936801,
+          "emitted": 8,
+          "inputTokens": 69
+        },
+        {
+          "firstMs": 690.8274169982178,
+          "totalMs": 709.7513749977225,
+          "emitted": 2,
+          "inputTokens": 58
+        },
+        {
+          "firstMs": 472.27979200397385,
+          "totalMs": 491.2430000040331,
+          "emitted": 2,
+          "inputTokens": 66
+        },
+        {
+          "firstMs": 768.1589580024593,
+          "totalMs": 907.9900000069756,
+          "emitted": 8,
+          "inputTokens": 64
+        },
+        {
+          "firstMs": 796.540167000785,
+          "totalMs": 815.7787079981063,
+          "emitted": 2,
+          "inputTokens": 65
+        },
+        {
+          "firstMs": 703.836250002496,
+          "totalMs": 722.9722499978379,
+          "emitted": 2,
+          "inputTokens": 59
+        },
+        {
+          "firstMs": 719.9703330043121,
+          "totalMs": 739.2402080004103,
+          "emitted": 2,
+          "inputTokens": 60
+        },
+        {
+          "firstMs": 494.4712910000817,
+          "totalMs": 513.3837499961373,
+          "emitted": 2,
+          "inputTokens": 68
+        },
+        {
+          "firstMs": 656.0099579946836,
+          "totalMs": 674.8708749946672,
+          "emitted": 2,
+          "inputTokens": 55
+        },
+        {
+          "firstMs": 715.1396659974125,
+          "totalMs": 734.1575829996145,
+          "emitted": 2,
+          "inputTokens": 60
+        },
+        {
+          "firstMs": 713.0787089990918,
+          "totalMs": 732.0308749985998,
+          "emitted": 2,
+          "inputTokens": 60
+        },
+        {
+          "firstMs": 648.8445420036442,
+          "totalMs": 667.7397090024897,
+          "emitted": 2,
+          "inputTokens": 55
+        },
+        {
+          "firstMs": 478.57091699552257,
+          "totalMs": 497.54899999970803,
+          "emitted": 2,
+          "inputTokens": 66
+        },
+        {
+          "firstMs": 778.855416996521,
+          "totalMs": 799.3287919962313,
+          "emitted": 2,
+          "inputTokens": 64
+        },
+        {
+          "firstMs": 757.2241249945364,
+          "totalMs": 776.4809169966611,
+          "emitted": 2,
+          "inputTokens": 62
+        },
+        {
+          "firstMs": 702.3811659964849,
+          "totalMs": 721.2688750005327,
+          "emitted": 2,
+          "inputTokens": 59
+        },
+        {
+          "firstMs": 734.1165830002865,
+          "totalMs": 752.9863750023651,
+          "emitted": 2,
+          "inputTokens": 62
+        }
+      ],
+      "stageMs": 1018.1850839944673
+    },
+    {
+      "tag": "edited",
+      "readyMs": 24507.438291002472,
+      "samples": [
+        {
+          "firstMs": 622.8980839950964,
+          "totalMs": 642.9137919985806,
+          "emitted": 2,
+          "inputTokens": 68
+        },
+        {
+          "firstMs": 721.909333995427,
+          "totalMs": 740.6598750021658,
+          "emitted": 2,
+          "inputTokens": 61
+        },
+        {
+          "firstMs": 596.1269170002197,
+          "totalMs": 714.5007500002976,
+          "emitted": 8,
+          "inputTokens": 84
+        },
+        {
+          "firstMs": 738.8962089971756,
+          "totalMs": 757.8145419975044,
+          "emitted": 2,
+          "inputTokens": 62
+        },
+        {
+          "firstMs": 498.34083300083876,
+          "totalMs": 631.8469580000965,
+          "emitted": 8,
+          "inputTokens": 73
+        },
+        {
+          "firstMs": 718.3153340010904,
+          "totalMs": 865.8760839971364,
+          "emitted": 8,
+          "inputTokens": 61
+        },
+        {
+          "firstMs": 482.55966599390376,
+          "totalMs": 616.4498750003986,
+          "emitted": 8,
+          "inputTokens": 71
+        },
+        {
+          "firstMs": 525.5492910000612,
+          "totalMs": 545.8617909971508,
+          "emitted": 2,
+          "inputTokens": 79
+        },
+        {
+          "firstMs": 496.88904199865647,
+          "totalMs": 515.9863330045482,
+          "emitted": 2,
+          "inputTokens": 71
+        },
+        {
+          "firstMs": 486.7081659976975,
+          "totalMs": 506.67083299777005,
+          "emitted": 2,
+          "inputTokens": 69
+        },
+        {
+          "firstMs": 525.8680839979206,
+          "totalMs": 668.9975839981344,
+          "emitted": 8,
+          "inputTokens": 78
+        },
+        {
+          "firstMs": 479.2799999995623,
+          "totalMs": 499.51804200100014,
+          "emitted": 2,
+          "inputTokens": 69
+        },
+        {
+          "firstMs": 767.995707996306,
+          "totalMs": 787.0864579963381,
+          "emitted": 2,
+          "inputTokens": 65
+        },
+        {
+          "firstMs": 482.742624997627,
+          "totalMs": 501.4888749938109,
+          "emitted": 2,
+          "inputTokens": 69
+        },
+        {
+          "firstMs": 747.1053749977727,
+          "totalMs": 766.9628329967964,
+          "emitted": 2,
+          "inputTokens": 62
+        },
+        {
+          "firstMs": 769.90095799556,
+          "totalMs": 788.708415995643,
+          "emitted": 2,
+          "inputTokens": 65
+        },
+        {
+          "firstMs": 536.750209001184,
+          "totalMs": 658.3676669979468,
+          "emitted": 8,
+          "inputTokens": 80
+        },
+        {
+          "firstMs": 482.9493330034893,
+          "totalMs": 619.1860830003861,
+          "emitted": 8,
+          "inputTokens": 70
+        },
+        {
+          "firstMs": 775.6500409959699,
+          "totalMs": 795.6129999947734,
+          "emitted": 2,
+          "inputTokens": 65
+        },
+        {
+          "firstMs": 520.7025420022546,
+          "totalMs": 654.7793339996133,
+          "emitted": 8,
+          "inputTokens": 74
+        },
+        {
+          "firstMs": 510.95558399538277,
+          "totalMs": 640.9094169939635,
+          "emitted": 8,
+          "inputTokens": 76
+        },
+        {
+          "firstMs": 527.8990410006372,
+          "totalMs": 666.884291000315,
+          "emitted": 8,
+          "inputTokens": 80
+        },
+        {
+          "firstMs": 735.5173750038375,
+          "totalMs": 872.7800410051714,
+          "emitted": 8,
+          "inputTokens": 62
+        },
+        {
+          "firstMs": 616.2477920006495,
+          "totalMs": 748.4658749963273,
+          "emitted": 8,
+          "inputTokens": 88
+        },
+        {
+          "firstMs": 744.6040840004571,
+          "totalMs": 763.8614590032375,
+          "emitted": 2,
+          "inputTokens": 63
+        },
+        {
+          "firstMs": 480.7545419971575,
+          "totalMs": 499.6665840008063,
+          "emitted": 2,
+          "inputTokens": 68
+        },
+        {
+          "firstMs": 473.3052919982583,
+          "totalMs": 492.2446249984205,
+          "emitted": 2,
+          "inputTokens": 66
+        },
+        {
+          "firstMs": 492.4928749969695,
+          "totalMs": 514.276041998528,
+          "emitted": 2,
+          "inputTokens": 70
+        },
+        {
+          "firstMs": 720.3194169997005,
+          "totalMs": 739.5247079984983,
+          "emitted": 2,
+          "inputTokens": 59
+        },
+        {
+          "firstMs": 548.2661669957452,
+          "totalMs": 568.1329579965677,
+          "emitted": 2,
+          "inputTokens": 84
+        },
+        {
+          "firstMs": 502.54400000267196,
+          "totalMs": 521.4130419990397,
+          "emitted": 2,
+          "inputTokens": 73
+        },
+        {
+          "firstMs": 487.0065840004827,
+          "totalMs": 620.5509589999565,
+          "emitted": 8,
+          "inputTokens": 69
+        },
+        {
+          "firstMs": 700.3567919964553,
+          "totalMs": 721.5704580012243,
+          "emitted": 2,
+          "inputTokens": 58
+        },
+        {
+          "firstMs": 479.86787500121864,
+          "totalMs": 498.70629199722316,
+          "emitted": 2,
+          "inputTokens": 66
+        },
+        {
+          "firstMs": 757.6023340006941,
+          "totalMs": 893.7133340004948,
+          "emitted": 8,
+          "inputTokens": 64
+        },
+        {
+          "firstMs": 772.7201669986243,
+          "totalMs": 791.9525420002174,
+          "emitted": 2,
+          "inputTokens": 65
+        },
+        {
+          "firstMs": 713.5288750068867,
+          "totalMs": 733.1022910002503,
+          "emitted": 2,
+          "inputTokens": 59
+        },
+        {
+          "firstMs": 732.8464159945725,
+          "totalMs": 751.8362909977441,
+          "emitted": 2,
+          "inputTokens": 60
+        },
+        {
+          "firstMs": 476.95733399450546,
+          "totalMs": 495.8814999990864,
+          "emitted": 2,
+          "inputTokens": 68
+        },
+        {
+          "firstMs": 653.0633329966804,
+          "totalMs": 672.1639579991461,
+          "emitted": 2,
+          "inputTokens": 55
+        },
+        {
+          "firstMs": 714.3036670022411,
+          "totalMs": 734.1814590035938,
+          "emitted": 2,
+          "inputTokens": 60
+        },
+        {
+          "firstMs": 735.597457998665,
+          "totalMs": 755.128083001182,
+          "emitted": 2,
+          "inputTokens": 60
+        },
+        {
+          "firstMs": 663.1760419986676,
+          "totalMs": 682.1616250017541,
+          "emitted": 2,
+          "inputTokens": 55
+        },
+        {
+          "firstMs": 490.6009999976959,
+          "totalMs": 509.45012499869335,
+          "emitted": 2,
+          "inputTokens": 66
+        },
+        {
+          "firstMs": 756.7833330031135,
+          "totalMs": 775.7408329998725,
+          "emitted": 2,
+          "inputTokens": 64
+        },
+        {
+          "firstMs": 758.0848750003497,
+          "totalMs": 777.2325000041747,
+          "emitted": 2,
+          "inputTokens": 62
+        },
+        {
+          "firstMs": 712.9862500005402,
+          "totalMs": 731.9761250037118,
+          "emitted": 2,
+          "inputTokens": 59
+        },
+        {
+          "firstMs": 732.9741249996005,
+          "totalMs": 751.798332996259,
+          "emitted": 2,
+          "inputTokens": 62
+        }
+      ],
+      "stageMs": 905.8036249989527
+    },
+    {
+      "tag": "edited-repeat",
+      "readyMs": 23746.821958993678,
+      "samples": [
+        {
+          "firstMs": 594.6820000026491,
+          "totalMs": 614.4254160026321,
+          "emitted": 2,
+          "inputTokens": 68
+        },
+        {
+          "firstMs": 719.6742500018445,
+          "totalMs": 738.9354159968207,
+          "emitted": 2,
+          "inputTokens": 61
+        },
+        {
+          "firstMs": 573.1565419991966,
+          "totalMs": 690.8484999948996,
+          "emitted": 8,
+          "inputTokens": 84
+        },
+        {
+          "firstMs": 765.15174999804,
+          "totalMs": 784.8968749967753,
+          "emitted": 2,
+          "inputTokens": 62
+        },
+        {
+          "firstMs": 516.6868329979479,
+          "totalMs": 656.4847909976379,
+          "emitted": 8,
+          "inputTokens": 73
+        },
+        {
+          "firstMs": 740.3250419956748,
+          "totalMs": 894.5551669967244,
+          "emitted": 8,
+          "inputTokens": 61
+        },
+        {
+          "firstMs": 486.4142910009832,
+          "totalMs": 625.0542079942534,
+          "emitted": 8,
+          "inputTokens": 71
+        },
+        {
+          "firstMs": 533.847082995635,
+          "totalMs": 554.2957500001648,
+          "emitted": 2,
+          "inputTokens": 79
+        },
+        {
+          "firstMs": 506.63150000036694,
+          "totalMs": 526.4573329986888,
+          "emitted": 2,
+          "inputTokens": 71
+        },
+        {
+          "firstMs": 487.4329169979319,
+          "totalMs": 507.2366250024061,
+          "emitted": 2,
+          "inputTokens": 69
+        },
+        {
+          "firstMs": 511.6696250042878,
+          "totalMs": 651.3025000022026,
+          "emitted": 8,
+          "inputTokens": 78
+        },
+        {
+          "firstMs": 481.3869580029859,
+          "totalMs": 502.6429160061525,
+          "emitted": 2,
+          "inputTokens": 69
+        },
+        {
+          "firstMs": 780.1021249979385,
+          "totalMs": 799.579291997361,
+          "emitted": 2,
+          "inputTokens": 65
+        },
+        {
+          "firstMs": 484.2277499992633,
+          "totalMs": 503.1700420004199,
+          "emitted": 2,
+          "inputTokens": 69
+        },
+        {
+          "firstMs": 731.7307499979506,
+          "totalMs": 750.5713329956052,
+          "emitted": 2,
+          "inputTokens": 62
+        },
+        {
+          "firstMs": 758.0936250014929,
+          "totalMs": 776.9329590009875,
+          "emitted": 2,
+          "inputTokens": 65
+        },
+        {
+          "firstMs": 536.7317909986014,
+          "totalMs": 660.4855829937151,
+          "emitted": 8,
+          "inputTokens": 80
+        },
+        {
+          "firstMs": 486.08900000544963,
+          "totalMs": 619.3240830034483,
+          "emitted": 8,
+          "inputTokens": 70
+        },
+        {
+          "firstMs": 764.6886250004172,
+          "totalMs": 783.9611250019516,
+          "emitted": 2,
+          "inputTokens": 65
+        },
+        {
+          "firstMs": 507.1860829993966,
+          "totalMs": 645.6809579976834,
+          "emitted": 8,
+          "inputTokens": 74
+        },
+        {
+          "firstMs": 520.6583339968347,
+          "totalMs": 659.3702500031213,
+          "emitted": 8,
+          "inputTokens": 76
+        },
+        {
+          "firstMs": 549.0972920015338,
+          "totalMs": 693.3752500044648,
+          "emitted": 8,
+          "inputTokens": 80
+        },
+        {
+          "firstMs": 734.955167004955,
+          "totalMs": 870.1432919988292,
+          "emitted": 8,
+          "inputTokens": 62
+        },
+        {
+          "firstMs": 614.9328750034329,
+          "totalMs": 745.7110000032117,
+          "emitted": 8,
+          "inputTokens": 88
+        },
+        {
+          "firstMs": 756.2883329956094,
+          "totalMs": 775.9965829973225,
+          "emitted": 2,
+          "inputTokens": 63
+        },
+        {
+          "firstMs": 495.40074999822536,
+          "totalMs": 515.1364999983343,
+          "emitted": 2,
+          "inputTokens": 68
+        },
+        {
+          "firstMs": 475.35695799888344,
+          "totalMs": 494.6658330009086,
+          "emitted": 2,
+          "inputTokens": 66
+        },
+        {
+          "firstMs": 485.1166660009767,
+          "totalMs": 504.58295800490305,
+          "emitted": 2,
+          "inputTokens": 70
+        },
+        {
+          "firstMs": 697.7298750061891,
+          "totalMs": 716.7794170018169,
+          "emitted": 2,
+          "inputTokens": 59
+        },
+        {
+          "firstMs": 549.8020000013639,
+          "totalMs": 569.7781660055625,
+          "emitted": 2,
+          "inputTokens": 84
+        },
+        {
+          "firstMs": 520.1734160000342,
+          "totalMs": 539.6547080017626,
+          "emitted": 2,
+          "inputTokens": 73
+        },
+        {
+          "firstMs": 494.95404100161977,
+          "totalMs": 628.7331659987103,
+          "emitted": 8,
+          "inputTokens": 69
+        },
+        {
+          "firstMs": 690.9274579957128,
+          "totalMs": 710.0745409989031,
+          "emitted": 2,
+          "inputTokens": 58
+        },
+        {
+          "firstMs": 468.94745800091187,
+          "totalMs": 487.81674999918323,
+          "emitted": 2,
+          "inputTokens": 66
+        },
+        {
+          "firstMs": 766.9790840009227,
+          "totalMs": 906.1586250027176,
+          "emitted": 8,
+          "inputTokens": 64
+        },
+        {
+          "firstMs": 786.7428750032559,
+          "totalMs": 805.7828750024782,
+          "emitted": 2,
+          "inputTokens": 65
+        },
+        {
+          "firstMs": 702.6350000014645,
+          "totalMs": 721.6555830018478,
+          "emitted": 2,
+          "inputTokens": 59
+        },
+        {
+          "firstMs": 716.7319590007537,
+          "totalMs": 735.7846250015427,
+          "emitted": 2,
+          "inputTokens": 60
+        },
+        {
+          "firstMs": 493.9695000066422,
+          "totalMs": 514.0326670007198,
+          "emitted": 2,
+          "inputTokens": 68
+        },
+        {
+          "firstMs": 678.2574999961071,
+          "totalMs": 697.2116670003743,
+          "emitted": 2,
+          "inputTokens": 55
+        },
+        {
+          "firstMs": 716.7588750016876,
+          "totalMs": 736.0406250008964,
+          "emitted": 2,
+          "inputTokens": 60
+        },
+        {
+          "firstMs": 715.3464590010117,
+          "totalMs": 734.6277920005377,
+          "emitted": 2,
+          "inputTokens": 60
+        },
+        {
+          "firstMs": 654.1615419992013,
+          "totalMs": 674.58404199715,
+          "emitted": 2,
+          "inputTokens": 55
+        },
+        {
+          "firstMs": 493.9584589956212,
+          "totalMs": 514.2392089983332,
+          "emitted": 2,
+          "inputTokens": 66
+        },
+        {
+          "firstMs": 765.8677919971524,
+          "totalMs": 784.8055829963414,
+          "emitted": 2,
+          "inputTokens": 64
+        },
+        {
+          "firstMs": 742.6977089999127,
+          "totalMs": 761.8863750030869,
+          "emitted": 2,
+          "inputTokens": 62
+        },
+        {
+          "firstMs": 703.9964169962332,
+          "totalMs": 723.7046669979463,
+          "emitted": 2,
+          "inputTokens": 59
+        },
+        {
+          "firstMs": 759.5077500009211,
+          "totalMs": 779.5076249967678,
+          "emitted": 2,
+          "inputTokens": 62
+        }
+      ],
+      "stageMs": 798.4256659983657
+    },
+    {
+      "tag": "repeat",
+      "readyMs": 23202.907624996442,
+      "samples": [
+        {
+          "firstMs": 592.3353329999372,
+          "totalMs": 611.5042910023476,
+          "emitted": 2,
+          "inputTokens": 68
+        },
+        {
+          "firstMs": 718.0729160027113,
+          "totalMs": 737.0998330006842,
+          "emitted": 2,
+          "inputTokens": 61
+        },
+        {
+          "firstMs": 586.9952499997453,
+          "totalMs": 707.0202499962761,
+          "emitted": 8,
+          "inputTokens": 84
+        },
+        {
+          "firstMs": 742.6820830005454,
+          "totalMs": 761.6524579934776,
+          "emitted": 2,
+          "inputTokens": 62
+        },
+        {
+          "firstMs": 496.99087499902816,
+          "totalMs": 632.4438340016059,
+          "emitted": 8,
+          "inputTokens": 73
+        },
+        {
+          "firstMs": 716.1617080055294,
+          "totalMs": 863.4156660045846,
+          "emitted": 8,
+          "inputTokens": 61
+        },
+        {
+          "firstMs": 498.21020899980795,
+          "totalMs": 635.9943339994061,
+          "emitted": 8,
+          "inputTokens": 71
+        },
+        {
+          "firstMs": 537.120542001503,
+          "totalMs": 557.825584000966,
+          "emitted": 2,
+          "inputTokens": 79
+        },
+        {
+          "firstMs": 489.0048340021167,
+          "totalMs": 507.8618340048706,
+          "emitted": 2,
+          "inputTokens": 71
+        },
+        {
+          "firstMs": 476.3422920004814,
+          "totalMs": 496.09433300065575,
+          "emitted": 2,
+          "inputTokens": 69
+        },
+        {
+          "firstMs": 511.02279200131306,
+          "totalMs": 651.6862500066054,
+          "emitted": 8,
+          "inputTokens": 78
+        },
+        {
+          "firstMs": 485.56024999561487,
+          "totalMs": 505.49499999760883,
+          "emitted": 2,
+          "inputTokens": 69
+        },
+        {
+          "firstMs": 787.6156249985797,
+          "totalMs": 806.4981669958797,
+          "emitted": 2,
+          "inputTokens": 65
+        },
+        {
+          "firstMs": 490.9458749971236,
+          "totalMs": 510.22770799318096,
+          "emitted": 2,
+          "inputTokens": 69
+        },
+        {
+          "firstMs": 737.1134580025682,
+          "totalMs": 755.9819579983014,
+          "emitted": 2,
+          "inputTokens": 62
+        },
+        {
+          "firstMs": 763.4409169986611,
+          "totalMs": 783.3203330010292,
+          "emitted": 2,
+          "inputTokens": 65
+        },
+        {
+          "firstMs": 553.4288339986233,
+          "totalMs": 680.3369170011138,
+          "emitted": 8,
+          "inputTokens": 80
+        },
+        {
+          "firstMs": 485.6334159994731,
+          "totalMs": 618.8478330004727,
+          "emitted": 8,
+          "inputTokens": 70
+        },
+        {
+          "firstMs": 766.3182920005056,
+          "totalMs": 785.7583329969202,
+          "emitted": 2,
+          "inputTokens": 65
+        },
+        {
+          "firstMs": 504.0019170046435,
+          "totalMs": 635.7300420058891,
+          "emitted": 8,
+          "inputTokens": 74
+        },
+        {
+          "firstMs": 522.6475840026978,
+          "totalMs": 656.934792001266,
+          "emitted": 8,
+          "inputTokens": 76
+        },
+        {
+          "firstMs": 539.6338340069633,
+          "totalMs": 680.4111670062412,
+          "emitted": 8,
+          "inputTokens": 80
+        },
+        {
+          "firstMs": 733.7826670045615,
+          "totalMs": 868.0329999988317,
+          "emitted": 8,
+          "inputTokens": 62
+        },
+        {
+          "firstMs": 596.1057500026072,
+          "totalMs": 726.6322909999872,
+          "emitted": 8,
+          "inputTokens": 88
+        },
+        {
+          "firstMs": 766.5939159996924,
+          "totalMs": 786.3562080019619,
+          "emitted": 2,
+          "inputTokens": 63
+        },
+        {
+          "firstMs": 488.6255420060479,
+          "totalMs": 507.5314170026104,
+          "emitted": 2,
+          "inputTokens": 68
+        },
+        {
+          "firstMs": 471.9048330007354,
+          "totalMs": 490.81550000119023,
+          "emitted": 2,
+          "inputTokens": 66
+        },
+        {
+          "firstMs": 484.97933400358306,
+          "totalMs": 503.8917499987292,
+          "emitted": 2,
+          "inputTokens": 70
+        },
+        {
+          "firstMs": 696.5932499952032,
+          "totalMs": 715.6312919978518,
+          "emitted": 2,
+          "inputTokens": 59
+        },
+        {
+          "firstMs": 561.2752089946298,
+          "totalMs": 582.4322089974885,
+          "emitted": 2,
+          "inputTokens": 84
+        },
+        {
+          "firstMs": 519.6943749979255,
+          "totalMs": 539.1839169969899,
+          "emitted": 2,
+          "inputTokens": 73
+        },
+        {
+          "firstMs": 487.7698330019484,
+          "totalMs": 621.9237920013256,
+          "emitted": 8,
+          "inputTokens": 69
+        },
+        {
+          "firstMs": 689.3890409992309,
+          "totalMs": 708.3947080027428,
+          "emitted": 2,
+          "inputTokens": 58
+        },
+        {
+          "firstMs": 466.3934589989367,
+          "totalMs": 485.47600000165403,
+          "emitted": 2,
+          "inputTokens": 66
+        },
+        {
+          "firstMs": 776.0929169962765,
+          "totalMs": 914.6260419947794,
+          "emitted": 8,
+          "inputTokens": 64
+        },
+        {
+          "firstMs": 779.5819160019164,
+          "totalMs": 798.7522080002236,
+          "emitted": 2,
+          "inputTokens": 65
+        },
+        {
+          "firstMs": 716.946624997945,
+          "totalMs": 736.8153749994235,
+          "emitted": 2,
+          "inputTokens": 59
+        },
+        {
+          "firstMs": 720.7607909949729,
+          "totalMs": 741.4450829965062,
+          "emitted": 2,
+          "inputTokens": 60
+        },
+        {
+          "firstMs": 524.6794589984347,
+          "totalMs": 544.1123749988037,
+          "emitted": 2,
+          "inputTokens": 68
+        },
+        {
+          "firstMs": 666.9200420001289,
+          "totalMs": 686.1057499991148,
+          "emitted": 2,
+          "inputTokens": 55
+        },
+        {
+          "firstMs": 720.6935830035945,
+          "totalMs": 739.6627920024912,
+          "emitted": 2,
+          "inputTokens": 60
+        },
+        {
+          "firstMs": 711.2464579986408,
+          "totalMs": 730.2732500029379,
+          "emitted": 2,
+          "inputTokens": 60
+        },
+        {
+          "firstMs": 667.7045830001589,
+          "totalMs": 687.6802920014597,
+          "emitted": 2,
+          "inputTokens": 55
+        },
+        {
+          "firstMs": 487.9650830043829,
+          "totalMs": 507.16008299787063,
+          "emitted": 2,
+          "inputTokens": 66
+        },
+        {
+          "firstMs": 757.7210840026964,
+          "totalMs": 776.6911669968977,
+          "emitted": 2,
+          "inputTokens": 64
+        },
+        {
+          "firstMs": 742.8192080042209,
+          "totalMs": 761.7349580032169,
+          "emitted": 2,
+          "inputTokens": 62
+        },
+        {
+          "firstMs": 710.0695840053959,
+          "totalMs": 729.2337920007412,
+          "emitted": 2,
+          "inputTokens": 59
+        },
+        {
+          "firstMs": 754.2186659993604,
+          "totalMs": 773.1459580027149,
+          "emitted": 2,
+          "inputTokens": 62
+        }
+      ],
+      "stageMs": 871.3372080019326
+    }
+  ],
+  "editTiming": {
+    "node": "v26.13.1",
+    "residentMs": [
+      0.32541599999998994,
+      0.22775000000001455,
+      0.20962500000001683,
+      0.328125,
+      0.24962500000000887,
+      0.18533300000001418,
+      0.19091699999998468,
+      0.19062499999998295,
+      0.19249999999999545,
+      0.23220800000001418,
+      0.1855419999999981,
+      0.18316699999999742,
+      0.1749160000000245,
+      0.18812500000001364,
+      0.22233399999998937,
+      0.18949999999998113,
+      0.19208399999999415,
+      0.2352910000000179,
+      0.1806669999999997,
+      0.2326670000000206,
+      0.17983300000000213,
+      0.18466699999999037,
+      0.19400000000001683,
+      0.21291599999997857,
+      0.22262500000002206,
+      0.22454199999998536,
+      0.1958750000000009,
+      0.1849589999999921,
+      0.20820800000001327,
+      0.18608299999999645,
+      0.2166249999999934,
+      0.1845000000000141,
+      0.19412500000001387,
+      0.19454099999998675,
+      0.2044170000000065,
+      0.260249999999985,
+      0.20545799999999304,
+      0.21062499999999318,
+      0.221541000000002,
+      0.20041600000001836,
+      0.28316599999999426,
+      0.20154199999998923,
+      0.19245800000001623,
+      0.20391600000002086,
+      0.20354199999999878,
+      0.25987499999999386,
+      0.19616700000000264,
+      0.1917919999999924,
+      0.18891700000000355,
+      0.19295799999997598,
+      0.1957920000000115,
+      0.24966600000001904,
+      0.18920800000000781,
+      0.18787499999999113,
+      0.18854200000001242,
+      0.1931250000000091,
+      0.22945800000002237,
+      0.19020900000001006,
+      0.18883299999998826,
+      0.1876670000000047,
+      0.1902080000000126,
+      0.22579200000001265,
+      0.1919589999999971,
+      0.1889579999999853,
+      0.18837500000000773,
+      0.19129100000000676,
+      0.2958340000000135,
+      0.506416999999999,
+      0.48449999999999704,
+      0.43208400000000324,
+      0.30733299999999986,
+      0.2022089999999821,
+      0.20904099999998493,
+      0.20341700000000174,
+      0.21304100000000403,
+      0.239167000000009,
+      0.20704200000000128,
+      0.20416599999998652,
+      0.20812499999999545,
+      0.20279200000001651,
+      0.2583750000000009,
+      0.20245800000000713,
+      0.20700000000002206,
+      0.20241599999999949,
+      0.203125,
+      0.24666699999997377,
+      0.20587499999999181,
+      0.19991699999999923,
+      0.2022500000000207,
+      0.2014159999999947,
+      0.28208399999999756,
+      0.2292500000000075,
+      0.2097919999999931,
+      0.2066250000000025,
+      0.2039169999999899,
+      0.2065420000000131,
+      0.25162499999999,
+      0.2084169999999972,
+      0.22870800000001168,
+      0.227374999999995,
+      0.22370800000001623
+    ],
+    "processMs": [
+      73.85108300000002,
+      74.720666,
+      77.01495899999998,
+      74.67562500000003,
+      77.82129099999997,
+      75.43525,
+      76.37645899999995,
+      74.20179099999996,
+      74.88520800000003,
+      75.29645899999991,
+      78.73574999999994,
+      73.8035420000001,
+      74.35412499999984,
+      74.26308300000005,
+      75.96883300000013
+    ]
+  },
+  "editedControlMaxLogitChange": 0.0,
+  "hardware": "Apple M4 Pro"
+}

@@ -1,0 +1,74 @@
+{
+  "frozen": "2026-12-12T12:07:02.577967+00:00",
+  "completedAtSelection": [
+    56,
+    42,
+    47
+  ],
+  "parent": "436accb07cfc0f09b89f4b669b0c6acf9c1d924c4427783a25731011d72a4b0f",
+  "ids": [
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96
+  ],
+  "budget": 1024,
+  "orders": [
+    "01",
+    "10"
+  ],
+  "blockSize": 14,
+  "prompts": "f8642162e3266203523264885d270a29ccfde9983667aaa4c8dd0b8ac8b0ad7e",
+  "targets": "139c64f5f1f71b86f2adcf8f472a84a8d50aca17ea6bd819fa7a1655c39e90ab",
+  "configs": [
+    {
+      "phi": null,
+      "a": 0,
+      "b": 0,
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "row": "5adcb7dacb71f65ee75034a8df2201548c30b93cb935ad70a4c8b6e2908179c6"
+    },
+    {
+      "name": "H3",
+      "mixShare": 0.5,
+      "scaleShare": 0.5,
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "row": "f3db0504f2f8e2b90fd217324d2cd73b4dd1d2bd32bd63b59187a6d411f663db"
+    }
+  ],
+  "hypothesis": "The equally weighted midpoint of decoded H1 and H2 can save at least 15% of tokens without H2's format failures.",
+  "decision": "Use the primary criteria on a fresh two-arm replay, additionally require zero invalid answers. Exploratory only.",
+  "criteria": {
+    "minTokenSavings": 15,
+    "minTimeSavings": 10,
+    "maxLosses": 0,
+    "minNetCorrect": 0,
+    "bootstrapDraws": 20000,
+    "seed": 20261212,
+    "confidence": 0.95
+  }
+}

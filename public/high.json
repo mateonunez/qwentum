@@ -1,0 +1,301 @@
+{
+  "started": "2026-12-12T01:32:04.324839+00:00",
+  "context": 6144,
+  "budget": 4096,
+  "offBudget": 32,
+  "items": [
+    {
+      "split": "main",
+      "id": 101,
+      "input": 131,
+      "immediate": [
+        false,
+        false
+      ]
+    },
+    {
+      "split": "main",
+      "id": 69,
+      "input": 217,
+      "immediate": [
+        true,
+        true
+      ]
+    },
+    {
+      "split": "diamond",
+      "id": 66,
+      "input": 890,
+      "immediate": [
+        false,
+        true
+      ]
+    },
+    {
+      "split": "diamond",
+      "id": 115,
+      "input": 390,
+      "immediate": [
+        true,
+        true
+      ]
+    },
+    {
+      "split": "main",
+      "id": 138,
+      "input": 317,
+      "immediate": [
+        false,
+        false
+      ]
+    },
+    {
+      "split": "main",
+      "id": 85,
+      "input": 336,
+      "immediate": [
+        true,
+        true
+      ]
+    }
+  ],
+  "arms": [
+    {
+      "sha256": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "phi": null,
+      "samples": [
+        {
+          "effort": "off",
+          "state": "letter",
+          "correct": false,
+          "eos": false,
+          "elapsedMs": 1796.412584000791,
+          "emitted": 32,
+          "immediate": false,
+          "matchesPrior": true
+        },
+        {
+          "effort": "high",
+          "state": "unfinished",
+          "correct": null,
+          "eos": false,
+          "elapsedMs": 61835.331624999526,
+          "emitted": 4096
+        },
+        {
+          "effort": "off",
+          "state": "unparsed",
+          "correct": null,
+          "eos": false,
+          "elapsedMs": 2065.743291997933,
+          "emitted": 32,
+          "immediate": true,
+          "matchesPrior": true
+        },
+        {
+          "effort": "high",
+          "state": "unfinished",
+          "correct": null,
+          "eos": false,
+          "elapsedMs": 68293.86275000434,
+          "emitted": 4096
+        },
+        {
+          "effort": "off",
+          "state": "letter",
+          "correct": false,
+          "eos": false,
+          "elapsedMs": 5442.8071250003995,
+          "emitted": 32,
+          "immediate": false,
+          "matchesPrior": true
+        },
+        {
+          "effort": "high",
+          "state": "letter",
+          "correct": true,
+          "eos": true,
+          "elapsedMs": 17744.1536250044,
+          "emitted": 689
+        },
+        {
+          "effort": "off",
+          "state": "unparsed",
+          "correct": null,
+          "eos": false,
+          "elapsedMs": 2975.6494159955764,
+          "emitted": 32,
+          "immediate": true,
+          "matchesPrior": true
+        },
+        {
+          "effort": "high",
+          "state": "unfinished",
+          "correct": null,
+          "eos": false,
+          "elapsedMs": 83487.33879099746,
+          "emitted": 4096
+        },
+        {
+          "effort": "off",
+          "state": "letter",
+          "correct": false,
+          "eos": false,
+          "elapsedMs": 3478.3769999994547,
+          "emitted": 32,
+          "immediate": false,
+          "matchesPrior": true
+        },
+        {
+          "effort": "high",
+          "state": "letter",
+          "correct": true,
+          "eos": true,
+          "elapsedMs": 11701.074249998783,
+          "emitted": 532
+        },
+        {
+          "effort": "off",
+          "state": "unparsed",
+          "correct": null,
+          "eos": false,
+          "elapsedMs": 2683.34520800272,
+          "emitted": 32,
+          "immediate": true,
+          "matchesPrior": true
+        },
+        {
+          "effort": "high",
+          "state": "letter",
+          "correct": false,
+          "eos": true,
+          "elapsedMs": 24925.84750000242,
+          "emitted": 1167
+        }
+      ],
+      "tokens": 0,
+      "readyMs": 29114.39995800174,
+      "finished": "2026-12-12T01:37:21.806143+00:00"
+    },
+    {
+      "sha256": "471e9a1c5d12424390cc78d9a201933d76e0c3e90d023a0d714b226e8008c448",
+      "phi": 294,
+      "samples": [
+        {
+          "effort": "off",
+          "state": "letter",
+          "correct": false,
+          "eos": false,
+          "elapsedMs": 2163.9515409988235,
+          "emitted": 32,
+          "immediate": false,
+          "matchesPrior": true
+        },
+        {
+          "effort": "high",
+          "state": "unfinished",
+          "correct": null,
+          "eos": false,
+          "elapsedMs": 63288.8586669942,
+          "emitted": 4096
+        },
+        {
+          "effort": "off",
+          "state": "unparsed",
+          "correct": null,
+          "eos": false,
+          "elapsedMs": 1926.299958002346,
+          "emitted": 32,
+          "immediate": true,
+          "matchesPrior": true
+        },
+        {
+          "effort": "high",
+          "state": "unfinished",
+          "correct": null,
+          "eos": false,
+          "elapsedMs": 66603.11329199612,
+          "emitted": 4096
+        },
+        {
+          "effort": "off",
+          "state": "letter",
+          "correct": false,
+          "eos": false,
+          "elapsedMs": 5770.201334002195,
+          "emitted": 32,
+          "immediate": true,
+          "matchesPrior": true
+        },
+        {
+          "effort": "high",
+          "state": "letter",
+          "correct": true,
+          "eos": true,
+          "elapsedMs": 18613.98558300425,
+          "emitted": 720
+        },
+        {
+          "effort": "off",
+          "state": "unparsed",
+          "correct": null,
+          "eos": false,
+          "elapsedMs": 2884.9360829990474,
+          "emitted": 32,
+          "immediate": true,
+          "matchesPrior": true
+        },
+        {
+          "effort": "high",
+          "state": "letter",
+          "correct": true,
+          "eos": true,
+          "elapsedMs": 65307.3186249967,
+          "emitted": 3301
+        },
+        {
+          "effort": "off",
+          "state": "letter",
+          "correct": false,
+          "eos": false,
+          "elapsedMs": 2439.4588329960243,
+          "emitted": 32,
+          "immediate": false,
+          "matchesPrior": true
+        },
+        {
+          "effort": "high",
+          "state": "unfinished",
+          "correct": null,
+          "eos": false,
+          "elapsedMs": 68609.82766699453,
+          "emitted": 4096
+        },
+        {
+          "effort": "off",
+          "state": "unparsed",
+          "correct": null,
+          "eos": false,
+          "elapsedMs": 2791.861208002956,
+          "emitted": 32,
+          "immediate": true,
+          "matchesPrior": true
+        },
+        {
+          "effort": "high",
+          "state": "letter",
+          "correct": false,
+          "eos": true,
+          "elapsedMs": 21910.048249999818,
+          "emitted": 1006
+        }
+      ],
+      "tokens": 0,
+      "readyMs": 25330.098750004254,
+      "finished": "2026-12-12T01:43:11.512399+00:00"
+    }
+  ],
+  "promptSha256": "8d9725f38485bed0a48714b93b5857fe6d3fc63fb1df8d37c12ec67a51bcb56b",
+  "status": "complete",
+  "updated": "2026-12-12T01:43:12.481179+00:00"
+}

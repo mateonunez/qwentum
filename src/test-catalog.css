@@ -1,0 +1,245 @@
+.uTestsNav,
+.uTestsNav a,
+.uTestBoard h2,
+.uProtocol h2,
+.uProtocol summary,
+.uSource a,
+.uQuestions button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.uTestsNav {
+  flex-wrap: wrap;
+  margin-top: 19px;
+  gap: 8px;
+}
+.uTestsNav a {
+  font-size: 13px;
+  color: #bec9dc;
+  border: 1px solid var(--edge);
+  padding: 8px 13px;
+  border-radius: 9px;
+  font-weight: 550;
+  justify-content: space-between;
+}
+.uTestsNav [aria-current],
+.uTestsNav a:hover {
+  border-color: #bdf98266;
+  background: #bdf98208;
+  color: var(--lime);
+}
+.uTestsNav a span {
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.uTestsNav a:last-child {
+  color: var(--lime);
+  margin-left: auto;
+  border: 0;
+  padding-right: 0;
+}
+.uTestsNav a:last-child:hover {
+  background: none;
+  text-decoration: underline;
+}
+.uTestsNav a svg {
+  height: 14px;
+  width: 14px;
+}
+.uBrowser {
+  margin: 20px 0 0;
+  display: grid;
+  grid-template-columns: minmax(265px, 30%) minmax(0, 1fr);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: #0b0e14;
+  overflow: hidden;
+}
+.uQuestions {
+  border-right: 1px solid var(--edge);
+  overflow: auto;
+  max-height: 430px;
+  scrollbar-width: thin;
+}
+.uQuestions button {
+  width: 100%;
+  justify-content: start;
+  min-height: 39px;
+  border-bottom: 1px solid #222735;
+  border-left: 2px solid transparent;
+  padding: 9px 14px;
+  text-align: left;
+  color: #c7cfdf;
+  font-size: 13px;
+  background: #10131a;
+}
+.uQuestions button:focus-visible {
+  outline-offset: -3px;
+}
+.uQuestions button:hover {
+  background: #151a22;
+}
+.uQuestions button[aria-pressed='true'] {
+  border-left-color: var(--lime);
+  color: var(--lime);
+  background: #bdf9820e;
+}
+.uQuestions b,
+.uQuestions small {
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.uQuestions b {
+  width: 34px;
+  flex-shrink: 0;
+}
+.uQuestions small {
+  margin-left: auto;
+}
+.uQuestions [aria-pressed='true'] b,
+.uQuestions [aria-pressed='true'] small {
+  color: inherit;
+}
+.uPreview {
+  padding: clamp(16px, 1.8vw, 25px);
+  min-width: 0;
+}
+.uPreview h3 {
+  font-size: 17px;
+  font-weight: 550;
+}
+.uPreview h3 span {
+  margin-right: 8px;
+  color: var(--lime);
+  font: 500 16px var(--mono);
+}
+.uPreview p {
+  font: 12px/1.6 var(--mono);
+}
+.uPrompt {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.75;
+  font-size: 14px;
+  margin: 16px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--edge);
+  color: #e4e9f2;
+  font-family: var(--mono);
+  max-height: 450px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.uTestBoard .uSource {
+  font-size: 11px;
+  margin-top: 14px;
+}
+.uSource a {
+  display: inline;
+  color: #b9c9e6;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.uUnified .uProtocol details {
+  margin-top: 14px;
+  border-top: 1px solid var(--edge);
+  padding-top: 14px;
+}
+.uProtocol summary {
+  color: #dae2f0;
+  list-style: none;
+}
+.uProtocol summary::-webkit-details-marker {
+  display: none;
+}
+.uProtocol summary svg {
+  width: 15px;
+  height: 15px;
+  color: var(--lime);
+  transform: rotate(-90deg);
+}
+.uProtocol [open] summary svg {
+  transform: rotate(0);
+}
+.uProtocol small {
+  font: 12px var(--mono);
+  color: var(--muted);
+  margin-left: auto;
+}
+.uProtocol ol {
+  padding-left: 34px;
+  max-height: 350px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.uProtocol li {
+  padding: 8px 10px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--edge);
+}
+.uProtocol li b {
+  font: 500 12px var(--mono);
+  min-width: 110px;
+  display: inline-block;
+}
+.uProtocol li span,
+.uProtocol li::marker {
+  color: var(--muted);
+}
+.uProtocol li small {
+  float: right;
+}
+@media (max-width: 760px) {
+  .uBrowser {
+    grid-template-columns: 1fr;
+  }
+  .uQuestions {
+    border-right: none;
+    border-bottom: 1px solid var(--edge);
+    max-height: 180px;
+  }
+  .uPreview p {
+    font-size: 11px;
+  }
+  .uPreview h3 {
+    font-size: 15px;
+  }
+  .uPreview .row > span {
+    font-size: 11px;
+  }
+  .uPrompt {
+    font-size: 12px;
+  }
+  .uTestsNav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .uTestsNav a {
+    padding: 8px;
+    font-size: 12px;
+  }
+  .uTestsNav a:last-child {
+    grid-column: span 2;
+    display: none;
+  }
+  .uProtocol summary {
+    font-size: 12px;
+  }
+  .uProtocol li span {
+    display: block;
+    margin-top: 3px;
+  }
+  .uProtocol small {
+    white-space: nowrap;
+    font-size: 11px;
+  }
+  .uProtocol li {
+    position: relative;
+  }
+  .uProtocol li small {
+    position: absolute;
+    top: 11px;
+    right: 5px;
+  }
+}

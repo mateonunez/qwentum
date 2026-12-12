@@ -1,0 +1,173 @@
+{
+  "plan": "436accb07cfc0f09b89f4b669b0c6acf9c1d924c4427783a25731011d72a4b0f",
+  "status": "complete",
+  "n": 84,
+  "criteria": {
+    "minTokenSavings": 15,
+    "minTimeSavings": 10,
+    "maxLosses": 0,
+    "minNetCorrect": 0,
+    "bootstrapDraws": 20000,
+    "seed": 20261212,
+    "confidence": 0.95
+  },
+  "arms": [
+    {
+      "outcomes": {
+        "unfinished": 55,
+        "correct": 22,
+        "wrong": 7
+      },
+      "losses": [],
+      "fixes": [],
+      "deliveries": [],
+      "newErrors": [],
+      "tokens": 67326,
+      "timeMs": 1561679.4042530234,
+      "tokenSavings": 0.0,
+      "timeSavings": 0.0,
+      "tokenCI": [
+        0.0,
+        0.0
+      ],
+      "timeCI": [
+        0.0,
+        0.0
+      ],
+      "passed": false
+    },
+    {
+      "outcomes": {
+        "unfinished": 41,
+        "wrong": 19,
+        "correct": 24
+      },
+      "losses": [],
+      "fixes": [],
+      "deliveries": [
+        23,
+        39
+      ],
+      "newErrors": [
+        14,
+        26,
+        32,
+        47,
+        49,
+        68,
+        74,
+        79,
+        80,
+        82,
+        94,
+        95
+      ],
+      "tokens": 58522,
+      "timeMs": 1367999.6394519913,
+      "tokenSavings": 13.076671716721622,
+      "timeSavings": 12.40201825506384,
+      "tokenCI": [
+        8.315038790639562,
+        18.527449378742286
+      ],
+      "timeCI": [
+        7.968234100215198,
+        17.404854263664483
+      ],
+      "passed": false
+    },
+    {
+      "outcomes": {
+        "unfinished": 31,
+        "wrong": 19,
+        "correct": 24,
+        "invalid": 10
+      },
+      "losses": [],
+      "fixes": [],
+      "deliveries": [
+        23,
+        39
+      ],
+      "newErrors": [
+        14,
+        26,
+        32,
+        47,
+        49,
+        64,
+        70,
+        79,
+        80,
+        82,
+        94,
+        95
+      ],
+      "tokens": 54957,
+      "timeMs": 1310574.8227130536,
+      "tokenSavings": 18.371802869619458,
+      "timeSavings": 16.07913768063537,
+      "tokenCI": [
+        12.935309046485873,
+        24.439472085965136
+      ],
+      "timeCI": [
+        11.579129145358278,
+        21.23026639499176
+      ],
+      "passed": true
+    }
+  ],
+  "h1RelativeToH2": {
+    "outcomes": {
+      "unfinished": 41,
+      "wrong": 19,
+      "correct": 24
+    },
+    "losses": [],
+    "fixes": [],
+    "deliveries": [],
+    "newErrors": [
+      68,
+      74
+    ],
+    "tokens": 58522,
+    "timeMs": 1367999.6394519913,
+    "tokenSavings": -6.486889750168312,
+    "timeSavings": -4.381651146026222,
+    "tokenCI": [
+      -10.701496277785187,
+      -3.2422911949417363
+    ],
+    "timeCI": [
+      -7.677830303994164,
+      -1.5326011900123766
+    ]
+  },
+  "discordant": [
+    14,
+    23,
+    26,
+    29,
+    32,
+    33,
+    39,
+    44,
+    47,
+    49,
+    52,
+    57,
+    64,
+    68,
+    70,
+    74,
+    79,
+    80,
+    82,
+    88,
+    89,
+    91,
+    94,
+    95
+  ]
+}

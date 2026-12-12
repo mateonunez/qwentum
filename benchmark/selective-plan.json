@@ -1,0 +1,30 @@
+{
+  "frozen": "2026-12-12T12:23:25.131415+00:00",
+  "ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "budget": 1024,
+  "prompts": "ed73bb490932bf306a38774e00f4b25458911e654f22cc38e3cdff64d2b82f7f",
+  "targets": "a4b6d874e0f9d5ccb96cf71dc1d871518d6795f2b7b1425efe2530261bfcc374",
+  "configs": [
+    {
+      "phi": null,
+      "a": 0,
+      "b": 0,
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "row": "5adcb7dacb71f65ee75034a8df2201548c30b93cb935ad70a4c8b6e2908179c6"
+    },
+    {
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "row": "629261b927f1a144292876996c478405508b390668404da0ad4c9274e5853f6d",
+      "close": 1.1001608927671613,
+      "opening": -0.4616478757436951
+    }
+  ],
+  "purpose": "Development only. Test whether a predicted score change alters the stopping point in full generation."
+}

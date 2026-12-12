@@ -1,0 +1,124 @@
+.h52 .cfLive {
+  min-width: min(290px, 100%);
+}
+.h52 .cfCompare {
+  min-width: 1030px;
+  margin: 10px 0 0;
+  table-layout: auto;
+}
+.h52 .cfCompare thead th {
+  font-size: 13px;
+}
+.h52 .cfCompare tbody th {
+  color: inherit;
+  white-space: nowrap;
+}
+.h52 .cfCompare :is(td, th):not(:first-child) {
+  text-align: right;
+}
+.h52 .cfCompare tr > :first-child {
+  position: sticky;
+  left: 0;
+  background: #12151d;
+  width: auto;
+}
+.h52 .cfNames {
+  white-space: nowrap;
+}
+.h52 .cfScroll button {
+  grid-template-rows: repeat(6, 24px) auto;
+}
+.h52 .cfGrid {
+  margin-top: 12px;
+}
+.h52 .cfLine strong {
+  white-space: nowrap;
+}
+.h52 .cfMatrix .cfLine {
+  font-size: 12px;
+}
+.h52 .tableBox {
+  overflow: auto;
+}
+.h52 .cfOrder {
+  margin: 14px 0;
+}
+@media (max-width: 770px) {
+  .h52 .cfNames {
+    font-size: 11px;
+  }
+}
+.h52Forecast {
+  margin-top: 16px;
+  border-top: 1px solid var(--edge);
+  padding-top: 16px;
+}
+.h52Forecast summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+.h52Forecast .cfCompare {
+  min-width: 685px;
+}
+.h52Forecast button {
+  font: inherit;
+  padding: 5px 0;
+}
+.h52Forecast button[aria-pressed='true'] {
+  color: var(--lime);
+}
+.h52Forecast code span {
+  color: var(--muted);
+}
+.h52 .cfCompare td.gain {
+  color: var(--lime);
+}
+.h52 .cfCompare td.decline {
+  color: var(--red);
+}
+.h52 .cfLive small {
+  display: block;
+}
+.h52 .h52Metric {
+  display: none;
+}
+@media (max-width: 760px) {
+  .h52 .h52Metric {
+    display: flex;
+    margin-top: 12px;
+  }
+  .h52Metric button {
+    font-size: 11px;
+    padding: 6px 8px;
+  }
+  .h52 .cfBoard .cfCompare {
+    min-width: 0;
+    width: 100%;
+  }
+  .h52 .cfBoard .cfCompare tr > :is(th, td) {
+    font-size: 11px;
+    padding: 7px 3px;
+  }
+  .h52 .cfBoard .cfCompare tr > th:first-child {
+    width: auto;
+    padding-left: 0;
+  }
+  .h52 [data-metric='0'] tr > :nth-child(n + 5),
+  .h52 [data-metric='1'] tr > :nth-child(2),
+  .h52 [data-metric='1'] tr > :nth-child(3),
+  .h52 [data-metric='1'] tr > :nth-child(n + 7),
+  .h52 [data-metric='2'] tr > :nth-child(n + 2):nth-child(-n + 6),
+  .h52 [data-metric='2'] tr > :nth-child(n + 10),
+  .h52 [data-metric='3'] tr > :nth-child(n + 2):nth-child(-n + 6),
+  .h52 [data-metric='3'] tr > :is(:nth-child(8), :nth-child(9)) {
+    display: none;
+  }
+}
+.h52 .h52Forecast button[aria-pressed='true'] {
+  color: var(--lime);
+  box-shadow: inset 0 -2px var(--lime);
+}
+.h52 .cfMatrix .h52Links {
+  margin-top: 12px;
+}

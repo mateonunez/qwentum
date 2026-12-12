@@ -1,0 +1,122 @@
+{
+  "status": "complete",
+  "budget": 1024,
+  "updated": "2026-12-12T01:49:46.776545+00:00",
+  "arms": [
+    {
+      "samples": [
+        {
+          "natural": false,
+          "reasoningTokens": 1024,
+          "generationMs": 19008.654000004753,
+          "correct": false,
+          "margin": -1.3345623016357422,
+          "readoutMs": 6586.752041999716
+        },
+        {
+          "natural": false,
+          "reasoningTokens": 1024,
+          "generationMs": 22759.723250004754,
+          "correct": true,
+          "margin": 2.397205352783203,
+          "readoutMs": 7823.678084001585
+        },
+        {
+          "natural": true,
+          "reasoningTokens": 686,
+          "generationMs": 18284.99283400015,
+          "correct": true,
+          "margin": 8.29063606262207,
+          "readoutMs": 9804.53104100161
+        },
+        {
+          "natural": false,
+          "reasoningTokens": 1024,
+          "generationMs": 22135.66729100421,
+          "correct": true,
+          "margin": 1.7442798614501953,
+          "readoutMs": 8428.624082996976
+        },
+        {
+          "natural": true,
+          "reasoningTokens": 529,
+          "generationMs": 11592.351208004402,
+          "correct": true,
+          "margin": 8.204971313476562,
+          "readoutMs": 4607.254208000086
+        },
+        {
+          "natural": false,
+          "reasoningTokens": 1024,
+          "generationMs": 22251.068625002517,
+          "correct": false,
+          "margin": -9.447023391723633,
+          "readoutMs": 7969.762749999063
+        }
+      ],
+      "phi": null,
+      "sha256": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "tokens": 0,
+      "finished": "2026-12-12T01:46:27.899306+00:00"
+    },
+    {
+      "samples": [
+        {
+          "natural": false,
+          "reasoningTokens": 1024,
+          "generationMs": 19667.881458997726,
+          "correct": false,
+          "margin": -0.8248958587646484,
+          "readoutMs": 6494.733292005549
+        },
+        {
+          "natural": false,
+          "reasoningTokens": 1024,
+          "generationMs": 21627.560749999247,
+          "correct": true,
+          "margin": 1.2232437133789062,
+          "readoutMs": 7229.36566700082
+        },
+        {
+          "natural": true,
+          "reasoningTokens": 717,
+          "generationMs": 18145.584958001564,
+          "correct": true,
+          "margin": 9.69124984741211,
+          "readoutMs": 10231.380125005671
+        },
+        {
+          "natural": false,
+          "reasoningTokens": 1024,
+          "generationMs": 21391.65562499693,
+          "correct": true,
+          "margin": 0.9368457794189453,
+          "readoutMs": 8507.834124997316
+        },
+        {
+          "natural": false,
+          "reasoningTokens": 1024,
+          "generationMs": 21022.465583999292,
+          "correct": true,
+          "margin": 1.7235336303710938,
+          "readoutMs": 7902.753832997405
+        },
+        {
+          "natural": true,
+          "reasoningTokens": 1001,
+          "generationMs": 20573.487667003064,
+          "correct": false,
+          "margin": -10.956830024719238,
+          "readoutMs": 7824.019125000632
+        }
+      ],
+      "phi": 294,
+      "sha256": "471e9a1c5d12424390cc78d9a201933d76e0c3e90d023a0d714b226e8008c448",
+      "tokens": 0,
+      "finished": "2026-12-12T01:49:46.405128+00:00"
+    }
+  ],
+  "started": "2026-12-12T01:43:16.698972+00:00",
+  "promptSha256": "8d9725f38485bed0a48714b93b5857fe6d3fc63fb1df8d37c12ec67a51bcb56b",
+  "source": "d2e3f8a873506dd3efbb2c28ae200e00c789bb7f571c5f2937d10001b5fab3f7"
+}

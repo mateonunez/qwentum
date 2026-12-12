@@ -1,0 +1,9 @@
+{
+  "duty": 0.5,
+  "workers": 1,
+  "context": 6144,
+  "expertCache": 64,
+  "promptCheckpoints": 1,
+  "sampleSeconds": 5,
+  "criticalPressure": "stop"
+}

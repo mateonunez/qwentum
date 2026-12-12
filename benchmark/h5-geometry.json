@@ -1,0 +1,629 @@
+{
+  "periods": [
+    {
+      "period": 200,
+      "scale": -20.00821792740936,
+      "matchedHash": "f9205055004257751c547eca3a225fbc22185db20c83d656c884860739dd4183",
+      "trapezoidScale": 9.072721377424397
+    },
+    {
+      "period": 300,
+      "scale": 2.033077516008051,
+      "matchedHash": "d2c9eb6ea8fddcc17c1d55d305c6e00a2dae4caa5dc98714e1efbe804b09f3b6",
+      "trapezoidScale": 4.59733601022813
+    },
+    {
+      "period": 315,
+      "scale": 1.0,
+      "matchedHash": "d2c9eb6ea8fddcc17c1d55d305c6e00a2dae4caa5dc98714e1efbe804b09f3b6",
+      "trapezoidScale": 4.0402697252198605
+    },
+    {
+      "period": 330,
+      "scale": -1.8188985574460588,
+      "matchedHash": "f9205055004257751c547eca3a225fbc22185db20c83d656c884860739dd4183",
+      "trapezoidScale": 8.435892596942113
+    },
+    {
+      "period": 500,
+      "scale": 11.466483680311308,
+      "matchedHash": "d2c9eb6ea8fddcc17c1d55d305c6e00a2dae4caa5dc98714e1efbe804b09f3b6",
+      "trapezoidScale": 5.5020951776462095
+    },
+    {
+      "period": 700,
+      "scale": 3.5073100230727987,
+      "matchedHash": "d2c9eb6ea8fddcc17c1d55d305c6e00a2dae4caa5dc98714e1efbe804b09f3b6",
+      "trapezoidScale": 5.084703480070272
+    }
+  ],
+  "leaveOneOut": [
+    {
+      "omitted": 35,
+      "hashes": [
+        "6d5ddf8ef918ed3472645c18ee5dd712d599ed7e2fe4359b00a7bca6ea72a2a9",
+        "6d5ddf8ef918ed3472645c18ee5dd712d599ed7e2fe4359b00a7bca6ea72a2a9",
+        "6d5ddf8ef918ed3472645c18ee5dd712d599ed7e2fe4359b00a7bca6ea72a2a9",
+        "6d5ddf8ef918ed3472645c18ee5dd712d599ed7e2fe4359b00a7bca6ea72a2a9",
+        "6d5ddf8ef918ed3472645c18ee5dd712d599ed7e2fe4359b00a7bca6ea72a2a9",
+        "6d5ddf8ef918ed3472645c18ee5dd712d599ed7e2fe4359b00a7bca6ea72a2a9"
+      ]
+    },
+    {
+      "omitted": 491,
+      "hashes": [
+        "88194707ca68887f82570097bd88861301c8a362c0f69dfd4db772ea4f0aaccb",
+        "88194707ca68887f82570097bd88861301c8a362c0f69dfd4db772ea4f0aaccb",
+        "88194707ca68887f82570097bd88861301c8a362c0f69dfd4db772ea4f0aaccb",
+        "88194707ca68887f82570097bd88861301c8a362c0f69dfd4db772ea4f0aaccb",
+        "88194707ca68887f82570097bd88861301c8a362c0f69dfd4db772ea4f0aaccb",
+        "88194707ca68887f82570097bd88861301c8a362c0f69dfd4db772ea4f0aaccb"
+      ]
+    }
+  ],
+  "freeSquaredFraction": 0.027410776786219365,
+  "first": {
+    "positive": {
+      "scale": 87.90682307622504,
+      "index": 0,
+      "closes": true
+    },
+    "negative": {
+      "scale": -31.783952774646842,
+      "index": 19,
+      "closes": false
+    }
+  },
+  "probes": [
+    {
+      "question": "Main 101",
+      "token": 0,
+      "original": -13.944254875183105,
+      "center": -15.254566150411165,
+      "slope": 0.17353108230499642
+    },
+    {
+      "question": "Main 101",
+      "token": 84,
+      "original": -17.151763200759888,
+      "center": -17.49403465647685,
+      "slope": -0.18657871155238284
+    },
+    {
+      "question": "Main 101",
+      "token": 500,
+      "original": -21.583888053894043,
+      "center": -21.6759907747685,
+      "slope": -0.034405701335844835
+    },
+    {
+      "question": "Main 101",
+      "token": 999,
+      "original": -16.041231155395508,
+      "center": -17.123733275361687,
+      "slope": 0.08959059997644325
+    },
+    {
+      "question": "Main 69",
+      "token": 0,
+      "original": -14.836528778076172,
+      "center": -16.39148747956058,
+      "slope": -0.13830922717630967
+    },
+    {
+      "question": "Main 69",
+      "token": 22,
+      "original": -19.252395153045654,
+      "center": -20.41318401139143,
+      "slope": 0.07591873805841581
+    },
+    {
+      "question": "Main 69",
+      "token": 499,
+      "original": -18.414188861846924,
+      "center": -19.18141333525056,
+      "slope": -0.12259850704371214
+    },
+    {
+      "question": "Main 69",
+      "token": 1011,
+      "original": -22.558106422424316,
+      "center": -23.40979324609649,
+      "slope": -0.02438412048502364
+    },
+    {
+      "question": "Diamond 66",
+      "token": 0,
+      "original": -14.972658157348633,
+      "center": -15.972658157348633,
+      "slope": 5.551115123125783e-17
+    },
+    {
+      "question": "Diamond 66",
+      "token": 35,
+      "original": -18.38092565536499,
+      "center": -18.81210288025393,
+      "slope": -0.14153210614454131
+    },
+    {
+      "question": "Diamond 66",
+      "token": 491,
+      "original": -17.9622163772583,
+      "center": -17.502159980445754,
+      "slope": -0.010176760516494021
+    },
+    {
+      "question": "Diamond 66",
+      "token": 686,
+      "original": 2.266357421875,
+      "center": 4.266357421874993,
+      "slope": 3.3306690738754696e-15
+    },
+    {
+      "question": "Diamond 115",
+      "token": 0,
+      "original": -15.358341217041016,
+      "center": -14.41699784028864,
+      "slope": 0.10705436628357995
+    },
+    {
+      "question": "Diamond 115",
+      "token": 65,
+      "original": -18.7828369140625,
+      "center": -18.719136650013446,
+      "slope": -0.1729700960656189
+    },
+    {
+      "question": "Diamond 115",
+      "token": 506,
+      "original": -19.275399684906006,
+      "center": -19.82521758369797,
+      "slope": -0.07103268867646767
+    },
+    {
+      "question": "Diamond 115",
+      "token": 1016,
+      "original": -19.09434986114502,
+      "center": -19.591441456430395,
+      "slope": -0.06217250914599598
+    },
+    {
+      "question": "Main 138",
+      "token": 0,
+      "original": -14.413352966308594,
+      "center": -14.994783067729923,
+      "slope": 0.16441533807203307
+    },
+    {
+      "question": "Main 138",
+      "token": 119,
+      "original": -21.24065113067627,
+      "center": -21.46349243391783,
+      "slope": 0.018575478303821502
+    },
+    {
+      "question": "Main 138",
+      "token": 468,
+      "original": -16.799402236938477,
+      "center": -16.218969898405092,
+      "slope": 0.039519898375114104
+    },
+    {
+      "question": "Main 138",
+      "token": 529,
+      "original": 0.004375457763671875,
+      "center": 2.1330941356002526,
+      "slope": 0.06711229879820868
+    },
+    {
+      "question": "Main 85",
+      "token": 0,
+      "original": -17.419896602630615,
+      "center": -18.46011142948566,
+      "slope": -0.0875758628059789
+    },
+    {
+      "question": "Main 85",
+      "token": 21,
+      "original": -17.76508855819702,
+      "center": -19.03998780574898,
+      "slope": -0.24017261318072458
+    },
+    {
+      "question": "Main 85",
+      "token": 481,
+      "original": -19.502663612365723,
+      "center": -20.18910136453101,
+      "slope": 0.01384204809732087
+    },
+    {
+      "question": "Main 85",
+      "token": 981,
+      "original": -19.218969345092773,
+      "center": -19.674103880108788,
+      "slope": -0.10122363439373083
+    }
+  ],
+  "controls": [
+    {
+      "tag": "stop-half",
+      "flips": [],
+      "reasoningDelta": [
+        -108,
+        0,
+        -552,
+        0,
+        -134,
+        -124
+      ]
+    },
+    {
+      "tag": "stop-scale",
+      "flips": [],
+      "reasoningDelta": [
+        -313,
+        0,
+        -552,
+        0,
+        -134,
+        -174
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "plus": {
+        "scale": 0,
+        "norm": 0.4193782727178444,
+        "q8Norm": 0.4194328302813109,
+        "hash": "a476db0cae4db19c45cf935a270214ffa1bdc37fd773f6431787ef4581b71e8c",
+        "flips": [],
+        "projectedQ8Flips": [],
+        "projectedQ8Anchors": [
+          -1.000544285832861,
+          1.9985027004341949
+        ],
+        "maxAnchorError": 0.0014972995658051325,
+        "maxProbeError": 0.001497299565798027
+      },
+      "minus": {
+        "scale": 0,
+        "norm": 0.4193782727178444,
+        "q8Norm": 0.4194328302813109,
+        "hash": "a476db0cae4db19c45cf935a270214ffa1bdc37fd773f6431787ef4581b71e8c",
+        "flips": [],
+        "projectedQ8Flips": [],
+        "projectedQ8Anchors": [
+          -1.000544285832861,
+          1.9985027004341949
+        ],
+        "maxAnchorError": 0.0014972995658051325,
+        "maxProbeError": 0.001497299565798027
+      }
+    },
+    {
+      "plus": {
+        "scale": 1,
+        "norm": 0.42524694286706044,
+        "q8Norm": 0.4252102695104087,
+        "hash": "d2c9eb6ea8fddcc17c1d55d305c6e00a2dae4caa5dc98714e1efbe804b09f3b6",
+        "flips": [],
+        "projectedQ8Flips": [],
+        "projectedQ8Anchors": [
+          -0.9990138319710016,
+          2.0016321903403544
+        ],
+        "maxAnchorError": 0.0016321903403544447,
+        "maxProbeError": 0.001674721765640097
+      },
+      "minus": {
+        "scale": -1,
+        "norm": 0.42524694286706,
+        "q8Norm": 0.4253372700198664,
+        "hash": "f9205055004257751c547eca3a225fbc22185db20c83d656c884860739dd4183",
+        "flips": [],
+        "projectedQ8Flips": [],
+        "projectedQ8Anchors": [
+          -0.9993931567493202,
+          2.0025462317093314
+        ],
+        "maxAnchorError": 0.002546231709331437,
+        "maxProbeError": 0.002546231709342095
+      }
+    },
+    {
+      "plus": {
+        "scale": 2,
+        "norm": 0.4423860788810105,
+        "q8Norm": 0.442420795094119,
+        "hash": "5334bbc2465d5ba1bcc45a70dc9e6ed48c7ce35c7ecf3a964fb8de9293a3ce97",
+        "flips": [],
+        "projectedQ8Flips": [],
+        "projectedQ8Anchors": [
+          -1.0025862566478596,
+          1.9922404186917222
+        ],
+        "maxAnchorError": 0.0077595813082778076,
+        "maxProbeError": 0.007759581308274255
+      },
+      "minus": {
+        "scale": -2,
+        "norm": 0.4423860788810097,
+        "q8Norm": 0.44261685659024663,
+        "hash": "8e0b70a02bc8bb8c2fabef84b7fcee3a72991e8f36e46658630f29af026473eb",
+        "flips": [],
+        "projectedQ8Flips": [],
+        "projectedQ8Anchors": [
+          -1.0032384943371122,
+          1.9915143347606281
+        ],
+        "maxAnchorError": 0.008485665239371887,
+        "maxProbeError": 0.008485665239357676
+      }
+    },
+    {
+      "plus": {
+        "scale": 4,
+        "norm": 0.5051607311217431,
+        "q8Norm": 0.5052347393812332,
+        "hash": "7f205d47876f8dd0f96e7d0e20b45564999fa13c0a84eb3824d3ce17c202c3e5",
+        "flips": [],
+        "projectedQ8Flips": [],
+        "projectedQ8Anchors": [
+          -1.0021178469579688,
+          1.9934653897471046
+        ],
+        "maxAnchorError": 0.0065346102528953676,
+        "maxProbeError": 0.006534610252902473
+      },
+      "minus": {
+        "scale": -4,
+        "norm": 0.5051607311217415,
+        "q8Norm": 0.5050535594219855,
+        "hash": "fc35069a624598215e76a1300c31185ffb4398e0a4205ec586dc9b7b1ebb2642",
+        "flips": [],
+        "projectedQ8Flips": [],
+        "projectedQ8Anchors": [
+          -0.997887419051858,
+          2.004783997413645
+        ],
+        "maxAnchorError": 0.0047839974136452135,
+        "maxProbeError": 0.00478399741366653
+      }
+    },
+    {
+      "plus": {
+        "scale": 8,
+        "norm": 0.7022215107687934,
+        "q8Norm": 0.7021399385998568,
+        "hash": "ea35e709acad256a6f4a2eced52cd4f38270ba05c1715afb9f10d672725505c7",
+        "flips": [],
+        "projectedQ8Flips": [],
+        "projectedQ8Anchors": [
+          -1.0016357077182076,
+          1.9950193262977525
+        ],
+        "maxAnchorError": 0.004980673702247529,
+        "maxProbeError": 0.0049806737022652925
+      },
+      "minus": {
+        "scale": -8,
+        "norm": 0.702221510768791,
+        "q8Norm": 0.7023870387672825,
+        "hash": "e7805bf0d712056b79e4bf93880a202c043d0ce41f88f9c68a88325e481b9b89",
+        "flips": [],
+        "projectedQ8Flips": [],
+        "projectedQ8Anchors": [
+          -1.0002083718994434,
+          2.0009597764104816
+        ],
+        "maxAnchorError": 0.0009597764104816164,
+        "maxProbeError": 0.0009597764105171436
+      }
+    },
+    {
+      "plus": {
+        "scale": 16,
+        "norm": 1.202009065632292,
+        "q8Norm": 1.2019720524295223,
+        "hash": "2f80f66d46ee4381a2a0c9f702e8d6d85fa2373c856b872f30451197bffa165f",
+        "flips": [],
+        "projectedQ8Flips": [],
+        "projectedQ8Anchors": [
+          -0.9975937491000184,
+          2.007498215286292
+        ],
+        "maxAnchorError": 0.007498215286291909,
+        "maxProbeError": 0.007498215286245724
+      },
+      "minus": {
+        "scale": -16,
+        "norm": 1.202009065632289,
+        "q8Norm": 1.201810898242404,
+        "hash": "de36b4d41a28a6e3d93078a9a65f2adb58daa06c1e5a901ebe9a6346fa377773",
+        "flips": [],
+        "projectedQ8Flips": [],
+        "projectedQ8Anchors": [
+          -0.9981505998217943,
+          2.0057586177454847
+        ],
+        "maxAnchorError": 0.005758617745484695,
+        "maxProbeError": 0.005758617745537986
+      }
+    },
+    {
+      "plus": {
+        "scale": 24,
+        "norm": 1.740979714601876,
+        "q8Norm": 1.7409410727781365,
+        "hash": "faa1c1853e3de9f84a29f74980931a9f9382574e0d1292aa5cac11dc182ca040",
+        "flips": [],
+        "projectedQ8Flips": [],
+        "projectedQ8Anchors": [
+          -0.9982752235365381,
+          2.000866160965532
+        ],
+        "maxAnchorError": 0.001724776463461919,
+        "maxProbeError": 0.002529543207321794
+      },
+      "minus": {
+        "scale": -24,
+        "norm": 1.740979714601873,
+        "q8Norm": 1.740900512357497,
+        "hash": "98bf48e9fb5065ea3c67892528862decd65615b630c265a3afd8fcd5325082f0",
+        "flips": [],
+        "projectedQ8Flips": [],
+        "projectedQ8Anchors": [
+          -0.9930657447322225,
+          2.0221788643996494
+        ],
+        "maxAnchorError": 0.022178864399649445,
+        "maxProbeError": 0.022178864399741816
+      }
+    },
+    {
+      "plus": {
+        "scale": 32,
+        "norm": 2.2916519737005108,
+        "q8Norm": 2.291160507064671,
+        "hash": "607509cd520a608438524e1ba6cd3ee143f99da97b38cba13141c2eab0dac761",
+        "flips": [],
+        "projectedQ8Flips": [],
+        "projectedQ8Anchors": [
+          -0.9914208845326944,
+          2.024882194641501
+        ],
+        "maxAnchorError": 0.024882194641500988,
+        "maxProbeError": 0.02488219464140151
+      },
+      "minus": {
+        "scale": -32,
+        "norm": 2.2916519737005077,
+        "q8Norm": 2.2915189357332806,
+        "hash": "fc59d6c2b22d85ed26be56e862984f5922e5d80b6d4af6b9d48185223a2d6d1e",
+        "flips": [
+          19
+        ],
+        "projectedQ8Flips": [
+          19
+        ],
+        "projectedQ8Anchors": [
+          -0.9976653586915066,
+          2.0122565735733606
+        ],
+        "maxAnchorError": 0.01225657357336063,
+        "maxProbeError": 0.012256573573474316
+      }
+    },
+    {
+      "plus": {
+        "scale": 64,
+        "norm": 4.525377406071052,
+        "q8Norm": 4.5258929166116575,
+        "hash": "ba69cc9bb3dc5e85e76057533b76061a59e4f678886c3ba5dba8726cf46dfa53",
+        "flips": [],
+        "projectedQ8Flips": [],
+        "projectedQ8Anchors": [
+          -1.008342841998582,
+          1.9719878131945339
+        ],
+        "maxAnchorError": 0.028012186805466133,
+        "maxProbeError": 0.028012186805665085
+      },
+      "minus": {
+        "scale": -64,
+        "norm": 4.5253774060710485,
+        "q8Norm": 4.525533883801824,
+        "hash": "c7cf6a2e2816ae585c84db1769833573939d25905d827e59a447cd3408f3abde",
+        "flips": [
+          19
+        ],
+        "projectedQ8Flips": [
+          19
+        ],
+        "projectedQ8Anchors": [
+          -0.9947158892516443,
+          2.0184146453326637
+        ],
+        "maxAnchorError": 0.01841464533266368,
+        "maxProbeError": 0.018414645332891055
+      }
+    },
+    {
+      "plus": {
+        "scale": 80,
+        "norm": 5.647970395769445,
+        "q8Norm": 5.647979873638877,
+        "hash": "5e332a2708815a6e29e03e49edc5c99a19f804029014a458a688c7b692bf0e2a",
+        "flips": [],
+        "projectedQ8Flips": [],
+        "projectedQ8Anchors": [
+          -0.9913409229773997,
+          2.0293201886040695
+        ],
+        "maxAnchorError": 0.029320188604069486,
+        "maxProbeError": 0.029320188603820796
+      },
+      "minus": {
+        "scale": -80,
+        "norm": 5.647970395769441,
+        "q8Norm": 5.6477850481248995,
+        "hash": "64181c4e4fd01d6e9e76d2611f85d9d3608086e2eab9d78376f5c5bdbdfc705e",
+        "flips": [
+          19,
+          21
+        ],
+        "projectedQ8Flips": [
+          19,
+          21
+        ],
+        "projectedQ8Anchors": [
+          -0.9992860107116026,
+          2.008320639861892
+        ],
+        "maxAnchorError": 0.008320639861891799,
+        "maxProbeError": 0.008320639862161805
+      }
+    },
+    {
+      "plus": {
+        "scale": 88,
+        "norm": 6.209794263678846,
+        "q8Norm": 6.208882877383012,
+        "hash": "6ad94db7d978dbc41015a0488215449866442539b926d61089fc96e717ea9905",
+        "flips": [
+          0
+        ],
+        "projectedQ8Flips": [
+          0
+        ],
+        "projectedQ8Anchors": [
+          -1.0006507646150706,
+          2.000785382242917
+        ],
+        "maxAnchorError": 0.0007853822429169099,
+        "maxProbeError": 0.0033724875525482645
+      },
+      "minus": {
+        "scale": -88,
+        "norm": 6.209794263678843,
+        "q8Norm": 6.2091592641585915,
+        "hash": "7843389eb2dc37ba514337cac283a2d8fcd2312011042da9b93ef97f75285bcd",
+        "flips": [
+          19,
+          21
+        ],
+        "projectedQ8Flips": [
+          19,
+          21
+        ],
+        "projectedQ8Anchors": [
+          -1.0014500644147135,
+          1.993301741282424
+        ],
+        "maxAnchorError": 0.0066982587175759,
+        "maxProbeError": 0.006698258717291683
+      }
+    }
+  ]
+}

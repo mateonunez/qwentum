@@ -1,0 +1,48 @@
+Math|What is 17 × 23?|391|381|401|411
+Math|What is 2^10 modulo 7?|2|4|1|3
+Math|A €100 item is discounted by 20% and then marked up by 20%. What is its final price?|96|100|104|80
+Math|How many positive divisors does 36 have?|9|8|6|10
+Math|What is the probability of exactly two heads in three fair coin tosses?|3/8|1/2|1/8|2/3
+Math|How many distinct permutations does ANNA have?|6|24|12|4
+Math|If x + 1/x = 3, what is x² + 1/x²?|7|9|5|11
+Math|What is 0.1 + 0.02 in exact decimal arithmetic?|0.12|0.3|0.102|0.21
+Math|Two taps fill a tank individually in 6 and 3 hours. How many hours together?|2|3|4.5|9
+Math|What is the greatest common divisor of 84 and 126?|42|21|14|6
+Math|What is the sum of the integers from 1 through 49 inclusive?|1225|1275|1200|1250
+Math|A square has an area of 50. How long is its diagonal?|10|5|25|20
+Logic|All N are P. No P is Q. How many N are Q?|None|All|At least one|Cannot tell
+Logic|If it rains, I carry an umbrella. I have an umbrella. Must it be raining?|No|Yes|Only in daylight|Only at night
+Logic|Today is Tuesday. What day will it be in 100 days?|Thursday|Wednesday|Friday|Monday
+Logic|In a race, you pass the runner in second place. What position are you in now?|Second|First|Third|Last
+Logic|Three boxes contain only red or blue balls. How many must you draw from one box with at least five balls to guarantee two of the same color?|3|2|4|5
+Logic|If A implies B and B is false, what follows in classical logic?|A is false|A is true|A is undetermined|B is true
+Logic|Marta is taller than Ada. Ada is taller than Lia. Who is the shortest?|Lia|Ada|Marta|A tie
+Logic|A family has three sons. Each has one sister, the same sister for all three. How many children are there?|4|6|3|5
+Logic|What is the smaller angle in degrees between the hands of an analog clock at 3:30?|75|90|60|105
+Logic|Five machines make five parts in five minutes. At the same rate, how many minutes do one hundred machines need for one hundred parts?|5|100|20|1
+Logic|If yesterday was the day after Sunday, what day is the day after tomorrow?|Thursday|Tuesday|Friday|Wednesday
+Logic|Which number completes the sequence with successive differences +3, +5, +7, +9? 1, 4, 9, 16, ...|25|23|24|27
+Python|In Python 3, what is -7 // 3?|-3|-2|2|3
+Python|In Python 3, what is len({True,1,1.0})?|1|3|2|0
+Python|In Python 3, what does 'banana'.count('ana') return?|1|2|3|0
+Python|In Python 3, what is 2**3**2?|512|64|256|36
+Python|In Python 3, what does bool('False') return?|True|False|None|Error
+Python|In Python 3, what is list(range(5,0,-2))?|[5,3,1]|[5,3]|[3,1]|[5,3,1,0]
+Python|In Python 3, after a=[1]; b=a; b+=[2], what is len(a)?|2|1|0|3
+Python|In Python 3, what is len('caffè'.encode('utf-8'))?|6|5|4|7
+Python|In Python 3, what does all([]) return?|True|False|None|Error
+Python|In Python 3, what does 0 or 7 and 2 return?|2|7|0|True
+Python|In Python 3, what is (-8) % 3?|1|-2|2|-1
+Python|In Python 3, what does 'abcdef'[4:0:-2] return?|ec|fd|eca|db
+Italian|Complete the Italian sentence “Spero che tu ... ragione.”|abbia|hai|avrai|avere
+Italian|Which spelling is correct in standard Italian?|qual è|qual'è|quale èe|qualé
+Italian|What is the plural of “ciliegia” in standard Italian?|ciliegie|ciliegi|ciliegii|ciliegiai
+Italian|Which word is an adverb?|rapidamente|rapido|rapidità|correre
+Italian|Which verb form is in the imperfect subjunctive?|fossi|sarò|sono|sarei
+Italian|What is the opposite of “effimero”?|duraturo|fugace|breve|precario
+Italian|Which word is a palindrome?|osso|orso|ossa|rosso
+Italian|Complete the Italian sentence “Se avessi studiato, ... superato l’esame.”|avrei|avessi|avrò|avevo
+Italian|What is the subject of “A Luca piacciono le mele”?|le mele|Luca|a Luca|piacciono
+Italian|Which pair consists of synonyms?|arduo e difficile|basso e alto|sopra e sotto|dentro e fuori
+Italian|What is the past participle of “leggere”?|letto|leggere|leggendo|lessi
+Italian|How many letters r are in “rincorrere”?|4|2|3|5

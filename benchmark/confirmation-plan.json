@@ -1,0 +1,57 @@
+{
+  "frozen": "2026-12-12T11:22:40.934908+00:00",
+  "start": 13,
+  "n": 84,
+  "budget": 1024,
+  "context": 6144,
+  "blockSize": 14,
+  "orders": [
+    "012",
+    "120",
+    "201",
+    "021",
+    "210",
+    "102"
+  ],
+  "prompts": "c30b9c38c05fa0823d68156b8623da9244bdcf0ba34b4f5f0fb26a2bf6e8f7e2",
+  "targets": "105f02aee956f4e2f31cd19c7ae71a3cc93b786d55ae34a250b6f24f1abd8598",
+  "dataset": "0926ee24949d02ed6748eb75a2611546c34479e30ddc42efd01d6f1681aaa48a",
+  "configs": [
+    {
+      "phi": null,
+      "a": 0,
+      "b": 0,
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "row": "5adcb7dacb71f65ee75034a8df2201548c30b93cb935ad70a4c8b6e2908179c6"
+    },
+    {
+      "phi": null,
+      "a": 0.5,
+      "b": 0,
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "row": "553f37c9ea8daff10042deb214c984483a1ad5051da4c486244a98dd62ccc05a"
+    },
+    {
+      "phi": null,
+      "a": 0.5,
+      "b": 0,
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "gain": 1.6456296160165482,
+      "row": "ff3ae971d86478681d19df6c2e29351fcf6acaa3eeab51c72199cdcba5baa47a"
+    }
+  ],
+  "engine": "ca5dc6a15534009f3997cd33ecccc5fd4d9d74b135a0b3ded9b88858b19d0577",
+  "tokenizer": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e",
+  "criteria": {
+    "minTokenSavings": 15,
+    "minTimeSavings": 10,
+    "maxLosses": 0,
+    "minNetCorrect": 0,
+    "bootstrapDraws": 20000,
+    "seed": 20261212,
+    "confidence": 0.95
+  },
+  "primary": "All criteria must hold on the 84 matched prompts. The paired 95% bootstrap interval for token savings must exclude zero in the beneficial direction.",
+  "secondary": "Rerun all questions with different status or final letter across the three versions at 4096 tokens. Preserve primary outcomes.",
+  "transfer": "Test the same three configurations at 1024 tokens on a separate English math and programming panel."
+}

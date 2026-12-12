@@ -1,0 +1,13 @@
+{
+  "frozen": "2026-12-12T10:46:08.854237+00:00",
+  "phi": 100,
+  "config": {
+    "phi": 100,
+    "a": 0,
+    "b": 0,
+    "matrix": "0b8c0f74b2068034c60a0e3c4b818c0b289290158d6e356db7d26ae515eecdb6",
+    "row": "5adcb7dacb71f65ee75034a8df2201548c30b93cb935ad70a4c8b6e2908179c6"
+  },
+  "forecast": "7ed4944f22ed1629bae5053fda202abcc5c0971f9e19668be047b62ad640effa",
+  "rule": "Midpoint of the single band with an earlier stable start, allowing delays elsewhere."
+}

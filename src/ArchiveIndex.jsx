@@ -1,0 +1,172 @@
+import { ArrowRight, BookOpen, ChartColumn, FlaskConical, Search, Waves } from 'lucide-react'
+import useTabPreference from './useTabPreference'
+import './archive-index.css'
+
+function reportGroups(t) {
+  return [
+    {
+      title: t('Confronti e piloti', 'Comparisons and pilots'),
+      Icon: ChartColumn,
+      entries: [
+        [
+          'pilot',
+          t('H10 · Pilota', 'H10 · Pilot'),
+          t('Matematica e Python · 80 generazioni', 'Math and Python · 80 generations'),
+        ],
+        [
+          'h5-history',
+          t('H5.2 e H5.3 · Confronto', 'H5.2 and H5.3 · Comparison'),
+          t('Risposte GPQA e simulazione Q8', 'GPQA answers and Q8 simulation'),
+        ],
+        [
+          'h52',
+          t('H5.2 · Domanda per domanda', 'H5.2 · Question by question'),
+          t('Previsioni e risposte · 6 versioni', 'Predictions and answers · 6 versions'),
+        ],
+        [
+          'confirmation',
+          t('H1, H2 e H3 · Conferma', 'H1, H2 and H3 · Confirmation'),
+          t('GPQA Extended · 84 domande iniziali', 'GPQA Extended · 84 initial questions'),
+        ],
+      ],
+    },
+    {
+      title: t('Calibrazioni e proiezioni', 'Calibration and projections'),
+      Icon: Waves,
+      entries: [
+        [
+          'dimensions',
+          t('H5.1 · Terza direzione', 'H5.1 · Third direction'),
+          t('Diamond 66 · 6 periodi', 'Diamond 66 · 6 periods'),
+        ],
+        [
+          'spectral',
+          t('H4 · Frequenze', 'H4 · Frequencies'),
+          t('4 basi spettrali · 216 misure', '4 spectral bases · 216 observations'),
+        ],
+        [
+          'selective',
+          t('Interferenza selettiva', 'Selective interference'),
+          t('Apertura e chiusura del ragionamento', 'Opening and closing the reasoning trace'),
+        ],
+        [
+          'trajectories',
+          t('Traiettorie del margine', 'Margin trajectories'),
+          t('GPQA · Previsione su 360 fasi', 'GPQA · Forecast across 360 phases'),
+        ],
+      ],
+    },
+    {
+      title: t('Test di riferimento', 'Reference tests'),
+      Icon: FlaskConical,
+      entries: [
+        [
+          'efficiency',
+          t('Efficienza', 'Efficiency'),
+          t('Qualità e costo · 1.024 token', 'Quality and cost · 1,024 tokens'),
+        ],
+        ['high', 'Reasoning · High', t('GPQA · 6 domande mirate', 'GPQA · 6 targeted questions')],
+        [
+          'margins',
+          t('Margini su GPQA', 'GPQA margins'),
+          t('Correzioni e regressioni', 'Corrections and regressions'),
+        ],
+        ['gpqa', 'GPQA Diamond', t('198 domande · Primo token', '198 questions · First token')],
+        [
+          'local',
+          t('Test locale a 347°', 'Local test at 347°'),
+          t('48 domande · Italiano e inglese', '48 questions · Italian and English'),
+        ],
+      ],
+    },
+  ]
+}
+
+const normalize = (text) => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').trim()
+
+export default function ArchiveIndex({ english, children }) {
+  const t = (it, en) => (english ? en : it)
+  const [library, choose] = useTabPreference('archive.library', false, (v) => typeof v === 'boolean')
+  const [query, search] = useTabPreference('archive.filter', '', (v) => typeof v === 'string')
+  const groups = reportGroups(t)
+  const total = groups.reduce((sum, group) => sum + group.entries.length, 0)
+  const terms = normalize(query).split(/\s+/)
+  const visible = groups
+    .map(({ title, Icon, entries }) => ({
+      title,
+      Icon,
+      entries: entries.filter((entry) => {
+        const text = normalize([title, ...entry].join(' '))
+        return terms.every((term) => text.includes(term))
+      }),
+    }))
+    .filter((group) => group.entries.length)
+  const placeholder = t('Cerca per ipotesi o test', 'Search by hypothesis or test')
+
+  return (
+    <div className="archiveIndex">
+      <div className="headline">
+        <h1>{t('Archivio', 'Archive')}</h1>
+      </div>
+      <div className="archiveBar">
+        <div className="archiveSwitch" role="group" aria-label={t('Sezione archivio', 'Archive section')}>
+          <button type="button" aria-pressed={!library} onClick={() => choose(false)}>
+            <ChartColumn /> {t('Benchmark', 'Benchmarks')} <span>{total}</span>
+          </button>
+          <button type="button" aria-pressed={library} onClick={() => choose(true)}>
+            <BookOpen /> {t('Voci del laboratorio', 'Lab entries')}
+          </button>
+        </div>
+        {!library && (
+          <label className="search">
+            <Search />
+            <input
+              type="search"
+              aria-label={placeholder}
+              placeholder={placeholder}
+              value={query}
+              onChange={(e) => search(e.target.value)}
+            />
+          </label>
+        )}
+      </div>
+      {library ? (
+        children
+      ) : (
+        <>
+          <p className="archiveNote">
+            {t(
+              'I risultati precedenti sono esclusi dalla classifica di Ultima.',
+              'Earlier results are excluded from the Ultima ranking.',
+            )}
+          </p>
+          <div className="archiveGroups">
+            {visible.map(({ title, Icon, entries }) => (
+              <section key={title} className="panel">
+                <h2>
+                  <Icon />
+                  {title}
+                </h2>
+                {entries.map(([id, name, description]) => (
+                  <a key={id} href={'#archivio/' + id + t('/it', '/en')}>
+                    <span>
+                      {name}
+                      <small>{description}</small>
+                    </span>
+                    <ArrowRight />
+                  </a>
+                ))}
+              </section>
+            ))}
+          </div>
+          {!visible.length && (
+            <div className="archiveNone" role="status">
+              {t('Nessun benchmark trovato.', 'No matching benchmarks.')}
+              <button onClick={() => search('')}>{t('Mostra tutti', 'Show all')}</button>
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  )
+}

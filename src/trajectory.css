@@ -1,0 +1,266 @@
+.trajectories .headline {
+  flex-wrap: wrap;
+}
+.trajectories .trProgress progress {
+  margin: 14px 0;
+}
+.traceControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  align-items: center;
+}
+.traceControls button {
+  font: 13px var(--mono);
+  border: 1px solid var(--edge);
+  background: #0d1017;
+  border-radius: 20px;
+  padding: 7px 12px;
+  color: var(--ink);
+}
+.traceControls button:before {
+  content: '';
+  width: 14px;
+  border-bottom: solid 2px currentColor;
+}
+.traceControls button[aria-pressed='false'] {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.traceControls label {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+.traceControls input {
+  accent-color: var(--lime);
+}
+.traceGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  align-items: start;
+  margin-top: 18px;
+}
+.trajectories .questionTrace {
+  padding: 18px;
+  margin: 0;
+}
+.trajectories .liveTrace {
+  border-color: #bdf98285;
+}
+.liveTrace .row small {
+  color: var(--lime);
+}
+.traceChart,
+.pendingTrace {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 392/201;
+  display: block;
+  margin: 12px 0;
+}
+.traceChart text {
+  fill: var(--muted);
+  font: 12px var(--mono);
+}
+.pendingTrace {
+  display: grid;
+  place-items: center;
+  font: 12px var(--mono);
+  color: var(--muted);
+  background: #ffffff03;
+  border-radius: 10px;
+}
+.trajectories table {
+  font: 12px var(--mono);
+}
+.trajectories :is(th, td) {
+  padding: 8px 2px;
+}
+.trajectories :is(th, td):first-child {
+  text-align: left;
+}
+.trajectories th {
+  font:
+    12px 'Inter Variable',
+    sans-serif;
+}
+.questionTrace summary {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 15px;
+}
+.pointRow {
+  margin: 12px 0 0;
+}
+.pointRow > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+  gap: 5px;
+  margin-top: 8px;
+}
+.pointRow span {
+  display: flex;
+  justify-content: space-between;
+  font: 11px var(--mono);
+  background: #0d1017;
+  padding: 6px;
+  color: var(--muted);
+}
+.pointRow b {
+  color: #ebeff5;
+  font-weight: 400;
+}
+@media (max-width: 1180px) {
+  .traceGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 770px) {
+  .traceGrid {
+    grid-template-columns: 1fr;
+  }
+  .traceControls label {
+    margin-left: 0;
+  }
+  .trajectories .questionTrace {
+    padding: 14px;
+  }
+}
+@media (max-width: 420px) {
+  .trajectories table,
+  .trajectories th {
+    font-size: 11px;
+  }
+  .traceControls button {
+    font-size: 12px;
+    padding: 6px 9px;
+  }
+}
+.trajectories .traceControls button.estimated:before {
+  border-bottom-style: dashed;
+}
+.trScroll {
+  overflow: auto;
+  margin-top: 12px;
+}
+.trComparison table {
+  min-width: 655px;
+}
+.trComparison .readout {
+  border: 1px solid var(--edge);
+}
+.phaseMap {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  gap: 14px;
+  margin: 20px 0 32px;
+}
+.phaseBands,
+.mapNames {
+  display: grid;
+  grid-template-rows: repeat(6, 23px);
+  gap: 4px;
+  position: relative;
+}
+.mapNames {
+  font: 12px/23px var(--mono);
+  color: var(--muted);
+}
+.trDelta {
+  text-align: right;
+}
+.trDelta b {
+  color: #ebeff5;
+  font-weight: 400;
+}
+.phaseBand {
+  display: flex;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.phaseMarker {
+  position: absolute;
+  width: 2px;
+  top: -3px;
+  bottom: -3px;
+  background: #fff;
+  box-shadow: 0 0 4px #000;
+  pointer-events: none;
+}
+.phaseBands input[type='range'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  margin: 0;
+  cursor: crosshair;
+}
+.phaseBands:focus-within {
+  outline: 1px solid var(--lime);
+  outline-offset: 3px;
+}
+.phaseKey,
+.phaseKey span {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.phaseKey {
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  font: 12px var(--mono);
+  color: #bfcbdb;
+}
+.phaseKey i {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+.trForecast .stepper {
+  width: 112px;
+}
+.trForecast .stepper button {
+  padding: 4px 8px;
+  font-size: 18px;
+}
+.trForecast .stepper output {
+  min-width: 48px;
+  text-align: center;
+  font: 15px var(--mono);
+}
+.trForecast .readout {
+  line-height: 1.55;
+}
+@media (max-width: 550px) {
+  .mapNames {
+    font-size: 10px;
+  }
+  .phaseMap {
+    gap: 7px;
+  }
+  .phaseBands .waveTicks {
+    font-size: 9px;
+  }
+  .trComparison th,
+  .trComparison td {
+    white-space: nowrap;
+  }
+  .trForecast .outline {
+    font-size: 12px;
+  }
+}
+.trajectories .trNext {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border: 1px solid var(--edge);
+  color: var(--lime);
+}

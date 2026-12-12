@@ -1,0 +1,100 @@
+.high table {
+  margin-top: 18px;
+  table-layout: fixed;
+}
+.high table :is(td, th) {
+  text-align: center;
+  vertical-align: middle;
+  font-size: 13px;
+  padding: 10px 4px;
+  white-space: normal;
+}
+.high table :is(td, th):first-child {
+  width: 23%;
+  text-align: left;
+}
+.high table td:last-child {
+  color: inherit;
+}
+.high table tbody td:nth-child(odd):not(:first-child) {
+  background: #9cd8ff07;
+}
+.high td small {
+  display: block;
+  font: 11px var(--mono);
+  margin-top: 3px;
+}
+.high tbody svg {
+  width: 18px;
+  height: 18px;
+}
+.high tfoot th {
+  font-family: var(--mono);
+  color: var(--lime);
+}
+.high .sizePair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 15px 0;
+}
+.sizePair > div {
+  background: #0d1017;
+  border-radius: 10px;
+  flex: 1;
+  padding: 13px;
+}
+.sizePair strong {
+  display: block;
+  margin-top: 8px;
+  font: 21px var(--mono);
+}
+.letterShift {
+  display: grid;
+  grid-template-columns: 24px 1fr 60px;
+  align-items: center;
+  font: 13px var(--mono);
+  gap: 10px;
+  margin-top: 12px;
+}
+.letterShift > span {
+  height: 7px;
+  background: var(--edge);
+  border-radius: 8px;
+}
+.letterShift > span > span {
+  height: 100%;
+  display: block;
+  background: #55deff;
+  border-radius: 8px;
+}
+.letterShift output {
+  text-align: right;
+}
+@media (max-width: 550px) {
+  .high table :is(td, th) {
+    font-size: 11px;
+    padding: 8px 1px;
+    overflow-wrap: anywhere;
+  }
+  .high table td small {
+    font-size: 9px;
+  }
+  .high .headline {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .high table :is(td, th):first-child {
+    width: 26%;
+  }
+}
+.high .bounded td:last-child.gain {
+  color: var(--lime);
+}
+.high .bounded td:last-child.decline {
+  color: var(--red);
+}
+.high .bounded .link {
+  margin-top: 12px;
+  width: fit-content;
+}

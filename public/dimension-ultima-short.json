@@ -1,0 +1,335 @@
+{
+  "started": "2026-12-12T15:44:40.851211+00:00",
+  "plan": "302c61234b257496fc3a4e175111bd0196417e4b3d0e10d0fb71d37c5c1968a6",
+  "n": 14,
+  "budget": 1024,
+  "ids": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+  ],
+  "arms": [
+    {
+      "config": {
+        "phi": null,
+        "a": 0,
+        "b": 0,
+        "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+        "row": "5adcb7dacb71f65ee75034a8df2201548c30b93cb935ad70a4c8b6e2908179c6"
+      },
+      "rows": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "config": {
+        "phi": null,
+        "a": 0.5,
+        "b": 0,
+        "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+        "row": "553f37c9ea8daff10042deb214c984483a1ad5051da4c486244a98dd62ccc05a"
+      },
+      "rows": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "config": {
+        "phi": null,
+        "a": 0.5,
+        "b": 0,
+        "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+        "gain": 1.6456296160165482,
+        "row": "ff3ae971d86478681d19df6c2e29351fcf6acaa3eeab51c72199cdcba5baa47a"
+      },
+      "rows": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "config": {
+        "name": "min",
+        "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+        "row": "e9d1a275122422482c0bb2b96907a495a877f29261a95430bf3f295a4ccaf0c3"
+      },
+      "rows": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "config": {
+        "name": "H4-A",
+        "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+        "row": "eb006f78c84c6b52553861535e98837f05c5696637abcb595a4c5189e1b3f3d1"
+      },
+      "rows": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "config": {
+        "name": "H4-B",
+        "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+        "row": "662885ca6f3c31b1f47da11f01bfd69187af877a0d41cad6f2bc50c39d23dd9e"
+      },
+      "rows": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "config": {
+        "name": "H4-C",
+        "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+        "row": "eb4c08ee0381706b11ec2ea24a90b42a290f9a29b0a034600ef0294d6bdb80b6"
+      },
+      "rows": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "config": {
+        "name": "H4-D",
+        "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+        "row": "8a34b4225c9cb4ef83c24deb44a47f33fa5f2b8b848cdec653a9fea182629c75"
+      },
+      "rows": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "config": {
+        "name": "H5.3-A",
+        "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+        "row": "bf6fe3478cccbf18f5543a6afb11b1b1657e9fd04b2b833dd67c647814b6421e"
+      },
+      "rows": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "config": {
+        "name": "H5.3-B",
+        "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+        "row": "e7f16c0492f0d6480bcdc07719b98b6f55136e490abb455c17072776521b195d"
+      },
+      "rows": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "config": {
+        "name": "H5.3-C",
+        "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+        "row": "8679ef8e82c5ab3482dd4df6d35856b4fb516426662a44d93fac6e4f52c958ca"
+      },
+      "rows": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "config": {
+        "name": "H7.1",
+        "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+        "row": "8654f2b6619c4717452a7cf7d4e81bb13aaaa9cdd71acdb82feec51edb017a47"
+      },
+      "rows": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "tag": "ultima-short-0-0",
+      "arm": 0,
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "started": "2026-12-12T15:44:40.851243+00:00"
+    }
+  ],
+  "active": 0,
+  "item": 0,
+  "generated": 0,
+  "status": "interrupted",
+  "updated": "2026-12-12T15:44:41.342633+00:00"
+}

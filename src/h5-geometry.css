@@ -1,0 +1,55 @@
+.h5Pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.h5Pair > div {
+  display: grid;
+  gap: 7px;
+  align-content: start;
+  padding: 14px;
+  background: #0b0e15;
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.h5Pair strong {
+  color: #eef2fa;
+  font-weight: 550;
+}
+.h5Pair small {
+  color: var(--muted);
+  font: 12px var(--mono);
+}
+.h5Periods {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  font: 13px var(--mono);
+}
+.h5Periods span {
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: #1c2330;
+  color: #dfe7f7;
+}
+.h5Periods span[data-active='true'] {
+  background: var(--lime);
+  color: #101518;
+}
+.h5Geometry .protocol {
+  margin-top: 16px;
+  border-top: 1px solid var(--edge);
+  padding-top: 16px;
+}
+.h5Geometry .protocol summary {
+  cursor: pointer;
+  font-size: 14px;
+  justify-content: space-between;
+}
+@media (max-width: 650px) {
+  .h5Pair {
+    grid-template-columns: 1fr;
+  }
+}

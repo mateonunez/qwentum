@@ -1,0 +1,260 @@
+{
+  "status": "prepared",
+  "source": "24f74a1e5bfc7a844be8927925cbfedeceb210955b96594e0bcf38f6939528bb",
+  "ids": [
+    29,
+    32,
+    33,
+    39,
+    44,
+    47,
+    49,
+    52,
+    57,
+    64,
+    68,
+    70,
+    74,
+    79,
+    80,
+    82,
+    88,
+    89,
+    91,
+    94,
+    95
+  ],
+  "budget": 4096,
+  "prompts": "22b584922f0eb50e1827f48b874a4488006f87a24a79765a9f86d7f6ae939fa3",
+  "targets": "575019dd65f0c33b8a3f1be7ef8e71453d9fc6c0a269b2dbcc60e2ff6c99e873",
+  "reference": [
+    "original",
+    "h1",
+    "h2"
+  ],
+  "controls": [
+    {
+      "phi": null,
+      "a": 0,
+      "b": 0,
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "row": "5adcb7dacb71f65ee75034a8df2201548c30b93cb935ad70a4c8b6e2908179c6"
+    },
+    {
+      "phi": null,
+      "a": 0.5,
+      "b": 0,
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "row": "553f37c9ea8daff10042deb214c984483a1ad5051da4c486244a98dd62ccc05a"
+    },
+    {
+      "phi": null,
+      "a": 0.5,
+      "b": 0,
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "gain": 1.6456296160165482,
+      "row": "ff3ae971d86478681d19df6c2e29351fcf6acaa3eeab51c72199cdcba5baa47a"
+    }
+  ],
+  "spectral": {
+    "calibration": "faf4f78d5ffce4b76ce477cf434fa023d236e915d8ab1a99667ce609efdef411",
+    "names": [
+      "H4-A",
+      "H4-B",
+      "H4-C",
+      "H4-D"
+    ],
+    "status": "pending_calibration"
+  },
+  "names": [
+    "original",
+    "h1",
+    "h2",
+    "min",
+    "H4-A",
+    "H4-B",
+    "H4-C",
+    "H4-D",
+    "H5.3-A",
+    "H5.3-B",
+    "H5.3-C"
+  ],
+  "archived": [
+    "H5 315",
+    "H5 Mirror"
+  ],
+  "overlap": [
+    29
+  ],
+  "lanes": [
+    {
+      "name": "short",
+      "ids": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "budget": 1024,
+      "prompts": "e3420f2d1fd9184446162d0d29f0b207f9b6f3ea2873326d8c133878ab695a98",
+      "targets": "a6ca2d9f07c56c181eca6e024236b2bd4b2a35348aa842bd76458062fc2db5e7",
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "name": "long",
+      "ids": [
+        29,
+        32,
+        33,
+        39,
+        44,
+        47,
+        49,
+        52,
+        57,
+        64,
+        68,
+        70,
+        74,
+        79,
+        80,
+        82,
+        88,
+        89,
+        91,
+        94,
+        95
+      ],
+      "budget": 4096,
+      "prompts": "22b584922f0eb50e1827f48b874a4488006f87a24a79765a9f86d7f6ae939fa3",
+      "targets": "575019dd65f0c33b8a3f1be7ef8e71453d9fc6c0a269b2dbcc60e2ff6c99e873",
+      "order": [
+        2,
+        1,
+        0,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3
+      ]
+    },
+    {
+      "name": "math",
+      "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "budget": 1024,
+      "prompts": "c347b3cfc05ae80a727cbe173117ff1b125794a78ccb6d9621b57d4bf9d433ae",
+      "targets": "2f9c4f5ecd26e0a75ec7230eded08e49ffe509420fe5d657ec69915ddf348829",
+      "order": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "python",
+      "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "budget": 1024,
+      "prompts": "3a1b56f0b71e1798d08b0168d2083c1db839a8f2962aae58e25e29deab3cd2e3",
+      "targets": "0fda3f9fbe711d425fc69a12a8df052b771be2a0da6f39e5033f9e22d5933dca",
+      "order": [
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0,
+        10,
+        9
+      ]
+    }
+  ],
+  "criteria": {
+    "minTokenSavings": 15,
+    "minTimeSavings": 10,
+    "maxLosses": 0,
+    "minNetCorrect": 0,
+    "bootstrapDraws": 20000,
+    "seed": 20261212,
+    "confidence": 0.95,
+    "maxNewWrongNet": 0,
+    "independentConfirmationRequired": true
+  },
+  "protectedRows": [
+    {
+      "name": "min",
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "row": "e9d1a275122422482c0bb2b96907a495a877f29261a95430bf3f295a4ccaf0c3"
+    },
+    {
+      "name": "H5.3-A",
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "row": "bf6fe3478cccbf18f5543a6afb11b1b1657e9fd04b2b833dd67c647814b6421e"
+    },
+    {
+      "name": "H5.3-B",
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "row": "e7f16c0492f0d6480bcdc07719b98b6f55136e490abb455c17072776521b195d"
+    },
+    {
+      "name": "H5.3-C",
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "row": "8679ef8e82c5ab3482dd4df6d35856b4fb516426662a44d93fac6e4f52c958ca"
+    }
+  ],
+  "projection": "1c94837a03bd4b2bd8db7aaf7a3a7064036778f92c000acc1bfab63817103b4a"
+}

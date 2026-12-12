@@ -1,0 +1,162 @@
+{
+  "plan": "24f74a1e5bfc7a844be8927925cbfedeceb210955b96594e0bcf38f6939528bb",
+  "status": "complete",
+  "n": 24,
+  "arms": [
+    {
+      "outcomes": {
+        "wrong": 3,
+        "unfinished": 21
+      },
+      "losses": [],
+      "fixes": [],
+      "deliveries": [],
+      "newErrors": [],
+      "tokens": 89770,
+      "timeMs": 1725021.331958007,
+      "tokenSavings": 0.0,
+      "timeSavings": 0.0,
+      "tokenCI": [
+        0.0,
+        0.0
+      ],
+      "timeCI": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "outcomes": {
+        "wrong": 16,
+        "correct": 3,
+        "unfinished": 1,
+        "invalid": 4
+      },
+      "losses": [],
+      "fixes": [],
+      "deliveries": [
+        23,
+        29,
+        39
+      ],
+      "newErrors": [
+        32,
+        47,
+        49,
+        57,
+        64,
+        68,
+        70,
+        74,
+        79,
+        80,
+        82,
+        88,
+        94
+      ],
+      "tokens": 24655,
+      "timeMs": 558789.2696239869,
+      "tokenSavings": 72.53536816308343,
+      "timeSavings": 67.60681973771732,
+      "tokenCI": [
+        63.462009473651314,
+        79.52551421383873
+      ],
+      "timeCI": [
+        58.93160294637699,
+        74.68145896047453
+      ]
+    },
+    {
+      "outcomes": {
+        "wrong": 12,
+        "correct": 2,
+        "invalid": 10
+      },
+      "losses": [],
+      "fixes": [],
+      "deliveries": [
+        23,
+        39
+      ],
+      "newErrors": [
+        32,
+        47,
+        49,
+        64,
+        70,
+        79,
+        80,
+        82,
+        94
+      ],
+      "tokens": 15668,
+      "timeMs": 396655.3474149914,
+      "tokenSavings": 82.54650774200736,
+      "timeSavings": 77.00577146111215,
+      "tokenCI": [
+        79.26619305607859,
+        85.65935223809626
+      ],
+      "timeCI": [
+        72.9168480397458,
+        80.94927039553642
+      ]
+    }
+  ],
+  "h1RelativeToH2": {
+    "outcomes": {
+      "wrong": 16,
+      "correct": 3,
+      "unfinished": 1,
+      "invalid": 4
+    },
+    "losses": [],
+    "fixes": [],
+    "deliveries": [
+      29
+    ],
+    "newErrors": [
+      57,
+      68,
+      74,
+      88
+    ],
+    "tokens": 24655,
+    "timeMs": 558789.2696239869,
+    "tokenSavings": -57.358948174623436,
+    "timeSavings": -40.87526444950878,
+    "tokenCI": [
+      -101.93168264512039,
+      -23.946480895966914
+    ],
+    "timeCI": [
+      -71.63003413540955,
+      -18.08457874498468
+    ]
+  },
+  "discordant": [
+    23,
+    26,
+    29,
+    32,
+    33,
+    39,
+    44,
+    47,
+    49,
+    52,
+    57,
+    64,
+    68,
+    70,
+    74,
+    79,
+    80,
+    82,
+    88,
+    89,
+    91,
+    94
+  ]
+}

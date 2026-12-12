@@ -1,0 +1,48 @@
+Matematica|Quanto fa 17 × 23?|391|381|401|411
+Matematica|Quanto fa 2^10 modulo 7?|2|4|1|3
+Matematica|Sconto 20% poi aumento 20% su 100 euro. Prezzo finale?|96|100|104|80
+Matematica|Quanti divisori positivi ha 36?|9|8|6|10
+Matematica|Probabilità di esattamente due teste in tre lanci di una moneta equa?|3/8|1/2|1/8|2/3
+Matematica|Quante permutazioni distinte ha ANNA?|6|24|12|4
+Matematica|Se x + 1/x = 3, quanto vale x² + 1/x²?|7|9|5|11
+Matematica|Quanto vale 0,1 + 0,02 in aritmetica decimale esatta?|0,12|0,3|0,102|0,21
+Matematica|Due rubinetti riempiono una vasca in 6 e 3 ore. Ore necessarie insieme?|2|3|4,5|9
+Matematica|Qual è il MCD tra 84 e 126?|42|21|14|6
+Matematica|Somma degli interi da 1 a 49 inclusi?|1225|1275|1200|1250
+Matematica|Un quadrato ha area 50. Quanto misura la diagonale?|10|5|25|20
+Logica|Tutti i N sono P. Nessun P è Q. Quanti N sono Q?|Nessuno|Tutti|Almeno uno|Non determinabile
+Logica|Se piove porto l’ombrello. Ho l’ombrello. Piove necessariamente?|No|Sì|Solo di giorno|Solo di sera
+Logica|Oggi è martedì. Che giorno sarà tra 100 giorni?|Giovedì|Mercoledì|Venerdì|Lunedì
+Logica|In gara superi il secondo. In quale posizione ti trovi subito dopo?|Seconda|Prima|Terza|Ultima
+Logica|Tre scatole contengono solo sfere rosse o blu. Quante sfere estrarre da una scatola con almeno 5 sfere per averne certamente due dello stesso colore?|3|2|4|5
+Logica|Se A implica B e B è falso, cosa segue in logica classica?|A è falso|A è vero|A è indeterminato|B è vero
+Logica|Marta è più alta di Ada, Ada è più alta di Lia. Chi è la più bassa?|Lia|Ada|Marta|Pari
+Logica|Una famiglia ha tre figli maschi. Ciascuno ha una sola sorella, la stessa per tutti. Quanti figli in tutto?|4|6|3|5
+Logica|Orologio analogico alle 3:30. Angolo minore tra le lancette in gradi?|75|90|60|105
+Logica|Cinque macchine fanno cinque pezzi in cinque minuti. Con lo stesso ritmo quanti minuti impiegano cento macchine per cento pezzi?|5|100|20|1
+Logica|Se ieri era il giorno dopo domenica, che giorno sarà dopodomani?|Giovedì|Martedì|Venerdì|Mercoledì
+Logica|Quale numero completa la progressione con differenze consecutive +3, +5, +7, +9? 1, 4, 9, 16, ...|25|23|24|27
+Python|In Python 3, quanto vale -7 // 3?|-3|-2|2|3
+Python|In Python 3, quanto vale len({True,1,1.0})?|1|3|2|0
+Python|In Python 3, cosa restituisce 'banana'.count('ana')?|1|2|3|0
+Python|In Python 3, qual è il valore di 2**3**2?|512|64|256|36
+Python|In Python 3, cosa restituisce bool('False')?|True|False|None|Errore
+Python|In Python 3, qual è list(range(5,0,-2))?|[5,3,1]|[5,3]|[3,1]|[5,3,1,0]
+Python|In Python 3, dopo a=[1]; b=a; b+=[2], quanto vale len(a)?|2|1|0|3
+Python|In Python 3, quanto vale len('caffè'.encode('utf-8'))?|6|5|4|7
+Python|In Python 3, cosa restituisce all([])?|True|False|None|Errore
+Python|In Python 3, cosa restituisce 0 or 7 and 2?|2|7|0|True
+Python|In Python 3, quanto vale (-8) % 3?|1|-2|2|-1
+Python|In Python 3, cosa restituisce 'abcdef'[4:0:-2]?|ec|fd|eca|db
+Italiano|Completa: Spero che tu ... ragione.|abbia|hai|avrai|avere
+Italiano|Quale forma è corretta in italiano standard?|qual è|qual'è|quale èe|qualé
+Italiano|Qual è il plurale di ciliegia in italiano standard?|ciliegie|ciliegi|ciliegii|ciliegiai
+Italiano|Quale parola è un avverbio?|rapidamente|rapido|rapidità|correre
+Italiano|Quale verbo è al congiuntivo imperfetto?|fossi|sarò|sono|sarei
+Italiano|Qual è il contrario di effimero?|duraturo|fugace|breve|precario
+Italiano|Quale parola è un palindromo?|osso|orso|ossa|rosso
+Italiano|Completa: Se avessi studiato, ... superato l’esame.|avrei|avessi|avrò|avevo
+Italiano|Qual è il soggetto in «A Luca piacciono le mele»?|le mele|Luca|a Luca|piacciono
+Italiano|Quale coppia contiene sinonimi?|arduo e difficile|basso e alto|sopra e sotto|dentro e fuori
+Italiano|Qual è il participio passato di leggere?|letto|leggere|leggendo|lessi
+Italiano|Quante lettere r ci sono in «rincorrere»?|4|2|3|5

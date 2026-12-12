@@ -1,0 +1,32 @@
+{
+  "correct": 85,
+  "labels": [
+    41,
+    44,
+    52,
+    61
+  ],
+  "choices": [
+    37,
+    86,
+    20,
+    55
+  ],
+  "firstToken": 36,
+  "generated": 39,
+  "main": {
+    "correct": 95,
+    "labels": [
+      47,
+      58,
+      73,
+      72
+    ],
+    "choices": [
+      44,
+      105,
+      26,
+      75
+    ]
+  }
+}

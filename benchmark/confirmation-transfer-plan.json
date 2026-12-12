@@ -1,0 +1,50 @@
+{
+  "frozen": "2026-12-12T11:29:03.855876+00:00",
+  "parent": "436accb07cfc0f09b89f4b669b0c6acf9c1d924c4427783a25731011d72a4b0f",
+  "ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "budget": 1024,
+  "order": "120",
+  "prompts": "4d67af4a08ac1423e61e9598edfc844b609331d5388505054df3e25ba2ac04aa",
+  "targets": "f6f05dc0635fcfae3da18e914e065a506f52d3461fd9748402947da7c950941d",
+  "configs": [
+    {
+      "phi": null,
+      "a": 0,
+      "b": 0,
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "row": "5adcb7dacb71f65ee75034a8df2201548c30b93cb935ad70a4c8b6e2908179c6"
+    },
+    {
+      "phi": null,
+      "a": 0.5,
+      "b": 0,
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "row": "553f37c9ea8daff10042deb214c984483a1ad5051da4c486244a98dd62ccc05a"
+    },
+    {
+      "phi": null,
+      "a": 0.5,
+      "b": 0,
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "gain": 1.6456296160165482,
+      "row": "ff3ae971d86478681d19df6c2e29351fcf6acaa3eeab51c72199cdcba5baa47a"
+    }
+  ]
+}

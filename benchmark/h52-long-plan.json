@@ -1,0 +1,90 @@
+{
+  "frozen": "2026-12-12T13:51:21.719462+00:00",
+  "parent": "24f74a1e5bfc7a844be8927925cbfedeceb210955b96594e0bcf38f6939528bb",
+  "calibration": "5f91ebca7fd002bd547aeda46ee0af18fa0ebe505d49c081e68edf518a6cdc15",
+  "ids": [
+    14,
+    23,
+    26,
+    29,
+    32,
+    33,
+    39,
+    44,
+    47,
+    49,
+    52,
+    57,
+    64,
+    68,
+    70,
+    74,
+    79,
+    80,
+    82,
+    88,
+    89,
+    91,
+    94,
+    95
+  ],
+  "budget": 4096,
+  "names": [
+    "original",
+    "h1",
+    "h2",
+    "min",
+    "315",
+    "mirror"
+  ],
+  "configs": [
+    {
+      "phi": null,
+      "a": 0,
+      "b": 0,
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "row": "5adcb7dacb71f65ee75034a8df2201548c30b93cb935ad70a4c8b6e2908179c6"
+    },
+    {
+      "phi": null,
+      "a": 0.5,
+      "b": 0,
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "row": "553f37c9ea8daff10042deb214c984483a1ad5051da4c486244a98dd62ccc05a"
+    },
+    {
+      "phi": null,
+      "a": 0.5,
+      "b": 0,
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "gain": 1.6456296160165482,
+      "row": "ff3ae971d86478681d19df6c2e29351fcf6acaa3eeab51c72199cdcba5baa47a"
+    },
+    {
+      "name": "min",
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "row": "e9d1a275122422482c0bb2b96907a495a877f29261a95430bf3f295a4ccaf0c3"
+    },
+    {
+      "name": "315",
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "row": "31be0617dd1a4b789f48c937183fa6f20766c22a35e928acd1fc54be69321d0e"
+    },
+    {
+      "name": "mirror",
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "row": "946a00e771e7afecb6e91c6a441fdcdc535242727f4fa0eace7e564cddbcce88"
+    }
+  ],
+  "orders": [
+    "015243",
+    "120354",
+    "231405",
+    "342510",
+    "453021",
+    "504132"
+  ],
+  "blockSize": 4,
+  "criteria": null,
+  "analysis": "Paired outcomes by arm vs original. Compare 315 with mirror, minimum norm, H1 and H2. The selected 4096 panel is descriptive only. No parameter tuning."
+}

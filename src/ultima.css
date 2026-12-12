@@ -1,0 +1,389 @@
+.ultima {
+  --peach: #ffac91;
+  --iris: #c2aeff;
+}
+.ultima h1 span {
+  font-weight: 500;
+  color: #c6cedd;
+}
+.ultima .headline {
+  gap: 16px;
+}
+.uStages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  margin: 22px 0;
+}
+.uStages select,
+.uKey button,
+.uReset {
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  font-size: 13px;
+  padding: 10px 14px;
+  color: #adb8cc;
+  background: #10131b;
+}
+.uStages select {
+  color: var(--lime);
+  border-color: #bdf98247;
+  background: #bdf98209;
+  padding: 9px 12px;
+  cursor: pointer;
+}
+.uStages option {
+  background: #151923;
+  color: #f1f3f8;
+}
+.uState,
+.uIntro,
+.uKey,
+.uKey span,
+.uBand,
+.uControls label span,
+.uSteps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.uState {
+  font: 12px var(--mono);
+  color: var(--muted);
+  margin: 0;
+}
+.uState svg,
+.uReset svg,
+.uValue svg {
+  width: 15px;
+  height: 15px;
+}
+.uIntro {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.uIntro code {
+  font: 14px var(--mono);
+  color: var(--iris);
+}
+.uIntro h2 {
+  font-size: clamp(17px, 1.3vw, 20px);
+}
+.ultima .rPanels {
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+}
+.ultima .panel h2 {
+  font-size: clamp(17px, 1.4vw, 20px);
+}
+.ultima .panel .row {
+  gap: 8px;
+  min-height: 29px;
+}
+.uPlot {
+  margin-top: 16px;
+  background: #0a0e15;
+  border: 1px solid #222836;
+  border-radius: 12px;
+  padding: 12px;
+}
+.uPlot > svg {
+  width: 100%;
+  height: auto;
+  max-height: 274px;
+  display: block;
+  cursor: crosshair;
+}
+.uPlot text {
+  font: 12px var(--mono);
+  fill: #a5afc3;
+}
+.uKey {
+  font-size: 12px;
+  color: #c5cfdf;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 6px 6px 0;
+}
+.uKey i {
+  width: 13px;
+  height: 2px;
+}
+.uKey button,
+.uReset {
+  font: 12px var(--mono);
+  padding: 6px 8px;
+  margin-left: auto;
+}
+.uReset {
+  color: var(--lime);
+}
+.uKey [aria-pressed='true'] {
+  color: #87c7ff;
+  border-color: #457a9f;
+}
+.uControls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 16px;
+}
+.uControls label {
+  font-size: 13px;
+  color: #bec7dc;
+  min-width: 0;
+}
+.uControls label span {
+  justify-content: space-between;
+}
+.uControls label output {
+  font: 500 14px var(--mono);
+  color: white;
+}
+.uControls input {
+  margin-top: 5px;
+}
+.uPlane .rChoices {
+  margin: 8px 0 12px;
+}
+.uBand {
+  font: 13px var(--mono);
+  color: var(--lime);
+  min-height: 22px;
+}
+.uBand.outside {
+  color: var(--peach);
+}
+.uBand svg {
+  width: 15px;
+}
+.uTable {
+  margin: 16px 0 12px;
+}
+.uTr {
+  display: grid;
+  grid-template-columns: 0.8fr 0.65fr 1.15fr 1fr minmax(142px, 2.4fr);
+  gap: 10px;
+  align-items: center;
+  padding: 12px 5px;
+  border-bottom: 1px solid var(--edge);
+  font: 13px var(--mono);
+  color: #dfe5f2;
+}
+.uTr:first-child {
+  color: var(--muted);
+  font:
+    12px 'Inter Variable',
+    sans-serif;
+}
+.uTr:nth-child(2),
+.uTr:nth-child(3) {
+  background: #b29bff09;
+}
+.uTr:nth-child(3) {
+  border-color: #ad9bfd5e;
+}
+.uTr strong {
+  font-weight: 500;
+}
+.uTr:nth-child(2) strong,
+.uTr:nth-child(3) strong {
+  color: #c3b0ff;
+}
+.uTr span:nth-child(2) {
+  color: var(--muted);
+}
+.uTr span:nth-child(3) {
+  font:
+    12px 'Inter Variable',
+    sans-serif;
+}
+.uTr span:nth-child(n + 4) {
+  text-align: right;
+}
+.uValue {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 7ch 15px;
+  gap: 6px;
+  align-items: center;
+}
+.uValue.met {
+  color: var(--lime);
+}
+.uValue.miss {
+  color: var(--peach);
+}
+.uBar {
+  position: relative;
+  background: #202632;
+  height: 7px;
+  border-radius: 4px;
+}
+.uBar:before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  height: 15px;
+  top: -4px;
+  width: 1px;
+  background: #a4aebe;
+}
+.uBar i {
+  position: absolute;
+  height: 7px;
+  background: currentColor;
+  border-radius: 3px;
+}
+.ultima .uSmall {
+  font-size: 12px;
+}
+.ultima .rScores {
+  margin-top: 14px;
+}
+.uFormula {
+  display: block;
+  padding: 18px;
+  background: #090c12;
+  color: var(--iris);
+  border-radius: 8px;
+  margin: 18px 0;
+  font: 15px var(--mono);
+  white-space: normal;
+}
+.ultima h3 {
+  margin: 18px 0 0;
+  font-size: 14px;
+}
+.uSteps {
+  list-style: none;
+  padding: 0;
+}
+.uSteps li {
+  font-size: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--edge);
+  color: #aab5c7;
+}
+.uSteps [aria-current] {
+  color: var(--lime);
+}
+@media (max-width: 1120px) {
+  .uTr {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .uKey {
+    gap: 9px;
+  }
+}
+@media (max-width: 960px) {
+  .ultima .rPanels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .uStages {
+    margin-top: 18px;
+    gap: 5px;
+  }
+  .uStages select {
+    font-size: 12px;
+  }
+  .uState,
+  .uKey,
+  .uKey button,
+  .uControls label {
+    font-size: 11px;
+  }
+  .uIntro code,
+  .uControls label output {
+    font-size: 12px;
+  }
+  .uControls {
+    gap: 10px;
+  }
+  .uKey {
+    padding-inline: 0;
+    gap: 7px;
+  }
+  .uPlot {
+    padding: 9px;
+  }
+  .uPlot text {
+    font-size: 15px;
+  }
+  .uTr {
+    grid-template-columns: 0.85fr 0.62fr 1.08fr 1fr 1.5fr;
+    gap: 4px;
+    padding: 11px 1px;
+  }
+  .uValue {
+    grid-template-columns: 1fr 13px;
+    gap: 3px;
+  }
+  .uTr,
+  .uTr:first-child,
+  .uTr span:nth-child(3) {
+    font-size: 11px;
+  }
+  .uBar {
+    display: none;
+  }
+  .uPlane .rChoices button {
+    font-size: 11px;
+    padding: 6px;
+  }
+  .uBand {
+    font-size: 11px;
+  }
+  .uKey span {
+    gap: 4px;
+  }
+  .uKey i {
+    width: 8px;
+  }
+  .uKey button {
+    padding: 5px;
+  }
+}
+.cycleRead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font: 13px var(--mono);
+  color: #bac6db;
+  margin: 16px 0;
+}
+.cycleRead strong {
+  color: var(--lime);
+  font-size: 19px;
+}
+.cycleWave {
+  display: block;
+  width: 100%;
+  height: 160px;
+  background: #080b11;
+  border-radius: 10px;
+  padding: 8px;
+}
+.cycleResults {
+  min-width: 540px;
+}
+.uFolds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+  gap: 6px;
+  margin: 14px 0;
+}
+.uFolds span {
+  background: #bdf9820e;
+  color: var(--lime);
+  font: 12px/1.6 var(--mono);
+  padding: 8px;
+  border-radius: 6px;
+}
+.uFolds span.negative {
+  background: #ffac9112;
+  color: var(--peach);
+}

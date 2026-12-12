@@ -1,0 +1,34 @@
+{
+  "source": "5f91ebca7fd002bd547aeda46ee0af18fa0ebe505d49c081e68edf518a6cdc15",
+  "base": "5adcb7dacb71f65ee75034a8df2201548c30b93cb935ad70a4c8b6e2908179c6",
+  "checks": [
+    {
+      "epsilon": 0.5,
+      "active": [
+        134
+      ],
+      "count": 135,
+      "row": "4fdb3cebc7d5757ecbc96f341d48907cc1da3f3012267bff8c742a0226c81904",
+      "floatNorm": 0.01081451403457342,
+      "decodedNorm": 0.011418681269673806,
+      "priorPeak": -11.117067556149054,
+      "margin": 0.4569771289889988,
+      "stop": 134,
+      "satisfied": 134
+    },
+    {
+      "epsilon": 1.0,
+      "active": [
+        134
+      ],
+      "count": 135,
+      "row": "569772da08dacc8cf25d9159bcd41c97db6ce639c90fc721df45a63ec87b0492",
+      "floatNorm": 0.0146689069721371,
+      "decodedNorm": 0.015396274289024313,
+      "priorPeak": -10.934307053465567,
+      "margin": 1.0001875471219626,
+      "stop": 134,
+      "satisfied": 135
+    }
+  ]
+}

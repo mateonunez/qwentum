@@ -1,0 +1,55 @@
+{
+  "static": "9cf9466e139fd55e05dd13e5fabe822bf242938b892aa6c4b2e6aec2cdce6c20",
+  "cycles": "a2f3e02642f80b7812445784524060d705902e2e0ec5c748f951ed87d93a34f9",
+  "controls": [
+    {
+      "phi": null,
+      "a": 0,
+      "b": 0,
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "row": "5adcb7dacb71f65ee75034a8df2201548c30b93cb935ad70a4c8b6e2908179c6"
+    },
+    {
+      "phi": null,
+      "a": 0.5,
+      "b": 0,
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "row": "553f37c9ea8daff10042deb214c984483a1ad5051da4c486244a98dd62ccc05a"
+    },
+    {
+      "phi": null,
+      "a": 0.5,
+      "b": 0,
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "gain": 1.6456296160165482,
+      "row": "ff3ae971d86478681d19df6c2e29351fcf6acaa3eeab51c72199cdcba5baa47a"
+    }
+  ],
+  "order": [
+    [
+      0,
+      3,
+      4,
+      1,
+      2
+    ],
+    [
+      2,
+      1,
+      4,
+      3,
+      0
+    ]
+  ],
+  "scored": 612,
+  "stepwise": 80,
+  "clock": "Stepwise wall time includes replay, readback and decision. Compare only within harness.",
+  "panels": [
+    "cycle-math",
+    "cycle-python",
+    "short",
+    "long",
+    "math",
+    "python"
+  ]
+}

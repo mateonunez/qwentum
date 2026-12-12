@@ -1,0 +1,35 @@
+{
+  "frozen": "2026-12-12T12:45:25.593507+00:00",
+  "period": 315,
+  "screen": [
+    200,
+    300,
+    315,
+    330,
+    500,
+    700
+  ],
+  "budget": 1024,
+  "prompts": "3bcf69343dc34ddd97c3cc3bedd190db1450b15e562a95a366592db837b4e0b1",
+  "targets": "4ad296badc6d975fbfe47cb802d5be97a2084819fd716921e3d6ab4df77df8ca",
+  "control": {
+    "phi": null,
+    "a": 0,
+    "b": 0,
+    "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+    "row": "5adcb7dacb71f65ee75034a8df2201548c30b93cb935ad70a4c8b6e2908179c6"
+  },
+  "anchors": [
+    0,
+    686
+  ],
+  "shifts": [
+    -1,
+    2
+  ],
+  "variants": [
+    "d2c9eb6ea8fddcc17c1d55d305c6e00a2dae4caa5dc98714e1efbe804b09f3b6",
+    "f9205055004257751c547eca3a225fbc22185db20c83d656c884860739dd4183"
+  ],
+  "analysis": "Development pilot E1-E12. Compare the 3D edit with a matched reflection. Use a separate dense pair only after recovering a validated Diamond 66 state sequence. No optimization on the pilot."
+}

@@ -1,0 +1,21 @@
+{
+  "frozen": "2026-12-12T13:42:36.812414+00:00",
+  "parent": "09a8e907c656e5fbf5a3ca2165722b552ac0bef10b046333f9370faf50764b76",
+  "prompt": "f9ed2ab84d789e23aad2e9338e786c498699bf2b05f532ebb6896c92f01ba4ec",
+  "original": "5adcb7dacb71f65ee75034a8df2201548c30b93cb935ad70a4c8b6e2908179c6",
+  "budget": 1024,
+  "forecasts": [
+    {
+      "name": "315",
+      "row": "31be0617dd1a4b789f48c937183fa6f20766c22a35e928acd1fc54be69321d0e",
+      "norm": 0.2925238854181015,
+      "predicted": 311
+    },
+    {
+      "name": "mirror",
+      "row": "946a00e771e7afecb6e91c6a441fdcdc535242727f4fa0eace7e564cddbcce88",
+      "norm": 0.29238860669801936,
+      "predicted": 134
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+.lg .headline,
+.lgRow,
+.lgVariants,
+.lgList label,
+.lgFocus small {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.lg .headline,
+.lgRow {
+  justify-content: space-between;
+}
+.lg .headline {
+  margin-bottom: 20px;
+}
+.lgGrid {
+  display: grid;
+  grid-template-columns: minmax(290px, 26%) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.lgList {
+  padding: 10px;
+}
+.lgList label {
+  background: #0b0e14;
+  border: 1px solid var(--edge);
+  padding: 10px;
+  border-radius: 9px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  flex-wrap: nowrap;
+}
+.lgList input {
+  border: none;
+  background: none;
+  width: 100%;
+  min-width: 0;
+  color: white;
+  font-size: 13px;
+}
+.lgList button {
+  width: 100%;
+  padding: 11px 9px;
+  justify-content: start;
+  text-align: left;
+  font-size: 13px;
+  color: #c5ccdb;
+  border-radius: 7px;
+  border: 1px solid transparent;
+}
+.lgList b,
+.lgList small,
+.lgSource,
+.lgViz,
+.lgFocus small,
+.lgFocus code {
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.lgList b {
+  min-width: 37px;
+}
+.lgList small {
+  margin-left: auto;
+}
+.lg button[aria-pressed='true'] {
+  color: var(--lime);
+  background: #bdf9820c;
+  border-color: #bdf98245;
+}
+.lg button[aria-pressed='true'] b {
+  color: inherit;
+}
+.lg button:hover {
+  background: #ffffff08;
+}
+.lgFocus {
+  padding: clamp(16px, 2vw, 28px);
+  min-width: 0;
+}
+.lgFocus svg:not(.lgViz svg) {
+  width: 16px;
+  height: 16px;
+}
+.lg h2 {
+  font-size: 20px;
+  font-weight: 580;
+  letter-spacing: -0.03em;
+}
+.lg h2 svg,
+.lgViz b {
+  color: var(--lime);
+}
+.lg p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin-top: 8px;
+}
+.lg p.lgQuestion {
+  font-size: 16px;
+  color: #ebeff7;
+  margin-top: 16px;
+}
+.lgVariants {
+  margin: 14px 0 6px;
+  gap: 6px;
+}
+.lgVariants button {
+  border: 1px solid var(--edge);
+  padding: 6px 10px;
+  border-radius: 7px;
+  font: 12px var(--mono);
+  color: #c3cade;
+}
+.lgSource {
+  border-top: 1px solid var(--edge);
+  padding-top: 17px;
+  margin: 17px 0 10px;
+  color: #c3b0ff;
+}
+.lgViz {
+  background: #0a0d13;
+  border: 1px solid #222734;
+  border-radius: 11px;
+  padding: 14px 17px;
+}
+.lgViz svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+}
+.lgViz b {
+  font-size: 16px;
+}
+.lgViz strong {
+  color: #e6ecf9;
+  font-weight: 500;
+}
+.lgKey {
+  font-size: 11px;
+  margin-top: 10px;
+}
+.lgKey span {
+  color: #bca5ff;
+}
+.lgFocus code {
+  display: block;
+  color: #ced5e1;
+  border-left: 2px solid #bca5ff;
+  padding: 7px 12px;
+  background: #ffffff04;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 850px) {
+  .lgGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .lgList > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: 160px;
+    overflow: auto;
+  }
+  .lgList button {
+    padding: 7px 6px;
+    font-size: 11px;
+    gap: 4px;
+  }
+  .lgList b {
+    min-width: 27px;
+    font-size: 11px;
+  }
+  .lgList small {
+    display: none;
+  }
+  .lg h2 {
+    font-size: 17px;
+  }
+  .lg p.lgQuestion {
+    font-size: 14px;
+  }
+  .lgViz {
+    padding: 10px;
+  }
+  .lg .headline p {
+    font-size: 12px;
+  }
+}

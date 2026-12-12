@@ -1,0 +1,64 @@
+{
+  "parent": "9cf9466e139fd55e05dd13e5fabe822bf242938b892aa6c4b2e6aec2cdce6c20",
+  "rule": {
+    "window": 512,
+    "lagMin": 16,
+    "lagMax": 128,
+    "minOverlap": 64,
+    "threshold": 0.5,
+    "timer": 200,
+    "decision": "First H2 proposal at or before H1. Use only preceding original margins. Retain the chosen row for the rest of the answer. Default to H1 on insufficient data.",
+    "fallback": "H1",
+    "tie": "H2 proposal checked first"
+  },
+  "arms": [
+    "Original",
+    "H1",
+    "H2",
+    "H10",
+    "timer"
+  ],
+  "development": [
+    14,
+    23,
+    26,
+    29
+  ],
+  "panels": [
+    {
+      "name": "math",
+      "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "prompts": "c347b3cfc05ae80a727cbe173117ff1b125794a78ccb6d9621b57d4bf9d433ae",
+      "targets": "2f9c4f5ecd26e0a75ec7230eded08e49ffe509420fe5d657ec69915ddf348829",
+      "budget": 1024
+    },
+    {
+      "name": "python",
+      "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "prompts": "3a1b56f0b71e1798d08b0168d2083c1db839a8f2962aae58e25e29deab3cd2e3",
+      "targets": "0fda3f9fbe711d425fc69a12a8df052b771be2a0da6f39e5033f9e22d5933dca",
+      "budget": 1024
+    }
+  ],
+  "decision": "Compare H10 with timer and H1 on separate unseen panels. Report matched accuracy, gains, losses, wrong, format, reasoning tokens, total tokens and wall time including gate. A tie gives no support for the gate.",
+  "H11": "Hold out whole questions. Require a state-only decoder to beat position and margin controls, followed by a strict forced-close utility test.",
+  "H12": "Choose period and phase on training questions only. Compare Q8 edits of matched norm to shuffled and random planes."
+}

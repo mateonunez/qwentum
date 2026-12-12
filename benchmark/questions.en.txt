@@ -1,0 +1,48 @@
+What is 17 × 23?
+What is 2^10 modulo 7?
+A €100 item is discounted by 20% and then marked up by 20%. What is its final price?
+How many positive divisors does 36 have?
+What is the probability of exactly two heads in three fair coin tosses?
+How many distinct permutations does ANNA have?
+If x + 1/x = 3, what is x² + 1/x²?
+What is 0.1 + 0.02 in exact decimal arithmetic?
+Two taps fill a tank individually in 6 and 3 hours. How many hours together?
+What is the greatest common divisor of 84 and 126?
+What is the sum of the integers from 1 through 49 inclusive?
+A square has an area of 50. How long is its diagonal?
+All N are P. No P is Q. How many N are Q?
+If it rains, I carry an umbrella. I have an umbrella. Must it be raining?
+Today is Tuesday. What day will it be in 100 days?
+In a race, you pass the runner in second place. What position are you in now?
+Three boxes contain only red or blue balls. How many must you draw from one box with at least five balls to guarantee two of the same color?
+If A implies B and B is false, what follows in classical logic?
+Marta is taller than Ada. Ada is taller than Lia. Who is the shortest?
+A family has three sons. Each has one sister, the same sister for all three. How many children are there?
+What is the smaller angle in degrees between the hands of an analog clock at 3:30?
+Five machines make five parts in five minutes. At the same rate, how many minutes do one hundred machines need for one hundred parts?
+If yesterday was the day after Sunday, what day is the day after tomorrow?
+Which number completes the sequence with successive differences +3, +5, +7, +9? 1, 4, 9, 16, ...
+In Python 3, what is -7 // 3?
+In Python 3, what is len({True,1,1.0})?
+In Python 3, what does 'banana'.count('ana') return?
+In Python 3, what is 2**3**2?
+In Python 3, what does bool('False') return?
+In Python 3, what is list(range(5,0,-2))?
+In Python 3, after a=[1]; b=a; b+=[2], what is len(a)?
+In Python 3, what is len('caffè'.encode('utf-8'))?
+In Python 3, what does all([]) return?
+In Python 3, what does 0 or 7 and 2 return?
+In Python 3, what is (-8) % 3?
+In Python 3, what does 'abcdef'[4:0:-2] return?
+Complete the Italian sentence “Spero che tu ... ragione.”
+Which spelling is correct in standard Italian?
+What is the plural of “ciliegia” in standard Italian?
+Which word is an adverb?
+Which verb form is in the imperfect subjunctive?
+What is the opposite of “effimero”?
+Which word is a palindrome?
+Complete the Italian sentence “Se avessi studiato, ... superato l’esame.”
+What is the subject of “A Luca piacciono le mele”?
+Which pair consists of synonyms?
+What is the past participle of “leggere”?
+How many letters r are in “rincorrere”?

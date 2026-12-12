@@ -1,0 +1,35 @@
+{
+  "plan": "09e8af835e3e2bde17532877d9d1e5ea54816e1a09ad25393389b29f4d6ebb7e",
+  "results": [
+    {
+      "sha256": "471e9a1c5d12424390cc78d9a201933d76e0c3e90d023a0d714b226e8008c448",
+      "phase": 294,
+      "mode": "contrast",
+      "n": 198,
+      "signErrors": 0,
+      "crossings": 1,
+      "error": 0.00046071816551824526,
+      "unchangedError": 0.031260875740436594
+    },
+    {
+      "sha256": "e29816dd7cc4480ceaaf48c7a8f85f475d0ede78c63035858c0c4757e9b158fd",
+      "phase": 251,
+      "mode": "contrast",
+      "n": 198,
+      "signErrors": 0,
+      "crossings": 1,
+      "error": 0.0005574628682933969,
+      "unchangedError": 0.03417985126225635
+    },
+    {
+      "sha256": "3bfa0dfe8f8547508f0293edbda26f4ef1747c56f347a5bf7323c076c27d8867",
+      "phase": 251,
+      "mode": "rotation",
+      "n": 198,
+      "signErrors": 0,
+      "crossings": 1,
+      "error": 0.00017973837894200124,
+      "unchangedError": 0.01865304359281906
+    }
+  ]
+}

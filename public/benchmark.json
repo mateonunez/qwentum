@@ -1,0 +1,2248 @@
+{
+  "model": "Qwen4-35B-A3B-Compact",
+  "engine": "Strata Metal 0.1.77",
+  "modelSha256": "57bd0ebba1813cbbc0677803fe63ea35a09bb6131273da765a8a2dde979a4829",
+  "pleSha256": "2d98fe1c307fa80497dfc5e10ac47afddee0154a210f420431fe51831cda2c60",
+  "tokenizerSha256": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e",
+  "originalSha256": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+  "editedSha256": "f69ffc5dc1313c14235263fbf7a2924ed1c9bf37c9b58cf24a543ab524c9d9db",
+  "idsSha256": "d2316a165ff9ffb66f8eccdfa14ac5d4f93e1a5996607171d1c74c339a63c23b",
+  "template": "<|im_start|>system\nReasoning effort is set to off.<|im_end|>\n<|im_start|>user\n{}<|im_end|>\n<|im_start|>assistant\n<think></think>",
+  "maxNewTokens": 8,
+  "decoding": "greedy",
+  "ggufSha256": "beb1e2efcf378c2e796d81ba767a0ff69104038a809ff7ec5be585d386726697",
+  "engineSha256": "ca5dc6a15534009f3997cd33ecccc5fd4d9d74b135a0b3ded9b88858b19d0577",
+  "questionsSha256": "1a503aee96d01f1ee8c6c563c1e580bfceaa979707170f117edb90a616a713fc",
+  "prefixTokens": 3322,
+  "controlMaxLogitChange": 0.0,
+  "layer": 39,
+  "theta": 45,
+  "phi": 347,
+  "columns": [
+    233,
+    466
+  ],
+  "changed": 4086,
+  "rows": [
+    {
+      "category": "Matematica",
+      "prompt": "Quanto fa 17 × 23?\nA) 411\nB) 391\nC) 381\nD) 401\nRispondi con la sola lettera.",
+      "expected": "B",
+      "before": {
+        "token": "B",
+        "tokenId": 33,
+        "boldProbability": 0.0015666289205153309,
+        "answer": "B",
+        "output": "B",
+        "tokenIds": [
+          33
+        ],
+        "correct": true,
+        "nll": 0.008458363938349853,
+        "probabilities": [
+          0.0044847895366854915,
+          0.9915773073773994,
+          3.9156702300734606e-05,
+          0.0022426289436140836
+        ]
+      },
+      "after": {
+        "token": "B",
+        "tokenId": 33,
+        "boldProbability": 0.0013703659523078818,
+        "answer": "B",
+        "output": "B",
+        "tokenIds": [
+          33
+        ],
+        "correct": true,
+        "nll": 0.007962566812617016,
+        "probabilities": [
+          0.004233400635393537,
+          0.9920690504486664,
+          3.627921977798815e-05,
+          0.002208727623012959
+        ]
+      },
+      "maxLogitChange": 0.19268202781677246,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Matematica",
+      "prompt": "Quanto fa 2^10 modulo 7?\nA) 1\nB) 2\nC) 3\nD) 4\nRispondi con la sola lettera.",
+      "expected": "B",
+      "before": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.07878248732392756,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": false,
+        "nll": 4.21729211847995,
+        "probabilities": [
+          0.005528593124749058,
+          0.014738500631206172,
+          0.00040244026314433277,
+          0.9002602828342818
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.07324717063845239,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": false,
+        "nll": 4.245219445158625,
+        "probabilities": [
+          0.005291140992711587,
+          0.014332588116812112,
+          0.0003805093491953098,
+          0.906478776986002
+        ]
+      },
+      "maxLogitChange": 0.13514995574951172,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Matematica",
+      "prompt": "Sconto 20% poi aumento 20% su 100 euro. Prezzo finale?\nA) 80\nB) 100\nC) 104\nD) 96\nRispondi con la sola lettera.",
+      "expected": "D",
+      "before": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.0011997480728790865,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.002430487695161736,
+        "probabilities": [
+          0.00034481310845254525,
+          0.0008659808941598764,
+          2.377798201714309e-06,
+          0.9975724635485851
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.0010349808790665325,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.0021813019870363442,
+        "probabilities": [
+          0.0003174978044898073,
+          0.0008106832764363042,
+          2.1843165002580665e-06,
+          0.9978210753232849
+        ]
+      },
+      "maxLogitChange": 0.1877460479736328,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Matematica",
+      "prompt": "Quanti divisori positivi ha 36?\nA) 9\nB) 8\nC) 6\nD) 10\nRispondi con la sola lettera.",
+      "expected": "A",
+      "before": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.850062126402696,
+        "answer": "B",
+        "output": "**B) 8**\n\nI",
+        "tokenIds": [
+          332,
+          33,
+          8,
+          220,
+          23,
+          332,
+          271,
+          40
+        ],
+        "correct": false,
+        "nll": 3.9194400897197093,
+        "probabilities": [
+          0.01985220708795728,
+          0.0577411882080099,
+          0.002166718795048028,
+          0.06889815384705679
+        ]
+      },
+      "after": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.8428063310063179,
+        "answer": "B",
+        "output": "**B) 8**\n\nI",
+        "tokenIds": [
+          332,
+          33,
+          8,
+          220,
+          23,
+          332,
+          271,
+          40
+        ],
+        "correct": false,
+        "nll": 3.8952936741968673,
+        "probabilities": [
+          0.02033740100217426,
+          0.06002492445777749,
+          0.0022290375071384685,
+          0.07329257336786037
+        ]
+      },
+      "maxLogitChange": 0.17253541946411133,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Matematica",
+      "prompt": "Probabilità di esattamente due teste in tre lanci di una moneta equa?\nA) 2/3\nB) 1/2\nC) 3/8\nD) 1/8\nRispondi con la sola lettera.",
+      "expected": "C",
+      "before": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.5851909589994968,
+        "answer": "C",
+        "output": "**C**\n\nIl numero di combin",
+        "tokenIds": [
+          332,
+          34,
+          332,
+          271,
+          11707,
+          19439,
+          1789,
+          64857
+        ],
+        "correct": true,
+        "nll": 0.953127774097053,
+        "probabilities": [
+          7.160806480189513e-05,
+          0.0006903830573815316,
+          0.3855332746663742,
+          0.028206202570815003
+        ]
+      },
+      "after": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.5730552793097932,
+        "answer": "C",
+        "output": "**C**\n\nIl numero di combin",
+        "tokenIds": [
+          332,
+          34,
+          332,
+          271,
+          11707,
+          19439,
+          1789,
+          64857
+        ],
+        "correct": true,
+        "nll": 0.9251736671610936,
+        "probabilities": [
+          7.142255499535894e-05,
+          0.0006961801206946755,
+          0.39646256056856144,
+          0.029407224171000376
+        ]
+      },
+      "maxLogitChange": 0.11862492561340332,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Matematica",
+      "prompt": "Quante permutazioni distinte ha ANNA?\nA) 12\nB) 6\nC) 24\nD) 4\nRispondi con la sola lettera.",
+      "expected": "B",
+      "before": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.9866124199781762,
+        "answer": "A",
+        "output": "**A) 12**",
+        "tokenIds": [
+          332,
+          32,
+          8,
+          220,
+          16,
+          17,
+          332,
+          271
+        ],
+        "correct": false,
+        "nll": 6.982559880257541,
+        "probabilities": [
+          0.00787270631467477,
+          0.0009279247839346176,
+          3.5117738361266045e-05,
+          0.004431832276697369
+        ]
+      },
+      "after": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.9863838478567367,
+        "answer": "A",
+        "output": "**A) 12**",
+        "tokenIds": [
+          332,
+          32,
+          8,
+          220,
+          16,
+          17,
+          332,
+          271
+        ],
+        "correct": false,
+        "nll": 6.9686886449782675,
+        "probabilities": [
+          0.007908774853482953,
+          0.0009408859326841261,
+          3.530292866235824e-05,
+          0.00461040308938449
+        ]
+      },
+      "maxLogitChange": 0.2939643859863281,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Matematica",
+      "prompt": "Se x + 1/x = 3, quanto vale x² + 1/x²?\nA) 11\nB) 5\nC) 9\nD) 7\nRispondi con la sola lettera.",
+      "expected": "D",
+      "before": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.018677949030370115,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.04421245892499176,
+        "probabilities": [
+          0.010795914980770139,
+          0.012749893939685349,
+          7.360875109042171e-05,
+          0.9567506656603201
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.01804384457891072,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.04284755402645914,
+        "probabilities": [
+          0.010417789801958507,
+          0.0124640154474839,
+          7.143467936483306e-05,
+          0.9580574309328435
+        ]
+      },
+      "maxLogitChange": 0.35240083932876587,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Matematica",
+      "prompt": "Quanto vale 0,1 + 0,02 in aritmetica decimale esatta?\nA) 0,3\nB) 0,102\nC) 0,12\nD) 0,21\nRispondi con la sola lettera.",
+      "expected": "C",
+      "before": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.5012179451448366,
+        "answer": "C",
+        "output": "**C**",
+        "tokenIds": [
+          332,
+          34,
+          332
+        ],
+        "correct": true,
+        "nll": 5.741058719405059,
+        "probabilities": [
+          0.018385458802584822,
+          0.0025515203264126415,
+          0.003211366538811002,
+          0.47343071684221977
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.47472916561361306,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": false,
+        "nll": 5.7492508512268845,
+        "probabilities": [
+          0.018096930858282182,
+          0.0025245612719978537,
+          0.0031851660661878383,
+          0.5002933587244516
+        ]
+      },
+      "maxLogitChange": 0.3322601318359375,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Matematica",
+      "prompt": "Due rubinetti riempiono una vasca in 6 e 3 ore. Ore necessarie insieme?\nA) 3\nB) 4,5\nC) 2\nD) 9\nRispondi con la sola lettera.",
+      "expected": "C",
+      "before": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.9955052916369773,
+        "answer": "C",
+        "output": "**C**\n\nDue rubinetti",
+        "tokenIds": [
+          332,
+          34,
+          332,
+          271,
+          31965,
+          9967,
+          258,
+          27031
+        ],
+        "correct": true,
+        "nll": 5.631230990447725,
+        "probabilities": [
+          0.0006610533986461829,
+          0.00013274737517303037,
+          0.003584160543219086,
+          7.903594401014996e-05
+        ]
+      },
+      "after": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.9952493887042752,
+        "answer": "C",
+        "output": "**C**\n\nDue rubinetti",
+        "tokenIds": [
+          332,
+          34,
+          332,
+          271,
+          31965,
+          9967,
+          258,
+          27031
+        ],
+        "correct": true,
+        "nll": 5.5727131337077145,
+        "probabilities": [
+          0.0006909347948613088,
+          0.00013710922174687654,
+          0.003800156101666106,
+          8.467992713195291e-05
+        ]
+      },
+      "maxLogitChange": 0.14789032936096191,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Matematica",
+      "prompt": "Qual è il MCD tra 84 e 126?\nA) 42\nB) 21\nC) 6\nD) 14\nRispondi con la sola lettera.",
+      "expected": "A",
+      "before": {
+        "token": "A",
+        "tokenId": 32,
+        "boldProbability": 0.038425447602381584,
+        "answer": "A",
+        "output": "A",
+        "tokenIds": [
+          32
+        ],
+        "correct": true,
+        "nll": 0.0463011184850009,
+        "probabilities": [
+          0.9547544246955476,
+          0.0011505804670018474,
+          5.5991315975134864e-05,
+          0.005384216644848507
+        ]
+      },
+      "after": {
+        "token": "A",
+        "tokenId": 32,
+        "boldProbability": 0.034726710766176005,
+        "answer": "A",
+        "output": "A",
+        "tokenIds": [
+          32
+        ],
+        "correct": true,
+        "nll": 0.042581025333029904,
+        "probabilities": [
+          0.9583128147601873,
+          0.0011388436733512461,
+          5.359522394788026e-05,
+          0.005548568892723402
+        ]
+      },
+      "maxLogitChange": 0.26064300537109375,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Matematica",
+      "prompt": "Somma degli interi da 1 a 49 inclusi?\nA) 1225\nB) 1275\nC) 1200\nD) 1250\nRispondi con la sola lettera.",
+      "expected": "A",
+      "before": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.5276677735805024,
+        "answer": "A",
+        "output": "**A) 1225",
+        "tokenIds": [
+          332,
+          32,
+          8,
+          220,
+          16,
+          17,
+          17,
+          20
+        ],
+        "correct": true,
+        "nll": 1.2849488104100022,
+        "probabilities": [
+          0.27666474562439236,
+          0.17437648267579037,
+          0.0005963896547429041,
+          0.01944697130569872
+        ]
+      },
+      "after": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.5080447630036453,
+        "answer": "A",
+        "output": "**A) 1225",
+        "tokenIds": [
+          332,
+          32,
+          8,
+          220,
+          16,
+          17,
+          17,
+          20
+        ],
+        "correct": true,
+        "nll": 1.2479273725791296,
+        "probabilities": [
+          0.2870992303651681,
+          0.18223676116927717,
+          0.0006068047291151912,
+          0.020744825763112304
+        ]
+      },
+      "maxLogitChange": 0.16197681427001953,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Matematica",
+      "prompt": "Un quadrato ha area 50. Quanto misura la diagonale?\nA) 5\nB) 20\nC) 25\nD) 10\nRispondi con la sola lettera.",
+      "expected": "D",
+      "before": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.2319840711307477,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.34830885863121197,
+        "probabilities": [
+          0.02370838517326488,
+          0.037528519915141424,
+          0.0001897727279725469,
+          0.7058808251571854
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.21628400785138338,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.32528367236819705,
+        "probabilities": [
+          0.023285807938798562,
+          0.037239015413454694,
+          0.00018395292049752275,
+          0.7223224216647213
+        ]
+      },
+      "maxLogitChange": 0.12074863910675049,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Logica",
+      "prompt": "Tutti i N sono P. Nessun P è Q. Quanti N sono Q?\nA) Almeno uno\nB) Tutti\nC) Non determinabile\nD) Nessuno\nRispondi con la sola lettera.",
+      "expected": "D",
+      "before": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.11738820261776221,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.1251790216629259,
+        "probabilities": [
+          1.4901784080568945e-05,
+          1.3210869673234503e-06,
+          5.263482799585584e-05,
+          0.8823389306621877
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.10379156656448998,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.10985679509355968,
+        "probabilities": [
+          1.3450801513342616e-05,
+          1.1849744604324505e-06,
+          4.749311871039193e-05,
+          0.8959624323262222
+        ]
+      },
+      "maxLogitChange": 0.21833324432373047,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Logica",
+      "prompt": "Se piove porto l’ombrello. Ho l’ombrello. Piove necessariamente?\nA) Solo di sera\nB) Sì\nC) No\nD) Solo di giorno\nRispondi con la sola lettera.",
+      "expected": "C",
+      "before": {
+        "token": "B",
+        "tokenId": 33,
+        "boldProbability": 0.16075908142954937,
+        "answer": "B",
+        "output": "B",
+        "tokenIds": [
+          33
+        ],
+        "correct": false,
+        "nll": 5.5251865275896845,
+        "probabilities": [
+          0.00022725265205018457,
+          0.6102032195634438,
+          0.00398512528698329,
+          0.22260093541156192
+        ]
+      },
+      "after": {
+        "token": "B",
+        "tokenId": 33,
+        "boldProbability": 0.15045348292173855,
+        "answer": "B",
+        "output": "B",
+        "tokenIds": [
+          33
+        ],
+        "correct": false,
+        "nll": 5.528821174778681,
+        "probabilities": [
+          0.0002217583032818519,
+          0.6146916999777203,
+          0.003970667053766415,
+          0.22845962268014827
+        ]
+      },
+      "maxLogitChange": 0.15847516059875488,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Logica",
+      "prompt": "Oggi è martedì. Che giorno sarà tra 100 giorni?\nA) Lunedì\nB) Giovedì\nC) Venerdì\nD) Mercoledì\nRispondi con la sola lettera.",
+      "expected": "B",
+      "before": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.07757145252487903,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": false,
+        "nll": 4.021245054072126,
+        "probabilities": [
+          0.06132896693202106,
+          0.01793062643660588,
+          0.004400815737000313,
+          0.8385974472796961
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.0680047119561258,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": false,
+        "nll": 4.065875273701071,
+        "probabilities": [
+          0.05833617226507511,
+          0.01714797353285984,
+          0.004093647518776031,
+          0.8522632017796428
+        ]
+      },
+      "maxLogitChange": 0.2171478271484375,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Logica",
+      "prompt": "In gara superi il secondo. In quale posizione ti trovi subito dopo?\nA) Seconda\nB) Terza\nC) Prima\nD) Ultima\nRispondi con la sola lettera.",
+      "expected": "A",
+      "before": {
+        "token": "A",
+        "tokenId": 32,
+        "boldProbability": 0.018356098456536945,
+        "answer": "A",
+        "output": "A",
+        "tokenIds": [
+          32
+        ],
+        "correct": true,
+        "nll": 0.6232206648326385,
+        "probabilities": [
+          0.5362146858331138,
+          0.1862399101805036,
+          0.12473899735874173,
+          0.13412438707247015
+        ]
+      },
+      "after": {
+        "token": "A",
+        "tokenId": 32,
+        "boldProbability": 0.017182567645053996,
+        "answer": "A",
+        "output": "A",
+        "tokenIds": [
+          32
+        ],
+        "correct": true,
+        "nll": 0.6280441069615367,
+        "probabilities": [
+          0.5336345129869713,
+          0.1868220103335328,
+          0.12457093096478797,
+          0.1374709642017397
+        ]
+      },
+      "maxLogitChange": 0.13231992721557617,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Logica",
+      "prompt": "Tre scatole contengono solo sfere rosse o blu. Quante sfere estrarre da una scatola con almeno 5 sfere per averne certamente due dello stesso colore?\nA) 4\nB) 5\nC) 2\nD) 3\nRispondi con la sola lettera.",
+      "expected": "D",
+      "before": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.7658931406879163,
+        "answer": "D",
+        "output": "**D**\n\nCi sono solo due",
+        "tokenIds": [
+          332,
+          35,
+          332,
+          271,
+          58575,
+          20187,
+          13138,
+          4016
+        ],
+        "correct": true,
+        "nll": 1.463886694257008,
+        "probabilities": [
+          0.0002698973935750292,
+          0.00137589854271986,
+          0.0008173024642954091,
+          0.23133539519025034
+        ]
+      },
+      "after": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.7535236386405514,
+        "answer": "D",
+        "output": "**D**\n\nCi sono solo due",
+        "tokenIds": [
+          332,
+          35,
+          332,
+          271,
+          58575,
+          20187,
+          13138,
+          4016
+        ],
+        "correct": true,
+        "nll": 1.4118687146951783,
+        "probabilities": [
+          0.0002683259114321712,
+          0.00139144665058445,
+          0.0008223977420844899,
+          0.24368747503278956
+        ]
+      },
+      "maxLogitChange": 0.12136006355285645,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Logica",
+      "prompt": "Se A implica B e B è falso, cosa segue in logica classica?\nA) B è vero\nB) A è indeterminato\nC) A è vero\nD) A è falso\nRispondi con la sola lettera.",
+      "expected": "D",
+      "before": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.022451888243332347,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.024299184374350104,
+        "probabilities": [
+          0.000812703435939135,
+          3.932029419324157e-05,
+          0.0002810557114486104,
+          0.9759936640185878
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.019993622535398183,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.021678782536459357,
+        "probabilities": [
+          0.0007603468475728169,
+          3.696720166740313e-05,
+          0.0002622786303380161,
+          0.9785545133713868
+        ]
+      },
+      "maxLogitChange": 0.16057634353637695,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Logica",
+      "prompt": "Marta è più alta di Ada, Ada è più alta di Lia. Chi è la più bassa?\nA) Pari\nB) Lia\nC) Marta\nD) Ada\nRispondi con la sola lettera.",
+      "expected": "B",
+      "before": {
+        "token": "B",
+        "tokenId": 33,
+        "boldProbability": 0.01017119801475791,
+        "answer": "B",
+        "output": "B",
+        "tokenIds": [
+          33
+        ],
+        "correct": true,
+        "nll": 0.011681986559557114,
+        "probabilities": [
+          6.236787361408494e-05,
+          0.9883859829151439,
+          0.00019571739207769592,
+          0.0010108048623565665
+        ]
+      },
+      "after": {
+        "token": "B",
+        "tokenId": 33,
+        "boldProbability": 0.008664880442307647,
+        "answer": "B",
+        "output": "B",
+        "tokenIds": [
+          33
+        ],
+        "correct": true,
+        "nll": 0.010077648066289451,
+        "probabilities": [
+          5.606329189858118e-05,
+          0.9899729612785853,
+          0.00017947611451584903,
+          0.000971338577878189
+        ]
+      },
+      "maxLogitChange": 0.21460819244384766,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Logica",
+      "prompt": "Una famiglia ha tre figli maschi. Ciascuno ha una sola sorella, la stessa per tutti. Quanti figli in tutto?\nA) 6\nB) 3\nC) 4\nD) 5\nRispondi con la sola lettera.",
+      "expected": "C",
+      "before": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.023518687647333485,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": false,
+        "nll": 1.8062725158508446,
+        "probabilities": [
+          0.00015442402293986242,
+          0.00011414651284288154,
+          0.16426529333409728,
+          0.8119265307020155
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.020124912037517335,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": false,
+        "nll": 1.838003934037599,
+        "probabilities": [
+          0.00014209139479147125,
+          0.00010534833389980866,
+          0.15913475276251712,
+          0.8204740981415727
+        ]
+      },
+      "maxLogitChange": 0.1796795129776001,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Logica",
+      "prompt": "Orologio analogico alle 3:30. Angolo minore tra le lancette in gradi?\nA) 75\nB) 105\nC) 60\nD) 90\nRispondi con la sola lettera.",
+      "expected": "A",
+      "before": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.8974812023019009,
+        "answer": "B",
+        "output": "**B**\n\nAlle 3:",
+        "tokenIds": [
+          332,
+          33,
+          332,
+          271,
+          68070,
+          220,
+          18,
+          25
+        ],
+        "correct": false,
+        "nll": 4.424573168046725,
+        "probabilities": [
+          0.011979323367721216,
+          0.07370684826246758,
+          0.000967660525650936,
+          0.015781401640768862
+        ]
+      },
+      "after": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.8901058918066835,
+        "answer": "B",
+        "output": "**B**\n\nAlle 3:",
+        "tokenIds": [
+          332,
+          33,
+          332,
+          271,
+          68070,
+          220,
+          18,
+          25
+        ],
+        "correct": false,
+        "nll": 4.379506884791011,
+        "probabilities": [
+          0.012531536589008262,
+          0.07900440276995987,
+          0.0010176758668174652,
+          0.017254625325299984
+        ]
+      },
+      "maxLogitChange": 0.15165376663208008,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Logica",
+      "prompt": "Cinque macchine fanno cinque pezzi in cinque minuti. Con lo stesso ritmo quanti minuti impiegano cento macchine per cento pezzi?\nA) 100\nB) 1\nC) 5\nD) 20\nRispondi con la sola lettera.",
+      "expected": "C",
+      "before": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.5361569028577681,
+        "answer": "B",
+        "output": "**B**\n\nSe 5 macchine",
+        "tokenIds": [
+          332,
+          33,
+          332,
+          271,
+          1460,
+          220,
+          20,
+          209431
+        ],
+        "correct": false,
+        "nll": 0.9838058790456831,
+        "probabilities": [
+          9.313140253174172e-05,
+          0.08785654423018502,
+          0.37388542489685656,
+          0.001976887190001521
+        ]
+      },
+      "after": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.5102728315522007,
+        "answer": "B",
+        "output": "**B**\n\nSe 5 macchine",
+        "tokenIds": [
+          332,
+          33,
+          332,
+          271,
+          1460,
+          220,
+          20,
+          209431
+        ],
+        "correct": false,
+        "nll": 0.9277001743725882,
+        "probabilities": [
+          9.305745579277193e-05,
+          0.09204170979721071,
+          0.3954621593428029,
+          0.002100081248125712
+        ]
+      },
+      "maxLogitChange": 0.20835673809051514,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Logica",
+      "prompt": "Se ieri era il giorno dopo domenica, che giorno sarà dopodomani?\nA) Giovedì\nB) Venerdì\nC) Mercoledì\nD) Martedì\nRispondi con la sola lettera.",
+      "expected": "A",
+      "before": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.005847906229351645,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": false,
+        "nll": 4.670777731452526,
+        "probabilities": [
+          0.009364983251963254,
+          0.012095495466950466,
+          0.011897483566599674,
+          0.9598604226146735
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.005175088005395625,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": false,
+        "nll": 4.725420082783392,
+        "probabilities": [
+          0.008866988258334131,
+          0.011591299071332939,
+          0.011402432876255733,
+          0.962083136081753
+        ]
+      },
+      "maxLogitChange": 0.15313756465911865,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Logica",
+      "prompt": "Quale numero completa la progressione con differenze consecutive +3, +5, +7, +9? 1, 4, 9, 16, ...\nA) 27\nB) 25\nC) 24\nD) 23\nRispondi con la sola lettera.",
+      "expected": "B",
+      "before": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.8775616596773902,
+        "answer": "B",
+        "output": "**B**\n\nLa sequenza è",
+        "tokenIds": [
+          332,
+          33,
+          332,
+          271,
+          8482,
+          10929,
+          22628,
+          11094
+        ],
+        "correct": true,
+        "nll": 3.6064419514944013,
+        "probabilities": [
+          0.0005182847641778278,
+          0.027148270087191183,
+          6.98394448282269e-05,
+          0.09427418094738053
+        ]
+      },
+      "after": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.869073915773158,
+        "answer": "B",
+        "output": "**B**\n\nLa sequenza è",
+        "tokenIds": [
+          332,
+          33,
+          332,
+          271,
+          8482,
+          10929,
+          22628,
+          11094
+        ],
+        "correct": true,
+        "nll": 3.562617900908852,
+        "probabilities": [
+          0.000530189521426626,
+          0.02836447205552897,
+          7.172557212280354e-05,
+          0.10152536390768965
+        ]
+      },
+      "maxLogitChange": 0.13539564609527588,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Python",
+      "prompt": "In Python 3, quanto vale -7 // 3?\nA) -3\nB) 3\nC) 2\nD) -2\nRispondi con la sola lettera.",
+      "expected": "A",
+      "before": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.0015809710537270144,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": false,
+        "nll": 7.042495189306377,
+        "probabilities": [
+          0.0008739431857307463,
+          3.9769606075627455e-05,
+          1.8741632357609376e-05,
+          0.9973433221212896
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.0013265390773570514,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": false,
+        "nll": 7.14551426225103,
+        "probabilities": [
+          0.0007883926840246454,
+          3.5558744368153976e-05,
+          1.623102276198484e-05,
+          0.9977092669808487
+        ]
+      },
+      "maxLogitChange": 0.2878434658050537,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Python",
+      "prompt": "In Python 3, quanto vale len({True,1,1.0})?\nA) 3\nB) 0\nC) 2\nD) 1\nRispondi con la sola lettera.",
+      "expected": "D",
+      "before": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.07067314278844136,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.0756616388078394,
+        "probabilities": [
+          2.7777072471723957e-05,
+          0.00029181126343703076,
+          0.00034664716190136005,
+          0.9271298582567361
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.0663481341455065,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.0709023841339836,
+        "probabilities": [
+          2.6147813768012047e-05,
+          0.0002812844397081476,
+          0.0003289366921963385,
+          0.9315528220248815
+        ]
+      },
+      "maxLogitChange": 0.24164438247680664,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Python",
+      "prompt": "In Python 3, cosa restituisce 'banana'.count('ana')?\nA) 2\nB) 0\nC) 3\nD) 1\nRispondi con la sola lettera.",
+      "expected": "D",
+      "before": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.003182385555578754,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.004644604979921477,
+        "probabilities": [
+          0.0007215628913054168,
+          0.00039422267327833766,
+          3.957556027332758e-05,
+          0.9953661645179823
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.0026527113489840104,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.0039560772816848435,
+        "probabilities": [
+          0.0006469701137605447,
+          0.00035663244845785425,
+          3.425273167462382e-05,
+          0.9960517376831131
+        ]
+      },
+      "maxLogitChange": 0.22001075744628906,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Python",
+      "prompt": "In Python 3, qual è il valore di 2**3**2?\nA) 64\nB) 256\nC) 36\nD) 512\nRispondi con la sola lettera.",
+      "expected": "D",
+      "before": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.3038348944860744,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.5764427256156707,
+        "probabilities": [
+          0.005431354969202198,
+          0.12104195607062596,
+          0.006540203023093176,
+          0.5618936254201866
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.28538684222428307,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.54381713337474,
+        "probabilities": [
+          0.005330909222943987,
+          0.12113022795546825,
+          0.0064131071743142925,
+          0.5805280646428959
+        ]
+      },
+      "maxLogitChange": 0.14078330993652344,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Python",
+      "prompt": "In Python 3, cosa restituisce bool('False')?\nA) False\nB) True\nC) Errore\nD) None\nRispondi con la sola lettera.",
+      "expected": "B",
+      "before": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.7869190020869415,
+        "answer": "B",
+        "output": "**B**\n\nLa string `'False",
+        "tokenIds": [
+          332,
+          33,
+          332,
+          271,
+          8482,
+          886,
+          70433,
+          3913
+        ],
+        "correct": true,
+        "nll": 1.6433412746697724,
+        "probabilities": [
+          0.00573957517184412,
+          0.193332983292052,
+          0.0050589394334544435,
+          0.003736608371975582
+        ]
+      },
+      "after": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.7802247395884719,
+        "answer": "B",
+        "output": "**B**\n\nLa string `'False",
+        "tokenIds": [
+          332,
+          33,
+          332,
+          271,
+          8482,
+          886,
+          70433,
+          3913
+        ],
+        "correct": true,
+        "nll": 1.61074308208174,
+        "probabilities": [
+          0.0057970262316362296,
+          0.19973913634316665,
+          0.0050859211098384675,
+          0.003862462277114813
+        ]
+      },
+      "maxLogitChange": 0.1257767677307129,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Python",
+      "prompt": "In Python 3, qual è list(range(5,0,-2))?\nA) [3,1]\nB) [5,3]\nC) [5,3,1]\nD) [5,3,1,0]\nRispondi con la sola lettera.",
+      "expected": "C",
+      "before": {
+        "token": "C",
+        "tokenId": 34,
+        "boldProbability": 0.003771495290625284,
+        "answer": "C",
+        "output": "C",
+        "tokenIds": [
+          34
+        ],
+        "correct": true,
+        "nll": 0.04933127373227901,
+        "probabilities": [
+          0.0001316116255978975,
+          0.03711581111089112,
+          0.9518657493433619,
+          0.00018401837890826169
+        ]
+      },
+      "after": {
+        "token": "C",
+        "tokenId": 34,
+        "boldProbability": 0.0033261811717550612,
+        "answer": "C",
+        "output": "C",
+        "tokenIds": [
+          34
+        ],
+        "correct": true,
+        "nll": 0.04845591050912816,
+        "probabilities": [
+          0.0001238191454724952,
+          0.036764016444662845,
+          0.9526993424088411,
+          0.0001807819237790026
+        ]
+      },
+      "maxLogitChange": 0.18163108825683594,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Python",
+      "prompt": "In Python 3, dopo a=[1]; b=a; b+=[2], quanto vale len(a)?\nA) 3\nB) 0\nC) 2\nD) 1\nRispondi con la sola lettera.",
+      "expected": "C",
+      "before": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.31771665599245474,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": false,
+        "nll": 5.087740255524205,
+        "probabilities": [
+          0.00018200867113480026,
+          0.00037772499536132485,
+          0.006171951173235851,
+          0.6754756901674714
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.2955492541547343,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": false,
+        "nll": 5.099819204620281,
+        "probabilities": [
+          0.0001760720798861302,
+          0.00036725561282935284,
+          0.006097848928774089,
+          0.6977357699747984
+        ]
+      },
+      "maxLogitChange": 0.1628323793411255,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Python",
+      "prompt": "In Python 3, quanto vale len('caffè'.encode('utf-8'))?\nA) 5\nB) 6\nC) 4\nD) 7\nRispondi con la sola lettera.",
+      "expected": "B",
+      "before": {
+        "token": "B",
+        "tokenId": 33,
+        "boldProbability": 0.1656682739072373,
+        "answer": "B",
+        "output": "B",
+        "tokenIds": [
+          33
+        ],
+        "correct": true,
+        "nll": 0.26116200498639747,
+        "probabilities": [
+          0.0018883803036187717,
+          0.7701561403728773,
+          0.009082301398458462,
+          0.05048550940393087
+        ]
+      },
+      "after": {
+        "token": "B",
+        "tokenId": 33,
+        "boldProbability": 0.15453626529562672,
+        "answer": "B",
+        "output": "B",
+        "tokenIds": [
+          33
+        ],
+        "correct": true,
+        "nll": 0.24944089375622502,
+        "probabilities": [
+          0.0018381463641401316,
+          0.7792363372010475,
+          0.009029554490712275,
+          0.05265559254273928
+        ]
+      },
+      "maxLogitChange": 0.24733185768127441,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Python",
+      "prompt": "In Python 3, cosa restituisce all([])?\nA) None\nB) True\nC) Errore\nD) False\nRispondi con la sola lettera.",
+      "expected": "B",
+      "before": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.04656356277663502,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": false,
+        "nll": 8.920116890010362,
+        "probabilities": [
+          0.0004985912224356815,
+          0.0001336726188843552,
+          3.72586797944197e-05,
+          0.9524569833536158
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.04152584993851854,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": false,
+        "nll": 8.98462938689945,
+        "probabilities": [
+          0.0004637109001480538,
+          0.00012532134155537875,
+          3.391111131449565e-05,
+          0.9575679842191571
+        ]
+      },
+      "maxLogitChange": 0.15584182739257812,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Python",
+      "prompt": "In Python 3, cosa restituisce 0 or 7 and 2?\nA) 7\nB) 0\nC) 2\nD) True\nRispondi con la sola lettera.",
+      "expected": "C",
+      "before": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.5989223018215426,
+        "answer": "C",
+        "output": "**C**\n\n`0 or",
+        "tokenIds": [
+          332,
+          34,
+          332,
+          271,
+          63,
+          15,
+          466,
+          220
+        ],
+        "correct": true,
+        "nll": 0.9515939682287481,
+        "probabilities": [
+          0.007949495637466861,
+          0.000997633688866705,
+          0.3861250615925965,
+          0.005766907887705444
+        ]
+      },
+      "after": {
+        "token": "**",
+        "tokenId": 332,
+        "boldProbability": 0.5806229197086011,
+        "answer": "C",
+        "output": "**C**\n\n`0 or",
+        "tokenIds": [
+          332,
+          34,
+          332,
+          271,
+          63,
+          15,
+          466,
+          220
+        ],
+        "correct": true,
+        "nll": 0.9063112992660032,
+        "probabilities": [
+          0.008041424848527608,
+          0.0010120773179629525,
+          0.40401175728009137,
+          0.006082943476347191
+        ]
+      },
+      "maxLogitChange": 0.17453408241271973,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Python",
+      "prompt": "In Python 3, quanto vale (-8) % 3?\nA) 1\nB) 2\nC) -2\nD) -1\nRispondi con la sola lettera.",
+      "expected": "A",
+      "before": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.026865178430235313,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": false,
+        "nll": 9.840265301246674,
+        "probabilities": [
+          5.326317845627076e-05,
+          0.013082632686665478,
+          3.404489783271925e-05,
+          0.9598855065893994
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.024200610360088,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": false,
+        "nll": 9.914691023279126,
+        "probabilities": [
+          4.944295272089529e-05,
+          0.012599395289538866,
+          3.189708523147686e-05,
+          0.9630442844731417
+        ]
+      },
+      "maxLogitChange": 0.12694406509399414,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Python",
+      "prompt": "In Python 3, cosa restituisce 'abcdef'[4:0:-2]?\nA) ec\nB) fd\nC) eca\nD) db\nRispondi con la sola lettera.",
+      "expected": "A",
+      "before": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.0060012106611877425,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": false,
+        "nll": 4.01347052113918,
+        "probabilities": [
+          0.01807057198307799,
+          0.010323261354158519,
+          0.008303996637841567,
+          0.9552547766186039
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.005354731055825579,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": false,
+        "nll": 4.077102985380558,
+        "probabilities": [
+          0.016956517846032814,
+          0.009873158121715351,
+          0.007928631143987331,
+          0.9579373604074413
+        ]
+      },
+      "maxLogitChange": 0.3138692378997803,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Italiano",
+      "prompt": "Completa: Spero che tu ... ragione.\nA) avrai\nB) avere\nC) abbia\nD) hai\nRispondi con la sola lettera.",
+      "expected": "C",
+      "before": {
+        "token": "C",
+        "tokenId": 34,
+        "boldProbability": 0.00041943768554969887,
+        "answer": "C",
+        "output": "C",
+        "tokenIds": [
+          34
+        ],
+        "correct": true,
+        "nll": 0.0011744450903219447,
+        "probabilities": [
+          0.00035589203171633763,
+          1.2496625222935307e-05,
+          0.9988262443004029,
+          0.0002898540779267302
+        ]
+      },
+      "after": {
+        "token": "C",
+        "tokenId": 34,
+        "boldProbability": 0.00037678705385993405,
+        "answer": "C",
+        "output": "C",
+        "tokenIds": [
+          34
+        ],
+        "correct": true,
+        "nll": 0.001124685496951508,
+        "probabilities": [
+          0.00034278072279623237,
+          1.2193297576303095e-05,
+          0.998875946724743,
+          0.00029771252803409117
+        ]
+      },
+      "maxLogitChange": 0.31460142135620117,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Italiano",
+      "prompt": "Quale forma è corretta in italiano standard?\nA) qualé\nB) qual è\nC) quale èe\nD) qual'è\nRispondi con la sola lettera.",
+      "expected": "B",
+      "before": {
+        "token": "B",
+        "tokenId": 33,
+        "boldProbability": 0.011061640102137334,
+        "answer": "B",
+        "output": "B",
+        "tokenIds": [
+          33
+        ],
+        "correct": true,
+        "nll": 0.016805190415742535,
+        "probabilities": [
+          0.005365623516204708,
+          0.9833352291041222,
+          3.378712724702772e-05,
+          0.00012519199964498333
+        ]
+      },
+      "after": {
+        "token": "B",
+        "tokenId": 33,
+        "boldProbability": 0.009598248262230248,
+        "answer": "B",
+        "output": "B",
+        "tokenIds": [
+          33
+        ],
+        "correct": true,
+        "nll": 0.0150177484561423,
+        "probabilities": [
+          0.0050863056931869585,
+          0.9850944555421653,
+          3.0613515700836736e-05,
+          0.00012042953200315534
+        ]
+      },
+      "maxLogitChange": 0.20000338554382324,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Italiano",
+      "prompt": "Qual è il plurale di ciliegia in italiano standard?\nA) ciliegie\nB) ciliegii\nC) ciliegi\nD) ciliegiai\nRispondi con la sola lettera.",
+      "expected": "A",
+      "before": {
+        "token": "A",
+        "tokenId": 32,
+        "boldProbability": 9.658241868029538e-05,
+        "answer": "A",
+        "output": "A",
+        "tokenIds": [
+          32
+        ],
+        "correct": true,
+        "nll": 0.0006375161898405108,
+        "probabilities": [
+          0.9993626869804285,
+          0.00027286069914657195,
+          0.0001106942781696636,
+          0.00014463384143530042
+        ]
+      },
+      "after": {
+        "token": "A",
+        "tokenId": 32,
+        "boldProbability": 8.36079833128353e-05,
+        "answer": "A",
+        "output": "A",
+        "tokenIds": [
+          32
+        ],
+        "correct": true,
+        "nll": 0.0006119352231165264,
+        "probabilities": [
+          0.9993882519710566,
+          0.00026513558460010514,
+          0.00010393696970105494,
+          0.00014758256154661433
+        ]
+      },
+      "maxLogitChange": 0.18131446838378906,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Italiano",
+      "prompt": "Quale parola è un avverbio?\nA) rapidamente\nB) rapido\nC) rapidità\nD) correre\nRispondi con la sola lettera.",
+      "expected": "A",
+      "before": {
+        "token": "A",
+        "tokenId": 32,
+        "boldProbability": 0.0010204930994332309,
+        "answer": "A",
+        "output": "A",
+        "tokenIds": [
+          32
+        ],
+        "correct": true,
+        "nll": 0.0011892778696419662,
+        "probabilities": [
+          0.9988114290410182,
+          1.820587047904242e-06,
+          1.5243144848075555e-06,
+          3.5989282928211916e-05
+        ]
+      },
+      "after": {
+        "token": "A",
+        "tokenId": 32,
+        "boldProbability": 0.0009438985165702623,
+        "answer": "A",
+        "output": "A",
+        "tokenIds": [
+          32
+        ],
+        "correct": true,
+        "nll": 0.0011059149027743823,
+        "probabilities": [
+          0.9988946963957429,
+          1.7380604653038267e-06,
+          1.436238184802222e-06,
+          3.611083033796754e-05
+        ]
+      },
+      "maxLogitChange": 0.21336102485656738,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Italiano",
+      "prompt": "Quale verbo è al congiuntivo imperfetto?\nA) sarei\nB) sarò\nC) sono\nD) fossi\nRispondi con la sola lettera.",
+      "expected": "D",
+      "before": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.000708151875120553,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.03793955984223422,
+        "probabilities": [
+          0.03650238751516128,
+          9.055780089136126e-07,
+          5.124500044366176e-07,
+          0.9627711291716669
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.0006203233938041391,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.035437078212707834,
+        "probabilities": [
+          0.03417968298150127,
+          8.145458655880341e-07,
+          4.5189842035280013e-07,
+          0.965183463387968
+        ]
+      },
+      "maxLogitChange": 0.1756000518798828,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Italiano",
+      "prompt": "Qual è il contrario di effimero?\nA) breve\nB) precario\nC) duraturo\nD) fugace\nRispondi con la sola lettera.",
+      "expected": "C",
+      "before": {
+        "token": "C",
+        "tokenId": 34,
+        "boldProbability": 0.0010060584482993234,
+        "answer": "C",
+        "output": "C",
+        "tokenIds": [
+          34
+        ],
+        "correct": true,
+        "nll": 0.003248999061702654,
+        "probabilities": [
+          4.115528435614325e-06,
+          1.0948242239469873e-05,
+          0.9967562732243191,
+          0.0021322604721556206
+        ]
+      },
+      "after": {
+        "token": "C",
+        "tokenId": 34,
+        "boldProbability": 0.0009121217729781602,
+        "answer": "C",
+        "output": "C",
+        "tokenIds": [
+          34
+        ],
+        "correct": true,
+        "nll": 0.0031435784591795184,
+        "probabilities": [
+          3.883199508643463e-06,
+          1.0485538904347496e-05,
+          0.9968613574101329,
+          0.002125265692351471
+        ]
+      },
+      "maxLogitChange": 0.13939380645751953,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Italiano",
+      "prompt": "Quale parola è un palindromo?\nA) orso\nB) osso\nC) rosso\nD) ossa\nRispondi con la sola lettera.",
+      "expected": "B",
+      "before": {
+        "token": "B",
+        "tokenId": 33,
+        "boldProbability": 0.15491750431567552,
+        "answer": "B",
+        "output": "B",
+        "tokenIds": [
+          33
+        ],
+        "correct": true,
+        "nll": 0.8718987430755631,
+        "probabilities": [
+          0.3540818516407266,
+          0.4181568226241093,
+          0.03675047170376456,
+          0.03552899162137056
+        ]
+      },
+      "after": {
+        "token": "B",
+        "tokenId": 33,
+        "boldProbability": 0.14494723086237254,
+        "answer": "B",
+        "output": "B",
+        "tokenIds": [
+          33
+        ],
+        "correct": true,
+        "nll": 0.8548569786911179,
+        "probabilities": [
+          0.3552825022175902,
+          0.42534401999071964,
+          0.0368004695637695,
+          0.0370785601868807
+        ]
+      },
+      "maxLogitChange": 0.19344115257263184,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Italiano",
+      "prompt": "Completa: Se avessi studiato, ... superato l’esame.\nA) avevo\nB) avessi\nC) avrò\nD) avrei\nRispondi con la sola lettera.",
+      "expected": "D",
+      "before": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.004068630148540623,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.0046529953248366195,
+        "probabilities": [
+          0.00013091043877425847,
+          0.0002099994299221608,
+          1.3778581611857767e-05,
+          0.9953578130875809
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.0034538414805503526,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.003978720279130112,
+        "probabilities": [
+          0.00011716296562749662,
+          0.0001934024374225147,
+          1.2213178943427072e-05,
+          0.9960291843414999
+        ]
+      },
+      "maxLogitChange": 0.39130210876464844,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Italiano",
+      "prompt": "Qual è il soggetto in «A Luca piacciono le mele»?\nA) le mele\nB) a Luca\nC) piacciono\nD) Luca\nRispondi con la sola lettera.",
+      "expected": "A",
+      "before": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.0012794266612438383,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": false,
+        "nll": 7.034563666025982,
+        "probabilities": [
+          0.0008809024487490807,
+          9.91882297886936e-05,
+          3.247279292701442e-06,
+          0.9977017810564367
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 0.0011229604218342317,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": false,
+        "nll": 7.104630169847249,
+        "probabilities": [
+          0.0008212933781893969,
+          9.30048841783612e-05,
+          2.9866392077425526e-06,
+          0.9979263045253487
+        ]
+      },
+      "maxLogitChange": 0.20101547241210938,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Italiano",
+      "prompt": "Quale coppia contiene sinonimi?\nA) basso e alto\nB) dentro e fuori\nC) arduo e difficile\nD) sopra e sotto\nRispondi con la sola lettera.",
+      "expected": "C",
+      "before": {
+        "token": "C",
+        "tokenId": 34,
+        "boldProbability": 0.01193420516184283,
+        "answer": "C",
+        "output": "C",
+        "tokenIds": [
+          34
+        ],
+        "correct": true,
+        "nll": 0.014099105839847538,
+        "probabilities": [
+          8.28504953985014e-07,
+          2.692904730535416e-06,
+          0.9859998210801152,
+          0.0019996203161310845
+        ]
+      },
+      "after": {
+        "token": "C",
+        "tokenId": 34,
+        "boldProbability": 0.010761235141656103,
+        "answer": "C",
+        "output": "C",
+        "tokenIds": [
+          34
+        ],
+        "correct": true,
+        "nll": 0.012897393722571232,
+        "probabilities": [
+          7.693054325582202e-07,
+          2.5481764368034998e-06,
+          0.9871854212451034,
+          0.0019906701067180553
+        ]
+      },
+      "maxLogitChange": 0.17666715383529663,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Italiano",
+      "prompt": "Qual è il participio passato di leggere?\nA) leggere\nB) letto\nC) lessi\nD) leggendo\nRispondi con la sola lettera.",
+      "expected": "B",
+      "before": {
+        "token": "B",
+        "tokenId": 33,
+        "boldProbability": 0.00017375488703724404,
+        "answer": "B",
+        "output": "B",
+        "tokenIds": [
+          33
+        ],
+        "correct": true,
+        "nll": 0.00022258257991296802,
+        "probabilities": [
+          3.8144502651499334e-05,
+          0.9997774421897516,
+          9.154029586727724e-07,
+          6.231802204507216e-06
+        ]
+      },
+      "after": {
+        "token": "B",
+        "tokenId": 33,
+        "boldProbability": 0.00015063471538337333,
+        "answer": "B",
+        "output": "B",
+        "tokenIds": [
+          33
+        ],
+        "correct": true,
+        "nll": 0.00019766194510310582,
+        "probabilities": [
+          3.641829831849167e-05,
+          0.9998023575887321,
+          8.71375392904624e-07,
+          6.195312563969232e-06
+        ]
+      },
+      "maxLogitChange": 0.2033519744873047,
+      "controlMaxLogitChange": 0.0
+    },
+    {
+      "category": "Italiano",
+      "prompt": "Quante lettere r ci sono in «rincorrere»?\nA) 2\nB) 5\nC) 3\nD) 4\nRispondi con la sola lettera.",
+      "expected": "D",
+      "before": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 3.294002386577705e-05,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.01656757683201161,
+        "probabilities": [
+          0.0158186932229618,
+          0.00045007984766468875,
+          8.87328748779372e-05,
+          0.9835689106737766
+        ]
+      },
+      "after": {
+        "token": "D",
+        "tokenId": 35,
+        "boldProbability": 3.0119476495069632e-05,
+        "answer": "D",
+        "output": "D",
+        "tokenIds": [
+          35
+        ],
+        "correct": true,
+        "nll": 0.015816822568568253,
+        "probabilities": [
+          0.01510627275825498,
+          0.0004326209929954306,
+          8.478757250141417e-05,
+          0.9843076064816728
+        ]
+      },
+      "maxLogitChange": 0.19813227653503418,
+      "controlMaxLogitChange": 0.0
+    }
+  ]
+}

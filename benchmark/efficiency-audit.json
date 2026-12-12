@@ -1,0 +1,208 @@
+{
+  "source": "a9abdb45aa0d960e80934aaa572438941195efd0cfa9851856c53cf0692e8a06",
+  "groups": {
+    "0-12": [
+      {
+        "tag": "extended-0-12-0",
+        "maxStopError": 0.0,
+        "setupMs": 28277.503791992785,
+        "primary": {
+          "correct": 5,
+          "wrong": 1,
+          "invalid": 0,
+          "unfinished": 6,
+          "fixed": [],
+          "delivered": [],
+          "lost": [],
+          "seconds": {
+            "total": 192.81126158201369,
+            "reduced": 0,
+            "increased": 0,
+            "percent": 0.0,
+            "bootstrap95": [
+              0.0,
+              0.0
+            ]
+          },
+          "tokens": {
+            "total": 8626.0,
+            "reduced": 0,
+            "increased": 0,
+            "percent": 0.0,
+            "bootstrap95": [
+              0.0,
+              0.0
+            ]
+          },
+          "criterion": false
+        },
+        "replay": {
+          "correct": 8,
+          "wrong": 3,
+          "invalid": 1,
+          "unfinished": 0,
+          "fixed": [],
+          "delivered": [],
+          "lost": [],
+          "seconds": {
+            "total": 241.43871229001525,
+            "reduced": 0,
+            "increased": 0,
+            "percent": 0.0,
+            "bootstrap95": [
+              0.0,
+              0.0
+            ]
+          },
+          "tokens": {
+            "total": 8654.0,
+            "reduced": 0,
+            "increased": 0,
+            "percent": 0.0,
+            "bootstrap95": [
+              0.0,
+              0.0
+            ]
+          },
+          "criterion": false
+        }
+      },
+      {
+        "tag": "extended-0-12-1",
+        "maxStopError": 0.027062416076660156,
+        "setupMs": 28729.80645899952,
+        "primary": {
+          "correct": 7,
+          "wrong": 2,
+          "invalid": 0,
+          "unfinished": 3,
+          "fixed": [],
+          "delivered": [
+            8,
+            10
+          ],
+          "lost": [],
+          "seconds": {
+            "total": 167.54913958299585,
+            "reduced": 8,
+            "increased": 4,
+            "percent": -13.10199507629507,
+            "bootstrap95": [
+              -28.890387092983293,
+              0.2538694912636459
+            ]
+          },
+          "tokens": {
+            "total": 7086.0,
+            "reduced": 9,
+            "increased": 0,
+            "percent": -17.853002550428933,
+            "bootstrap95": [
+              -34.279320180696175,
+              -5.870602973420073
+            ]
+          },
+          "criterion": true
+        },
+        "replay": {
+          "correct": 8,
+          "wrong": 3,
+          "invalid": 1,
+          "unfinished": 0,
+          "fixed": [],
+          "delivered": [],
+          "lost": [],
+          "seconds": {
+            "total": 195.96433745799004,
+            "reduced": 8,
+            "increased": 4,
+            "percent": -18.834748744601303,
+            "bootstrap95": [
+              -38.51010826221742,
+              -0.014729884049353457
+            ]
+          },
+          "tokens": {
+            "total": 7104.0,
+            "reduced": 9,
+            "increased": 0,
+            "percent": -17.910792697018717,
+            "bootstrap95": [
+              -34.36478838146704,
+              -5.917742222447211
+            ]
+          },
+          "criterion": true
+        }
+      },
+      {
+        "tag": "extended-0-12-2",
+        "maxStopError": 0.000721499794220648,
+        "setupMs": 25664.004333004414,
+        "primary": {
+          "correct": 7,
+          "wrong": 3,
+          "invalid": 0,
+          "unfinished": 2,
+          "fixed": [],
+          "delivered": [
+            8,
+            10
+          ],
+          "lost": [],
+          "seconds": {
+            "total": 158.69298696000624,
+            "reduced": 8,
+            "increased": 4,
+            "percent": -17.695166943085937,
+            "bootstrap95": [
+              -33.263406142801735,
+              -2.3919241795632686
+            ]
+          },
+          "tokens": {
+            "total": 6208.0,
+            "reduced": 10,
+            "increased": 0,
+            "percent": -28.031532575933227,
+            "bootstrap95": [
+              -43.64152013780792,
+              -13.266969336322513
+            ]
+          },
+          "criterion": true
+        },
+        "replay": {
+          "correct": 8,
+          "wrong": 3,
+          "invalid": 1,
+          "unfinished": 0,
+          "fixed": [],
+          "delivered": [],
+          "lost": [],
+          "seconds": {
+            "total": 177.33445266901253,
+            "reduced": 8,
+            "increased": 4,
+            "percent": -26.55094496362328,
+            "bootstrap95": [
+              -46.21375050714303,
+              -3.674991680464671
+            ]
+          },
+          "tokens": {
+            "total": 6224.0,
+            "reduced": 10,
+            "increased": 0,
+            "percent": -28.079500808874513,
+            "bootstrap95": [
+              -43.75828876366482,
+              -13.263493259265944
+            ]
+          },
+          "criterion": true
+        }
+      }
+    ]
+  }
+}

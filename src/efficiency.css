@@ -1,0 +1,79 @@
+.efficiency .readout p {
+  margin-top: 5px;
+}
+.efficiency label {
+  color: var(--muted);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.efficiency input {
+  accent-color: var(--lime);
+}
+.efficiency td small {
+  display: block;
+  margin-top: 3px;
+}
+.efficiency summary {
+  margin-top: 20px;
+}
+.efficiency td {
+  white-space: nowrap;
+}
+.efficiency td:last-child,
+.trComparison td:last-child {
+  color: inherit;
+}
+.efficiency .trScroll {
+  padding-bottom: 4px;
+}
+.answerBands {
+  display: grid;
+  gap: 7px;
+  margin-top: 18px;
+}
+.answerBands > div {
+  display: grid;
+  grid-template-columns: 147px minmax(0, 1fr);
+  align-items: center;
+}
+.answerCells {
+  display: flex;
+  gap: 5px;
+}
+.answerCells span {
+  flex: 1;
+  background: #202632;
+  color: #8995a8;
+  text-align: center;
+  border-radius: 4px;
+  line-height: 24px;
+  font: 14px/24px var(--mono);
+}
+.answerCells span[data-state='correct'] {
+  background: #bdf98220;
+  color: var(--lime);
+}
+.answerCells span[data-state='wrong'] {
+  background: #ffa78f1f;
+  color: var(--red);
+}
+.answerCells span[data-state='unfinished'] {
+  background: #9caaff16;
+  color: #b1bbcc;
+}
+.answerCells span[data-state='invalid'] {
+  background: #f9b57820;
+  color: #f9b578;
+}
+@media (max-width: 620px) {
+  .answerBands > div {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .answerCells {
+    gap: 3px;
+  }
+}
