@@ -1,0 +1,9 @@
+# Ultima hypothesis monitor
+
+Open Ultima → Hypotheses, expand Hypothesis monitor and select a comparison or follow the run. The browser uses the existing report refresh. A focused hypothesis preselects its comparison when available. Choose the other budget to check whether the signal repeats.
+
+The independent local observer runs once with `node research/watch.mjs`. Each fresh invocation checks Focus and the three temporal reports through the same validators as Ultima. Use `--panels` locally for a single question-level snapshot including the reference arms. Keep its output private. The old session log `.bench-cache/research-watch-v1.jsonl` predates Focus and is insufficient for current analysis. With `--watch` the script polls every minute for up to 48 hours and emits only changed comparisons after the first snapshot. No model reads, transfers or scheduler actions. Check `ps -axo pid,etime,command | grep '[n]ode research/watch.mjs --watch'` before starting another copy.
+
+Comparisons use completed pairs within one budget. H31 and H16 variants use H16.1 as the reference, H16.1 uses Original and the remaining arms use H31. Delta is candidate minus reference. A gain or loss changes correctness. New wrong counts transitions to wrong including previously invalid or unfinished responses. It can overlap losses. The driver has the largest absolute reasoning delta. Removing that pair yields the displayed sensitivity. A sign reversal or cancellation flags fragile totals. Partial results may change as questions arrive.
+
+Select Original, H16.1 or H31 for a direct comparison. The monitor separates repairs of wrong answers from newly resolved limits and flags gains in reasoning dominated by a single question (at least 80% of the signed delta in the same direction). It hides time differences when pacing differs. These observations do not change frozen promotion criteria. The default log stores derived metrics and question IDs only.

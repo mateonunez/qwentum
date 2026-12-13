@@ -1,0 +1,159 @@
+{
+  "plan": "dd673be6e67d1d04bc56e7d2da13deb77436179b1f093fe447562cd167acec49",
+  "status": "queued",
+  "stage": "post-long",
+  "updated": "2026-12-13T13:39:28.284323+00:00",
+  "arms": [],
+  "panels": [
+    {
+      "name": "short",
+      "status": "queued",
+      "ids": [
+        27,
+        28,
+        30,
+        36,
+        41,
+        54,
+        62,
+        66,
+        81,
+        90,
+        92
+      ],
+      "budget": 1024,
+      "n": 11,
+      "active": null,
+      "item": null,
+      "generated": 0,
+      "arms": [
+        {
+          "name": "H16.4",
+          "rows": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "name": "H16.5",
+          "rows": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "name": "long",
+      "status": "queued",
+      "ids": [
+        32,
+        33,
+        39,
+        44,
+        47,
+        49,
+        52,
+        57,
+        64,
+        68,
+        70,
+        74,
+        79,
+        80,
+        82,
+        88,
+        89,
+        91,
+        94,
+        95
+      ],
+      "budget": 4096,
+      "n": 20,
+      "active": null,
+      "item": null,
+      "generated": 0,
+      "arms": [
+        {
+          "name": "H16.4",
+          "rows": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "name": "H16.5",
+          "rows": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ]
+    }
+  ],
+  "id": "gpqa-temporal-v1",
+  "shortSeal": "14a51319130d0736a453161202d9e478f999c437d4ce8c05cdc44a8af2d4ab23",
+  "profile": {
+    "duty": 0.5,
+    "workers": 1,
+    "context": 6144,
+    "expertCache": 64,
+    "promptCheckpoints": 1,
+    "sampleSeconds": 5,
+    "criticalPressure": "stop"
+  }
+}
