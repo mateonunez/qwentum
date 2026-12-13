@@ -1,5 +1,7 @@
 # Qwentum documentation
 
+**English** · [Italiano](it.md) · [Project overview](../README.md)
+
 | I want to… | Start here |
 | --- | --- |
 | Explore without a model | [Local setup](local-development.md) or [Guida in italiano](it.md) |

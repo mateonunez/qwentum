@@ -1,5 +1,7 @@
 # Qwentum vocabulary
 
+**English** · [Italiano](docs/it/glossario.md) · [Documentation](docs/index.md)
+
 | Term | Meaning in this repository |
 | --- | --- |
 | Lab | Browser experiments on a fixed BF16 slice. Projection and inversion are numerical measurements. |

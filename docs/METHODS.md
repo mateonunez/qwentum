@@ -1,6 +1,6 @@
 # How to read an experiment
 
-[Catalog](../public/docs/README.md) · [Reader and agent guide](HYPOTHESES.md) · [GPQA protocol](../benchmark/ULTIMA.md#focused-gpqa-long) · [Screening methods](../research/screen/README.md)
+[Italiano](it/metodi.md) · [Catalog](../public/docs/README.md) · [Reader and agent guide](HYPOTHESES.md) · [GPQA protocol](../benchmark/ULTIMA.md#focused-gpqa-long) · [Screening methods](../research/screen/README.md)
 
 **Start with the comparison.** A shorter answer may be a premature stop. An extra correct answer may be a recovery from a timeout. A faster simulation may still cost more on the machine. The three examples below show how to tell.
 

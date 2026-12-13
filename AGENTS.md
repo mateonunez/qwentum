@@ -1,6 +1,6 @@
 # Working on Qwentum
 
-Start with [README.md](README.md) for the product, [CONTEXT.md](CONTEXT.md) for the vocabulary and [CONTRIBUTING.md](CONTRIBUTING.md) for checks and commit scopes. Use English for code, tests, documentation and history. Keep user-facing UI copy in both English and Italian.
+Start with [README.md](README.md) for the product, [CONTEXT.md](CONTEXT.md) for the vocabulary and [CONTRIBUTING.md](CONTRIBUTING.md) for checks and commit scopes. Use English for the README, code, tests and history. Maintain the [English](docs/index.md) and [Italian](docs/it.md) documentation and interface together. Keep IDs, numeric evidence and commands consistent across languages. Preserve original evidence and its digests.
 
 ## Make the smallest complete change
 

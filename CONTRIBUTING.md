@@ -1,5 +1,7 @@
 # Contributing to Qwentum
 
+**English** · [Italiano](docs/it/contribuire.md) · [Documentation](docs/index.md)
+
 Start with one question someone else can check. A small change that rules out a bad idea is as useful as a new candidate.
 
 ## Local checks

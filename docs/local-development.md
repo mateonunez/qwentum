@@ -1,5 +1,7 @@
 # Local development
 
+**English** · [Italiano](it/ambiente.md) · [Documentation](index.md)
+
 Choose the smallest setup that answers your question. Work in a fresh checkout, away from a timed benchmark. The repository includes public reports and a small BF16 extract. All commands below leave the benchmark queue alone.
 
 ## Read the evidence

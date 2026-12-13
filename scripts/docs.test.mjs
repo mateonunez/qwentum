@@ -71,6 +71,8 @@ test('published cards, guides, schema and local links resolve without a model', 
     resolve(output, 'README.md'),
     resolve(root, 'docs/METHODS.md'),
     resolve(root, 'docs/HYPOTHESES.md'),
+    resolve(root, 'docs/it/ipotesi.md'),
+    resolve(root, 'docs/it/metodi.md'),
     resolve(root, 'public/llms.txt'),
   ]
   for (const r of catalog.records) {

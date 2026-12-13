@@ -11,7 +11,9 @@
   <a href=".nvmrc"><img src="https://img.shields.io/badge/Node.js-26-green.svg" alt="Node.js 26"></a>
 </p>
 
-[Quick start](#quick-start) · [Hypotheses](public/docs/README.md) · [Documentation](docs/index.md) · [Contributing](CONTRIBUTING.md) · [Italiano](docs/it.md)
+[Quick start](#quick-start) · [Hypotheses](public/docs/README.md) · [Contributing](CONTRIBUTING.md)
+
+Documentation in [English](docs/index.md) and [Italian](docs/it.md)
 
 ## Quick start
 

@@ -1,6 +1,6 @@
 # Hypotheses · reader and agent guide
 
-[Browse the index](../public/docs/README.md) · [Read the evidence](METHODS.md) · [Download JSON](../public/docs/catalog.json) · [Validate its shape](../public/docs/schema.json)
+[Italiano](it/ipotesi.md) · [Browse the index](../public/docs/README.md) · [Read the evidence](METHODS.md) · [Download JSON](../public/docs/catalog.json) · [Validate its shape](../public/docs/schema.json)
 
 **Question to try** — Did H37 fix mistakes, or did it finish more answers? Open [its card](../public/docs/cards/method/H37.md). Select GPQA Long in the [local app](http://127.0.0.1:5173/#hypotheses/H37/en), then switch the reference from Original to H31. [Walk through the arithmetic](METHODS.md#h37--what-actually-changed). The reference changes which problem the method appears to solve.
 
