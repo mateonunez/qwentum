@@ -1,3 +1,4 @@
+import { hint } from './UltimaTips.jsx'
 import { useEffect, useState } from 'react'
 import { Battery, BatteryCharging, ChevronDown, Cpu } from 'lucide-react'
 import limits from '../benchmark/unified-budget.json'
@@ -37,12 +38,14 @@ function useMac(active) {
   return sample
 }
 
-export default function ResourceStrip({ lang, data }) {
+export default function ResourceStrip({ lang, data, activity }) {
   const { t, fmt } = lang
+  const info = (key, label) => hint(t, key, label, false)
   const profile = data?.profile ?? limits
   const active = ['calibrating', 'running'].includes(data?.status)
   const local = useMac(!data || active)
   const run = data?.resources
+  const duty = run?.targetDuty ?? data?.pacingChange?.to ?? profile.duty
   const system = currentSample(active ? run : local, Date.now(), profile.sampleSeconds)
   const pressure = {
     normal: t('normale', 'normal'),
@@ -65,18 +68,21 @@ export default function ResourceStrip({ lang, data }) {
       <summary aria-label={t('Consumo del Mac e metriche di Ultima', 'Mac usage and Ultima metrics')}>
         <span className="uMachine">
           <span className="uHost">
-            <Cpu /> Mac
+            <Cpu /> {active && activity ? activity : 'Mac'}
           </span>
-          <span>
+          <span {...info('gpu', 'GPU')}>
             GPU <b>{percent(system?.devicePct)}</b>
           </span>
-          <span>
+          <span {...info('ram', 'RAM')}>
             RAM <b>{memory(system?.ramMiB)}</b>
           </span>
-          <span className="uWide">
+          <span className="uWide" {...info('swap', 'Swap')}>
             Swap <b>{memory(system?.swapMiB)}</b>
           </span>
-          <span className={'uPressure ' + (system?.pressure ?? '')}>
+          <span
+            {...info('pressure', t('Pressione', 'Pressure'))}
+            className={'uPressure ' + (system?.pressure ?? '')}
+          >
             {t('Pressione', 'Pressure')} <b>{pressure[system?.pressure] ?? '—'}</b>
           </span>
           <span className="uPower" title={power} aria-label={power + ' ' + percent(system?.batteryPct)}>
@@ -85,15 +91,15 @@ export default function ResourceStrip({ lang, data }) {
           </span>
         </span>
         <span className="uEngine">
-          <span>
+          <span {...info('duty', t('Attivo', 'Duty'))}>
             {t('Attivo', 'Duty')}{' '}
             <b>{run?.observedDuty != null && active && system ? percent(run.observedDuty * 100) : '—'}</b> /{' '}
-            {percent(profile.duty * 100)}
+            {percent(duty * 100)}
           </span>
-          <span>
+          <span {...info('rate', 'tok/s')}>
             <b>{rate == null ? '—' : fmt(rate, 1)}</b> tok/s
           </span>
-          <span className="uWide">
+          <span className="uWide" {...info('work', t('Lavoro', 'Work'))}>
             {t('Lavoro', 'Work')} <b>{duration(run?.workSeconds)}</b>
           </span>
           <span className="uStamp">{system ? time : t('In attesa', 'Waiting')}</span>
@@ -127,10 +133,15 @@ export default function ResourceStrip({ lang, data }) {
             {fmt(profile.context)}
           </strong>
           <p>
-            {t(
-              'Tempo attivo misurato / obiettivo. A 20 ms di lavoro seguono 20 ms di pausa. Sono possibili picchi GPU al 100%. Con pressione critica il test si ferma.',
-              'Measured duty / target. 20 ms of work is followed by 20 ms of rest. GPU can peak at 100%. Critical memory pressure stops the run.',
-            )}
+            {duty === 1
+              ? t(
+                  'Nessuna pausa tra richieste. Restano attive le protezioni per alimentazione, batteria e memoria.',
+                  'No delay between requests. Power, battery and memory safeguards remain active.',
+                )
+              : t(
+                  'Tempo attivo misurato / obiettivo. Le pause effettive possono superare quelle previste. Con pressione critica il test si ferma.',
+                  'Measured duty / target. Actual pauses may exceed the requested delay. Critical memory pressure stops the run.',
+                )}
           </p>
         </div>
         <div>

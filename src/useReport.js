@@ -15,11 +15,11 @@ export default function useReport(url, interval = 15000, watch = false) {
         if (closed) return
         setData(d)
         setFailed(false)
-        if (!watch && d.status === 'complete') return
+        if (interval === 0 || (!watch && d.status === 'complete')) return
       } catch {
         if (!closed) setFailed(true)
       }
-      if (!closed) timer = setTimeout(load, interval)
+      if (!closed) timer = setTimeout(load, interval || 5000)
     }
     load()
     return () => {

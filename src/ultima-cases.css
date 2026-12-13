@@ -1,0 +1,273 @@
+/* One vertical scroll surface keeps the response matrix and answer metrics aligned. */
+.uUnified .ucPanel {
+  container-type: inline-size;
+  --uc-step: 30px;
+  --uc-head: 34px;
+  --uc-bg: #0c0f16;
+}
+.uUnified .ucPanel .categories {
+  gap: 5px;
+}
+.uUnified .ucPanel .categories button {
+  font-size: 12px;
+  padding: 6px 10px;
+}
+.uUnified .ucPanel .ucHint {
+  margin: 6px 0 0;
+  font-size: 12px;
+}
+.uUnified .ucTools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 10px 0;
+}
+.uUnified .ucTools .cfKey {
+  margin: 0;
+  gap: 6px 13px;
+}
+.uUnified .ucTools .cfKey b[class] {
+  width: 17px;
+  height: 17px;
+}
+.uUnified .ucPending {
+  margin-left: auto;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+.uUnified .ucPending input {
+  accent-color: var(--lime);
+  margin: 0;
+}
+.uUnified .ucPair {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 14px;
+  max-height: clamp(310px, 53vh, 550px);
+  overflow: auto;
+  scrollbar-color: #3a4252 transparent;
+  scrollbar-width: thin;
+  border-block: 1px solid var(--edge);
+}
+.uUnified .ucPair .cfGrid {
+  overflow: visible;
+  max-height: none;
+  gap: 8px;
+}
+.uUnified .ucPair .cfNames,
+.uUnified .ucPair .cfScroll button {
+  padding: 0;
+  gap: 0;
+  grid-template-rows: var(--uc-head);
+  grid-auto-rows: var(--uc-step);
+  align-items: center;
+}
+.uUnified .ucPair .cfNames {
+  padding-right: 4px;
+  z-index: 2;
+}
+.uUnified .ucPair .cfNames::before {
+  content: attr(data-label);
+  display: flex;
+  align-items: center;
+  height: var(--uc-head);
+  font:
+    500 12px 'Inter Variable',
+    sans-serif;
+}
+.uUnified .ucPair .cfNames span {
+  line-height: var(--uc-step);
+}
+.uUnified .ucPair .ucActive {
+  color: var(--lime);
+}
+.uUnified .ucPair .cfScroll {
+  overflow: visible;
+  padding: 0;
+  flex: 1;
+}
+.uUnified .ucPair .cfScroll button {
+  flex: 1 0 28px;
+  justify-content: stretch;
+  justify-items: center;
+  border-radius: 0;
+  scroll-margin-top: 0;
+}
+.uUnified .ucPair[data-wide='true'] .cfScroll button {
+  flex-basis: 24px;
+}
+.uUnified .ucPair .cfScroll b[class] {
+  width: min(22px, calc(100% - 3px));
+  height: 22px;
+  font-size: 13px;
+}
+.uUnified .ucPair .cfScroll button[aria-pressed='true'] {
+  outline: none;
+  background: #bdf9820e;
+  box-shadow:
+    inset 1px 0 #bdf98260,
+    inset -1px 0 #bdf98260;
+}
+.uUnified .ucPair .cfScroll button:focus-visible {
+  outline: 2px solid var(--lime);
+}
+.uUnified .ucPair .cfScroll small,
+.uUnified .ucPair .cfNames::before,
+.uUnified .ucPair .cfLabels {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  box-shadow: inset 0 -1px var(--edge);
+  z-index: 1;
+}
+.uUnified .ucPair .cfScroll small {
+  display: grid;
+  order: -1;
+  place-items: center;
+  height: var(--uc-head);
+  width: 100%;
+}
+.uUnified .ucPair .cfScroll [aria-pressed='true'] small {
+  background: #243126;
+  color: var(--lime);
+  box-shadow: inset 0 -2px var(--lime);
+}
+.uUnified .ucPair .cfInspect {
+  background: var(--uc-bg);
+  padding: 0 12px;
+  border-radius: 0;
+  margin: 0;
+  min-width: 0;
+}
+.uUnified .ucPair .cfLine {
+  grid-template-columns: 77px minmax(124px, 1.15fr) minmax(130px, 2fr) minmax(116px, 1.3fr) 68px 54px;
+  gap: 8px;
+  height: var(--uc-step);
+  padding: 0;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.uUnified .ucPair .cfLabels {
+  background: var(--uc-bg);
+  height: var(--uc-head);
+  font-size: 11px;
+}
+.uUnified .ucPair .cfLabels strong {
+  font-size: 14px;
+}
+.uUnified .ucPair .cfEntry {
+  border: none;
+  box-shadow: inset 0 -1px #ffffff0a;
+}
+.uUnified .ucPair .cfEntry:hover {
+  background: #ffffff06;
+}
+.uUnified .ucPair .cfAnswer {
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.uUnified .ucPair .cfTrack {
+  height: 4px;
+}
+.uUnified .ucPair .cfReason {
+  gap: 5px;
+}
+
+/* Use two short independent scroll areas where the shared row no longer fits. */
+@container (max-width: 1240px) {
+  .uUnified .ucPair[data-wide='true'] {
+    grid-template-columns: minmax(0, 1fr);
+    max-height: none;
+    overflow: visible;
+  }
+  .uUnified .ucPair[data-wide='true'] :is(.cfGrid, .cfInspect) {
+    max-height: 340px;
+    overflow: auto;
+  }
+}
+@container (max-width: 1080px) {
+  .uUnified .ucPair {
+    grid-template-columns: minmax(0, 1fr);
+    max-height: none;
+    overflow: visible;
+  }
+  .uUnified .ucPair :is(.cfGrid, .cfInspect) {
+    max-height: 340px;
+    overflow: auto;
+  }
+}
+@container (max-width: 730px) {
+  .uUnified .ucPanel .categories button {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+  .uUnified .ucTools .cfKey {
+    order: 2;
+    width: 100%;
+    gap: 5px 10px;
+    font-size: 11px;
+  }
+  .uUnified .ucPending {
+    margin-left: 0;
+  }
+  .uUnified .ucPair {
+    gap: 10px;
+  }
+  .uUnified .ucPair .cfNames {
+    z-index: 2;
+    font-size: 11px;
+  }
+  .uUnified .ucPair .cfScroll button {
+    flex-basis: 25px;
+  }
+  .uUnified .ucPair .cfGrid {
+    max-height: 245px;
+  }
+  .uUnified .ucPair .cfInspect {
+    padding-inline: 9px;
+  }
+  .uUnified .ucPair .cfLabels {
+    display: flex;
+  }
+  .uUnified .ucPair .cfLabels span {
+    display: none;
+  }
+  .uUnified .ucPair .cfLabels span:nth-child(2) {
+    display: block;
+  }
+  .uUnified .ucPair .cfEntry {
+    height: auto;
+    grid-template-columns: 1fr auto;
+    padding: 9px 0;
+    gap: 5px 8px;
+  }
+  .uUnified .ucPair .cfEntry small {
+    display: inline;
+    font:
+      11px 'Inter Variable',
+      sans-serif;
+  }
+  .uUnified .ucPair .cfEntry :is(strong, .cfEmitted) {
+    grid-column: 1;
+    text-align: left;
+  }
+  .uUnified .ucPair .cfEntry :is(.cfAnswer, .cfElapsed) {
+    grid-column: 2;
+    text-align: right;
+  }
+  .uUnified .ucPair .cfReason {
+    grid-column: 1/-1;
+    grid-template-columns: auto 1fr 5ch;
+  }
+  .uUnified .ucPair .cfDelta {
+    grid-column: 1/-1;
+    display: flex;
+    justify-content: space-between;
+  }
+}

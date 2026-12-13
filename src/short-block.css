@@ -1,0 +1,129 @@
+.shortBlock {
+  border-top: 1px solid var(--edge);
+  margin-top: 10px;
+  padding-top: 6px;
+}
+.shortTitle,
+.shortArms,
+.shortArms a,
+.shortBlock summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.shortTitle strong {
+  font-size: 14px;
+}
+.shortTitle span,
+.shortArms small {
+  color: var(--muted);
+  font: 12px var(--mono);
+}
+.shortTitle .uLink {
+  margin-left: auto;
+}
+.shortArms {
+  margin: 5px 0 9px;
+  gap: 6px;
+}
+.shortBefore {
+  border-block: 1px solid var(--edge);
+  padding-block: 9px;
+}
+.shortBefore strong {
+  font-size: 12px;
+  color: #c3b0ff;
+  margin-right: 6px;
+}
+.shortBefore a:not(.done, .live) {
+  border-style: dashed;
+  border-color: #675e80;
+}
+.shortArms a {
+  font: 500 12px var(--mono);
+  gap: 5px;
+  background: #0c0f15;
+  color: #d5dbe7;
+  padding: 5px 8px;
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+}
+.shortArms .live {
+  color: var(--lime);
+  border-color: #bdf98266;
+  background: #bdf9820c;
+}
+.shortArms svg,
+.shortBlock summary svg {
+  color: var(--lime);
+  width: 14px;
+  height: 14px;
+}
+.shortBlock summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 12px;
+  width: fit-content;
+}
+.shortBlock summary::-webkit-details-marker {
+  display: none;
+}
+.shortBlock details[open] svg {
+  transform: rotate(180deg);
+}
+.shortBlock details + details {
+  margin-top: 9px;
+}
+.shortBlock dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(275px, 100%), 1fr));
+  gap: 8px;
+  margin: 12px 0;
+  font-size: 13px;
+}
+.shortBlock dl div {
+  display: flex;
+  gap: 10px;
+}
+.shortBlock dt {
+  color: #c3b0ff;
+  font: 500 13px var(--mono);
+  min-width: 48px;
+}
+.shortBlock dd {
+  margin: 0;
+}
+.shortArms a:hover {
+  color: var(--lime);
+  border-color: #bdf98299;
+}
+.shortArms a small {
+  font-size: 11px;
+}
+.shortBlock details:not([open]) {
+  display: inline-block;
+  vertical-align: middle;
+}
+.shortBlock details:not([open]) + details:not([open]) {
+  margin: 0 0 0 20px;
+}
+.shortBlock summary:hover {
+  color: white;
+}
+@media (max-width: 760px) {
+  .shortBlock details:not([open]) + details:not([open]) {
+    margin: 8px 0 0;
+  }
+  .shortBlock details:not([open]) {
+    display: block;
+  }
+  .shortArms a {
+    flex: 1 1 85px;
+    justify-content: center;
+    padding-inline: 5px;
+  }
+  .shortTitle strong {
+    font-size: 13px;
+  }
+}

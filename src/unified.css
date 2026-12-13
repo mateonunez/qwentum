@@ -350,6 +350,58 @@ details.uStrip summary {
 .uUnified .rLanes {
   margin: 14px 0;
 }
+.uOriginalCheck,
+.uPromotion {
+  margin: 10px 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.uOriginalCheck summary,
+.uPromotion summary {
+  cursor: pointer;
+  color: #d5c7ff;
+}
+.uPriorityLine,
+.uPriorityLine ol {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+.uPriorityLine {
+  border-block: 1px solid var(--edge);
+  padding: 10px 0;
+  margin-bottom: 10px;
+}
+.uPriorityLine ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: #c4cfe1;
+  font-weight: 550;
+}
+.uPriorityLine li + li::before {
+  content: '→';
+  color: var(--muted);
+  margin-right: 14px;
+}
+.uPriorityLine small {
+  font: 12px var(--mono);
+  opacity: 0.85;
+}
+.uPriorityLine li[aria-current] {
+  color: var(--lime);
+}
+.uPromotion .rScores :is(td, th):last-child {
+  text-align: left;
+  white-space: normal;
+  min-width: 180px;
+}
+.uPromotion td span {
+  display: inline-block;
+  white-space: nowrap;
+  margin-right: 14px;
+}
 .uUnified .rLanes small b {
   margin-left: auto;
   font-weight: 500;
@@ -532,6 +584,38 @@ details.uStrip summary {
   flex-wrap: wrap;
   margin-top: 11px;
 }
+.oPreview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 18px;
+  margin: 10px 0;
+  padding: 10px 13px;
+  border-left: 2px solid #c3b0ff;
+  background: #c3b0ff0a;
+  color: #b7c1d2;
+  font: 12px/1.5 var(--mono);
+}
+.oPreview strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #c3b0ff;
+}
+.oPreview svg {
+  width: 15px;
+  height: 15px;
+}
+.oPreview b {
+  margin-left: auto;
+  color: var(--text, #f1f3f8);
+  font-weight: 500;
+}
+@media (max-width: 620px) {
+  .oPreview b {
+    margin-left: 0;
+  }
+}
 .uUnified .rOverall .oDecisions {
   font-size: 12px;
 }
@@ -598,3 +682,19 @@ details.uStrip summary {
   margin: 0;
   padding: 0;
 }
+
+.focusPlan {
+  margin: 12px 0;
+  padding: 12px 14px;
+  background: var(--bg, #0b0e14);
+  border-left: 2px solid #b8f57c;
+  border-radius: 0 8px 8px 0;
+  color: var(--muted, #a3aec2);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.focusPlan .focusRow { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+.focusPlan strong { color: #eef1f7; }
+.focusPlan .focusRow + .focusRow { margin-top: 6px; font-family: 'IBM Plex Mono', monospace; }
+.focusPlan button { margin-left: auto; }
+.focusPlan p { margin: 8px 0 0; }

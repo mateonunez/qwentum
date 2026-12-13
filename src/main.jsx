@@ -15,6 +15,7 @@ import {
   Download,
   FileText,
   FlaskConical,
+  House,
   Lightbulb,
   Plus,
   Search,
@@ -316,16 +317,17 @@ function App() {
   const isLab = section.startsWith('lab/')
   const english = section.endsWith('/en')
   const path = section.replace(/\/(en|it)$/, '')
-  const home = path.startsWith('ultima/')
+  const home = path.startsWith('home/')
+  const ultima = path.startsWith('ultima/')
   const t = (it, en) => (english ? en : it)
   const to = (path) => '#' + path + t('/it', '/en')
   const m = useMemo(() => (data && isLab ? measure(data, p) : null), [p, data, isLab])
   useEffect(() => {
     document.title =
       'Qwentum · ' +
-      (isLab ? (english ? 'Lab' : 'Laboratorio') : home ? 'Ultima' : english ? 'Archive' : 'Archivio')
+      (isLab ? (english ? 'Lab' : 'Laboratorio') : home ? 'Home' : ultima ? 'Ultima' : english ? 'Archive' : 'Archivio')
     document.documentElement.lang = english ? 'en' : 'it'
-  }, [english, home, isLab])
+  }, [english, home, ultima, isLab])
   useEffect(() => {
     if (!isLab || data) return
     let stale = false
@@ -404,12 +406,16 @@ function App() {
     <>
       <header>
         <div className="shell bar">
-          <a className="brand" href={to('ultima/live')}>
+          <a className="brand" href={to('home/live')}>
             <img src="/orbit.svg" alt="" />
             Qwentum
           </a>
           <nav>
-            <a href={to('ultima/live')} aria-current={home ? 'page' : undefined}>
+            <a className="homeLink" href={to('home/live')} aria-current={home ? 'page' : undefined}>
+              <House />
+              Home
+            </a>
+            <a href={to('ultima/live')} aria-current={ultima ? 'page' : undefined}>
               <ChartColumn />
               Ultima
             </a>
@@ -417,7 +423,7 @@ function App() {
               <FlaskConical />
               {t('Laboratorio', 'Lab')}
             </a>
-            <a href={to('archivio')} aria-current={!home && !isLab ? 'page' : undefined}>
+            <a href={to('archivio')} aria-current={!home && !ultima && !isLab ? 'page' : undefined}>
               <Archive />
               {t('Archivio', 'Archive')}
             </a>
@@ -505,7 +511,7 @@ function App() {
               <span>{t('2.048', '2,048')} × 512</span>
             </footer>
           </>
-        ) : home ? (
+        ) : home || ultima ? (
           <UltimaHome section={path} english={english} />
         ) : path.startsWith('archivio/') ? (
           <React.Suspense fallback={<p role="status">{t('Caricamento…', 'Loading…')}</p>}>

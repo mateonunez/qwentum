@@ -1,0 +1,267 @@
+/* Ultima live. Keep the four panel budgets and the active question above the fold. */
+main.shell:has(.uUnified) {
+  padding-top: 16px;
+}
+.researchNav:has(+ .uUnified) {
+  margin: 0 0 14px;
+}
+.uUnified .headline h1 {
+  font-size: clamp(22px, 2vw, 28px);
+}
+.uUnified .headline p {
+  margin-top: 4px;
+  font-size: 12px;
+}
+.uUnified details.uStrip {
+  margin-top: 12px;
+}
+.uUnified details.uStrip summary {
+  padding-block: 8px;
+}
+.uJump,
+.uNow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+.uJump button {
+  padding: 6px 0;
+  color: #c6cfdd;
+  font-size: 13px;
+  font-weight: 500;
+}
+.uJump button:enabled:hover {
+  color: var(--lime);
+}
+.uJump button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.uAnchor {
+  scroll-margin-top: 50px;
+}
+.uUnified .uJump .uState {
+  border-radius: 6px;
+  border-color: #bdf98236;
+  background: #bdf98208;
+}
+.benchmark.uUnified .panel:is(.rBoard, .rOverall) {
+  padding: 16px 18px;
+  margin-top: 12px;
+  border-radius: 13px;
+}
+.uUnified :is(.rBoard, .rOverall) h2 {
+  font-size: 18px;
+}
+.uUnified .uTrack {
+  height: 4px;
+  margin: 10px 0;
+}
+.uNow {
+  justify-content: space-between;
+}
+.uNow .uPhase {
+  font: 12px var(--mono);
+}
+.uNow .uPanelFoot {
+  margin-left: auto;
+}
+.uUnified .rBoard .rLanes {
+  gap: 8px;
+  margin: 10px 0 0;
+}
+.uUnified .rLanes > button {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+.uUnified .rLanes strong,
+.uUnified .rLanes progress {
+  grid-column: 1 / -1;
+}
+.uUnified .rLanes strong b {
+  font: 500 12px var(--mono);
+  color: #d3deec;
+}
+.uUnified .rLanes [aria-pressed='true'] strong {
+  color: var(--lime);
+}
+.uUnified .rLanes small {
+  gap: 4px;
+  font-size: 11px;
+}
+.uUnified .rLanes progress {
+  display: block;
+  appearance: none;
+  border: none;
+  width: 100%;
+  height: 3px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--edge);
+  margin-top: 3px;
+}
+.uUnified .rLanes progress::-webkit-progress-bar {
+  background: var(--edge);
+}
+.uUnified .rLanes progress::-webkit-progress-value {
+  background: #b7a3ef;
+}
+.uUnified .rLanes [aria-pressed='true'] progress::-webkit-progress-value {
+  background: var(--lime);
+}
+.uUnified .rLanes progress::-moz-progress-bar {
+  background: var(--lime);
+}
+@media (max-width: 1150px) {
+  .uUnified .rLanes > button {
+    grid-template-columns: 1fr;
+  }
+  .uUnified .rLanes small {
+    display: none;
+  }
+}
+@media (max-width: 860px) {
+  .uUnified .rBoard .rLanes {
+    grid-template-columns: 1fr 1fr;
+  }
+  .uUnified .uJump {
+    gap: 12px;
+  }
+  .uUnified .uNow .uPanelFoot {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+@media (max-width: 620px) {
+  .benchmark.uUnified .panel:is(.rBoard, .rOverall) {
+    padding: 12px;
+  }
+  .uUnified .uJump {
+    width: 100%;
+  }
+  .uUnified .uJump .uState {
+    margin-left: auto;
+  }
+  .uUnified .rLanes > button {
+    padding: 9px;
+  }
+  .uUnified .rLanes strong {
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+  .uUnified .rLanes strong b {
+    font-size: 11px;
+  }
+  .uUnified .uHeading span:not(.uCount) {
+    display: none;
+  }
+  .uUnified .uHeading h2 {
+    width: auto;
+    font-size: 16px;
+  }
+  .uUnified .uHeading .uCount {
+    margin: 0;
+  }
+  .uUnified .uAnchor {
+    scroll-margin-top: 74px;
+  }
+}
+
+.uUnified .oFind,
+.uUnified .oMetrics {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 31px;
+  background: #0b0e14;
+  color: #d9e3f1;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  border: 1px solid var(--edge);
+}
+.uUnified .oFind svg,
+.uUnified .oMetrics svg {
+  width: 14px;
+  height: 14px;
+}
+.oFind input {
+  border: none;
+  background: none;
+  min-width: 0;
+  width: 112px;
+  outline: none;
+}
+.oFind input::placeholder {
+  color: var(--muted);
+}
+.uUnified .oFind:focus-within,
+.uUnified .oMetrics:hover {
+  border-color: #bdf98299;
+}
+.uUnified .oMetrics[aria-pressed='true'] {
+  border-color: #bdf98255;
+  color: var(--lime);
+  background: #bdf98209;
+}
+.uUnified .rOverall .oSubtitle {
+  margin-top: 5px;
+}
+.uUnified .rOverall .oPreview {
+  margin: 7px 0 3px;
+  padding: 6px 10px;
+}
+.uUnified .rOverall .oTable :is(th, td) {
+  padding-block: 7px;
+}
+.uUnified .oCompact .oTable {
+  min-width: 930px;
+}
+.uUnified .oCompact .oTable td:last-child {
+  color: inherit;
+}
+.uUnified .oCompact .oTable small {
+  display: inline-block;
+  min-width: 7ch;
+  margin: 0 0 0 7px;
+  text-align: right;
+}
+.uUnified .oCompact .oTable tbody :is(th, td) {
+  height: 34px;
+}
+.uUnified .oTable tbody tr:hover :is(th, td) {
+  background: #202630;
+}
+.uUnified .rOverall .oDecisions {
+  margin-top: 10px;
+}
+@media (max-width: 1170px) {
+  .uUnified .oCompact .oTable small {
+    display: block;
+    margin: 1px 0 0;
+  }
+}
+@media (max-width: 780px) {
+  .uUnified .rOverall .overallTools {
+    gap: 6px;
+    width: 100%;
+  }
+  .uUnified .rOverall :is(.overallTools select, .oFind, .oMetrics) {
+    padding: 6px;
+    flex: 1 1 auto;
+  }
+  .uUnified .oFind input {
+    width: 0;
+    flex: 1;
+  }
+  .uUnified .oFind {
+    min-width: 118px;
+  }
+  .uUnified .rOverall .oPreview {
+    gap: 3px 12px;
+  }
+}

@@ -1,0 +1,162 @@
+.uBudgetPilot .uLink,
+.pilotNext,
+.pilotSteps li > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.uBudgetPilot .uLink {
+  white-space: nowrap;
+}
+.uBudgetPilot .uLink svg,
+.uBudgetPilot h2 svg {
+  width: 17px;
+  height: 17px;
+}
+.uBudgetPilot .uState.review {
+  background: #baa3ff0a;
+  border: 1px solid #baa3ff38;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+.pilotSteps,
+.pilotSuites {
+  margin: 14px 0 10px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.pilotSteps li,
+.pilotSuites a {
+  list-style: none;
+  padding: 12px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--edge);
+  background: #0b0e14;
+  font-size: 12px;
+  color: var(--muted);
+}
+.pilotSteps span {
+  color: var(--lime);
+  font: 12px var(--mono);
+  margin-right: 4px;
+}
+.pilotSteps b {
+  font: 500 20px var(--mono);
+  color: #edf1fb;
+}
+.pilotMeter {
+  margin: 10px 0;
+  background: #282f40;
+  height: 5px;
+  border-radius: 6px;
+}
+.pilotMeter i {
+  display: block;
+  background: var(--lime);
+  height: 100%;
+  border-radius: inherit;
+}
+.pilotSteps small,
+.pilotSuites small {
+  font: 12px var(--mono);
+  display: block;
+}
+.pilotMethod {
+  margin-top: 10px;
+  font-size: 13px;
+}
+.pilotMethod summary {
+  cursor: pointer;
+  color: #d5c7ff;
+  width: fit-content;
+}
+.pilotSuites a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+.pilotSuites svg {
+  width: 18px;
+  height: 18px;
+}
+.pilotSuites b {
+  font-weight: 550;
+  color: #edf1fb;
+  font-size: 14px;
+}
+.pilotSuites span {
+  display: block;
+  margin-top: 3px;
+}
+.pilotSuites a:hover,
+.pilotSuites a[aria-current] {
+  background: #bdf9820a;
+  border-color: #bdf98257;
+}
+.pilotSuites a[aria-current] :is(b, small, svg) {
+  color: var(--lime);
+}
+.pilotSuites small {
+  white-space: nowrap;
+}
+.uBudgetPilot .uBrowser {
+  margin-top: 12px;
+}
+.uBudgetPilot .uPrompt {
+  max-height: 230px;
+  font-size: 13px;
+}
+.uBudgetPilot .uPreview {
+  padding: 16px;
+}
+.pilotNext {
+  font-size: 13px;
+  color: var(--muted);
+  justify-content: space-between;
+  margin: 12px 0;
+  flex-wrap: wrap;
+}
+@media (max-width: 930px) {
+  .pilotSuites a {
+    padding: 10px;
+    gap: 6px;
+    grid-template-columns: 1fr auto;
+  }
+  .pilotSuites svg {
+    display: none;
+  }
+  .pilotSteps li > div:first-child {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+}
+@media (max-width: 720px) {
+  .pilotSuites,
+  .pilotSteps {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .pilotSteps li {
+    padding: 8px 10px;
+  }
+  .pilotSteps b {
+    font-size: 16px;
+  }
+  .pilotSteps small {
+    font-size: 11px;
+  }
+  .pilotMeter {
+    margin: 6px 0;
+    height: 4px;
+  }
+  .pilotSuites span {
+    display: inline;
+    margin-left: 10px;
+  }
+  .pilotSuites b {
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,471 @@
+.qLive {
+  --ql-accent: #c3aeff;
+  --ql-height: 137px;
+  margin: 12px 0 0;
+  overflow: hidden;
+  border-radius: 13px;
+  background: #10131b;
+  border: 1px solid #303442;
+  color: #e8ecf5;
+}
+.qLive.closed {
+  --ql-accent: var(--lime);
+}
+.qLive dialog {
+  background: #10131b;
+  color: inherit;
+  padding: 0;
+  border-radius: 16px;
+  border: 1px solid #3c4353;
+  width: min(94vw, 1380px);
+  --ql-height: min(68dvh, 840px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.qLive dialog::backdrop {
+  background: #030509dd;
+}
+body:has(.qLive dialog[open]) {
+  overflow: hidden;
+}
+.qLive header,
+.qlTools,
+.qlContext,
+.qlMeta,
+.qlResult,
+.qlMeta span,
+.qlStatus,
+.qlBody aside > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.qLive header {
+  padding: 10px 15px 10px 18px;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: linear-gradient(95deg, #1a1e2b 0, #141720 38%, #12151c 95%);
+}
+.uUnified .qLive h2 {
+  font-size: 17px;
+  margin: 0;
+  gap: 10px;
+}
+.qLive h2 svg {
+  color: var(--ql-accent);
+  width: 21px;
+  height: 21px;
+}
+.qlContext,
+.qlStatus,
+.qlMeter > span,
+.qlMeta,
+.qlTools {
+  font-size: 12px;
+  font-weight: 500;
+  color: #a7b3c9;
+}
+.qlContext {
+  font-family: var(--mono);
+  gap: 11px;
+}
+.qlContext b {
+  color: #e2e7f2;
+  font-weight: 500;
+}
+.qlContext b:first-of-type {
+  color: #c7b5ff;
+}
+.qlContext > span {
+  border-left: 1px solid #323745;
+  padding-left: 14px;
+}
+.qlStatus {
+  gap: 6px;
+}
+.qlStatus i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.qlStatus.on {
+  color: var(--lime);
+}
+.qlStatus.on i {
+  box-shadow:
+    0 0 0 4px #bdf98213,
+    0 0 12px #bdf98280;
+}
+.qlTools {
+  margin-left: auto;
+  gap: 4px;
+}
+.qlTools button,
+.qlBody aside button {
+  border-radius: 6px;
+  min-width: 30px;
+  height: 28px;
+  padding: 0 7px;
+  gap: 6px;
+  color: #b7c1d3;
+}
+.qlTools button:first-child {
+  margin-right: 4px;
+  padding: 0 10px;
+  border: 1px solid #303543;
+}
+.qlTools svg,
+.qlBody aside svg,
+.qlResult svg {
+  width: 15px;
+  height: 15px;
+}
+.qlTools button:is(:hover:enabled, [aria-pressed='true'], .qlResume),
+.qlBody aside button:hover {
+  background: #252b38;
+  color: var(--lime);
+}
+.qlBody {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  border-top: 1px solid #292e3b;
+  background: #0c0f16;
+}
+.qlBody.hasPrompt {
+  grid-template-columns: 170px minmax(0, 0.9fr) minmax(0, 1.25fr);
+}
+.qlMeter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: radial-gradient(ellipse at 50% 40%, #c3aeff0e, transparent 80%), #11141d;
+  border-right: 1px solid #282d38;
+}
+.qlMeter > span {
+  font-size: 11px;
+}
+.qlDial {
+  width: 115px;
+  aspect-ratio: 1;
+  position: relative;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-family: var(--mono);
+}
+.qlDial svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+  fill: none;
+  stroke: #343b49;
+}
+.qlDial .qlProgress {
+  stroke: var(--ql-accent);
+  transition: stroke-dasharray 0.22s ease-out;
+}
+.qlDial .qlMarker {
+  fill: var(--ql-accent);
+  stroke: none;
+  filter: drop-shadow(0 0 4px var(--ql-accent));
+}
+.qlDial b {
+  color: var(--ql-accent);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.05em;
+}
+.qlDial small {
+  font-size: 11px;
+  color: #a0abc1;
+}
+.qlViewport,
+.qlBody aside {
+  min-width: 0;
+  padding: 0 18px;
+}
+.qlPaper,
+.qlBody .uPrompt {
+  overscroll-behavior: contain;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  scrollbar-color: #3b4355 transparent;
+  scrollbar-width: thin;
+}
+.qlPaper {
+  height: var(--ql-height);
+  padding: 12px 12px 9px 0;
+  white-space: pre-wrap;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #e1e6f0;
+}
+.qlPaper:focus-visible {
+  outline-offset: -2px;
+}
+.qlPaper > div {
+  max-width: 115ch;
+  margin-inline: auto;
+}
+.qLive dialog .qlPaper {
+  font-size: 16px;
+  padding-block: 22px;
+}
+.qLive dialog .qlPaper > div {
+  max-width: 84ch;
+}
+.qlCaret {
+  display: inline-block;
+  width: 7px;
+  height: 1em;
+  background: var(--ql-accent);
+  vertical-align: -0.15em;
+  margin-left: 3px;
+  animation: qlBlink 1.2s ease-in-out infinite;
+}
+@keyframes qlBlink {
+  50% {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qlCaret {
+    animation: none;
+  }
+  .qlDial .qlProgress {
+    transition: none;
+  }
+}
+.qlBody aside {
+  border-right: 1px solid #262c39;
+  background: #10131a;
+  padding-inline: 14px;
+}
+.qlBody aside > div:first-child {
+  justify-content: space-between;
+  font: 12px var(--mono);
+  color: var(--lime);
+  padding: 4px 0;
+}
+.qlBody aside .uPrompt {
+  font: 13px/1.6 var(--mono);
+  height: var(--ql-height);
+  max-height: none;
+  margin: 0;
+  padding: 0 10px 8px 0;
+  border: 0;
+  background: none;
+  color: #c7cfe0;
+  white-space: pre-wrap;
+}
+.qlMeta {
+  border-top: 1px solid #232937;
+  gap: 16px;
+  min-height: 36px;
+  flex-wrap: wrap;
+  font: 11px var(--mono);
+}
+.qlMeta .qlLoop {
+  color: #ffcb82;
+  font-weight: 500;
+}
+.qlMeta span:first-child {
+  color: #abb6ca;
+  font:
+    500 11px Inter,
+    sans-serif;
+}
+.qlMeta svg {
+  width: 13px;
+  height: 13px;
+}
+.qlMeta .qlFrozen {
+  margin-left: auto;
+  color: var(--lime);
+  font-family: inherit;
+}
+.qlResult {
+  color: var(--ql-accent);
+  padding: 7px 0 3px;
+  font: 12px var(--mono);
+  flex-wrap: wrap;
+}
+.qlResult strong {
+  max-width: 100%;
+  font-size: 14px;
+  color: #e8eef8;
+}
+.qlEmpty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  color: var(--muted);
+}
+@media (max-width: 880px) {
+  .qLive {
+    --ql-height: 158px;
+  }
+  .qlBody {
+    grid-template-columns: 130px minmax(0, 1fr);
+  }
+  .qlBody.hasPrompt {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .qlBody.hasPrompt .qlMeter {
+    display: none;
+  }
+  .qLive header {
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .qlContext {
+    order: 3;
+    width: 100%;
+  }
+  .qlContext > span {
+    padding: 0;
+    border-left: 0;
+  }
+  .qlTools button:first-child span {
+    display: none;
+  }
+  .qlMeter > span {
+    font-size: 10px;
+  }
+  .qlDial {
+    width: 103px;
+  }
+}
+@media (max-width: 630px) {
+  .qlBody,
+  .qlBody.hasPrompt {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .qlBody .qlMeter {
+    flex-direction: row;
+    border: 0;
+    justify-content: start;
+    padding: 0 12px;
+  }
+  .qlMeter .qlDial {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    width: auto;
+    aspect-ratio: auto;
+    padding-block: 5px;
+  }
+  .qlDial svg {
+    display: none;
+  }
+  .qlDial b {
+    font-size: 15px;
+  }
+  .uUnified .qLive h2 {
+    font-size: 15px;
+    gap: 6px;
+  }
+  .qlTools {
+    gap: 1px;
+  }
+  .qlTools button:first-child {
+    padding: 0;
+    margin: 0;
+  }
+  .qlMeta {
+    gap: 6px 12px;
+    padding: 7px 0;
+  }
+  .qlMeta .qlFrozen {
+    margin-left: 0;
+  }
+  .qlViewport {
+    padding-inline: 13px;
+  }
+  .qlPaper {
+    padding-right: 4px;
+    font-size: 13px;
+  }
+  .qlBody.hasPrompt aside .uPrompt {
+    height: min(24dvh, 150px);
+  }
+  .qLive dialog .qlBody.hasPrompt {
+    --ql-height: 40dvh;
+  }
+}
+
+.qlResult span {
+  color: #ffc493;
+}
+.qlBody .qlResult strong {
+  font-weight: 500;
+  background: #232836;
+  padding: 3px 7px;
+  border-radius: 4px;
+  white-space: pre-wrap;
+}
+.qlMeta span:first-child {
+  font-family: 'Inter Variable', sans-serif;
+}
+.qLive dialog .qlBody {
+  min-height: 0;
+}
+
+.qLive .qlChoices,
+.qLive .qlChoices > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #a7b3c9;
+  font:
+    500 12px 'Inter Variable',
+    sans-serif;
+  white-space: nowrap;
+}
+.qLive .qlChoices {
+  gap: 12px;
+}
+.qLive .qlChoices span b {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 4px;
+  border-radius: 5px;
+  font: 600 13px var(--mono);
+  color: #e8e3fc;
+  background: #2b2a3c;
+}
+.qLive .qlChoices span:last-child b,
+.qLive .qlChoices span b[data-match='true'] {
+  color: #c4fa90;
+  background: #263528;
+}
+.qLive .qlChoices span b[data-match='false'] {
+  color: #ffa88b;
+  background: #402b2a;
+}
+@media (max-width: 880px) {
+  .qlContext > .qlChoices {
+    display: inline-flex;
+    padding-left: 8px;
+  }
+}
+@media (max-width: 630px) {
+  .qlContext:has(.qlChoices) {
+    order: 3;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .qlContext > .qlChoices {
+    margin-left: auto;
+  }
+}

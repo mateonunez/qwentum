@@ -243,3 +243,75 @@
     right: 5px;
   }
 }
+
+.uTransferSets,
+.uTransferSets button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.uTransferSets {
+  margin: 16px 0 12px;
+}
+.uTransferSets button {
+  color: #c7cfdf;
+  background: transparent;
+  border: 1px solid var(--edge);
+  padding: 8px 12px;
+  font: 550 13px var(--sans, sans-serif);
+  border-radius: 8px;
+}
+.uTransferSets button[aria-pressed='true'] {
+  color: var(--lime);
+  border-color: #bdf98266;
+  background: #bdf9820e;
+  opacity: 1;
+}
+.uTransferSets button:disabled {
+  cursor: default;
+}
+.uTransferSets a {
+  margin-left: auto;
+}
+.uTransferSets b {
+  font: 12px var(--mono);
+}
+.uTransferNote {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-left: 2px solid #bba8f1;
+  background: #bba8f109;
+  color: #d3c8f3;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.uTransfer .uQuestions input {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  color: #e4e9f2;
+  background: #0c0f16;
+  border: 0;
+  border-bottom: 1px solid var(--edge);
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 13px;
+  outline-offset: -3px;
+}
+.uTransfer .uQuestions button,
+.uTransfer .uPreview h3 {
+  overflow-wrap: anywhere;
+}
+.uTransfer .uQuestions small {
+  white-space: nowrap;
+}
+.uTransfer details {
+  margin-top: 12px;
+  border-top: 1px solid var(--edge);
+  padding-top: 12px;
+  font-size: 13px;
+}
+.uTransfer details summary {
+  cursor: pointer;
+}

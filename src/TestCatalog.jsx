@@ -1,9 +1,16 @@
+import transfer from '../benchmark/transfer-v1.json'
+import { pilotTasks, transferCount, transferGroups, transferNames } from './transfer.js'
+import FinalPanel from './FinalPanel.jsx'
+import TemporalPanel from './TemporalPanel.jsx'
 import { useState, useEffect } from 'react'
 import { ListChecks, BookOpen, ArrowUpRight, ChevronDown } from 'lucide-react'
 import plan from '../benchmark/unified-plan.json'
 import catalog from '../benchmark/unified-catalog.json'
 import { laneLabels, questionPrefix, localRead } from './unifiedView'
+import { longOrder } from './longExtension.js'
+import FocusPlan from './FocusPlan.jsx'
 import { families } from './unifiedGroups'
+import { executionOrder, extendedShort, extensionMethods } from './shortExtension.js'
 import useTabPreference from './useTabPreference'
 import './test-catalog.css'
 
@@ -42,7 +49,7 @@ const topics = (t) => ({
   ],
 })
 
-function Prompt({ item, id, t }) {
+export function Prompt({ item, id, t, expected = catalog.plan }) {
   const [text, setText] = useState(item.prompt)
   const [error, setError] = useState(false)
   const [attempt, retry] = useState(0)
@@ -51,21 +58,21 @@ function Prompt({ item, id, t }) {
     const request = new AbortController()
     localRead('prompt/' + id, request.signal)
       .then((result) => {
-        if (result.plan !== catalog.plan || !result.prompt) throw Error()
+        if (result.plan !== expected || !result.prompt) throw Error()
         if (!request.signal.aborted) setText(result.prompt)
       })
       .catch(() => {
         if (!request.signal.aborted) setError(true)
       })
     return () => request.abort()
-  }, [id, item, attempt])
+  }, [id, item, attempt, expected])
   if (!text)
     return error || !import.meta.env.DEV ? (
       <div className="uAbsent">
         <p>
           {t(
-            'Il testo GPQA è disponibile solo sul Mac con la copia locale del dataset.',
-            'GPQA text requires this Mac’s local dataset.',
+            'Il testo è disponibile solo sul Mac con la copia locale del dataset.',
+            'The prompt requires this Mac’s local dataset.',
           )}
         </p>
         {import.meta.env.DEV && (
@@ -87,6 +94,199 @@ function Prompt({ item, id, t }) {
     <pre lang="en" className="uPrompt">
       {text}
     </pre>
+  )
+}
+
+function TransferCatalog({ lang, lane }) {
+  const { t, fmt } = lang
+  const groups = transferGroups[lane]
+  const [group, choose] = useTabPreference('transfer.' + lane, groups[0], (v) => groups.includes(v))
+  const { panels, independent, context } = transfer
+  const bank = panels[group]
+  const math = group === 'terminal'
+  const repo = group === 'nl2repo'
+  const titles = {
+    terminal: t('Dimostrazioni formali', 'Formal proofs'),
+    deepswe: t('Modifiche a progetti Python', 'Python repository changes'),
+    nl2repo: t('Librerie Python da zero', 'Python libraries from scratch'),
+  }
+  const descriptions = {
+    terminal: t(
+      'Le 2 prove classificate Math su 66. Il verificatore controlla la dimostrazione in Coq o Lean.',
+      'The 2 tasks tagged Math out of 66. A separate verifier checks the Coq or Lean proof.',
+    ),
+    deepswe: t(
+      'Le 34 prove Python su 113. Il modello modifica un progetto esistente. I test valutano la modifica in un ambiente pulito.',
+      'The 34 Python tasks out of 113. The model edits an existing project. Tests grade the patch in a clean environment.',
+    ),
+    nl2repo: t(
+      '104 librerie da costruire a partire dalle specifiche. Misuriamo la quota di test superati per progetto e quanti progetti li superano tutti.',
+      'Build 104 libraries from specifications. Measure the pass rate per project and how many pass every test.',
+    ),
+  }
+  const requirements = {
+    terminal: t(
+      'Richiede Harbor e ambienti separati per agent e verifica.',
+      'Requires Harbor and separate agent and verifier environments.',
+    ),
+    deepswe: t(
+      'Richiede Pier > 0.3.0 e un ambiente di verifica separato.',
+      'Requires Pier > 0.3.0 and a separate verifier.',
+    ),
+    nl2repo: t(
+      'Richiede OpenHands e immagini di test Linux amd64.',
+      'Requires OpenHands and Linux amd64 test images.',
+    ),
+  }
+  return (
+    <section className="panel uTestBoard uTransfer">
+      <div className="row">
+        <h2>
+          <BookOpen />
+          {titles[group]}
+        </h2>
+        <a className="uLink" href={'#ultima/pilot/' + group + t('/it', '/en')}>
+          {t('Pilot Originale', 'Original pilot')} · {pilotTasks[group].length} {t('prove', 'tasks')}{' '}
+          <ArrowUpRight />
+        </a>
+      </div>
+      <div className="uTransferSets">
+        {groups.map((key) => (
+          <button
+            type="button"
+            disabled={groups.length === 1}
+            key={key}
+            aria-pressed={key === group}
+            onClick={() => choose(key)}
+          >
+            {transferNames[key]} <b>{panels[key].tasks.length}</b>
+          </button>
+        ))}
+        <a className="uLink" href={bank.source} target="_blank" rel="noreferrer">
+          {t('Fonte dei test', 'Task source')} <ArrowUpRight />
+        </a>
+      </div>
+      <p>{descriptions[group]}</p>
+      <div className="uTransferNote">
+        {requirements[group]}{' '}
+        {repo
+          ? t(
+              'Con un contesto di 6.144 token nessuna specifica lascia spazio a 4.096 token di risposta. Serve una lettura a sezioni.',
+              'In a 6,144-token context no specification leaves room for 4,096 output tokens. The agent needs to read in sections.',
+            )
+          : t(
+              'Il primo prompt entra nel contesto locale. Restano da verificare strumenti e memoria.',
+              'The first prompt fits locally. Tool use and memory still need validation.',
+            )}
+      </div>
+      <TransferBrowser key={group} group={group} lang={lang} />
+      <p className="uSource">
+        <a href={transfer.qwen} target="_blank" rel="noreferrer">
+          Qwen4-35B-A3B
+        </a>{' '}
+        ·{' '}
+        <a href={transfer.chart} target="_blank" rel="noreferrer">
+          {t('Grafico ufficiale', 'Official chart')}
+        </a>{' '}
+        ·{' '}
+        {t(
+          'I risultati di Compact saranno locali e separati per benchmark.',
+          'Compact results will be local and reported separately for each benchmark.',
+        )}
+      </p>
+      <details>
+        <summary>{t('Come confronteremo le versioni', 'How we will compare versions')}</summary>
+        <p>
+          {t(
+            'Stessi compiti e strumenti per ogni versione e Originale. Contiamo successi, regressioni, limiti raggiunti, token di ragionamento e totali, tempo attivo e tempo complessivo. Un errore di ambiente resta da verificare.',
+            'Each version and Original get the same tasks and tools. Track solves, regressions, timeouts, reasoning and total tokens, active and elapsed time. Infrastructure failures remain unresolved.',
+          )}
+        </p>
+      </details>
+      {math && (
+        <details>
+          <summary>{t('Diagnostica separata · SmallMath', 'Separate diagnostic · SmallMath')}</summary>
+          <p>
+            {t(
+              'MathArena ha valutato Qwen4 a sforzo basso. Questo controllo indipendente resta fuori dalla lane ufficiale.',
+              'MathArena evaluated Qwen4 at low effort. This independent check stays outside the official suite.',
+            )}{' '}
+            {independent.counts.length} × 100 · High · {fmt(independent.output)}{' '}
+            {t('token di risposta', 'output tokens')} · {fmt(context)} {t('di contesto', 'context')}
+          </p>
+          <p className="uSource">
+            <a href="https://matharena.ai/smallmath/">MathArena</a> ·{' '}
+            <a href={independent.source}>SmallMath · CC BY-NC-SA 4.0</a>
+          </p>
+        </details>
+      )}
+    </section>
+  )
+}
+
+export function TransferBrowser({ group, lang, pilot = false }) {
+  const { t, fmt } = lang
+  const tasks = pilot ? pilotTasks[group] : transfer.panels[group].tasks
+  const [query, search] = useState('')
+  const [selected, select] = useTabPreference(
+    (pilot ? 'pilot.task.' : 'transfer.task.') + group,
+    tasks[0].id,
+    (id) => tasks.some((task) => task.id === id),
+  )
+  const visible = tasks.filter((task) =>
+    [task.id, task.title].join(' ').toLowerCase().includes(query.trim().toLowerCase()),
+  )
+  const item = visible.find((task) => task.id === selected) ?? visible[0]
+  const label = t('Cerca una prova', 'Search tasks')
+  return (
+    <div className="uBrowser">
+      <div className="uQuestions">
+        {tasks.length > 2 && !pilot && (
+          <input
+            type="search"
+            aria-label={label}
+            placeholder={label}
+            value={query}
+            onChange={(event) => search(event.target.value)}
+          />
+        )}
+        {visible.map((task) => (
+          <button key={task.id} aria-pressed={task === item} onClick={() => select(task.id)}>
+            {group === 'terminal' ? task.title : task.id}
+            <small>{fmt(task.input)} tok</small>
+          </button>
+        ))}
+      </div>
+      <div className="uPreview">
+        {item ? (
+          <>
+            <h3>{group === 'deepswe' ? item.title : item.id}</h3>
+            <p>
+              {t('Input iniziale', 'Initial input')} · {fmt(item.input)} {t('token', 'tokens')} ·{' '}
+              {item.tests
+                ? fmt(item.tests) + t(' test', ' tests')
+                : item.ramMiB / 1024 +
+                  ' GiB RAM · ' +
+                  item.diskMiB / 1024 +
+                  ' GiB ' +
+                  t('disco', 'disk') +
+                  ' · ' +
+                  item.seconds / 3600 +
+                  ' h max'}
+            </p>
+            <Prompt
+              key={item.id}
+              id={group + '-' + item.id}
+              item={item}
+              t={t}
+              expected={transfer.promptDigest}
+            />
+          </>
+        ) : (
+          <p role="status">{t('Nessuna prova trovata.', 'No matching tasks.')}</p>
+        )}
+      </div>
+    </div>
   )
 }
 
@@ -124,7 +324,7 @@ function QuestionBrowser({ lang, index, panel }) {
             <span>{id}</span> {topic(item)}
           </h3>
           <span>
-            {done ?? '—'}/{arms.length} {t('versioni', 'versions')}
+            {done ?? '—'}/{panel?.arms.length ?? arms.length} {t('versioni', 'versions')}
           </span>
         </div>
         <p>
@@ -137,15 +337,23 @@ function QuestionBrowser({ lang, index, panel }) {
   )
 }
 
-function Protocol({ lang, lane, h4, data }) {
+function Protocol({ lang, lane, h4, data, longChange }) {
   const { t, fmt } = lang
   const descriptions = Object.fromEntries(families(t).flatMap((g) => g.items))
+  const names = data?.arms.map((a) => a.name) ?? arms
+  const schedule = longOrder(longChange)
+  const order = data?.focus ? data.focus.order.map(n => names.indexOf(n)) :
+    lane.name === 'long'
+      ? [...schedule.filter((i) => i < names.length), ...names.map((_, i) => i).slice(schedule.length)]
+      : executionOrder(lane.order, names)
+  if (names.length > arms.length) Object.assign(descriptions, extensionMethods(t))
   return (
     <section className="panel uProtocol">
       <h2>
         <ListChecks />
         {t('Protocollo', 'Protocol')}
       </h2>
+      <FinalPanel panel={data} t={t} fmt={fmt} />
       <details>
         <summary>
           <ChevronDown />
@@ -173,20 +381,23 @@ function Protocol({ lang, lane, h4, data }) {
           <ChevronDown />
           {t('Ordine di esecuzione', 'Run order')}{' '}
           <small>
-            {arms.length} {t('versioni', 'versions')}
+            {names.length} {t('versioni', 'versions')}
           </small>
         </summary>
         <p>
-          {t(
-            'Ogni versione affronta tutte le domande nell’ordine indicato. L’ordine delle versioni cambia tra le lane.',
-            'Each version answers all listed questions in order. The order of versions varies across panels.',
+          {data?.focus ? t(
+            'Le prime 22 versioni sono complete. Seguono le sette modifiche statiche, le cinque strategie H33 con replay condiviso e H36.',
+            'The first 22 versions are complete. Seven static edits follow, then the five H33 policies with a shared replay and H36.',
+          ) : t(
+            'Ogni versione affronta tutte le domande nell’ordine indicato. Le cinque regole H33 condividono un replay per domanda, prima del gruppo finale H34.1, H36 e H37.',
+            'Each version answers all listed questions in order. The five H33 policies share a replay per question before the last group of H34.1, H36 and H37.',
           )}
         </p>
         <ol key={lane.name}>
-          {lane.order.map((i) => (
+          {order.map((i) => (
             <li key={i}>
-              <b>{i === 0 ? lang.names[0] : arms[i]}</b>
-              <span>{descriptions[arms[i]]}</span>
+              <b>{i === 0 ? lang.names[0] : names[i]}</b>
+              <span>{descriptions[names[i]]}</span>
               <small>
                 {data ? data.arms[i].rows.filter(Boolean).length : '—'}/{lane.ids.length}
               </small>
@@ -224,10 +435,11 @@ function Protocol({ lang, lane, h4, data }) {
   )
 }
 
-export default function TestCatalog({ lang, index, data, h4 }) {
+export default function TestCatalog({ lang, index, data, h4, extra, temporal }) {
   const { t, fmt } = lang
   const lane = lanes[index]
-  const panel = data?.panels[index]
+  const panel = extra && index === 0 ? extendedShort(data.panels[0], extra) : data?.panels[index]
+  const versions = panel?.arms.length ?? arms.length
   const title = laneLabels(t)
   const about = [
     t(
@@ -256,41 +468,57 @@ export default function TestCatalog({ lang, index, data, h4 }) {
             aria-current={i === index ? 'page' : undefined}
             href={'#ultima/tests/' + l.name + t('/it', '/en')}
           >
-            {title[i]} <span>{l.ids.length}</span>
+            {title[i]} <span>{i < 2 ? l.ids.length : transferCount(l.name)}</span>
           </a>
         ))}
         <a href={'#ultima/live' + t('/it', '/en')}>
           {t('Torna al live', 'Back to live')} <ArrowUpRight />
         </a>
       </div>
-      <section className="panel uTestBoard">
-        <div className="row">
-          <h2>
-            <BookOpen />
-            {title[index]}
-          </h2>
-          <span>
-            {fmt(lane.budget)} token{t('', 's')} · {lane.ids.length} × {arms.length} ={' '}
-            {lane.ids.length * arms.length} {t('generazioni', 'generations')}
-          </span>
-        </div>
-        <p>{about[index]}</p>
-        <QuestionBrowser key={lane.name} lang={lang} index={index} panel={panel} />
-        {index < 2 && (
-          <p className="uSource">
-            GPQA · © Irving David Rein ·{' '}
-            <a href="https://github.com/idavidrein/gpqa/tree/56686c06f5e19865c153de0fdb11be3890014df7">
-              {t('Fonte', 'Source')}
-            </a>{' '}
-            · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·{' '}
-            {t(
-              'Ordine mescolato e istruzione finale aggiunta.',
-              'Shuffled order and added answer instruction.',
+      {index > 1 ? (
+        <TransferCatalog key={lane.name} lang={lang} lane={lane.name} />
+      ) : (
+        <>
+          <section className="panel uTestBoard">
+            <div className="row">
+              <h2>
+                <BookOpen />
+                {title[index]}
+              </h2>
+              <span>
+                {fmt(lane.budget)} token{t('', 's')} · {lane.ids.length} × {versions} ={' '}
+                {lane.ids.length * versions} {t('generazioni', 'generations')}
+              </span>
+            </div>
+            <p>{about[index]}</p>
+            <FocusPlan panel={panel} t={t} fmt={fmt} />
+            {versions > arms.length && !panel?.focus && (
+              <p>
+                {t(
+                  'Breve conserva tutte le 59 versioni. Il confronto con Esteso usa le 35 in comune su domande diverse.',
+                  'Short retains all 59 versions. The comparison with Long uses the 35 shared versions on disjoint questions.',
+                )}
+              </p>
             )}
-          </p>
-        )}
-      </section>
-      <Protocol lang={lang} data={panel} lane={lane} h4={h4} />
+            <QuestionBrowser key={lane.name} lang={lang} index={index} panel={panel} />
+            {index < 2 && (
+              <p className="uSource">
+                GPQA · © Irving David Rein ·{' '}
+                <a href="https://github.com/idavidrein/gpqa/tree/56686c06f5e19865c153de0fdb11be3890014df7">
+                  {t('Fonte', 'Source')}
+                </a>{' '}
+                · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·{' '}
+                {t(
+                  'Ordine mescolato e istruzione finale aggiunta.',
+                  'Shuffled order and added answer instruction.',
+                )}
+              </p>
+            )}
+          </section>
+          <TemporalPanel temporal={temporal} lang={lang} index={index} tests />
+          <Protocol lang={lang} data={panel} lane={lane} h4={h4} longChange={data?.longOrderChange} />
+        </>
+      )}
     </>
   )
 }

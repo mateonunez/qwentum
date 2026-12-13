@@ -1,3 +1,4 @@
+import { hint } from './UltimaTips.jsx'
 import H5Probe from './H5Probe'
 import { useRef, useEffect, useLayoutEffect } from 'react'
 import { orders, blockSize, start } from '../benchmark/confirmation-plan.json'
@@ -6,6 +7,7 @@ import useReport from './useReport'
 import { compareQuestions, differs, phaseSelection } from './confirmationStats'
 import useTabPreference from './useTabPreference'
 import './confirmation.css'
+import './ultima-cases.css'
 
 const codes = ['correct', 'wrong', 'unfinished', 'invalid', 'pending']
 const marks = ['✓', '×', '…', '!', '·']
@@ -165,7 +167,8 @@ function BlockOrder({ data, lang, selected, onLocate }) {
   )
 }
 
-function QuestionDetail({ focus, prefix, lang, describe }) {
+function QuestionDetail({ focus, prefix, lang, describe, inspector }) {
+  const explain = (key, label) => (inspector ? hint(lang.t, key, label) : {})
   const { t, fmt, names } = lang
   const longest = Math.max(1, ...focus.rows.map((r) => r?.reasoning ?? 0))
   const signed = (n, d = 0) => (n < 0 ? '−' : n > 0 ? '+' : '') + fmt(Math.abs(n), d)
@@ -178,27 +181,31 @@ function QuestionDetail({ focus, prefix, lang, describe }) {
           {prefix}
           {focus.id}
         </strong>
-        <span>{t('Risposta', 'Answer')}</span>
-        <span>{label}</span>
-        <span>{deltaLabel}</span>
-        <span>{t('Token totali', 'Total tokens')}</span>
-        <span>{t('Tempo', 'Time')}</span>
+        <span {...explain('answer', t('Risposta', 'Answer'))}>{t('Risposta', 'Answer')}</span>
+        <span {...explain('reasoning', label)}>{label}</span>
+        <span {...explain('delta', deltaLabel)}>{deltaLabel}</span>
+        <span {...explain('tokens', t('Token totali', 'Total tokens'))}>
+          {t('Token totali', 'Total tokens')}
+        </span>
+        <span {...explain('ms', t('Tempo', 'Time'))}>{t('Tempo', 'Time')}</span>
       </div>
       {focus.rows.map((r, i) => {
         const delta = focus.deltas[i]
         return (
           <div className="cfLine cfEntry" key={names[i]}>
-            <strong>{names[i]}</strong>
-            <span className={'cfAnswer ' + (r?.status ?? 'pending')}>{describe(r)}</span>
+            <strong {...explain(i ? names[i] : 'Original', names[i])}>{names[i]}</strong>
+            <span className={'cfAnswer ' + (r?.status ?? 'pending')} title={describe(r)}>
+              {describe(r)}
+            </span>
             <div className="cfReason">
-              <small>{label}</small>
+              <small {...explain('reasoning', label)}>{label}</small>
               <span className="cfTrack">
                 <span style={{ width: (100 * (r?.reasoning ?? 0)) / longest + '%' }} />
               </span>
               {r ? fmt(r.reasoning) : '—'}
             </div>
             <div className="cfDelta">
-              <small>{deltaLabel}</small>
+              <small {...explain('delta', deltaLabel)}>{deltaLabel}</small>
               {delta ? (
                 <span
                   className={
@@ -218,7 +225,7 @@ function QuestionDetail({ focus, prefix, lang, describe }) {
             </div>
             <span className="cfEmitted">
               {r ? fmt(r.emitted) : '—'}
-              <small> {t('totali', 'total')}</small>
+              <small {...explain('tokens', t('Token totali', 'Total tokens'))}> {t('totali', 'total')}</small>
             </span>
             <span className="cfElapsed">{r ? fmt(r.ms / 1000, 1) + ' s' : '—'}</span>
           </div>
@@ -228,7 +235,18 @@ function QuestionDetail({ focus, prefix, lang, describe }) {
   )
 }
 
-export function Cases({ cases, lang, prefix, primary, scope, followId, latestId, renderExtra, calibration = [] }) {
+export function Cases({
+  cases,
+  lang,
+  prefix,
+  primary,
+  scope,
+  followId,
+  latestId,
+  renderExtra,
+  calibration = [],
+  inspector,
+}) {
   const { t, fmt, names, labels } = lang
   const [filter, setFilter] = useTabPreference(scope + '.filter', 'all', (key) =>
     ['all', 'different', 'changedReasoning', 'gain', 'loss'].includes(key),
@@ -236,8 +254,30 @@ export function Cases({ cases, lang, prefix, primary, scope, followId, latestId,
   const [pinned, setId] = useTabPreference(scope + '.question', null, Number.isInteger)
   const id = pinned ?? (filter === 'all' ? followId : null)
   const grid = useRef(null)
+  const pair = useRef(null)
+  const following = pinned == null && filter === 'all' && followId != null
+  const active = following ? inspector?.active : null
   useLayoutEffect(() => {
-    const rail = grid.current
+    // Keep the live version in view without scrolling the page or fighting manual exploration.
+    const surface = pair.current
+    if (!surface || active == null || active < 0) return
+    const label = surface.querySelector('.cfNames')?.children[active]
+    if (!label) return
+    function reveal(scroller, target) {
+      const row = target.getBoundingClientRect()
+      const frame = scroller.getBoundingClientRect()
+      if (row.bottom > frame.bottom || row.top < frame.top + 34)
+        scroller.scrollTop += row.top - frame.top - frame.height / 2
+    }
+    if (surface.scrollHeight > surface.clientHeight) reveal(surface, label)
+    else {
+      reveal(label.closest('.cfGrid'), label)
+      const details = surface.querySelector('.cfInspect')
+      if (details) reveal(details, details.children[active + 1])
+    }
+  }, [active, inspector?.activeName])
+  useLayoutEffect(() => {
+    const rail = inspector ? grid.current?.closest('.cfGrid') : grid.current
     if (!rail) return
     if (!id) {
       rail.scrollLeft = 0
@@ -247,7 +287,8 @@ export function Cases({ cases, lang, prefix, primary, scope, followId, latestId,
     if (!selected) return
     const box = selected.getBoundingClientRect()
     const frame = rail.getBoundingClientRect()
-    if (box.left < frame.left || box.right > frame.right)
+    const inset = rail.querySelector('.cfNames')?.clientWidth ?? 0
+    if (box.left < frame.left + inset || box.right > frame.right)
       rail.scrollLeft += box.left - frame.left - frame.width / 2 + box.width / 2
   }, [filter, id])
   function locate(target) {
@@ -263,7 +304,8 @@ export function Cases({ cases, lang, prefix, primary, scope, followId, latestId,
   const focus =
     list.find((q) => q.id === id) ??
     (filter === 'changedReasoning' ? list[0] : list.find((q) => q.different)) ??
-    list.find((q) => q.rows.some(Boolean))
+    list.find((q) => q.rows.some(Boolean)) ??
+    (inspector ? list[0] : null)
   const status = (r) => codes.indexOf(r?.status ?? 'pending')
   const describe = (r) =>
     labels[status(r)] +
@@ -273,7 +315,7 @@ export function Cases({ cases, lang, prefix, primary, scope, followId, latestId,
         ? ' · ' + r.closeCount + t(' chiusure', ' closes')
         : '')
   return (
-    <section className="panel cfMatrix">
+    <section className={'panel cfMatrix' + (inspector ? ' ucPanel' : '')}>
       <div className="row">
         <h2>
           <Grid2X2 />
@@ -289,6 +331,7 @@ export function Cases({ cases, lang, prefix, primary, scope, followId, latestId,
           }).map(([key, title]) => (
             <button
               key={key}
+              {...(inspector && hint(t, key, title, false))}
               aria-pressed={filter === key}
               onClick={() => {
                 setFilter(key)
@@ -300,77 +343,126 @@ export function Cases({ cases, lang, prefix, primary, scope, followId, latestId,
           ))}
         </div>
       </div>
-      <p>
-        {t(
-          'Seleziona una colonna. Δ ragionamento indica quanti token in più o in meno precedono la risposta.',
-          'Select a question column. Δ reasoning shows how many more or fewer tokens came before the answer.',
-        )}
-      </p>
-      {followId != null && (
-        <div className="categories h52Links">
-          <button
-            aria-pressed={pinned == null && filter === 'all'}
-            onClick={() => {
-              setFilter('all')
-              setId(null)
-            }}
-          >
-            {t('Segui', 'Follow')} {prefix}{followId}
-          </button>
-          {latestId != null && (
-            <button aria-pressed={pinned === latestId} onClick={() => locate(latestId)}>
-              {t('Ultima previsione', 'Latest forecast')} {prefix}{latestId}
-            </button>
+      {inspector ? (
+        <p className="ucHint">
+          {t(
+            'Seleziona una colonna per confrontare i token di ragionamento con l’originale.',
+            'Select a column to compare reasoning tokens with Original.',
           )}
-        </div>
+        </p>
+      ) : (
+        <p>
+          {t(
+            'Seleziona una colonna. Δ ragionamento indica quanti token in più o in meno precedono la risposta.',
+            'Select a question column. Δ reasoning shows how many more or fewer tokens came before the answer.',
+          )}
+        </p>
       )}
-      {primary && <BlockOrder data={primary} lang={lang} selected={focus?.id} onLocate={locate} />}
-      <div className="cfKey">
-        {codes.map((code, i) => (
-          <span key={code}>
-            <b className={code}>{marks[i]}</b>
-            {labels[i]}
-          </span>
-        ))}
+      <div className={inspector ? 'ucTools' : undefined}>
+        {followId != null && (
+          <div className="categories h52Links">
+            <button
+              aria-pressed={pinned == null && filter === 'all'}
+              onClick={() => {
+                setFilter('all')
+                setId(null)
+              }}
+            >
+              {t('Segui', 'Follow')} {prefix}
+              {followId}
+            </button>
+            {latestId != null && (
+              <button aria-pressed={pinned === latestId} onClick={() => locate(latestId)}>
+                {t('Ultima previsione', 'Latest forecast')} {prefix}
+                {latestId}
+              </button>
+            )}
+          </div>
+        )}
+        {primary && <BlockOrder data={primary} lang={lang} selected={focus?.id} onLocate={locate} />}
+        <div className="cfKey">
+          {codes.map((code, i) => (
+            <span key={code} {...(inspector && hint(t, code, labels[i]))}>
+              <b className={code}>{marks[i]}</b>
+              {labels[i]}
+            </span>
+          ))}
+        </div>
+        {inspector?.toggle}
       </div>
       {list.length ? (
-        <div className="cfGrid">
-          <div className="cfNames">
-            {names.map((name) => (
-              <span key={name}>{name}</span>
-            ))}
+        <div ref={pair} className={inspector ? 'ucPair' : undefined} data-wide={list.length > 12}>
+          <div className="cfGrid">
+            <div className="cfNames" data-label={t('Versione', 'Version')}>
+              {names.map((name, i) => (
+                <span
+                  key={name}
+                  {...(inspector && hint(t, i ? name : 'Original', name))}
+                  className={inspector?.active === i ? 'ucActive' : undefined}
+                >
+                  {name}
+                </span>
+              ))}
+            </div>
+            <div className="cfScroll" ref={grid}>
+              {list.map((q) => (
+                <button
+                  key={q.id}
+                  className={
+                    primary && filter === 'all' && q.id > start && (q.id - start) % blockSize === 0
+                      ? 'cfDivider'
+                      : ''
+                  }
+                  aria-pressed={focus?.id === q.id}
+                  onClick={() => setId(q.id)}
+                  title={
+                    prefix + q.id + (calibration.includes(q.id) ? t(' · Calibrazione', ' · Calibration') : '')
+                  }
+                  aria-label={
+                    prefix + q.id + ' · ' + q.rows.map((r, i) => names[i] + ' ' + describe(r)).join(', ')
+                  }
+                >
+                  {q.rows.map((r, i) => (
+                    <b
+                      key={i}
+                      className={codes[status(r)]}
+                      title={inspector ? prefix + q.id + ' · ' + names[i] + ' · ' + describe(r) : undefined}
+                    >
+                      {marks[status(r)]}
+                    </b>
+                  ))}
+                  <small>
+                    {q.id}
+                    {calibration.includes(q.id) ? '*' : ''}
+                  </small>
+                </button>
+              ))}
+            </div>
           </div>
-          <div className="cfScroll" ref={grid}>
-            {list.map((q) => (
-              <button
-                key={q.id}
-                className={
-                  primary && filter === 'all' && q.id > start && (q.id - start) % blockSize === 0
-                    ? 'cfDivider'
-                    : ''
-                }
-                aria-pressed={focus?.id === q.id}
-                onClick={() => setId(q.id)}
-                title={prefix + q.id + (calibration.includes(q.id) ? t(' · Calibrazione',' · Calibration') : '')}
-                aria-label={
-                  prefix + q.id + ' · ' + q.rows.map((r, i) => names[i] + ' ' + describe(r)).join(', ')
-                }
-              >
-                {q.rows.map((r, i) => (
-                  <b key={i} className={codes[status(r)]}>
-                    {marks[status(r)]}
-                  </b>
-                ))}
-                <small>{q.id}{calibration.includes(q.id) ? '*' : ''}</small>
-              </button>
-            ))}
-          </div>
+          {inspector && focus && (
+            <QuestionDetail
+              inspector={inspector}
+              focus={focus}
+              prefix={prefix}
+              lang={lang}
+              describe={describe}
+            />
+          )}
         </div>
       ) : (
         <p>{t('Nessuna domanda in questo gruppo.', 'No questions in this group.')}</p>
       )}
-      {focus && calibration.includes(focus.id) && <p className="rNote">{t('Calibrazione H7.1 · Esclusa dai punteggi per tutte le versioni.', 'H7.1 calibration · Excluded from scores for all versions.')}</p>}
-      {focus && <QuestionDetail focus={focus} prefix={prefix} lang={lang} describe={describe} />}
+      {focus && calibration.includes(focus.id) && (
+        <p className="rNote">
+          {t(
+            'Calibrazione H7.1 · Esclusa dai punteggi per tutte le versioni.',
+            'H7.1 calibration · Excluded from scores for all versions.',
+          )}
+        </p>
+      )}
+      {!inspector && focus && (
+        <QuestionDetail focus={focus} prefix={prefix} lang={lang} describe={describe} />
+      )}
       {focus && renderExtra?.(focus)}
     </section>
   )
