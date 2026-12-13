@@ -1,0 +1,184 @@
+.raActions,
+.raNav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.raList {
+  overflow: auto;
+  max-height: min(60vh, 640px);
+  scrollbar-width: thin;
+}
+.raNav {
+  margin-top: 16px;
+  justify-content: space-between;
+}
+.raNav a,
+.raRecords summary {
+  color: var(--lime);
+  font: 13px var(--mono);
+  cursor: pointer;
+}
+.raCard {
+  overflow-wrap: anywhere;
+}
+.raRecords {
+  margin-top: 18px;
+  border-block: 1px solid var(--edge);
+  padding: 14px 0;
+}
+.raRecords pre {
+  max-height: 300px;
+  overflow: auto;
+  background: #080b10;
+  padding: 14px;
+  font: 12px/1.6 var(--mono);
+  color: #cdd9e7;
+  border-radius: 8px;
+}
+.raSegments {
+  margin-top: 18px;
+}
+.raSegments > div {
+  display: grid;
+  grid-template-columns: minmax(110px, 1.3fr) 2fr 5ch 10ch;
+  gap: 12px;
+  align-items: center;
+  font-size: 12px;
+  margin: 12px 0;
+}
+.raSegments span:last-child,
+.raSegments div strong {
+  text-align: right;
+  font: 12px var(--mono);
+}
+.raSegments i,
+.raSegments b {
+  display: block;
+  border-radius: 4px;
+  height: 7px;
+  background: #282c37;
+}
+.raSegments b {
+  background: #bbacff;
+}
+.raSegments div:nth-of-type(2) b {
+  background: var(--lime);
+}
+@media (max-width: 550px) {
+  .raSegments > div {
+    grid-template-columns: 1fr 5ch 10ch;
+    gap: 6px;
+  }
+  .raSegments i {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+}
+.raCard a {
+  color: var(--lime);
+}
+.raCost {
+  margin-top: 16px;
+}
+.raCost table {
+  margin: 10px 0;
+  width: 100%;
+  border-collapse: collapse;
+  font: 12px var(--mono);
+  table-layout: fixed;
+}
+.raCost th,
+.raCost td {
+  border-bottom: 1px solid var(--edge);
+  padding: 9px 2px;
+  text-align: right;
+}
+.raCost th {
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--muted);
+}
+.raCost :is(th, td):first-child {
+  text-align: left;
+}
+.raCost:not(.raThreshold) tbody tr:first-child,
+.raThreshold tbody tr:nth-child(3) {
+  color: var(--lime);
+}
+@media (max-width: 500px) {
+  .raCost {
+    padding: 10px;
+  }
+  .raCost table,
+  .raCost th {
+    font-size: 10px;
+  }
+}
+.raFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0 0 16px;
+}
+.raFilters button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #c5ccdb;
+  background: #10141c;
+  border: 1px solid var(--edge);
+  padding: 9px 13px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+.raFilters b {
+  font: 12px var(--mono);
+}
+.raReview {
+  padding: 12px 15px;
+  margin: 14px 0;
+  background: #0b0e14;
+  border-left: 3px solid currentColor;
+  color: #b7c3d6;
+  border-radius: 4px 10px 10px 4px;
+  font-size: 14px;
+}
+.raReview[data-decision='advance'] {
+  color: var(--lime);
+}
+.raReview[data-decision='pending'] {
+  color: #fbce86;
+}
+.raReview[data-decision='retire'] {
+  color: #ffa08a;
+}
+.raReview p {
+  margin: 5px 0 0;
+  color: #d3dae6;
+  line-height: 1.5;
+}
+@media (max-width: 550px) {
+  .raFilters button {
+    font-size: 12px;
+    padding: 7px 10px;
+    gap: 5px;
+  }
+}
+.raPriority {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+.raPriority button {
+  font-size: 13px;
+  background: transparent;
+  color: #c5ccdb;
+  padding: 7px 10px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+}

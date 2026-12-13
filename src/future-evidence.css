@@ -1,0 +1,43 @@
+.hsEvidence {
+  margin: 14px 0;
+  padding: 0 14px 10px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+}
+.hsEvidenceGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 20px;
+  margin: 14px 0;
+}
+.hsEvidenceRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+  margin: 6px 0;
+}
+.hsEvidenceTrack,
+.hsEvidenceTrack i {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background-color: var(--edge);
+}
+.hsEvidenceTrack i {
+  background-color: var(--lime);
+}
+.hsEvidenceStops {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  text-align: center;
+  margin: 14px 0;
+  font-variant-numeric: tabular-nums;
+}
+.hsIdeas .hsEvidence b {
+  margin-top: 0;
+}
+.hsIdeas .hsEvidenceStops b {
+  display: block;
+}

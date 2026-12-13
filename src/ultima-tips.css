@@ -1,0 +1,56 @@
+.uTooltip {
+  position: fixed;
+  z-index: 100;
+  background: #1c222d;
+  border: 1px solid #475265;
+  border-radius: 9px;
+  box-shadow: 0 7px 28px #0008;
+  width: max-content;
+  max-width: min(305px, calc(100vw - 24px));
+  padding: 11px 13px;
+  font:
+    400 13px/1.5 'Inter Variable',
+    sans-serif;
+  color: #e0e6f0;
+  text-align: left;
+}
+.uTooltip strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--lime);
+  font: 500 12px var(--mono);
+}
+[data-u-tip][tabindex] {
+  cursor: help;
+}
+[data-u-tip]:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+.uUnified thead [data-u-tip],
+.ucPair .cfLabels [data-u-tip],
+[data-u-tip][tabindex]:hover {
+  text-decoration: underline dotted #8493ad88;
+  text-underline-offset: 3px;
+}
+[data-u-tip][tabindex]:hover,
+[data-u-tip]:focus-visible {
+  color: #d3ecbd;
+}
+/* Bridge the gap over neighboring cells so the pointer can reach the text. */
+.uTooltip::after {
+  content: '';
+  position: absolute;
+  left: calc(var(--bridge) - 13px);
+  width: 26px;
+  height: 10px;
+}
+.uTooltip[data-side=above]::after { top: 100% }
+.uTooltip[data-side=below]::after { bottom: 100% }
+.uTooltip small:not([hidden]) {
+  display: block;
+  margin-top: 7px;
+  color: #b7ade8;
+  font: 11px var(--mono);
+}

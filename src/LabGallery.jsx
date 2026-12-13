@@ -1,6 +1,16 @@
+import ResearchMonitor from './ResearchMonitor.jsx'
+import HypothesisScreen from './HypothesisScreen.jsx'
+import { finalFamilies, pendingFamilies, finalDecoders } from './finalGpqa.js'
+import { TemporalEvidence } from './TemporalPanel.jsx'
+import { temporalPlans } from './temporalGpqa.js'
+import { decoderMethods, decoders } from './h33Lane.js'
 import { useState } from 'react'
 import { ArrowUpRight, Search, Activity, SlidersHorizontal } from 'lucide-react'
 import { families } from './unifiedGroups'
+import { researchFamilies, shortFamilies } from './shortFamilies.js'
+import GalleryEvidence from './GalleryEvidence.jsx'
+import ReplayArchive, { replayGroups, reviewLabels } from './ReplayArchive.jsx'
+import { hint } from './UltimaTips.jsx'
 import useTabPreference from './useTabPreference'
 import useReport from './useReport'
 import plan from '../benchmark/unified-plan.json'
@@ -384,23 +394,87 @@ function Chart({ chart, t, fmt }) {
   )
 }
 
-export default function LabGallery({ english, resources }) {
+function revealReplay(node) {
+  if (!node) return
+  const list = node.parentElement
+  const y = node.getBoundingClientRect().top - list.getBoundingClientRect().top
+  if (y < 0 || y + node.offsetHeight > list.clientHeight) list.scrollTop += y - list.clientHeight / 2
+}
+
+export default function LabGallery({ english, resources, panel, longPanel, focus, stale, temporal }) {
   const t = (it, en) => (english ? en : it)
   const fmt = (n, d = 0) =>
     n.toLocaleString(t('it-IT', 'en-US'), { minimumFractionDigits: d, maximumFractionDigits: d })
-  const groups = families(t)
+  const primary = families(t).map((g) => ({ ...g, scope: 'primary' }))
+  const short = shortFamilies(t)
+  const [memory, ...research] = researchFamilies(t)
+  const controls = Object.entries(decoderMethods(t)).slice(3)
+  short.push({ ...memory, scope: 'short', items: [...memory.items, ...controls] })
+  short.push(...finalFamilies(t))
+  const timing = temporalPlans.map((plan, i) => ({
+    id: i === 2 ? 'H38' : plan.arms[0],
+    scope: 'short',
+    temporal: true,
+    title: i === 2 ? t('Interferenza iniziale', 'Initial interference')
+      : i ? t('Conferma e moto', 'Confirmation and motion') : t('Quando conviene continuare?', 'When is continuing useful?'),
+    question: i === 2 ? t('Il segnale iniziale migliora la miscela fissa di H7.2 e H7-3D su H31?', 'Does the initial signal improve on the fixed H7.2 and H7-3D mix over H31?')
+      : i ? t('Quali segnali di sviluppo migliorano le chiusure di H31?', 'Which development signals improve H31 stopping?') : t('Il moto tra due finestre di 16 token migliora la scelta di quando fermarsi?', 'Does motion across two 16-token windows improve the stopping decision?'),
+    items: plan.arms.map((name) => [name, t(...plan.info[name].help)]),
+  }))
+  const replays = replayGroups(t)
+  research.push(...pendingFamilies(t), ...replays)
+  const groups = [...primary, ...short, ...timing, ...research]
+  const count = short.reduce((n, g) => n + (g.id === 'H33' ? decoders.length : g.items.length), 0)
   const [query, search] = useState('')
-  const [picked, select] = useTabPreference('ultima.gallery', 'H1', (s) => plan.arms.includes(s))
+  const [review, setReview] = useState('all')
+  const contains = (g, key) => g.items.some(([name]) => name === key)
+  const [picked, select] = useTabPreference('ultima.gallery', 'H24-A', (s) =>
+    groups.some((g) => contains(g, s)),
+  )
+  const requested =
+    groups.find((g) => g.id === focus || contains(g, focus)) ?? groups.find((g) => contains(g, picked))
+  const choose = (g) => {
+    search('')
+    select(g.items[0][0])
+    window.location.hash = '#ultima/hypotheses/' + g.id + t('/it', '/en')
+  }
   const [spectral] = useReport('/spectral.json')
+  if (focus === 'screen')
+    return <HypothesisScreen t={t} panel={panel} longPanel={longPanel} stale={stale} />
   const q = query.trim().toLowerCase()
-  const found = groups
+  const labels = reviewLabels(t)
+  const filter = requested.replay && requested.decision === review ? review : 'all'
+  const priorities = [99, 76, 100]
+  const sequence = replays.filter(g => filter === 'all' || g.decision === filter)
+  if (filter === 'advance') {
+    const rank = g => priorities.includes(g.n) ? priorities.indexOf(g.n) : priorities.length
+    sequence.sort((a, b) => rank(a) - rank(b))
+  }
+  const firstReview = replays.find(g => g.n === priorities[0] && g.decision === 'advance')
+    ?? replays.find(g => g.decision === 'advance')
+  const pickReview = (decision) => {
+    setReview(decision)
+    const target = decision === 'advance' ? firstReview : replays.find(g => g.decision === decision)
+    choose(decision === 'all' || requested.decision === decision ? requested : target)
+  }
+  const found = (requested.replay && !q ? sequence : groups)
+    .filter((g) => q || g.scope === requested.scope)
     .map((g) => ({
       ...g,
       items: g.items.filter((a) => [g.id, g.title, ...a].join(' ').toLowerCase().includes(q)),
     }))
     .filter((g) => g.items.length)
-  const group = found.find((g) => g.items.some(([n]) => n === picked)) ?? found[0]
-  const active = group?.items.find(([n]) => n === picked) ?? group?.items[0]
+  const group = found.find((g) => g.id.toLowerCase() === q) ?? found.find((g) => g.id === requested.id) ?? found[0]
+  const active =
+    group?.items.find(([n]) => (group.id !== focus || group.id === 'H33' || group.temporal) && n === focus) ??
+    group?.items.find(([n]) => n === picked) ??
+    group?.items[0]
+  const deferred = longPanel?.focus?.deferred.find(a => a.name === active?.[0])
+  const chooseVariant = (name) => {
+    select(name)
+    const target = group.scope === 'short' || group.id === 'H33' ? name : group.id
+    if (target !== focus) window.location.hash = '#ultima/hypotheses/' + target + t('/it', '/en')
+  }
   const url = '#ultima/theory' + t('/it', '/en')
   return (
     <div className="lg">
@@ -408,20 +482,78 @@ export default function LabGallery({ english, resources }) {
         <div>
           <h1>{t('Ipotesi', 'Hypotheses')}</h1>
           <p>
-            H1–H12 · {plan.arms.length} {t('versioni e controlli', 'versions and controls')} ·{' '}
-            {t(
-              'Le simulazioni restano separate dai risultati live.',
-              'Simulations are separate from live results.',
-            )}
+            {t('Breve', 'Short')} · {plan.arms.length + count} {t('versioni', 'versions')}
+            {' · '}{t('Esteso', 'Long')} · {longPanel?.arms.length ?? '—'} {t('versioni', 'versions')}
+            {' · '}{t('Supplementi', 'Supplements')}
+            {' · '}<a className="uLink" href={'#ultima/hypotheses/H16.4' + t('/it','/en')}>H16 +2</a> · <a className="uLink" href={'#ultima/hypotheses/H31.2' + t('/it','/en')}>H31 +3</a>
+            {' · '}<a className="uLink" href={'#ultima/hypotheses/H38.1' + t('/it','/en')}>H38 +3</a>
           </p>
         </div>
+        <div className="raActions">
+        <a className="outline" href={'#ultima/hypotheses/screen' + t('/it','/en')}>
+          {t('Selezione delle ipotesi', 'Hypothesis screening')} <ArrowUpRight />
+        </a>
+        <button className="outline" onClick={() => { setReview('advance'); choose(firstReview ?? replays[0]) }}>
+          {t('Ricerca sui token', 'Token research')} · R1–{replays[0].id}
+        </button>
         <a className="outline" href={url}>
           {t('Analisi e teoria', 'Analysis and theory')} <ArrowUpRight />
         </a>
+        </div>
       </div>
       {resources}
+      <ResearchMonitor key={focus} focus={focus} panel={panel} longPanel={longPanel} t={t} stale={stale} supplements={temporal?.batches.map(b => b?.report.panels)} />
+      {requested.replay && (
+        <nav className="raFilters" aria-label={t('Selezione della ricerca sui token','Token research decisions')}>
+          {Object.entries(labels).map(([key,label]) => {
+            const total = replays.filter(g => key === 'all' || g.decision === key).length
+            return total > 0 && <button key={key} aria-pressed={!q && filter===key} onClick={() => pickReview(key)}>
+              {label} <b>{total}</b>
+            </button>
+          })}
+        </nav>
+      )}
+      {stale && (
+        <p role="status">
+          {t(
+            'Aggiornamento non disponibile. Ultimi dati ricevuti.',
+            'Live update unavailable. Showing last known data.',
+          )}
+        </p>
+      )}
+      {requested.replay && !q && filter === 'advance' && (
+        <nav className="raPriority" aria-label={t('Ordine suggerito', 'Suggested order')}>
+          <strong>{t('Da dove partire', 'Where to start')}</strong>
+          {priorities.map((n, i) => {
+            const target = sequence.find(g => g.n === n)
+            const title = [
+              t('Misurare la variabilità', 'Measure timing variation'),
+              t('Confrontare i suffissi', 'Compare suffixes'),
+              t('Scegliere la soglia', 'Choose the cutoff'),
+            ][i]
+            return target && <button key={n} aria-pressed={group?.n === n} onClick={() => choose(target)}>
+              R{n} · {title}
+            </button>
+          })}
+        </nav>
+      )}
       <div className="lgGrid">
         <section className="panel lgList">
+          <nav className="lgScopes" aria-label={t('Gruppi di ipotesi', 'Hypothesis groups')}>
+            {[
+              [primary, t('Base', 'Core') + ' ' + plan.arms.length],
+              [short, 'GPQA +' + count],
+              [research, t('Ricerca', 'Research') + ' ' + research.length],
+            ].map(([set, label]) => (
+              <button
+                key={set[0].scope}
+                aria-pressed={!q && group?.scope === set[0].scope}
+                onClick={() => choose(set === short ? short.at(-1) : set[0])}
+              >
+                {label}
+              </button>
+            ))}
+          </nav>
           <label>
             <Search />
             <input
@@ -429,15 +561,22 @@ export default function LabGallery({ english, resources }) {
               aria-label={t('Cerca ipotesi', 'Search hypotheses')}
               placeholder={t('Cerca ipotesi o variante', 'Search hypotheses or variants')}
               value={query}
-              onChange={(e) => search(e.target.value)}
+              onChange={(e) => { setReview('all'); search(e.target.value) }}
             />
           </label>
-          <div>
+          <div className={found.some(g => g.replay) ? 'raList' : undefined}>
             {found.map((g) => (
-              <button key={g.id} aria-pressed={g === group} onClick={() => select(g.items[0][0])}>
+              <button key={g.id} aria-pressed={g === group} onClick={() => choose(g)}
+                ref={g.replay && g === group && !q ? revealReplay : undefined}>
                 <b>{g.id}</b>
                 <span>{g.title}</span>
-                <small>{g.items.length}</small>
+                <small>
+                  {g.replay ? (g.status === 'open' ? '—' : g.decision === 'advance' ? '↗' : 'Replay') : g.scope === 'research'
+                    ? ['H21.1', 'H25', 'H33', 'H34'].includes(g.id)
+                      ? 'Offline'
+                      : '—'
+                    : g.items.length}
+                </small>
               </button>
             ))}
           </div>
@@ -458,25 +597,61 @@ export default function LabGallery({ english, resources }) {
               </h2>
               <small>
                 <SlidersHorizontal />
-                {plan.dynamic.includes(active[0])
-                  ? t('Adattiva', 'Adaptive')
-                  : active[0] === 'Original'
-                    ? t('Riferimento', 'Baseline')
-                    : t('Pesi statici', 'Static weights')}
+                {group.replay ? group.verdict : [...decoders, ...finalDecoders].includes(active[0])
+                  ? t('Verifica GPQA', 'GPQA check')
+                  : group.scope === 'research' || group.id === 'H33'
+                    ? ['H21.1', 'H25', 'H33', 'H34'].includes(active[0])
+                      ? t('Verifica offline', 'Offline screen')
+                      : t('In preparazione', 'Proposed')
+                    : plan.dynamic.includes(active[0])
+                      ? t('Adattiva', 'Adaptive')
+                      : active[0] === 'Original'
+                        ? t('Riferimento', 'Baseline')
+                        : t('Pesi statici', 'Static weights')}
               </small>
             </div>
-            <p className="lgQuestion">{descriptions(t)[group.id]}</p>
+            {!group.replay && <p className="lgQuestion">{group.question ?? descriptions(t)[group.id]}</p>}
             {group.items.length > 1 && (
               <div className="lgVariants">
                 {group.items.map(([n]) => (
-                  <button key={n} aria-pressed={n === active[0]} onClick={() => select(n)}>
+                  <button
+                    key={n}
+                    {...hint(t, n, n, false)}
+                    aria-pressed={n === active[0]}
+                    onClick={() => chooseVariant(n)}
+                  >
                     {n}
                   </button>
                 ))}
               </div>
             )}
-            <p>{active[1]}</p>
-            <Chart key={active[0]} chart={example(group.id, active[0], t, fmt, spectral)} fmt={fmt} t={t} />
+            <p className={group.replay ? 'lgQuestion' : undefined}>{active[1]}</p>
+            {deferred && (
+              <p className="lgQuestion">
+                {t('Esteso · Rinviata', 'Long · Deferred')}
+                {deferred.rows.some(Boolean) && (
+                  <> · {deferred.rows.filter(Boolean).length}/{deferred.rows.length}{' '}
+                    {t('risposte archiviate fuori classifica', 'answers archived outside the ranking')}</>
+                )}
+              </p>
+            )}
+            {group.temporal ? (
+              <TemporalEvidence temporal={temporal} name={active[0]} lang={{t,fmt}} />
+            ) : group.replay ? (
+              <ReplayArchive key={group.id} group={group} t={t} fmt={fmt} sequence={sequence} onNavigate={() => search('')} />
+            ) : group.scope === 'primary' ? (
+              <Chart key={active[0]} chart={example(group.id, active[0], t, fmt, spectral)} fmt={fmt} t={t} />
+            ) : (
+              <GalleryEvidence
+                longPanel={longPanel}
+                key={group.id}
+                group={group}
+                name={active[0]}
+                panel={panel}
+                t={t}
+                fmt={fmt}
+              />
+            )}
           </section>
         )}
       </div>

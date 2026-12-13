@@ -1,0 +1,112 @@
+.seEvidence {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 10px;
+  background: #0a0d13;
+  border: 1px solid var(--edge);
+  font-size: 13px;
+}
+.seTools,
+.seTools label,
+.seContrast,
+.seValues {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.seTools strong {
+  margin-right: auto;
+}
+.seTools select {
+  padding: 5px 8px;
+  background: #141821;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  color: inherit;
+}
+.seTools label {
+  cursor: pointer;
+  gap: 6px;
+}
+.seTools input {
+  accent-color: var(--lime);
+}
+.seContrast,
+.seValues {
+  margin-top: 12px;
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.seContrast strong,
+.seValues b,
+.seEvidence tbody b {
+  color: #c3b0ff;
+  font-weight: 500;
+}
+.seScroll {
+  overflow-x: auto;
+  margin-top: 10px;
+}
+.seEvidence table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.seEvidence th,
+.seEvidence td {
+  padding: 9px 5px;
+  white-space: nowrap;
+  font: 12px var(--mono);
+  text-align: right;
+  border-bottom: 1px solid var(--edge);
+}
+.seEvidence th:first-child {
+  text-align: left;
+}
+.seEvidence thead th {
+  font-weight: 500;
+  font-family: inherit;
+  color: var(--muted);
+}
+.seEvidence p {
+  line-height: 1.5;
+  font-size: 12px;
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+.seHighlight th {
+  color: var(--lime);
+}
+.seEvidence td:last-child {
+  color: inherit;
+}
+.seValues > div {
+  display: grid;
+  grid-template-columns: 3ch 1fr 10ch;
+  gap: 12px;
+  align-items: center;
+  flex: 1 1 240px;
+}
+.seValues b {
+  text-align: right;
+}
+.seAxis {
+  position: relative;
+  height: 5px;
+  background: #232939;
+  border-radius: 2px;
+}
+.seAxis::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  height: 11px;
+  border-left: 1px solid var(--muted);
+}
+.seAxis i {
+  position: absolute;
+  height: 100%;
+  background: #c3b0ff;
+  border-radius: 2px;
+}

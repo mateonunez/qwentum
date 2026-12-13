@@ -1,0 +1,254 @@
+.hs {
+  font-size: 14px;
+  line-height: 1.55;
+}
+.hs h2,
+.hs h3 {
+  font-size: 18px;
+  letter-spacing: -0.03em;
+}
+.hs .panel {
+  padding: 20px;
+  margin-bottom: 20px;
+  min-width: 0;
+}
+.hs p,
+.hs li {
+  color: var(--muted);
+  margin: 5px 0;
+}
+.hs ul {
+  padding-left: 20px;
+}
+.hs summary {
+  cursor: pointer;
+  color: var(--lime);
+  font-weight: 550;
+  margin-top: 12px;
+}
+.hsLine,
+.hsTools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.hsLine {
+  justify-content: space-between;
+}
+.hsGrid,
+.hsCounts,
+.hsMetrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+.hsCounts {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 14px;
+}
+.hsCounts button,
+.hsMetrics {
+  padding: 12px;
+  border: 1px solid var(--edge);
+  background: #0c0f16;
+  border-radius: 10px;
+}
+.hsCounts button {
+  font-size: 14px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.hsCounts button:disabled {
+  opacity: 1;
+  color: #c5ccdb;
+  cursor: default;
+}
+.hsCounts b {
+  font: 22px var(--mono);
+}
+.hs [data-state='drop'] {
+  color: #ffae94;
+}
+.hs [data-state='hold'] {
+  color: #c6cfe0;
+}
+.hs [data-state='review'] {
+  color: var(--lime);
+}
+.hs [data-state='repeat'] {
+  color: #c2aeff;
+}
+.hsCard {
+  overflow-wrap: anywhere;
+}
+.hsCard strong {
+  display: block;
+  margin: 12px 0;
+}
+.hsCard .outline {
+  padding: 5px 8px;
+  margin-left: 12px;
+  font-size: 12px;
+}
+.hsMetrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 15px 0;
+  font-size: 12px;
+  color: var(--muted);
+  gap: 8px;
+}
+.hsMetrics div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.hsMetrics b {
+  display: block;
+  font: 18px var(--mono);
+  color: #f1f3f8;
+  margin-top: 6px;
+}
+.hsCard input {
+  width: 100%;
+  margin: 12px 0;
+  accent-color: var(--lime);
+}
+.hsTools select,
+.hsTools input {
+  font-size: 13px;
+  border-radius: 9px;
+  padding: 8px 11px;
+  background: #0c0f16;
+  color: inherit;
+  border: 1px solid var(--edge);
+  max-width: 100%;
+}
+.hsScroll {
+  max-height: 405px;
+  overflow: auto;
+  margin-top: 12px;
+}
+.hsScroll table {
+  border-collapse: collapse;
+  white-space: nowrap;
+  width: 100%;
+  font-size: 13px;
+  text-align: left;
+}
+.hsScroll td,
+.hsScroll th {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--edge);
+}
+.hsScroll td {
+  font-family: var(--mono);
+}
+.hsScroll td:last-child {
+  font-family: inherit;
+  color: #c5ccdb;
+}
+.hsScroll thead th {
+  position: sticky;
+  top: 0;
+  background: #0c0f16;
+  color: var(--muted);
+}
+.hsIdeaLayout {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) minmax(0, 2fr);
+  gap: 18px;
+  margin-top: 16px;
+}
+.hsBound {
+  margin-bottom: 14px;
+}
+.hsBound input {
+  accent-color: var(--lime);
+  width: min(320px, 100%);
+}
+.hsIdeas .hsCounts button[aria-pressed='true'] {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+.hsIdeas .hsTools select,
+.hsIdeas .hsTools input {
+  min-width: 0;
+}
+.hsIdeaNav {
+  max-height: 288px;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+.hsIdeaNav button {
+  display: flex;
+  width: 100%;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 9px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  white-space: normal;
+}
+.hsIdeaNav button span {
+  font-family: var(--mono);
+  color: var(--muted);
+}
+.hsIdeaNav button:hover,
+.hsIdeaNav button[aria-pressed='true'] {
+  border-color: var(--edge);
+  color: var(--lime);
+  background: #0c0f16;
+}
+.hsIdeas code {
+  display: block;
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: #0c0f16;
+  color: var(--lime);
+  font: 14px/1.6 var(--mono);
+}
+.hsIdeas b,
+.hsIdeas a {
+  display: inline-block;
+  margin-top: 10px;
+}
+.hsIdeas a {
+  color: var(--lime);
+}
+@media (max-width: 900px) {
+  .hsIdeaLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .hsIdeaNav {
+    max-height: 150px;
+  }
+  .hsCounts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hsGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .hs .panel {
+    padding: 14px;
+  }
+  .hsCounts button {
+    gap: 6px;
+    font-size: 12px;
+    padding: 10px 4px;
+  }
+  .hsMetrics {
+    padding: 9px;
+  }
+  .hsMetrics b {
+    font-size: 15px;
+  }
+}

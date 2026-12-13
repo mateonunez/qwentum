@@ -1,0 +1,90 @@
+.uDiagnostics .diagSummary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+  color: #b6c1d5;
+  font-size: 13px;
+}
+.diagSummary b {
+  display: block;
+  font: 500 24px var(--mono);
+  color: #f0f3f8;
+  margin-bottom: 4px;
+}
+.diagSummary > :last-child b {
+  color: #ffad8b;
+}
+.uDiagnostics .tableBox {
+  margin: 14px 0 0;
+}
+.uDiagnostics .rScores {
+  min-width: 630px;
+  white-space: nowrap;
+}
+.diagStops .diagScale {
+  width: 40%;
+  text-align: center;
+}
+.diagScale span:first-child {
+  float: left;
+}
+.diagScale span:last-child {
+  float: right;
+}
+.diagAxis {
+  height: 3px;
+  margin: 0 6px;
+  background: #333c49;
+  position: relative;
+}
+.diagAxis i {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  height: 9px;
+  width: 9px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.diagAxis [data-series='0'] {
+  height: 20px;
+  width: 2px;
+}
+.diagAxis [data-series='0'],
+.uDiagnostics .diagStops tr > :nth-child(3) {
+  color: var(--lime);
+}
+.diagAxis [data-series='1'],
+.uDiagnostics .diagStops tr > :nth-child(4) {
+  color: #c3adff;
+}
+.diagAxis [data-series='3'],
+.uDiagnostics .diagStops tr > :nth-child(6) {
+  color: #ffad8b;
+}
+.diagAxis [data-series='3'] {
+  border-radius: 2px;
+}
+.uDiagnostics summary {
+  margin-top: 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.uDiagnostics p strong {
+  color: #dce5f3;
+}
+.uDiagnostics .diagSource {
+  font: 12px/1.6 var(--mono);
+}
+@media (max-width: 840px) {
+  .uDiagnostics .diagSummary {
+    grid-template-columns: 1fr 1fr;
+  }
+  .diagStops tr > :nth-child(2) {
+    display: none;
+  }
+  .uDiagnostics .diagStops {
+    min-width: 500px;
+  }
+}
