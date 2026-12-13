@@ -302,7 +302,16 @@ function Protection({ t }) {
                   <th scope="row">{name}</th>
                   {values.map((v, i) => (
                     <td key={i} className={k === 0 ? '' : v === target[i] ? 'fwMatch' : 'fwMiss'}>
-                      {v ?? open}
+                      {v === null ? (
+                        <>
+                          <span className="fwOpenLong">{open}</span>
+                          <span className="fwOpenShort" role="img" aria-label={open}>
+                            ○
+                          </span>
+                        </>
+                      ) : (
+                        v
+                      )}
                     </td>
                   ))}
                 </tr>
@@ -313,6 +322,7 @@ function Protection({ t }) {
         <div className="fwLegend">
           <Key color={colors[0]}>{t('Uguale a H37', 'Matches H37')}</Key>
           <Key color={colors[2]}>{t('Passo diverso', 'Different step')}</Key>
+          <span className="fwOpenShort">○ {open}</span>
         </div>
         <p>
           {t(

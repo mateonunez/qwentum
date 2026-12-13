@@ -227,6 +227,9 @@
   color: #ffc17d;
   background: #34281f;
 }
+.fw .fwOpenShort {
+  display: none;
+}
 .fwMatrix .fwMatch {
   color: var(--lime);
   background: #253224;
@@ -272,11 +275,17 @@
     font-size: 11px;
   }
   .fwMatrix th:first-child {
-    width: 18%;
+    width: 62px;
   }
   .fwMatrix td {
-    font-size: clamp(8px, 2.4vw, 12px);
+    font-size: clamp(11px, 3.2vw, 13px);
     padding: 12px 0;
+  }
+  .fw .fwOpenShort {
+    display: inline;
+  }
+  .fw .fwOpenLong {
+    display: none;
   }
   .fwPanel .fwLine {
     gap: 8px;
