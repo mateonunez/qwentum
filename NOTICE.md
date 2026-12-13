@@ -14,4 +14,4 @@ See [Transfer](benchmark/TRANSFER.md#provenance-and-scoring) for the Terminal-Be
 
 ## Dependencies
 
-[package-lock.json](package-lock.json) records the JavaScript dependencies and their declared licenses. The UI bundles Inter and IBM Plex Mono via Fontsource. Preserve the relevant license files and notices when redistributing a compiled application.
+[package-lock.json](package-lock.json) records the JavaScript dependencies and their declared licenses. The UI bundles Inter and IBM Plex Mono via Fontsource. `npm run build` includes the project license, this notice and the original runtime dependency licenses in `dist/NOTICES.txt`. Keep that file with the compiled application. Check the upstream model terms separately.
