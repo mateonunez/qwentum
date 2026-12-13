@@ -1,4 +1,16 @@
 {
+  "name": "qwentum",
+  "description": "A local lab for comparing language model edits, decoding strategies and paired outcomes.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test",
+    "verify": "npm test -- --test-concurrency=2 && node scripts/docs.mjs verify && npm run build"
+  },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",
     "@fontsource/ibm-plex-mono": "^5.3.2",
@@ -9,14 +21,5 @@
   "devDependencies": {
     "@vitejs/plugin-react": "^6.3.1",
     "vite": "^8.4.2"
-  },
-  "name": "qwentum",
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "test": "node --test"
-  },
-  "private": true
+  }
 }

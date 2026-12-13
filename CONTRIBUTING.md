@@ -6,13 +6,14 @@ Start with one question someone else can check. A small change that rules out a 
 
 Use Node 26 and npm in a **fresh checkout**. Run `npm ci`, then `npm run verify`. The JavaScript tests and the production build use the included reports and weight slice. No inference, GPU, benchmark download or credentials are required.
 
-For the portable Python checks use Python 3.12 from the repository root.
+For the portable Python checks use Python 3.12 from the repository root. Start in a fresh virtual environment.
 
 ```sh
-(cd benchmark && python3 -B -m unittest test_charge_runner test_reasoning_stream test_system_sample test_transfer_pilot)
+python3 -m pip install numpy==2.5.5
+sh scripts/check-python.sh
 ```
 
-These tests mock power and streaming events or use synthetic tasks. The Darwin-specific check runs only on macOS. Other Python tests can require the private model, tokenizer, labeled development data or a local runtime. Inspect their prerequisites before running them.
+This verifies archived program digests without executing them. The tests use small fixtures, recorded evidence or mocked power and streaming events. The Darwin counter check runs only on macOS. Other Python tests can require the private model, tokenizer, labeled development data or a local runtime. Inspect their prerequisites before running them.
 
 Keep installs and builds away from a checkout serving a timed experiment. Use a disposable copy for tests that write files. Leave active report files, operator state, hardware limits and the inference lock alone.
 
