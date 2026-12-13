@@ -1,5 +1,7 @@
 # H6-B · Fisher discriminant
 
+**English** · [Italiano](H6-B.it.md)
+
 Behavioral direction · **measured** · method
 
 Estimate a direction from states with correct or wrong forced stops. Class means exclude invalid and unfinished answers.

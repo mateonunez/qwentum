@@ -14,7 +14,7 @@
 
 The ID is the stable lookup key. Keep punctuation. `H18+`, `H18-` and `H18-R` are different variants. `H33` records a development idea. `H33.1` is a scored policy. Family numbers can skip, and one family can include several variants. Controls such as `Timer` also have cards.
 
-The app defaults to English. Replace `/en` with `/it` to keep the same card in Italian. Search accepts either language. Use the card's **Open in Ultima** link for the experimental view. An offline reader can follow the repository links instead.
+The app defaults to English. Replace `/en` with `/it` to keep the same card in Italian. Search accepts either language. Use the card's **Open in Ultima** link for the experimental view. Offline readers can browse the [English](../public/docs/README.md) and [Italian](../public/docs/index.it.md) indexes. The `markdown` field identifies the English file. Its Italian sibling ends in `.it.md`.
 
 ## Read without a browser
 
@@ -71,7 +71,7 @@ The normalized [adapter](../scripts/catalog.mjs) combines the UI's method descri
 | `node scripts/docs.mjs check` | Read only. Check unique IDs, both languages, sources, totals, paired arithmetic and exact generated artifacts. |
 | `node scripts/docs.mjs verify` | Read only. Also re-derive the recorded complete comparisons from the public reports. Later completions are allowed. |
 | `node --test scripts/docs.test.mjs` | Read only. Exercise the inputs, routes, links and failure cases. |
-| `node scripts/docs.mjs build` | Regenerate English cards, the index, bilingual data and schema from reviewed sources and the existing edition. |
+| `node scripts/docs.mjs build` | Regenerate cards and indexes in both languages, bilingual data and schema from reviewed sources and the existing edition. |
 | `node scripts/docs.mjs capture` | **Maintainer action.** Replace the edition with a newly dated aggregate snapshot. Run deliberately for a new edition, then build, verify and review the diff. |
 
 A regular documentation edit needs no capture. Update the source, regenerate and check. Preserve IDs and negative evidence. Never rewrite a measured intervention to assign it a new meaning. Add a revision and record the changed control or assumption. Generated paths belong to the generator. To audit a published release keep its revision and the [pinned edition](edition.json) together.

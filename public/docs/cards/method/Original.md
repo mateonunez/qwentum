@@ -1,5 +1,7 @@
 # Original · Unmodified Qwen4 Compact
 
+**English** · [Italiano](Original.it.md)
+
 Baselines and controls · **measured** · method
 
 Measure the unchanged model. Track recoveries from the token limit separately from corrections to wrong answers.

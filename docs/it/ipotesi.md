@@ -8,9 +8,9 @@
 
 | Se vuoi… | Esempio | Come leggerlo |
 | --- | --- | --- |
-| Confrontare un metodo o un controllo | [H16.3](../../public/docs/cards/method/H16.3.md) e [Original](../../public/docs/cards/method/Original.md) | Controlla se il gruppo è completo e se le domande sono le stesse. |
-| Capire un esperimento di ricerca | [R104](../../public/docs/cards/study/R104.md) | Leggi prima il risultato, poi la decisione su cosa approfondire. |
-| Valutare un’idea | [P001](../../public/docs/cards/proposal/P001.md) | Controlla gli input ammessi, il costo ipotizzato e il test che la smentirebbe. |
+| Confrontare un metodo o un controllo | [H16.3](../../public/docs/cards/method/H16.3.it.md) e [Original](../../public/docs/cards/method/Original.it.md) | Controlla se il gruppo è completo e se le domande sono le stesse. |
+| Capire un esperimento di ricerca | [R104](../../public/docs/cards/study/R104.it.md) | Leggi prima il risultato, poi la decisione su cosa approfondire. |
+| Valutare un’idea | [P001](../../public/docs/cards/proposal/P001.it.md) | Controlla gli input ammessi, il costo ipotizzato e il test che la smentirebbe. |
 
 Cerca per nome, codice o concetto in italiano e inglese. Mantieni i segni nei codici. `H18+`, `H18-` e `H18-R` individuano tre varianti. `H33` descrive un’idea di sviluppo. `H33.1` identifica una strategia valutata. Anche i controlli hanno una scheda. Sostituisci `/it` con `/en` nel link di una scheda per condividerla in inglese.
 
@@ -26,13 +26,13 @@ node scripts/docs.mjs show H37
 node scripts/docs.mjs show 'H18+'
 ```
 
-`list` restituisce codice, tipo, stato e titolo inglese separati da tabulazioni. `show` restituisce una singola scheda JSON. Un ID sconosciuto produce un errore. Nell’[indice Markdown](../../public/docs/README.md) trovi le schede in inglese. Il [catalogo JSON](../../public/docs/catalog.json) contiene entrambe le lingue.
+`list` restituisce codice, tipo, stato e titolo inglese separati da tabulazioni. `show` restituisce una singola scheda JSON. Un ID sconosciuto produce un errore. Le schede Markdown sono disponibili in [italiano](../../public/docs/index.it.md) e [inglese](../../public/docs/README.md). Ogni scheda rimanda alla traduzione con lo stesso codice. Il [catalogo JSON](../../public/docs/catalog.json) contiene entrambe le lingue.
 
 ### Contratto dei dati
 
 Usa lo [schema](../../public/docs/schema.json) per la versione `1`. Leggi `capturedAt` per la data UTC della fotografia GPQA. Descrizioni e revisioni di ricerca possono cambiare indipendentemente da questa data.
 
-- Ogni voce ha `id`, `group`, `kind`, `status`, `title`, `topic`, `summary`, una formula eventuale in `rule` e un riferimento nel repository in `source`. Per l’italiano usa `title.it` e `summary.it`. Il percorso `markdown` parte da `public/docs/`.
+- Ogni voce ha `id`, `group`, `kind`, `status`, `title`, `topic`, `summary`, una formula eventuale in `rule` e un riferimento nel repository in `source`. Per l’italiano usa `title.it` e `summary.it`. Il percorso `markdown` parte da `public/docs/` e identifica il file inglese. La traduzione italiana termina in `.it.md`.
 - Per i **metodi** leggi `panels.short` e `panels.long`. Un gruppo assente è fuori dal confronto. Se manca `digest` i risultati sono incompleti. `measured` indica almeno un gruppo completo. `scheduled`, `offline`, `conditional` e `blocked` non attribuiscono un punteggio. Il campo `series` separa i supplementi temporali.
 - Per gli **studi** distingui l’esito `status` dalla decisione `review.action`. `runs` conta i blocchi di codice conservati. `digest` identifica il file di evidenza, se disponibile. Una decisione favorevole non autorizza alcuna esecuzione.
 - Per le **proposte** leggi `test`, `prerequisite`, `inspiration` e `screen`. `bounded` indica che il limite ottimistico resta sotto la soglia alle condizioni provate. `region` riguarda la copertura, `blocked` un prerequisito mancante, `open` una questione aperta. Un limite nullo indica che la stima non è disponibile.

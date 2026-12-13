@@ -1,5 +1,7 @@
 # H34-Control · Unchanged order
 
+**English** · [Italiano](H34-Control.it.md)
+
 Cyclic symmetry · **measured** · method
 
 Four independent reads with the original order and the same request count. Does rotating the options change the decision?

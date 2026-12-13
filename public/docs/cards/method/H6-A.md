@@ -1,5 +1,7 @@
 # H6-A · Centroid difference
 
+**English** · [Italiano](H6-A.it.md)
+
 Behavioral direction · **measured** · method
 
 Estimate a direction from states with correct or wrong forced stops. Class means exclude invalid and unfinished answers.

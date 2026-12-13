@@ -1,5 +1,7 @@
 # Hypotheses
 
+**English** · [Italiano](index.it.md)
+
 Start with [a worked comparison](../../docs/METHODS.md), [a simulated result](cards/study/R104.md) or [a proposal](cards/proposal/P001.md).
 
 [Reader and agent guide](../../docs/HYPOTHESES.md) · [JSON catalog](catalog.json) · [JSON Schema](schema.json)

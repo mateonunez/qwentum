@@ -5,6 +5,7 @@ import assert from 'node:assert/strict'
 import { records } from './catalog.mjs'
 import { read, json, evidence, verify } from './evidence.mjs'
 import schema from './schema.mjs'
+import { markdown } from './markdown.mjs'
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)))
 const [command = 'help', arg] = process.argv.slice(2)
@@ -15,186 +16,6 @@ const dest = new Map()
 const save = (name, text) => {
   assert(!dest.has(name))
   dest.set(name, text)
-}
-const code = (x) => '\x60' + x + '\x60'
-const link = (text, url) => '[' + text + '](' + url + ')'
-const md = (s) => s.replace(/[\\[\]<>*_~|]/g, '\\$&')
-const ref = (id) => (id === 'H37' ? ['H16.3', 'H31', 'Original'] : ['Original', 'H16.3'])
-const lanes = ['short', 'long']
-function results(r, c) {
-  const lines = []
-  for (const k of lanes) {
-    const s = r.panels[k],
-      p = c.panels[k]
-    if (!s) continue
-    lines.push('## GPQA ' + (k === 'short' ? 'Short' : 'Long') + ' · ' + p.budget + ' tokens', '')
-    if (!s.digest) {
-      lines.push(s.n + ' of ' + p.n + ' rows at capture. Scores appear only for a complete panel.', '')
-      continue
-    }
-    lines.push(
-      '| Correct | Wrong | Invalid | Unfinished | Reasoning | Output tokens | Active |',
-      '| ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
-      '| ' +
-        [
-          s.correct + '/' + s.n,
-          s.wrong,
-          s.invalid,
-          s.unfinished,
-          s.reasoning,
-          s.emitted,
-          (s.activeMs / 1000).toFixed(2) + ' s',
-        ].join(' | ') +
-        ' |',
-      '',
-    )
-    const ids = ref(r.id).filter((id) => s.paired[id])
-    if (ids.length && r.id !== 'Original') {
-      lines.push(
-        '| Compared with | Wrong → correct | Invalid or unfinished → correct | Correct lost | New wrong | New invalid | New unfinished |',
-        '| --- | ---: | ---: | ---: | ---: | ---: | ---: |',
-      )
-      for (const id of ids)
-        lines.push('| ' + [link(id, id + '.md'), ...Object.values(s.paired[id])].join(' | ') + ' |')
-      lines.push('')
-    }
-    lines.push('Row SHA-256 ' + code(s.digest), '')
-  }
-  return lines
-}
-function page(r, c) {
-  const lines = [
-    '# ' + r.id + ' · ' + md(r.title.en),
-    '',
-    md(r.topic.en) + ' · **' + r.status + '** · ' + r.kind,
-    '',
-    md(r.summary.en),
-    '',
-  ]
-  if (r.rule) lines.push('## Notation', '', code(r.rule), '')
-  if (r.kind === 'method') {
-    lines.push(...results(r, c))
-    if (r.status === 'measured')
-      lines.push(
-        'These are exploratory panel totals on Qwen4 Compact. Long sampled prior disagreements. Costs depend on the execution profile. Compare the same questions within a panel. A new wrong answer can also be a lost correct answer.',
-        '',
-      )
-    else lines.push('No complete GPQA panel for this method in this edition.', '')
-  } else if (r.kind === 'study') {
-    lines.push(
-      '## Review · ' + r.review.action,
-      '',
-      md(r.review.reason.en),
-      '',
-      r.runs
-        ? r.runs + ' archived code blocks. Evidence file SHA-256 ' + code(r.digest)
-        : 'Catalog entry only. No replay file is attached.',
-      '',
-      'The review records a proposed next step. It does not enroll the study in a benchmark.',
-      '',
-    )
-  } else if (r.screen.category === 'future') {
-    const s = r.screen
-    lines.push(
-      '## Development replay',
-      '',
-      code(s.revision) + ' · ' + s.parents.map(code).join(' + ') + ' · ' + s.goal + ' · ' + s.verdict,
-      '',
-      md(s.prediction.en),
-      '',
-      'Reference ' + code(s.reference) + '. ' + md(s.control.en),
-      '',
-      md(r.test.en),
-      '',
-      'Requires ' + md(r.prerequisite.en) + '.',
-      '',
-      md(s.finding.en),
-      '',
-      md(s.reopen.en),
-      '',
-      'All six development groups are exposed. No native timing or independent validation.',
-      '',
-      link('Replay evidence', '../../../../research/screen/future-weights-v1.json') +
-        ' · ' +
-        link('Source of inspiration', r.inspiration),
-      '',
-    )
-  } else {
-    const { upperPct, verificationCost, targetPct, category } = r.screen
-    lines.push(
-      '## How to challenge it',
-      '',
-      md(r.test.en),
-      '',
-      'Requires ' + md(r.prerequisite.en) + '.',
-      '',
-      'Screen class ' +
-        code(category) +
-        ' · verification cost ' +
-        verificationCost +
-        ' · time saving target ' +
-        targetPct +
-        '%.',
-      '',
-      upperPct === null
-        ? 'No numerical ceiling available.'
-        : 'Conditional upper bound on savings across the development traces was ' +
-            upperPct.toFixed(3) +
-            '%.',
-      'This is a screening assumption, not measured latency.',
-      '',
-      link('Source of inspiration', r.inspiration) + ' · The proposed adaptation is specific to Qwentum.',
-      '',
-    )
-  }
-  lines.push(
-    '## Traceability',
-    '',
-    'GPQA snapshot ' + c.capturedAt + ' · ' + code('#hypotheses/' + encodeURIComponent(r.id) + '/en'),
-    '',
-    link('Source in repository', '../../../../' + r.source) +
-      ' · ' +
-      link('Methods and limits', '../../../../docs/METHODS.md') +
-      ' · ' +
-      link('Catalog', '../../README.md') +
-      ' · ' +
-      link('JSON', '../../catalog.json'),
-    '',
-  )
-  return lines.join('\n')
-}
-function index(c) {
-  const lines = [
-    '# Hypotheses',
-    '',
-    'Start with [a worked comparison](../../docs/METHODS.md), [a simulated result](cards/study/R104.md) or [a proposal](cards/proposal/P001.md).',
-    '',
-    '[Reader and agent guide](../../docs/HYPOTHESES.md) · [JSON catalog](catalog.json) · [JSON Schema](schema.json)',
-    '',
-    'GPQA snapshot ' + c.capturedAt + '. Counts refer to entries. Only complete panels carry scores.',
-    '',
-  ]
-  for (const [kind, title] of [
-    ['method', 'Methods and controls'],
-    ['study', 'Research'],
-    ['proposal', 'Proposals'],
-  ]) {
-    const list = c.records.filter((r) => r.kind === kind)
-    lines.push(
-      '## ' + title + ' · ' + list.length,
-      '',
-      '| ID | Name | ' + (kind === 'study' ? 'Review' : 'Topic') + ' | Status |',
-      '| --- | --- | --- | --- |',
-    )
-    for (const r of list)
-      lines.push(
-        '| ' +
-          [link(r.id, r.markdown), md(r.title.en), r.review?.action ?? md(r.topic.en), r.status].join(' | ') +
-          ' |',
-      )
-    lines.push('')
-  }
-  return lines.join('\n')
 }
 
 function validate(c) {
@@ -273,8 +94,11 @@ if (command === 'capture') {
     )
   save('catalog.json', JSON.stringify(c) + '\n')
   save('schema.json', render(schema))
-  save('README.md', index(c))
-  for (const item of c.records) save(item.markdown, page(item, c))
+  for (const lang of ['en', 'it']) {
+    const { file, page, index, indexName } = markdown(lang)
+    save(indexName, index(c))
+    for (const item of c.records) save(file(item.markdown), page(item, c))
+  }
   for (const [name, content] of dest) {
     const path = root + name
     if (command === 'build') {

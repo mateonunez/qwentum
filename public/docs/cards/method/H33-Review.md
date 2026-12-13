@@ -1,5 +1,7 @@
 # H33-Review · Extra reasoning control
 
+**English** · [Italiano](H33-Review.it.md)
+
 Reversible thought interference · **measured** · method
 
 Control with up to 128 more reasoning and answer tokens. Can we recover an answer the model nearly chose?

@@ -7,6 +7,7 @@
 - [Catalog](./docs/catalog.json) — UTF-8 JSON with version, capturedAt, panel sizes and bilingual records.
 - [Schema](./docs/schema.json) — JSON Schema Draft 2020-12.
 - [Index](./docs/README.md) — English cards by stable ID.
+- [Italian index](./docs/index.it.md) — the same records, measurements and source digests in Italian.
 
 ## Examples
 

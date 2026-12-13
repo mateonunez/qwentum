@@ -1,5 +1,7 @@
 # H4-C · Random frequencies
 
+**English** · [Italiano](H4-C.it.md)
+
 Spectral interference · **measured** · method
 
 Four bases fitted to 36 checkpoints on each of six traces. Compare Riemann zeros against uniform, random and empirical frequencies.

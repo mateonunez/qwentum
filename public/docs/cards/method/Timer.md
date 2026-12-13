@@ -1,5 +1,7 @@
 # Timer · H2 before token 200, otherwise H1
 
+**English** · [Italiano](Timer.it.md)
+
 Baselines and controls · **measured** · method
 
 Use elapsed tokens to choose the edit. H10 uses periodicity. Compare how often their decisions differ.

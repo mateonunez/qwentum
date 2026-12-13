@@ -69,6 +69,23 @@ test('the published comparison is reproducible and is not mixed with ungraded re
 test('published cards, guides, schema and local links resolve without a model', () => {
   const files = [
     resolve(output, 'README.md'),
+    resolve(output, 'index.it.md'),
+    ...[
+      'README.md',
+      'AGENTS.md',
+      'CONTRIBUTING.md',
+      'CONTEXT.md',
+      'SECURITY.md',
+      'NOTICE.md',
+      'docs/index.md',
+      'docs/it.md',
+      'docs/local-development.md',
+      'docs/it/glossario.md',
+      'docs/it/contribuire.md',
+      'docs/it/ambiente.md',
+      'docs/it/pesi-futuri.md',
+      'research/screen/FUTURE-WEIGHTS.md',
+    ].map((file) => resolve(root, file)),
     resolve(root, 'docs/METHODS.md'),
     resolve(root, 'docs/HYPOTHESES.md'),
     resolve(root, 'docs/it/ipotesi.md'),
@@ -77,15 +94,36 @@ test('published cards, guides, schema and local links resolve without a model', 
   ]
   for (const r of catalog.records) {
     const card = resolve(output, r.markdown)
-    assert(read(card).startsWith('# ' + r.id + ' · '))
-    files.push(card)
+    const translation = card.replace(/\.md$/, '.it.md')
+    for (const path of [card, translation]) {
+      assert(read(path).startsWith('# ' + r.id + ' · '))
+      files.push(path)
+    }
   }
   for (const path of files)
     for (const [, href] of read(path).matchAll(/\]\(([^)]+)\)/g)) {
-      if (/^https?:\/\//.test(href)) continue
+      if (/^(https?:\/\/|mailto:)/.test(href)) continue
       const local = resolve(dirname(path), href.split('#')[0])
       assert(existsSync(local), path + ' -> ' + href)
     }
+})
+test('English and Italian cards link both ways and report identical measurements', () => {
+  const rows = (doc) => doc.split('\n').filter((s) => /^\| (\d|\[)/.test(s))
+  const stripLocale = (line) => line.replace('.it.md', '.md').replace(/,(\d\d) s/, '.$1 s')
+  const indexes = ['README.md', 'index.it.md'].map((name) => read(resolve(output, name)))
+  for (const r of catalog.records) {
+    const paths = [r.markdown, r.markdown.replace(/\.md$/, '.it.md')]
+    const cards = paths.map((path) => read(resolve(output, path)))
+    for (const [i, lang] of ['en', 'it'].entries()) {
+      assert(indexes[i].includes('](' + paths[i] + ')'), r.id)
+      assert(cards[i].includes('](' + paths[1 - i].split('/').at(-1) + ')'), r.id)
+      assert(cards[i].includes(link(r.id, lang)), r.id)
+      for (const panel of Object.values(r.panels ?? {})) {
+        if (panel.digest) assert(cards[i].includes(panel.digest), r.id)
+      }
+    }
+    assert.deepEqual(rows(cards[1]).map(stripLocale), rows(cards[0]), r.id)
+  }
 })
 test('catalog CLI rejects missing IDs and returns exact published JSON for an ID', () => {
   assert.deepEqual(JSON.parse(cli('show', 'h18+')), byId('H18+'))

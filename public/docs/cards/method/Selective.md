@@ -1,5 +1,7 @@
 # Selective · 2D opening and closing rows
 
+**English** · [Italiano](Selective.it.md)
+
 Baselines and controls · **measured** · method
 
 Build the new closing row in the opening and closing plane. H5-3D adds a third direction.

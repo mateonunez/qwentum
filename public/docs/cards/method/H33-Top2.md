@@ -1,5 +1,7 @@
 # H33-Top2 · Top-two control
 
+**English** · [Italiano](H33-Top2.it.md)
+
 Reversible thought interference · **measured** · method
 
 Control using the final top two and the same two checks. Can we recover an answer the model nearly chose?

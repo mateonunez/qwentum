@@ -1,5 +1,7 @@
 # Min · Minimum-norm edit
 
+**English** · [Italiano](Min.it.md)
+
 Baselines and controls · **measured** · method
 
 How far must the closing row move to satisfy the constraints? Compare against the spectral direction in H5.

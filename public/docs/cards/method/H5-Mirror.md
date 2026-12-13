@@ -1,5 +1,7 @@
 # H5-Mirror · H5.1–2 · Mirror
 
+**English** · [Italiano](H5-Mirror.it.md)
+
 Spectral directions and protection · **measured** · method
 
 Change a spectral component or its sign. Protected variants remove early directions before amplification. Check the first stop.

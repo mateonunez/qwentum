@@ -7,7 +7,7 @@
 | Esplorare il progetto senza installare il modello | [Ambiente locale](it/ambiente.md) |
 | Vedere come un peso può anticipare una decisione | [Future-Weight Programming](it/pesi-futuri.md) · [Laboratorio interattivo](http://127.0.0.1:5173/#lab/future/P102/it) |
 | Capire cosa indicano token, tempi e recuperi | [Glossario](it/glossario.md) e [metodi](it/metodi.md) |
-| Cercare un esperimento o una proposta | [Catalogo per persone e agenti](it/ipotesi.md) e [interfaccia italiana](http://127.0.0.1:5173/#hypotheses/it) |
+| Cercare un esperimento o una proposta | [Schede in italiano](../public/docs/index.it.md) · [Guida al catalogo](it/ipotesi.md) · [Interfaccia](http://127.0.0.1:5173/#hypotheses/it) |
 | Ricostruire un risultato | [Esempi su H37, R104 e P001](it/metodi.md) e [dati bilingui](../public/docs/catalog.json) |
 | Proporre un esperimento o segnalare un problema | [Come contribuire](it/contribuire.md) |
 
