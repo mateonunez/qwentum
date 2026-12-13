@@ -30,7 +30,13 @@ function Plane({ t, caption, labels, ticks, xTitle, children, onPick }) {
       {labels.map(([label, y]) => (
         <g key={label}>
           <line className="fwGridLine" x1={72} x2={696} y1={y} y2={y} />
-          <text x="64" y={y + 5} textAnchor="end" textLength={String(label).length > 4 ? 58 : undefined} lengthAdjust="spacingAndGlyphs">
+          <text
+            x="64"
+            y={y + 5}
+            textAnchor="end"
+            textLength={String(label).length > 4 ? 58 : undefined}
+            lengthAdjust="spacingAndGlyphs"
+          >
             {label}
           </text>
         </g>
@@ -64,7 +70,7 @@ function Slider({ label, value, max, step = 1, change, display, marks }) {
         </span>
         <input
           type="range"
-          style={{'--progress':100*value/max+'%'}}
+          style={{ '--progress': (100 * value) / max + '%' }}
           min={0}
           max={max}
           step={step}
@@ -260,7 +266,7 @@ function Protection({ t }) {
   const [index, select] = useState(5)
   const target = mix.h37
   const stress = guard.stress[index]
-  const excluded = refit.folds.map(f=>f.steps[refit.columns.indexOf('P103')])
+  const excluded = refit.folds.map((f) => f.steps[refit.columns.indexOf('P103')])
   const rows = [
     ['H37', target],
     ['P102', mix.repaired],
@@ -343,7 +349,12 @@ function Protection({ t }) {
               'P102 constrains two points. P103 also protects the preceding steps, for 1,830 constraints in total. Matching a stop does not establish answer quality.',
             )}
           </p>
-          <p>{t('In D4 e D6 anche H37 ricalcolata fallisce il controllo di intensità sui dati di sviluppo.','For D4 and D6 the refitted H37 parent also fails its strength check on the training data.')}</p>
+          <p>
+            {t(
+              'In D4 e D6 anche H37 ricalcolata fallisce il controllo di intensità sui dati di sviluppo.',
+              'For D4 and D6 the refitted H37 parent also fails its strength check on the training data.',
+            )}
+          </p>
         </div>
       </aside>
     </>
