@@ -100,12 +100,12 @@ export const futureTrials = [
       'Stop before native testing if a stop depends on that trace’s own constraints.',
     ],
     finding: [
-      'Sei su sei a 11 intensità. Solo due su sei eliminando a turno le protezioni.',
-      'Six of six at 11 strengths. Only two of six survive removing protections in turn.',
+      'Sei su sei a 11 intensità. Solo due su sei togliendo le protezioni a turno. Nella verifica v2, zero su sei ricostruendo anche i pesi di partenza.',
+      'Six of six at 11 strengths. Two of six survive removing protections in turn. In sensitivity v2, zero of six match when both parents are refitted too.',
     ],
     reopen: [
-      'Ricostruire anche i due modelli di partenza senza la domanda esclusa. Servono poi domande indipendenti.',
-      'Rebuild both parents without the excluded question. Independent questions are then required.',
+      'Prima di usare domande indipendenti, prevedere un intervallo di chiusure corrette su nuovi dati di sviluppo.',
+      'Before independent testing, predict a range of correct stopping times on new development data.',
     ],
     source: 'https://arxiv.org/abs/2606.30852v3',
   },

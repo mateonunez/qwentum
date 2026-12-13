@@ -140,6 +140,12 @@ nav a[aria-current] {
   gap: 26px;
   margin-left: auto;
 }
+.actions a.outline {
+  text-decoration: none;
+}
+.actions:has(a.outline) {
+  flex-wrap: wrap;
+}
 .right .model,
 .outline,
 .primary,

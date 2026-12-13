@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ArrowLeft, ArrowUpRight, FlaskConical, RotateCcw } from 'lucide-react'
 import experiment from '../research/screen/future-weights-v1.json'
+import refit from '../research/screen/future-refit-v2.json'
 import { futureTrials, futureLink } from '../research/screen/futureProposals.js'
 import { changes, savings, stopSegments } from './futurePlane.js'
 import './future-lab.css'
@@ -29,7 +30,7 @@ function Plane({ t, caption, labels, ticks, xTitle, children, onPick }) {
       {labels.map(([label, y]) => (
         <g key={label}>
           <line className="fwGridLine" x1={72} x2={696} y1={y} y2={y} />
-          <text x="60" y={y + 5} textAnchor="end">
+          <text x="64" y={y + 5} textAnchor="end" textLength={String(label).length > 4 ? 58 : undefined} lengthAdjust="spacingAndGlyphs">
             {label}
           </text>
         </g>
@@ -63,6 +64,7 @@ function Slider({ label, value, max, step = 1, change, display, marks }) {
         </span>
         <input
           type="range"
+          style={{'--progress':100*value/max+'%'}}
           min={0}
           max={max}
           step={step}
@@ -258,11 +260,13 @@ function Protection({ t }) {
   const [index, select] = useState(5)
   const target = mix.h37
   const stress = guard.stress[index]
+  const excluded = refit.folds.map(f=>f.steps[refit.columns.indexOf('P103')])
   const rows = [
     ['H37', target],
     ['P102', mix.repaired],
     ['P103', stress],
-    [t('Senza vincoli', 'Leave out'), guard.removed],
+    [t('Parziale', 'Partial'), guard.removed],
+    [t('Completa', 'Full'), excluded],
   ]
   const open = t('Aperta', 'Open')
   const same = changes(target, stress)
@@ -306,8 +310,8 @@ function Protection({ t }) {
         </div>
         <p>
           {t(
-            'Nell’ultima riga ogni colonna usa una correzione diversa al 100%, calcolata senza i vincoli di quella traccia. I pesi di partenza l’avevano già vista.',
-            'In the last row each column uses a separate 100% correction fitted without that trace’s constraints. The parent weights had already seen it.',
+            'Le ultime due righe escludono una traccia alla volta, a intensità 100%. L’esclusione parziale riguarda solo la correzione. Quella completa ricalcola anche i pesi di partenza, mantenendo gli obiettivi fissati.',
+            'The last two rows omit one trace at a time at 100% strength. Partial exclusion refits only the correction. Full exclusion also refits the parent weights, keeping the schedules fixed.',
           )}
         </p>
       </section>
@@ -326,7 +330,7 @@ function Protection({ t }) {
         />
         <div className="fwReadouts" aria-live="polite">
           <Pair name={t('Con vincoli', 'Protected')} value={same + '/6'} />
-          <Pair name={t('Togliendoli a turno', 'One omitted')} value={changes(target, guard.removed) + '/6'} />
+          <Pair name={t('Esclusione completa', 'Full exclusion')} value={changes(target, excluded) + '/6'} />
         </div>
         <div className="fwInsight">
           <h3>
@@ -339,6 +343,7 @@ function Protection({ t }) {
               'P102 constrains two points. P103 also protects the preceding steps, for 1,830 constraints in total. Matching a stop does not establish answer quality.',
             )}
           </p>
+          <p>{t('In D4 e D6 anche H37 ricalcolata fallisce il controllo di intensità sui dati di sviluppo.','For D4 and D6 the refitted H37 parent also fails its strength check on the training data.')}</p>
         </div>
       </aside>
     </>
