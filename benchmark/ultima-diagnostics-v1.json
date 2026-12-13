@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "plan": "6dba72b9f804962d17a7e5898b081c01ff57b16e587047cd6bfefad9e978a875",
+  "weights": "df96b2cc82ceb5d11d36c6956e27318494840785cb55af74fe8baa20fdd55d7d",
+  "labelDigest": "1135ce4a71fd30ac9d0ca88d73ed2982d6d46acc1ced332ad0a7bb34e0f83cf6",
+  "questions": [
+    "Main 101",
+    "Main 69",
+    "Diamond 66",
+    "Diamond 115",
+    "Main 138",
+    "Main 85"
+  ],
+  "fixed": [
+    80,
+    128,
+    192,
+    256,
+    384,
+    512
+  ],
+  "targets": [
+    128,
+    80,
+    80,
+    512,
+    384,
+    null
+  ],
+  "h72": {
+    "row": "34c4caf2eabe05a3573c513a160e820a83e180e8dd99b2ca0cd750f673c0ac19",
+    "constraints": 37,
+    "positive": 37,
+    "unitMargin": 26,
+    "norm": 0.462344,
+    "first": [
+      13,
+      47,
+      1,
+      28,
+      18,
+      23
+    ]
+  },
+  "h73": {
+    "epsilon": 1.05,
+    "constraints": 1702,
+    "positive": 1702,
+    "minimum": 1.028289,
+    "norm": 0.450608,
+    "first": [
+      128,
+      80,
+      80,
+      512,
+      384,
+      null
+    ],
+    "heldOut": [
+      null,
+      null,
+      134,
+      null,
+      467,
+      383
+    ]
+  },
+  "h11": {
+    "heldOutWins": 4,
+    "timeWins": 6,
+    "gapWins": 4,
+    "highCorrect": 2,
+    "lowCorrect": 2,
+    "pairs": 6,
+    "lowTimes": [
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
+    ]
+  },
+  "equalWindows": {
+    "times": [
+      192,
+      256,
+      384,
+      512
+    ],
+    "highCorrect": 3,
+    "lowCorrect": 3,
+    "timeWins": 4,
+    "gapWins": 2
+  },
+  "spectra": {
+    "coherent": {
+      "period": 44,
+      "heldOut": [
+        96,
+        44,
+        41,
+        44,
+        41,
+        100
+      ]
+    },
+    "power": {
+      "period": 95,
+      "heldOut": [
+        94,
+        92,
+        40,
+        96,
+        96,
+        94
+      ]
+    }
+  }
+}

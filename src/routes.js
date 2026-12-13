@@ -17,14 +17,27 @@ const historical = new Set([
 // Keep shared experiment and report bookmarks working after the Home migration.
 export function routeFor(hash) {
   const language = hash.endsWith('/it') ? '/it' : '/en'
-  const path = hash.replace(/^#/, '').replace(/\/(en|it)$/, '')
+  const path = hash.replace(/^#/, '').replace(/\/(en|it)$/, '').replace(/347%C2%B0/i, '347°').replace(/%2B/ig, '+')
   const [, id] = path.split('/')
   let section = 'ultima/live'
+  if (path === 'home') return 'home/live' + language
+  if (/^hypotheses(?:\/[\w.+°-]+)?$/.test(path)) return path + language
+  if (/^home\/(live|screen|review|terminal|deepswe|nl2repo|(?:v[123]-)?(?:short|long)(?:\/E\d+\/[\w.+°-]+)?)$/.test(path))
+    return path + language
   if (path === 'lab') return 'lab' + language
   if (path === 'archivio') section = 'archivio'
   else if (/^(archivio|benchmark)\/[^/]+$/.test(path) && historical.has(id)) section = 'archivio/' + id
   else if (path === 'benchmark/ultima') section = 'ultima/theory'
-  else if (/^(benchmark\/)?ultima\/(live|hypotheses|theory|tests(\/(short|long|math|python))?)$/.test(path))
+  else if (path === 'ultima/hypotheses/screen') section = path
+  else if (
+    /^ultima\/hypotheses\/(R[1-9]\d*|Original|Timer|Min|347°|Selective|Ref\.|H\d+(?:\.\d+)?(?:[-+]|-[A-Z]|-Control|-Top2|-Review|-3D|-315|-Mirror|-D66)?)$/.test(path)
+  )
+    section = path
+  else if (
+    /^(benchmark\/)?ultima\/(live|hypotheses|theory|diagnostics|pilot(\/(terminal|deepswe|nl2repo))?|tests(\/(short|long|math|python))?)$/.test(
+      path,
+    )
+  )
     section = path.replace(/^benchmark\//, '')
   return section + language
 }
