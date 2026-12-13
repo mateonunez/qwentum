@@ -1,0 +1,529 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Qwentum research catalog v1",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "capturedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "panels": {
+      "type": "object",
+      "properties": {
+        "short": {
+          "$ref": "#/$defs/spec"
+        },
+        "long": {
+          "$ref": "#/$defs/spec"
+        }
+      },
+      "required": [
+        "short",
+        "long"
+      ],
+      "additionalProperties": false
+    },
+    "records": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/method"
+          },
+          {
+            "$ref": "#/$defs/study"
+          },
+          {
+            "$ref": "#/$defs/proposal"
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "version",
+    "capturedAt",
+    "panels",
+    "records"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "lang": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "it": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "en",
+        "it"
+      ],
+      "additionalProperties": false
+    },
+    "spec": {
+      "type": "object",
+      "properties": {
+        "n": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "budget": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "order": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "n",
+        "budget",
+        "order"
+      ],
+      "additionalProperties": false
+    },
+    "metric": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "series": {
+              "enum": [
+                "main",
+                "temporal"
+              ]
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "n": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "series",
+            "source",
+            "n"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "series": {
+              "enum": [
+                "main",
+                "temporal"
+              ]
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "n": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "digest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "correct": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "wrong": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "invalid": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unfinished": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "reasoning": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "emitted": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "activeMs": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "paired": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "corrections": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "recovered": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "lost": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "newWrong": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "newInvalid": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "newUnfinished": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "corrections",
+                  "recovered",
+                  "lost",
+                  "newWrong",
+                  "newInvalid",
+                  "newUnfinished"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "series",
+            "source",
+            "n",
+            "digest",
+            "correct",
+            "wrong",
+            "invalid",
+            "unfinished",
+            "reasoning",
+            "emitted",
+            "activeMs",
+            "paired"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "method": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "group": {
+          "type": "string",
+          "minLength": 1
+        },
+        "topic": {
+          "$ref": "#/$defs/lang"
+        },
+        "title": {
+          "$ref": "#/$defs/lang"
+        },
+        "summary": {
+          "$ref": "#/$defs/lang"
+        },
+        "rule": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "markdown": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "method"
+        },
+        "status": {
+          "enum": [
+            "measured",
+            "scheduled",
+            "offline",
+            "blocked",
+            "conditional"
+          ]
+        },
+        "panels": {
+          "type": "object",
+          "properties": {
+            "short": {
+              "$ref": "#/$defs/metric"
+            },
+            "long": {
+              "$ref": "#/$defs/metric"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "group",
+        "topic",
+        "title",
+        "summary",
+        "rule",
+        "source",
+        "markdown",
+        "kind",
+        "status",
+        "panels"
+      ],
+      "additionalProperties": false
+    },
+    "study": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "group": {
+          "type": "string",
+          "minLength": 1
+        },
+        "topic": {
+          "$ref": "#/$defs/lang"
+        },
+        "title": {
+          "$ref": "#/$defs/lang"
+        },
+        "summary": {
+          "$ref": "#/$defs/lang"
+        },
+        "rule": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "markdown": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "study"
+        },
+        "status": {
+          "enum": [
+            "signal",
+            "mixed",
+            "negative",
+            "open",
+            "control"
+          ]
+        },
+        "runs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "digest": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "review": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "advance",
+                "reference",
+                "retire",
+                "pending"
+              ]
+            },
+            "reason": {
+              "$ref": "#/$defs/lang"
+            }
+          },
+          "required": [
+            "action",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "group",
+        "topic",
+        "title",
+        "summary",
+        "rule",
+        "source",
+        "markdown",
+        "kind",
+        "status",
+        "runs",
+        "digest",
+        "review"
+      ],
+      "additionalProperties": false
+    },
+    "proposal": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "group": {
+          "type": "string",
+          "minLength": 1
+        },
+        "topic": {
+          "$ref": "#/$defs/lang"
+        },
+        "title": {
+          "$ref": "#/$defs/lang"
+        },
+        "summary": {
+          "$ref": "#/$defs/lang"
+        },
+        "rule": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "markdown": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "proposal"
+        },
+        "status": {
+          "enum": [
+            "bounded",
+            "region",
+            "blocked",
+            "open"
+          ]
+        },
+        "test": {
+          "$ref": "#/$defs/lang"
+        },
+        "prerequisite": {
+          "$ref": "#/$defs/lang"
+        },
+        "inspiration": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "screen": {
+          "type": "object",
+          "properties": {
+            "category": {
+              "type": "string",
+              "minLength": 1
+            },
+            "upperPct": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "verificationCost": {
+              "type": "number"
+            },
+            "targetPct": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "category",
+            "upperPct",
+            "verificationCost",
+            "targetPct"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "group",
+        "topic",
+        "title",
+        "summary",
+        "rule",
+        "source",
+        "markdown",
+        "kind",
+        "status",
+        "test",
+        "prerequisite",
+        "inspiration",
+        "screen"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
