@@ -4,6 +4,7 @@ import { execFile } from 'node:child_process'
 import { readFile } from 'node:fs/promises'
 import { promisify } from 'node:util'
 import { join } from 'node:path'
+import { previewServer } from './server/reasoning.js'
 
 // Dev only. Public snapshots never contain GPQA text or the idle Mac's telemetry.
 function localDashboard() {
@@ -11,8 +12,22 @@ function localDashboard() {
     name: 'qwentum-local-dashboard',
     configureServer(server) {
       const { root } = server.config
+      const preview = previewServer(root, server.httpServer)
       let sample,
         expires = 0
+      // Vite indexes public files at startup. Supplements can arrive while a lane is running.
+      server.middlewares.use(async (req, res, next) => {
+        const path = req.url?.split('?')[0]
+        if (req.method !== 'GET' || !/^\/dimension-gpqa-(?:temporal|focus)-v\d+\.json$/.test(path)) return next()
+        try {
+          const json = await readFile(join(root, 'public', path))
+          res.setHeader('Cache-Control', 'no-store')
+          res.setHeader('Content-Type', 'application/json')
+          res.end(json)
+        } catch {
+          res.writeHead(404).end()
+        }
+      })
       server.middlewares.use('/__ultima', async (req, res) => {
         res.setHeader('Cache-Control', 'private, no-store')
         res.setHeader('Content-Type', 'application/json')
@@ -25,6 +40,20 @@ function localDashboard() {
         )
           return res.writeHead(403).end()
         try {
+          if (req.url === '/reasoning' || req.url.startsWith('/history/')) return await preview(req, res)
+          if (req.url === '/answer-key') {
+            const file = join(root, '.bench-cache/unified-answers.json')
+            res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
+            return res.end(await readFile(file, 'utf8'))
+          }
+          if (req.url === '/charge') {
+            const file = join(root, '.bench-cache/ultima-charge.json')
+            const record = await readFile(file, 'utf8').catch((err) => {
+              if (err.code === 'ENOENT') return 'null'
+              throw err
+            })
+            return res.end(record)
+          }
           if (req.url === '/system' && process.platform === 'darwin') {
             if (Date.now() >= expires) {
               expires = Date.now() + 5000
@@ -35,6 +64,11 @@ function localDashboard() {
               )
             }
             return res.end((await sample).stdout)
+          }
+          const transfer = /^\/prompt\/((?:terminal|deepswe|nl2repo)-[\w.-]+)$/.exec(req.url)?.[1]
+          if (transfer) {
+            const file = join(root, '.bench-cache/transfer-v1/preview', transfer + '.json')
+            return res.end(await readFile(file, 'utf8'))
           }
           const id = /^\/prompt\/(E\d+)$/.exec(req.url)?.[1]
           if (id) {

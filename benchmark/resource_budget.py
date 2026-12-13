@@ -64,6 +64,7 @@ class ResourceBudget:
             "tokensPerSecond": round(self.tokens / elapsed, 2) if elapsed else None,
             "pauseSeconds": round(self.paused, 3),
             "monitorSeconds": round(self.telemetry, 3),
+            "targetDuty": self.duty,
             "observedDuty": round(self.busy / elapsed, 4) if elapsed else None,
         }
 
