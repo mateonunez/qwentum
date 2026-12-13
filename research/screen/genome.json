@@ -1,0 +1,112 @@
+[
+  [
+    "Salta il penultimo token",
+    "Skip the penultimate token",
+    "D = {0,2,3}, J = {3 ≤ j < t | ∀d ∈ D, x[j−d] = x[t−d]}, ŷ = x[max(J)+1] if |{x[j+1] | j ∈ J}| = 1",
+    "Indicizza da zero. Copia il successore del riscontro più recente solo se J è non vuoto e tutti i successori coincidono. Altrimenti astieniti.",
+    "Index from zero. Copy the newest match’s successor only when J is nonempty and all successors agree. Otherwise abstain.",
+    "Usa D = {0,1,2} con lo stesso limite j ≥ 3. Scarta se turni + 0,70782 × proposte non diminuisce sui sei prefissi da 512 token.",
+    "Use D = {0,1,2} with the same bound j ≥ 3. Reject unless rounds + 0.70782 × offers falls across the six 512-token prefixes.",
+    "prefix",
+    "https://doi.org/10.1093/bioinformatics/18.3.440"
+  ],
+  [
+    "Ripetizioni compresse",
+    "Run-length anchors",
+    "r = current run length, J = prior runs of length ≥ r sharing the final 3 run symbols, ŷ = mode(next after offset r in J)",
+    "Compatta i token consecutivi uguali. Per ogni sequenza passata compatibile vota il token subito dopo la sua r-esima copia. Astieniti in parità.",
+    "Collapse identical adjacent tokens. Each matching earlier run votes for the token immediately after its rth copy. Skip ties.",
+    "Vota sempre dopo la prima copia nelle stesse sequenze. Scarta se la precisione non cresce per r ≥ 2 a pari copertura.",
+    "Vote after the first copy in the same runs. Reject if accuracy fails to improve at equal coverage for r ≥ 2.",
+    "prefix",
+    "https://doi.org/10.1093/bioinformatics/bty191"
+  ],
+  [
+    "Catene con un salto",
+    "Single-gap chains",
+    "Bᵢ = (xᵢ₋₁,xᵢ), Bⱼ = Bₜ, Sⱼ = max{−|a−b| | 3 ≤ a,b ≤ 9, B[t−a] = B[j−b]}",
+    "Fissa il bigramma finale e cerca un secondo bigramma comune. Copia dal j passato con S massimo, preferendo il più recente. Senza coppie astieniti.",
+    "Anchor the final bigram and find a second shared bigram. Copy the successor of the highest scoring past j, newest first. Skip if no pair exists.",
+    "Imponi a = b con le stesse finestre. Scarta se i successi aggiuntivi non coprono il costo delle proposte e della ricerca.",
+    "Require a = b in the same windows. Reject unless extra hits pay for extra offers and search.",
+    "prefix",
+    "https://doi.org/10.1093/bioinformatics/bty191"
+  ],
+  [
+    "Un voto per famiglia",
+    "One vote per family",
+    "J = {7 ≤ j < t | xⱼ = xₜ}, Cⱼ = (xⱼ₋₇,…,xⱼ), V(y) = Σⱼ∈J 1[xⱼ₊₁=y] / |{i ∈ J | Cᵢ = Cⱼ}|",
+    "Normalizza i voti dei successori perché ogni contesto distinto di otto token pesi uno. Proponi solo il massimo unico.",
+    "Scale successor votes so each distinct eight-token context has total weight one. Offer only a unique maximum.",
+    "Conta ogni occorrenza per intero. Scarta se a pari copertura non crescono i colpi sui casi con contesti duplicati.",
+    "Give every occurrence full weight. Reject without more hits at matched coverage on cases with duplicate contexts.",
+    "prefix",
+    "https://doi.org/10.1073/pnas.89.22.10915"
+  ],
+  [
+    "Variabile nel motivo",
+    "Bound variable in a motif",
+    "Pᵢ = (xᵢ₋₄,xᵢ₋₂,xᵢ₋₁,xᵢ), j = max{4 ≤ k < t | Pₖ = Pₜ, xₖ₊₁ = xₖ₋₃ ≠ xₜ₋₃}, ŷ = xₜ₋₃",
+    "Se un motivo passato ripeteva il token nello spazio libero, proponi il nuovo valore dello stesso spazio. Richiedi finestre complete.",
+    "If an earlier motif repeated its wildcard token, propose the current value at that slot. Require complete windows.",
+    "Sugli stessi riscontri copia il vecchio valore. Scarta se aggiornare il valore non aumenta i successi esatti.",
+    "On identical hits copy the old value. Reject if rebinding fails to increase exact hits.",
+    "prefix",
+    "https://doi.org/10.1093/bioinformatics/18.3.440"
+  ],
+  [
+    "Colonne conservate dello stato",
+    "Conserved state columns",
+    "J = {1 ≤ j < t | xⱼ = xₜ}, qⱼ = sign(hⱼ₊₁[0…31]), M = {k | qⱼ[k] constant over J}, ŷ = argmax y∈{xⱼ₊₁ | j ∈ J} W[y,M] · q[min J,M]",
+    "Con almeno tre esempi, stima i segni futuri in M. Fra i successori storici scegli la riga W con prodotto scalare massimo sui segni fissati.",
+    "With at least three examples, predict future signs in M. Among historical successors pick the output row W with highest dot product on fixed signs.",
+    "Usa altrettante coordinate iniziali con segno maggioritario. Scarta se la precisione del token non cresce sugli stessi esempi.",
+    "Use the same number of leading coordinates with majority signs. Reject if token accuracy fails to rise on the same examples.",
+    "weights",
+    "https://doi.org/10.1073/pnas.89.22.10915"
+  ],
+  [
+    "Sostituzioni negli embedding",
+    "Embedding substitutions",
+    "R(a,b) = cosine(Eₐ,Eᵦ), Sⱼ = Σd∈{1,2,3} R(x[t−d],x[j−d])",
+    "Tra gli ultimi otto j passati con xⱼ = xₜ e tre predecessori, copia il successore del massimo. Memorizza R per coppia.",
+    "Among the last eight past j with xⱼ = xₜ and three predecessors, copy the highest scorer’s successor. Cache R per pair.",
+    "Usa l’identità dei token al posto di R, stessa preferenza per j recente. Scarta senza più successi al netto del costo degli accessi.",
+    "Replace R with token equality, keeping newest-first ties. Reject unless extra hits cover lookup costs.",
+    "weights",
+    "https://doi.org/10.1073/pnas.89.22.10915"
+  ],
+  [
+    "Consenso fra righe di uscita",
+    "Output row consensus",
+    "Y = multiset of successors of last 8 prior xₜ, ŷ = argmax y∈Y Σz∈Y cosine(W[y],W[z])",
+    "Usa le righe grezze di uscita per dare credito parziale a sostituti vicini. Proponi il token osservato più centrale, con parità al più recente.",
+    "Use raw output rows to give partial credit to close substitutes. Offer the most central observed token, newest first on ties.",
+    "Confronta con la moda degli stessi otto successori. Scarta se la precisione non migliora nei casi con più token distinti.",
+    "Compare against the mode of the same eight successors. Reject if accuracy does not improve when multiple distinct tokens occur.",
+    "weights",
+    "https://doi.org/10.1073/pnas.89.22.10915"
+  ],
+  [
+    "Ancore nei canali MLP",
+    "MLP channel anchors",
+    "A(x) = argmax 1≤k≤64 WₓᵀDₖ, Kᵢ = (A(xᵢ₋₃), A(xᵢ₋₁), xᵢ)",
+    "Precalcola A dalle prime 64 colonne D della proiezione discendente dell’ultimo MLP. Copia il successore dell’ultima chiave K uguale nel passato.",
+    "Compile A from the first 64 down-projection columns D of the last MLP. Copy the successor of the latest earlier equal key K.",
+    "Permuta le etichette A tra token mantenendo le frequenze nel vocabolario. Scarta se il costo per token verificato non cala.",
+    "Shuffle A across tokens preserving vocabulary class counts. Reject unless cost per verified token falls.",
+    "weights",
+    "https://doi.org/10.1093/bioinformatics/18.3.440"
+  ],
+  [
+    "Trapianto di una sostituzione",
+    "Transplanted substitution",
+    "δ = E[xₜ₋₁] − E[xⱼ₋₁], u = W[xⱼ₊₁] + δ, ŷ = argmax y∈Y cosine(Wᵧ,u)",
+    "Trova l’ultimo j ≥ 1 prima di t con xⱼ = xₜ e predecessore diverso. Trasferisci la differenza di embedding alla riga del successore. Y sono gli ultimi 16 token.",
+    "Find the latest past j with the same token and a changed predecessor. Add the embedding difference to its successor row. Y holds the last 16 tokens.",
+    "Azzera δ mantenendo Y e j. Scarta se correggere la sostituzione non aumenta i successi esatti a pari numero di proposte.",
+    "Zero δ while retaining Y and j. Reject if substitution repair fails to raise exact hits at equal offer count.",
+    "weights",
+    "https://doi.org/10.1073/pnas.89.22.10915"
+  ]
+]

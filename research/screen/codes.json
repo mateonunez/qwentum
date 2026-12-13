@@ -1,0 +1,112 @@
+[
+  [
+    "Correzione di sette segni",
+    "Seven-sign correction",
+    "bᵢ = 1[h[i−1] ≥ 0], i = 1…7, s = XOR {i | bᵢ = 1}, c = b ⊕ eₛ, e₀ = 0, k = (c₃,c₅,c₆,c₇), J = {j < t | xⱼ = xₜ ∧ kⱼ = kₜ}",
+    "Inverti il bit s se s ≠ 0. Se J contiene almeno due posizioni e tutti i successori coincidono, copia da max J. Altrimenti astieniti.",
+    "Flip bit s when s ≠ 0. If J has at least two positions and their successors all agree, copy from max J. Otherwise abstain.",
+    "Usa c = b con gli stessi quattro bit. Scarta se la somma di turni + 0,70782 × proposte sui sei prefissi da 512 token non cala.",
+    "Use c = b with the same four bits. Reject unless the sum of rounds + 0.70782 × offers falls across the six 512-token prefixes.",
+    "prefix",
+    "https://doi.org/10.1002/j.1538-7305.1950.tb00463.x"
+  ],
+  [
+    "Codifica delle ricorrenze",
+    "Recurrence coding",
+    "For successive verified followers yᵢ of xₜ, rᵢ = 1[yᵢ = yᵢ₋₁]. P(r = 1 | rₘ) = (nᵣₘ,₁ + ½)/(nᵣₘ + 1)",
+    "Conta le transizioni fra bit di ripetizione. Riproponi l’ultimo successore se la probabilità condizionata supera 0,75. Servono almeno due successori.",
+    "Count transitions between repeat bits. Offer the last follower if conditional repeat probability exceeds 0.75. Require at least two followers.",
+    "Togli la dipendenza dal bit precedente e mantieni la stessa prior. Scarta se il costo stimato di verifica non cala.",
+    "Remove dependence on the previous bit and keep the same prior. Reject unless estimated verification cost falls.",
+    "prefix",
+    "https://doi.org/10.1109/18.382012"
+  ],
+  [
+    "Costo di una biforcazione",
+    "Branch description cost",
+    "K(a,b) = Beta(a+½,b+½)/π, Δ = log₂(K₀ K₁/K), zⱼ = 1[hⱼ[0] ≥ 0]",
+    "Per xₜ con due soli successori, confronta i conteggi separati per z e quelli uniti. Se Δ > 1 bit usa la moda del ramo attuale, altrimenti quella globale. Salta i pari.",
+    "For xₜ with exactly two followers compare counts split by z against pooled counts. Use the current branch mode if Δ > 1 bit, else the pooled mode. Skip ties.",
+    "Sostituisci zⱼ con j modulo 2. Scarta se a parità di proposte non aumenta il numero di successi.",
+    "Replace zⱼ with j modulo 2. Reject unless hits rise at equal offer count.",
+    "prefix",
+    "https://doi.org/10.1109/18.382012"
+  ],
+  [
+    "Intervallo comune",
+    "Shared coding interval",
+    "Iₖ(y) = [Fₖ(y⁻), Fₖ(y)), k ∈ {1,2,3}, L(y) = length(⋂ₖ Iₖ(y))",
+    "Ordina per ID i successori passati dei tre suffissi finali. Usa le rispettive frequenze cumulative. Proponi y se L(y) > 0,7 e tutti i suffissi hanno riscontri.",
+    "Sort prior followers of the last three suffixes by ID and form empirical cumulative frequencies. Offer y if L(y) > 0.7 and all suffix lengths have matches.",
+    "Usa la minima frequenza di y tra i suffissi con la stessa soglia. Scarta se l’intersezione non riduce il costo per token.",
+    "Use minimum follower frequency across suffixes at the same cutoff. Reject unless interval overlap lowers cost per token.",
+    "prefix",
+    "https://doi.org/10.1109/18.382012"
+  ],
+  [
+    "Codice a peso costante",
+    "Constant-weight code",
+    "Aₜ = indices of top3 |hₜ[0…15]|, a₁ < a₂ < a₃ ∈ Aₜ, kₜ = Σᵢ binom(aᵢ,i) ∈ [0,559]",
+    "Codifica le tre coordinate dominanti in dieci bit. Fra gli xₜ passati scegli il supporto con più indici comuni, poi il più recente. Copiane il successore.",
+    "Pack the three dominant coordinates into ten bits. Among earlier xₜ choose the support with most shared indices, then the most recent. Copy its follower.",
+    "Usa la distanza tra i primi dieci segni con lo stesso spareggio. Scarta se a dieci bit non aumenta la precisione.",
+    "Use Hamming distance on the first ten signs with the same tie rule. Reject unless accuracy rises at ten bits.",
+    "prefix",
+    "https://doi.org/10.1002/j.1538-7305.1950.tb00463.x"
+  ],
+  [
+    "Distanza tra errori",
+    "Error spacing",
+    "eᵢ = 1[ŷᵢ ≠ xᵢ], d = min(7, steps since last error), p(d) = (hits[d] + ½)/(trials[d] + 1)",
+    "Simula sempre il suffisso più lungo con spareggio per recenza. Aggiorna i contatori anche se ti astieni. Parti da d = 7 e proponi solo se p(d) > 0,75.",
+    "Always track longest suffix with recency ties. Update counters on every eligible step including skips. Start at d = 7 and offer only when p(d) > 0.75.",
+    "Raggruppa per t modulo 8 con le stesse otto coppie di contatori. Scarta se il costo di verifica non scende.",
+    "Group by t modulo 8 with the same eight count pairs. Reject unless verification cost falls.",
+    "prefix",
+    "https://doi.org/10.1109/18.382012"
+  ],
+  [
+    "Testa di parità",
+    "Parity head",
+    "Cᵧ = sign(Wᵧ[0…15]), Aₜ = Σⱼ<ₜ Cₓⱼ₊₁ hⱼ[0…31]ᵀ, q = sign(Aₜ hₜ[0…31])",
+    "Leggi i segni delle righe di uscita W. Aggiorna una testa ausiliaria 16 × 32 a ogni conferma. Fra i successori già visti di xₜ proponi il codice più vicino a q.",
+    "Read output row signs from W. Update an auxiliary 16 × 32 head after each verification. Offer the prior follower of xₜ whose code is closest to q in Hamming distance.",
+    "Permuta i codici tra gli ID prima degli aggiornamenti. Scarta se a identico costo della testa i codici reali non aumentano le conferme.",
+    "Permute codes across IDs before updates. Reject unless raw codes increase hits at identical head cost.",
+    "weights",
+    "https://arxiv.org/abs/cs/9501101"
+  ],
+  [
+    "Separare le righe rivali",
+    "Separating rival rows",
+    "ρᵢⱼ = cos(Wᵢ,Wⱼ), Cᵢ ∈ {−1,+1}⁸, Cᵢ = argmax꜀ minⱼ∈Nᵢ d_H(c,Cⱼ)",
+    "Assegna per ordine di arrivo codici lontani dai quattro ID precedenti più simili in W. Decodifica la maggioranza per bit degli ultimi cinque successori di xₜ.",
+    "Assign codes in arrival order far from the four most similar earlier IDs in output W. Decode bitwise majority of the last five followers of xₜ to their nearest code.",
+    "Usa quattro vicini casuali con lo stesso criterio di distanza. Scarta se le sostituzioni tra righe simili non diminuiscono a pari copertura.",
+    "Use four random neighbors with the same distance rule. Reject unless confusions among similar rows fall at equal coverage.",
+    "weights",
+    "https://arxiv.org/abs/cs/9501101"
+  ],
+  [
+    "Cancellazioni nel voto",
+    "Vote erasures",
+    "D = down₃₉[all,0…7], U = Dᵀ Wᵀ, bⱼ = sign(Dᵀ hⱼ), qₖ = mode(bⱼ₊₁,ₖ | j < t, xⱼ = xₜ, bⱼₖ = bₜₖ)",
+    "Usa l’esperto condiviso. Cancella i bit senza maggioranza di almeno due voti. Con almeno quattro bit validi scegli il successore noto più vicino a q nei segni di U.",
+    "Use the shared expert. Erase bits lacking a majority of at least two votes. With four or more valid bits pick the known follower nearest to q in sign space of U.",
+    "Cancella lo stesso numero di bit a caso per ogni proposta. Scarta se la precisione dei token non cresce.",
+    "Erase the same number of random bits per offer. Reject unless token accuracy increases.",
+    "weights",
+    "https://arxiv.org/abs/cs/9501101"
+  ],
+  [
+    "Parità tra blocchi",
+    "Block parity",
+    "Mᵧᵣ = Σ {Wᵧᵢ | i mod 8 = r}, Cᵧ = sign(Mᵧ), Sₜ = Cₓₜ₋₁ ⊙ Cₓₜ, q = Cₓₜ ⊙ mode(Sⱼ₊₁ | j < t, Sⱼ = Sₜ)",
+    "Precalcola otto somme per riga di uscita. Per ogni S ricorda il cambio di segno successivo più comune. Proponi il successore noto di xₜ più vicino a q per Hamming.",
+    "Cache eight sums per output row. For each S store the modal next sign-change mask. Offer the prior follower of xₜ nearest to q by Hamming distance.",
+    "Indicizza le stesse maschere per Cₓₜ. Scarta se il cambio di segno non migliora la precisione a pari memoria.",
+    "Index the same masks by Cₓₜ. Reject unless sign changes improve accuracy at equal storage.",
+    "weights",
+    "https://doi.org/10.1002/j.1538-7305.1950.tb00463.x"
+  ]
+]

@@ -1,0 +1,112 @@
+[
+  [
+    "Contrazione in ingresso",
+    "Incoming contraction",
+    "J={1≤j<t | xⱼ=xₜ}, dⱼ(k)=1−hₜ₋ₖ·hⱼ₋ₖ, sⱼ=dⱼ(0)+max(0,dⱼ(0)−0.75dⱼ(1))",
+    "Penalizza le coppie che non riducono la distanza di almeno un quarto. Proponi xⱼ₊₁ dal minimo s in J, a parità scegli il j maggiore. Se J è vuoto passa.",
+    "Penalize pairs whose distance fails to shrink by a quarter. Offer xⱼ₊₁ from the minimum s in J, breaking ties by largest j. Skip empty J.",
+    "Minimizza solo dⱼ(0) con gli stessi J e spareggio. Scarta se la penalità non aumenta i successi sulle stesse posizioni.",
+    "Minimize dⱼ(0) alone with the same J and tie rule. Reject unless the penalty increases hits at identical positions.",
+    "prefix",
+    "https://doi.org/10.1016/S0005-1098(98)00019-3"
+  ],
+  [
+    "Osservatore a due velocità",
+    "Two-rate observer",
+    "zᵢ=hᵢ·h₀, aᵢ=(aᵢ₋₁+zᵢ)/2, bᵢ=(7bᵢ₋₁+zᵢ)/8, a₀=b₀=z₀, rᵢ=aᵢ−bᵢ",
+    "Aggiorna due stime scalari a ogni passo. Tra le ultime otto occorrenze precedenti di xₜ copia il seguito da quella che minimizza |rₜ−rⱼ|.",
+    "Update two scalar estimates each step. Among the last eight prior xₜ occurrences copy the follower of the one minimizing |rₜ−rⱼ|.",
+    "Confronta |aₜ−aⱼ| sugli stessi otto casi. Scarta se sottrarre la componente lenta non aumenta i successi.",
+    "Compare |aₜ−aⱼ| on the same eight cases. Reject if subtracting the slow component fails to increase hits.",
+    "prefix",
+    "https://doi.org/10.1016/S0005-1098(98)00019-3"
+  ],
+  [
+    "Disturbo a uscita costante",
+    "Output-preserving disturbance",
+    "J=last8(j<t, xⱼ=xₜ), u=unit(hₐ−hᵦ), sⱼ=‖(I−uuᵀ)(hₜ−hⱼ)‖²",
+    "Prendi in J la coppia a,b più distante con lo stesso seguito e stati distinti. Elimina quella direzione e copia il seguito del minimo s. Senza coppia passa.",
+    "Take the farthest pair a,b in J with equal followers and distinct states. Remove its direction and copy the minimum-s follower. Skip if no pair exists.",
+    "Ruota u di una coordinata ciclica sui medesimi casi. Scarta se eliminare il disturbo stimato non dà più successi.",
+    "Shift u cyclically by one coordinate on the same cases. Reject unless removing the estimated disturbance yields more hits.",
+    "prefix",
+    "https://doi.org/10.1109/TAC.1981.1102568"
+  ],
+  [
+    "Energia di raggiungimento",
+    "Minimum steering energy",
+    "zᵢ=hᵢ[0…7], vᵢ=zᵢ−zᵢ₋₁, G=10⁻⁴I+Σᵢ₌ₜ₋₁₅…ₜ vᵢvᵢᵀ, sⱼ=(zₜ−zⱼ)ᵀG⁻¹(zₜ−zⱼ)",
+    "Da t=16 modella i sedici spostamenti come ingressi disponibili. Copia il seguito dal minimo s tra le ultime otto occorrenze precedenti di xₜ.",
+    "From t=16 treat the sixteen displacements as available inputs. Copy the minimum-s follower among the last eight prior occurrences of xₜ.",
+    "Usa solo la diagonale di G sulle stesse coordinate. Scarta se le correlazioni tra ingressi non migliorano i successi.",
+    "Use only the diagonal of G on the same coordinates. Reject if correlations between inputs fail to improve hits.",
+    "prefix",
+    "https://doi.org/10.1109/TAC.1981.1102568"
+  ],
+  [
+    "Vertici dello zonotopo",
+    "Zonotope vertices",
+    "(a,b,c,d)=last4(j<t, xⱼ=xₜ), z(i)=hᵢ₊₁, m=(z(a)+z(b)+z(c)+z(d))/4, Z=m±(z(a)−z(b))/4±(z(c)−z(d))/4",
+    "Con quattro precedenti di xₜ genera i quattro vertici Z. Ogni vertice vota il token del più vicino dei quattro stati z. Proponi fino a due token per voti.",
+    "With four prior xₜ matches form the four vertices Z. Each vertex votes for the token of the closest of the four states z. Offer up to two tokens by votes.",
+    "Dal solo centro m scegli altrettanti token distinti per distanza minima. Scarta se i vertici non aumentano la copertura a pari numero di proposte.",
+    "From center m alone pick as many distinct tokens by minimum distance. Reject if vertices do not increase coverage for the same number of offers.",
+    "prefix",
+    "https://doi.org/10.1007/978-3-540-31954-2_19"
+  ],
+  [
+    "Coppia a rimpianto minimo",
+    "Minimax regret pair",
+    "(a,b)=last2(j<t, xⱼ=xₜ), Z=[hₐ₊₁,hᵦ₊₁], R(S)=max_z∈Z (max_y∈Y Wᵧ·z−max_y∈S Wᵧ·z)",
+    "Usa gli ultimi quattro seguiti distinti Y di xₜ. Scegli la coppia S⊂Y con R minimo sul segmento, valutando estremi e incrocio delle due rette di S.",
+    "Use the last four distinct xₜ followers Y. Pick the pair S⊂Y with least R on the segment by checking its ends and the crossing of the two lines in S.",
+    "Scegli le due righe W migliori al punto medio sugli stessi casi. Scarta se la coppia robusta non copre più token veri.",
+    "Pick the two best W rows at the midpoint on identical cases. Reject unless the robust pair covers more true tokens.",
+    "weights",
+    "https://doi.org/10.1007/978-3-540-31954-2_19"
+  ],
+  [
+    "Sensori dei margini futuri",
+    "Future margin sensors",
+    "A=D₃₉U₃₉, Y=top4ᵧ Wᵧ·Eₓ, C=W[Y]−mean(W[Y]), M=CA, K=top8ₖ ‖M[:,k]‖², sᵧ=M[y,K]·hₜ[K]",
+    "Per x precompila quattro y per Wᵧ·Eₓ e otto sensori dei margini tramite down e up condivise. Leggi hₜ solo in K e proponi il massimo s per xₜ.",
+    "Per x cache four top y by Wᵧ·Eₓ and eight margin sensors via shared down and up matrices. Read hₜ only at K and offer the highest s for xₜ.",
+    "Seleziona K dalla norma delle colonne di C e mantieni M. Scarta se anticipare la dinamica nella scelta dei sensori non aumenta i successi.",
+    "Select K by column norms of C and retain M. Reject unless choosing sensors through the dynamics increases hits.",
+    "weights",
+    "https://doi.org/10.1109/TAC.1981.1102568"
+  ],
+  [
+    "Retroazione a un passo",
+    "One-step output feedback",
+    "w=unit(Wₓ), b=D₃₉D₃₉ᵀw, Fₓ=I−bwᵀ/(wᵀb), sᵧ=WᵧᵀFₓEₓ",
+    "Per ogni x annulla la sua lettura tramite la down condivisa, se wᵀb>0. Memorizza per xₜ il massimo s fra i 16 migliori WᵧᵀEₓ, verificatore invariato.",
+    "For each x null its readout through the shared down matrix if wᵀb>0. Cache the best s among the top 16 WᵧᵀEₓ for xₜ, leaving the verifier unchanged.",
+    "Usa b=w per annullare la stessa uscita perpendicolarmente. Scarta se la retroazione tramite D non aumenta i successi a parità di tabella.",
+    "Use b=w to null the same output orthogonally. Reject if feedback through D fails to increase hits at equal table size.",
+    "weights",
+    "https://doi.org/10.1109/TAC.1981.1102568"
+  ],
+  [
+    "Riduzione bilanciata",
+    "Balanced reduction",
+    "B=D₃₉, C=W, UΣVᵀ=SVD₈(CB), P=BVΣ⁻¹UᵀC, sᵧ=WᵧᵀPhₜ",
+    "Costruisci una testa ausiliaria di rango otto dai modi della down condivisa visibili in uscita. Proponi il massimo s tra quattro seguiti recenti distinti di xₜ.",
+    "Build a rank-eight draft head from shared down modes visible at the output. Offer the best s among four recent distinct xₜ followers.",
+    "Usa la proiezione sui primi otto vettori singolari sinistri di B. Scarta se includere C nella riduzione non aumenta i successi allo stesso rango.",
+    "Project onto the top eight left singular vectors of B. Reject unless including C in the reduction improves hits at equal rank.",
+    "weights",
+    "https://doi.org/10.1109/TAC.1981.1102568"
+  ],
+  [
+    "Smorzamento implicito",
+    "Implicit damping",
+    "D=D₃₉, L=DDᵀ/‖D‖₂², W′=W(I+L)⁻¹, ŷ(x)=argmaxᵧ W′ᵧ·Eₓ",
+    "Compila una lettura ausiliaria che smorza le direzioni forti della down condivisa. Precalcola una proposta per ogni embedding e indicizzala con xₜ.",
+    "Compile an auxiliary readout that damps strong directions of the shared down matrix. Cache one proposal per embedding and look it up by xₜ.",
+    "Usa W(I−L/2) a pari attenuazione del modo dominante. Scarta se la risposta implicita non aumenta i successi a pari memoria.",
+    "Use W(I−L/2) at equal damping of the dominant mode. Reject if the implicit response fails to increase hits at equal memory.",
+    "weights",
+    "https://doi.org/10.1016/S0005-1098(98)00019-3"
+  ]
+]

@@ -1,0 +1,112 @@
+[
+  [
+    "Cache a indice misto",
+    "Mixed-index cache",
+    "kᵢ=(xᵢ mod 64) XOR Σ₀≤b<6 2ᵇ 1[hᵢ[b]≥0], (a,j)=last2(0≤i<t with kᵢ=kₜ)",
+    "64 celle vuote per traccia. Inserisci i dopo verifica di xᵢ₊₁. Proponi xⱼ₊₁ solo con due voci, xₐ=xⱼ=xₜ e xₐ₊₁=xⱼ₊₁. Verifica esatta.",
+    "Start each trace with 64 empty slots. Insert i after verifying xᵢ₊₁. Offer xⱼ₊₁ only with both entries, xₐ=xⱼ=xₜ and xₐ₊₁=xⱼ₊₁. Verify exactly.",
+    "Usa kᵢ=xᵢ mod 64. Scarta se su 6×512 cambia un hash o non cala Σ(turni+0,70782×offerte). Misura poi letture e XOR.",
+    "Use kᵢ=xᵢ mod 64. Reject on any hash change or no drop in Σ(rounds+0.70782×offers) across 6×512. Time reads and XOR separately.",
+    "prefix",
+    "https://arxiv.org/abs/2211.17192"
+  ],
+  [
+    "Due esiti per blocco",
+    "Two outcomes per block",
+    "b=argmaxᵦ ‖Eₓ[b]‖², d=unit(Eₓ[b]) padded with zeros, Tₓ±=argmaxᵧ Wᵧ·(unit(Eₓ)±d/2)",
+    "Dividi Eₓ in blocchi da 32. Per xₜ leggi i due ID compilati e il blocco b. Il segno di d·hₜ sceglie la proposta da verificare.",
+    "Split Eₓ into blocks of 32. For xₜ read the two compiled IDs and block b. The sign of d·hₜ selects which proposal to verify.",
+    "Usa il blocco seguente modulo 64 e ricompila. Scarta senza più successi esatti allo stesso costo di lettura.",
+    "Use the next block modulo 64 and recompile. Reject unless exact hits increase at equal read cost.",
+    "weights",
+    "https://arxiv.org/abs/2401.10774"
+  ],
+  [
+    "Canali a soglia",
+    "Threshold channels",
+    "G=gate₃₉, D=down₃₉, k=argminᵢ |unit(Gᵢ)·unit(Eₓ)|, Tₓ±=argmaxᵧ Wᵧ·(unit(Eₓ)±unit(D eₖ)/4)",
+    "Per xₜ memorizza due ID e i quattro coefficienti maggiori in modulo di Gₖ condivisa con indici. Il segno del prodotto ridotto con hₜ sceglie l’ID da verificare.",
+    "For xₜ store two IDs and the four largest absolute entries of shared Gₖ with indices and signs. The sparse dot sign with hₜ selects the ID for verification.",
+    "Seleziona k col massimo anziché il minimo. Scarta se il canale vicino alla soglia non aumenta i successi esatti a pari byte.",
+    "Select k by maximum absolute alignment. Reject unless the near-threshold channel improves exact hits at equal bytes.",
+    "weights",
+    "https://arxiv.org/abs/2401.10774"
+  ],
+  [
+    "Prodotti già accumulati",
+    "Reusing partial sums",
+    "pᵦ(x)=Σᵢ∈ᵦ Wₓᵢhₜᵢ, b*=argmaxᵦ pᵦ(xₜ), T[x,b]=argmaxᵧ Wᵧ[b]·Eₓ[b]",
+    "Durante la lettura di W conserva il blocco da 128 col massimo contributo per ogni vincitore locale. Per il vincitore finale verifica T[xₜ,b*].",
+    "While reading W retain the highest contributing 128-wide block per local winner. For the final winner verify T[xₜ,b*].",
+    "Usa b*+1 modulo 16. Scarta senza più successi o se tabella, registri e riduzioni annullano il guadagno a hash identici.",
+    "Use b*+1 modulo 16. Reject without more hits or if table, register and reduction costs erase savings at identical hashes.",
+    "runtime",
+    "https://arxiv.org/abs/2205.14135"
+  ],
+  [
+    "Righe di riempimento",
+    "Padding rows",
+    "aₖ=unit(Eₖ−Wₖ), k=0…3, c=Σₖ 2ᵏ 1[aₖ·hₜ≥0], T[x,c]=argmaxᵧ Wᵧ·(unit(Eₓ)+Σₖ(2cₖ−1)aₖ/8)",
+    "Solo con quattro uscite fisiche escluse dai logits, scrivi gli assi nella copia della testa. I loro segni indicizzano T per xₜ. Verifica sul modello intatto.",
+    "Only with four physical outputs excluded from logits, write axes into a head copy. Their signs index T for xₜ. Verify against the untouched model.",
+    "Calcola gli stessi assi a parte. Scarta se manca spazio isolato, cambia un logit valido o non cala il tempo incluse tabella e verifica.",
+    "Compute identical axes separately. Reject if isolated space is absent, any valid logit changes or time including lookup and verification fails to drop.",
+    "runtime",
+    "https://arxiv.org/abs/2401.10774"
+  ],
+  [
+    "Codici a scala nulla",
+    "Zero-scale codes",
+    "T[x]=argmaxᵧ Wᵧ·Eₓ, B=⌈log₂ |V|⌉, capacity(x)≥B",
+    "In una copia di E inserisci T[x] solo in codici a scala zero che lasciano la riga identica bit per bit. Estrai durante la lettura di xₜ o astieniti. Verifica.",
+    "In an E copy embed T[x] only in zero-scale codes leaving decoded rows bit-identical. Extract during the xₜ read or abstain. Verify exactly.",
+    "Tabella esterna sulle stesse righe. Scarta se nessuna è idonea, cambia un hash o non cala il tempo con scansione, metadati ed estrazione.",
+    "Use an external table on the same rows. Reject if none qualify, any hash changes or time with scan, metadata and unpacking fails to drop.",
+    "runtime",
+    "https://arxiv.org/abs/2205.14135"
+  ],
+  [
+    "Perdente del torneo",
+    "Tournament runner-up",
+    "rᵢ=argmaxᵧ≠xᵢ Wᵧ·hᵢ, j=max{i<t | xᵢ=xₜ ∧ rᵢ=rₜ}",
+    "Conserva i due migliori ID nella riduzione della testa. Cerca la coppia negli ultimi 32 passi verificati. Se presente verifica il seguito xⱼ₊₁.",
+    "Retain two IDs during head reduction. Search the last 32 verified steps for the same pair. On a hit verify follower xⱼ₊₁.",
+    "Usa il predecessore come seconda chiave. Scarta se i registri, la ricerca e la verifica non riducono la latenza a hash uguali.",
+    "Use the predecessor as second key. Reject unless latency including registers, search and verification falls with identical hashes.",
+    "runtime",
+    "https://arxiv.org/abs/2205.14135"
+  ],
+  [
+    "Percorso comune degli esperti",
+    "Shared expert path",
+    "B(x)=top8(R₀ Eₓ), Y=last4distinct(xₜ followers), ŷ=argmaxᵧ∈Y count(xₜ,y)/(1+|B(y) ∖ B(xₜ)|)",
+    "Precompila le liste del router per gli embedding. Favorisci seguiti frequenti che potrebbero condividere letture degli esperti nel lotto causale. Verifica esatta.",
+    "Precompute router lists on embeddings. Favor frequent followers that might share expert reads in the causal batch. Verify exactly.",
+    "Usa solo i conteggi. Scarta se non calano sia i byte degli esperti sia il tempo totale con liste, verifica e ripristino a hash identici.",
+    "Use counts alone. Reject unless both expert bytes and total time with lists, verification and rollback fall at identical hashes.",
+    "runtime",
+    "https://arxiv.org/abs/2211.17192"
+  ],
+  [
+    "Verifica interrotta sul primo rivale",
+    "Abort on first rival",
+    "ŷ=last verified follower of xₜ, stop ⇔ ∃y greedy_precedes(y,ŷ) in exact verification logits",
+    "Proponi l’ultimo seguito noto. Valuta prima la sua riga in verifica. Se un rivale lo supera, interrompi solo il lavoro sul ramo speculativo e completa l’argmax.",
+    "Offer the last known follower. Verify its row first. If a rival beats it, cancel only speculative branch work and finish the exact argmax.",
+    "Stesso ordine, verifica fino in fondo. Scarta se cambia un hash o il tempo con sincronizzazione, annullamento e ripristino non cala.",
+    "Use the same order and verify to completion. Reject any hash change or no time saving after synchronization, cancellation and rollback.",
+    "runtime",
+    "https://arxiv.org/abs/2211.17192"
+  ],
+  [
+    "Scritture speculative differite",
+    "Deferred speculative writes",
+    "j=max{1≤i<t | (xᵢ₋₁,xᵢ)=(xₜ₋₁,xₜ)}, ŷ=xⱼ₊₁, publish(page) ⇔ ŷ=greedy_verified(xₜ)",
+    "Se j esiste verifica la copia in un lotto causale. Scrivi lo stato speculativo in pagine private. Pubblica solo gli indici dopo conferma esatta, altrimenti scartali.",
+    "If j exists verify the copy in a causal batch. Keep speculative state in private pages. Publish indices only after exact agreement and discard them on a miss.",
+    "Stessa proposta con copia dello stato accettato. Scarta se cambia un hash o il tempo con allocazioni, accessi indiretti e recupero non cala.",
+    "Use the same proposal and copy accepted state. Reject any hash change or no time saving after allocation, indirection and reclamation.",
+    "runtime",
+    "https://arxiv.org/abs/2211.17192"
+  ]
+]

@@ -1,0 +1,112 @@
+[
+  [
+    "Saturazione per tratto",
+    "Segment saturation",
+    "Jᵧ={0≤j<t | xⱼ=xₜ ∧ xⱼ₊₁=y}, cᵦᵧ=Σⱼ∈Jᵧ,⌊j/16⌋=b exp(16(hₜ·hⱼ−1)), sᵧ=Σᵦ cᵦᵧ/(1+cᵦᵧ)",
+    "Ogni blocco di 16 token offre un sito per successore. Proponi y col massimo s tra Jᵧ non vuoti, a parità scegli il j più recente. Senza candidati astieniti.",
+    "Each 16-token block has one site per successor. Offer the highest s among nonempty Jᵧ, taking the latest j on ties. Abstain if none.",
+    "Somma gli stessi c senza saturazione. Scarta se il totale dei turni più 0,70782 volte le proposte non cala sui sei prefissi da 512 token.",
+    "Sum the same c without saturation. Reject unless total rounds plus 0.70782 times offers falls across the six 512-token prefixes.",
+    "prefix",
+    "https://doi.org/10.1021/ja02242a004"
+  ],
+  [
+    "Desorbimento tra visite",
+    "Desorption between visits",
+    "θᵧ(0)=0, θᵧ(i+1)=rᵧθᵧ(i)+(1−rᵧθᵧ(i))1[xᵢ=y], rᵧ=0.875",
+    "A ogni passo i<t aggiorna la copertura di y. Tra i j<t con xⱼ=xₜ proponi y=xⱼ₊₁ che massimizza hₜ·hⱼ−θᵧ(t)/8. Un prodotto recente può bloccare il sito.",
+    "Update coverage for each i<t. Among j<t with xⱼ=xₜ offer y=xⱼ₊₁ maximizing hₜ·hⱼ−θᵧ(t)/8. A recently emitted product can block its site.",
+    "Sostituisci θ con la sua media sui candidati. Scarta se la penalità individuale non aumenta i centri sulle stesse posizioni.",
+    "Replace θ by its mean across candidates. Reject unless individual blocking improves exact hits at the same positions.",
+    "prefix",
+    "https://doi.org/10.1021/ja02242a004"
+  ],
+  [
+    "Barriera di riorganizzazione",
+    "Reorganization barrier",
+    "uⱼ=hⱼ₊₁−hⱼ, λⱼ=0.01+‖uⱼ‖²/2, gⱼ=−hₜ·uⱼ, Bⱼ=(λⱼ+gⱼ)²/(4λⱼ)",
+    "Per j<t con xⱼ=xₜ sottrai Bⱼ a hₜ·hⱼ. Copia xⱼ₊₁ al massimo. La barriera favorisce uno spostamento storico vicino al punto g=−λ.",
+    "For j<t with xⱼ=xₜ subtract Bⱼ from hₜ·hⱼ. Copy xⱼ₊₁ at the maximum. The barrier favors past displacements near g=−λ.",
+    "Usa B=(λ+2g)/4 togliendo il termine quadratico. Scarta se il minimo interno non migliora i centri a pari proposte.",
+    "Use B=(λ+2g)/4 to remove the quadratic term. Reject unless the interior minimum improves exact hits at equal offer count.",
+    "prefix",
+    "https://doi.org/10.1063/1.1742723"
+  ],
+  [
+    "Passaggio limitante",
+    "Rate-limiting passage",
+    "dⱼ(k)=1−hₜ₋ₖ·hⱼ₋ₖ, Bⱼ=max₀≤ₖ≤₃ dⱼ(k)",
+    "Per 3≤j<t con xⱼ=xₜ scegli il minimo Bⱼ e proponi xⱼ₊₁. Un solo disallineamento nelle ultime quattro tappe alza la barriera dell’intero percorso.",
+    "For 3≤j<t with xⱼ=xₜ minimize Bⱼ and offer xⱼ₊₁. One mismatch over the last four steps raises the barrier for the entire path.",
+    "Sostituisci il massimo con la media sugli stessi quattro passi. Scarta se i centri esatti non aumentano a pari copertura.",
+    "Replace the maximum by the mean over the same four steps. Reject unless exact hits rise at matched coverage.",
+    "prefix",
+    "https://doi.org/10.1063/1.1749604"
+  ],
+  [
+    "Ritorno oltre la soglia",
+    "Barrier recrossing",
+    "uⱼ=hⱼ₊₁−hⱼ, Rⱼ=1[2uⱼ·(hⱼ₊₂−hⱼ)<‖uⱼ‖²], sⱼ=hₜ·hⱼ−Rⱼ/8",
+    "Per j≤t−2 con xⱼ=xₜ penalizza il rientro oltre il piano a metà del salto storico. Proponi xⱼ₊₁ al massimo sⱼ.",
+    "For j≤t−2 with xⱼ=xₜ penalize crossing back through the historical jump's midpoint plane. Offer xⱼ₊₁ at maximum sⱼ.",
+    "Ruota i valori R di una posizione tra i j ordinati. Scarta se il rientro reale non dà più centri a parità di penalità totali.",
+    "Rotate R one place among sorted j. Reject unless actual recrossings yield more exact hits for the same total penalty.",
+    "prefix",
+    "https://doi.org/10.1063/1.1749604"
+  ],
+  [
+    "Siti competitivi nei pesi",
+    "Competing weight sites",
+    "Cₓ=top16ᵧ Eₓ·Wᵧ, aᵦᵧ=exp(4 cos(Eₓᵇ,Wᵧᵇ)), sᵧ=Σᵦ aᵦᵧ/(1+Σ𝓏∈Cₓ aᵦ𝓏)",
+    "Dividi le righe di embedding E e uscita W in blocchi da 32 elementi. Precalcola per ogni x il vincitore per occupazione totale in Cₓ. Leggi la voce xₜ.",
+    "Split embedding E and output W rows into 32-entry blocks. Precompute the winner by total occupancy in Cₓ for each x. Read the entry for xₜ.",
+    "Usa un denominatore medio unico sui blocchi dello stesso x. Scarta se la competizione locale non migliora i centri a pari memoria.",
+    "Use one mean denominator across blocks for each x. Reject unless local competition improves exact hits at equal table size.",
+    "weights",
+    "https://doi.org/10.1021/ja02242a004"
+  ],
+  [
+    "Affinità reciproca",
+    "Reciprocal affinity",
+    "aₓᵧ=cos(Eₓ,Wᵧ), λₓᵧ=0.02+0.1(1−cos(Eₓ,Eᵧ)), gₓᵧ=aᵧₓ−aₓᵧ, Bₓᵧ=(λₓᵧ+gₓᵧ)²/(4λₓᵧ)",
+    "Per ogni embedding x prendi le 16 righe di uscita con a maggiore. Memorizza y col minimo B per xₜ. L’asimmetria tra andata e ritorno orienta il trasferimento.",
+    "For each embedding x take the 16 output rows with highest a. Store y minimizing B for lookup at xₜ. Forward and reverse affinity imbalance directs transfer.",
+    "Permuta ciclicamente le affinità inverse in ordine di rango diretto. Scarta se gli abbinamenti veri non aumentano i centri a pari tabella.",
+    "Cycle reverse affinities in forward rank order. Reject unless true pairings yield more exact hits at the same table size.",
+    "weights",
+    "https://doi.org/10.1063/1.1742723"
+  ],
+  [
+    "Intermedio catalitico",
+    "Catalytic intermediate",
+    "aᵢⱼ=cos(Eᵢ,Wⱼ), Cᵢ=top8ⱼ aᵢⱼ, sₓᵧ=max𝓏∈Cₓ∖{x,y} min(aₓ𝓏,a𝓏ᵧ)",
+    "Con embedding E e uscita W precalcola per x il miglior y in Cₓ per via indiretta. Proponi y da xₜ. Il ponte z non viene emesso.",
+    "Using embeddings E and output W precompute the best indirect route to a y in Cₓ for each x. Offer y from xₜ. The bridge z is never emitted.",
+    "Sulle stesse vie sostituisci min con la media delle due affinità. Scarta se il collo di bottiglia non alza i centri esatti a pari tabella.",
+    "On the same routes replace min by the mean of both affinities. Reject unless the bottleneck raises exact hits at equal table size.",
+    "weights",
+    "https://doi.org/10.1063/1.1749604"
+  ],
+  [
+    "Campo del solvente",
+    "Solvent field",
+    "mₓ=mean𝓏∈Nₓ E𝓏, Nₓ=top32𝓏≠ₓ cos(Eₓ,E𝓏), E′ₓ=Eₓ−0.5mₓ",
+    "In una copia degli embedding sottrai metà del campo medio dei vicini. Compila argmaxᵧ E′ₓ·Wᵧ sulle righe di uscita. Proponi la voce xₜ senza modificare il verificatore.",
+    "Subtract half the local mean field in a copy of the embeddings. Compile argmaxᵧ E′ₓ·Wᵧ over output rows. Offer the entry at xₜ with the verifier unchanged.",
+    "Usa la media globale riscalata alla norma di mₓ. Scarta se il campo locale non migliora i centri esatti con la stessa memoria.",
+    "Rescale the global mean to the norm of mₓ. Reject unless the local field improves exact hits for the same memory.",
+    "weights",
+    "https://doi.org/10.1063/1.1742723"
+  ],
+  [
+    "Entropia di attivazione",
+    "Activation entropy",
+    "Cₓ=top16ᵧ Eₓ·Wᵧ, pᵢᵧ=|EₓᵢWᵧᵢ|/Σₖ|EₓₖWᵧₖ|, Hᵧ=−Σᵢ pᵢᵧ ln pᵢᵧ, sᵧ=cos(Eₓ,Wᵧ)+Hᵧ/32",
+    "Tra le 16 righe di uscita W premia il contributo distribuito su più coordinate dell’embedding E. Compila il massimo s per x e proponi la voce xₜ.",
+    "Among 16 output rows W favor contributions spread over more embedding E coordinates. Compile the maximum s per x and offer the entry for xₜ.",
+    "Ricalcola H con coordinate di E ruotate di un posto, a coseno invariato. Scarta senza più centri esatti per l’allineamento originale.",
+    "Recompute H after rotating E coordinates by one place, preserving cosine scores. Reject unless the original alignment yields more exact hits.",
+    "weights",
+    "https://doi.org/10.1063/1.1749604"
+  ]
+]

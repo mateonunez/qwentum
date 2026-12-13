@@ -1,0 +1,112 @@
+[
+  [
+    "Accordo tra campo e intensità",
+    "Field and intensity agreement",
+    "J={0≤j<t | xⱼ=xₜ}, Iᵢ=hᵢ⊙hᵢ, a=argmaxⱼ∈J hₜ·hⱼ, b=argmaxⱼ∈J cos(Iₜ,Iⱼ)",
+    "Su tutte le 2048 coordinate confronta campo e intensità. A parità scegli il primo indice. Salta se J è vuoto o xₐ₊₁≠xᵦ₊₁, altrimenti offri xₐ₊₁.",
+    "Compare field and intensity over all 2048 coordinates. Break ties by earliest index. Skip empty J or xₐ₊₁≠xᵦ₊₁, otherwise offer xₐ₊₁.",
+    "Offri sempre xₐ₊₁ su J non vuoto. Scarta se sui 6×512 token non calano i turni + 0,70782 × offerte o cambia un hash.",
+    "Always offer xₐ₊₁ for nonempty J. Reject unless rounds + 0.70782 × offers falls over the 6×512 tokens with every hash unchanged.",
+    "prefix",
+    "https://arxiv.org/abs/1403.3316"
+  ],
+  [
+    "Polarizzazione locale",
+    "Local polarization",
+    "a=hᵢ₋₁, b=hᵢ, Sᵢₖ=(aₖ²−bₖ²,2aₖbₖ)/(aₖ²+bₖ²+1/2048), dⱼ=Σₖ ‖Sₜₖ−Sⱼₖ‖²",
+    "Tratta due stati consecutivi come componenti di un campo lineare. Tra 1≤j<t con xⱼ=xₜ copia il successore a minima distanza di Stokes.",
+    "Treat consecutive states as linear field components. Among 1≤j<t with xⱼ=xₜ copy the successor at minimum Stokes distance.",
+    "Usa |2aₖbₖ| per cancellare il segno relativo. Scarta se il segno non migliora i successi sulle stesse posizioni.",
+    "Use |2aₖbₖ| to erase relative sign. Reject if retaining the sign fails to improve hits at the same positions.",
+    "prefix",
+    "https://opg.optica.org/ao/abstract.cfm?uri=ao-54-14-4458"
+  ],
+  [
+    "Autocorrelazione delle macchie",
+    "Speckle autocorrelation",
+    "Iᵢ=hᵢ⊙hᵢ, Aᵢ(d)=mean{cos(Iᵢ₋ₖ,Iᵢ₋ₖ₋d) | 0≤k<8−d}, d∈{1,2,3,4}",
+    "Confronta le autocorrelazioni temporali di otto mappe di intensità. Tra 7≤j<t con xⱼ=xₜ offri xⱼ₊₁ al minimo di ‖Aₜ−Aⱼ‖₂.",
+    "Compare temporal autocorrelations of eight intensity maps. Among 7≤j<t with xⱼ=xₜ offer xⱼ₊₁ at minimum ‖Aₜ−Aⱼ‖₂.",
+    "Usa le stesse finestre con Iᵢ=hᵢ. Scarta le intensità se i successi non aumentano a parità di posizioni.",
+    "Use the same windows with Iᵢ=hᵢ. Reject intensities unless hits increase at matched positions.",
+    "prefix",
+    "https://arxiv.org/abs/1403.3316"
+  ],
+  [
+    "Fondo fisso del diffusore",
+    "Static diffuser background",
+    "J={j<t | xⱼ=xₜ}, Iᵢ=hᵢ⊙hᵢ, B=meanⱼ∈J Iⱼ, Rᵢ=(Iᵢ−B)/(B+1/2048)",
+    "Con almeno tre esempi, sopprimi il fondo tipico del token e amplifica le zone scure. Proponi xⱼ₊₁ da J minimizzando ‖Rₜ−Rⱼ‖₁.",
+    "With at least three examples, remove the token’s usual background and boost dark regions. Offer xⱼ₊₁ from J minimizing ‖Rₜ−Rⱼ‖₁.",
+    "Usa un denominatore costante su tutte le coordinate. Scarta la compensazione se non migliora i successi sui medesimi esempi.",
+    "Use one constant denominator across coordinates. Reject compensation if it fails to improve hits on the same examples.",
+    "prefix",
+    "https://arxiv.org/abs/1403.3316"
+  ],
+  [
+    "Ologramma a riferimento comune",
+    "Common reference hologram",
+    "r=h₀, Fᵢ=(hᵢ+r)⊙(hᵢ+r), Gᵧ=mean{Fⱼ | j<t, xⱼ=xₜ, xⱼ₊₁=y}, sᵧ=cos(Fₜ,Gᵧ)",
+    "Usa lo stato iniziale come riferimento per rendere visibili i segni nelle intensità. Proponi il successore già osservato con s massimo.",
+    "Use the initial state as a reference to encode signs in intensity maps. Offer the previously observed successor with maximum s.",
+    "Sostituisci Fᵢ con hᵢ⊙hᵢ+r⊙r. Scarta il termine incrociato se non aumentano le proposte esatte sulle stesse posizioni.",
+    "Replace Fᵢ by hᵢ⊙hᵢ+r⊙r. Reject the cross term unless exact offers increase at matched positions.",
+    "prefix",
+    "https://arxiv.org/abs/0910.5436"
+  ],
+  [
+    "Maschera binaria di fase",
+    "Binary phase mask",
+    "D=down₃₉, mₓ=sign(DᵀEₓ), vₓ=Dmₓ, T[x]=argmaxᵧ∈top16(W Eₓ) Wᵧ·vₓ",
+    "Precalcola T dai pesi grezzi. Ogni colonna dell’esperto condiviso contribuisce con il segno che la orienta verso l’embedding. Offri T[xₜ].",
+    "Compile T from raw weights. Each shared expert column contributes with the sign that steers it toward the embedding. Offer T[xₜ].",
+    "Permuta ciclicamente di un posto i segni della stessa maschera. Scarta se la tabella non aumenta i successi a parità di memoria.",
+    "Cyclically shift the same mask signs by one slot. Reject if the table fails to increase hits at equal storage.",
+    "weights",
+    "https://arxiv.org/abs/0910.5436"
+  ],
+  [
+    "Inversione della diffusione",
+    "Scattering inversion",
+    "D=down₃₉, λ=tr(DᵀD)/512, W′=WD(DᵀD+λI)⁻¹Dᵀ, T[x]=argmaxᵧ∈top16(W Eₓ) W′ᵧ·Eₓ",
+    "Costruisci una testa ausiliaria con l’inversa regolarizzata della proiezione condivisa. Compila un successore T[xₜ] per token senza modificare il verificatore.",
+    "Build an auxiliary head using the regularized inverse of the shared projection. Compile one successor T[xₜ] per token and leave the verifier intact.",
+    "Usa WDDᵀ sulle stesse rose di 16 token. Scarta l’inversa se non aumenta le previsioni esatte allo stesso costo di lettura.",
+    "Use WDDᵀ on the same 16-token lists. Reject inversion unless exact predictions increase at equal lookup cost.",
+    "weights",
+    "https://arxiv.org/abs/0910.5436"
+  ],
+  [
+    "Analizzatore incrociato",
+    "Crossed analyzer",
+    "e=unit(Eₓ), w=unit(Wₓ), p=unit(e−(e·w)w), T[x]=argmaxᵧ∈top16(W Eₓ) Wᵧ·p",
+    "Proietta l’embedding sul piano ortogonale alla riga di uscita dello stesso token. Se p è nullo usa e. Memorizza e proponi T[xₜ].",
+    "Project the embedding onto the plane normal to its own output row. Fall back to e for zero projection. Store and offer T[xₜ].",
+    "Ruota w di una coordinata prima della proiezione. Scarta se eliminare la vera direzione di lettura non migliora i successi sulle stesse rose.",
+    "Roll w by one coordinate before projection. Reject if removing the true readout direction fails to increase hits on the same lists.",
+    "weights",
+    "https://opg.optica.org/ao/abstract.cfm?uri=ao-54-14-4458"
+  ],
+  [
+    "Compensatore di polarizzazione",
+    "Polarization compensator",
+    "aₖ=Σₓ Eₓₖ², bₖ=Σₓ Wₓₖ², gₖ=clip(√(aₖ/(bₖ+10⁻¹²)),½,2), W′=W diag(g), T[x]=argmaxᵧ∈top16(W Eₓ) W′ᵧ·Eₓ",
+    "Bilancia l’energia per coordinata fra embedding e testa grezza in una copia dei pesi. Riduci la copia alla tabella di proposte T[xₜ].",
+    "Balance per-coordinate energy between embedding and raw head in a weight copy. Collapse the copy to the proposal table T[xₜ].",
+    "Permuta g di 1024 coordinate mantenendo identica la distribuzione. Scarta se la compensazione non dà più successi a pari memoria.",
+    "Shift g by 1024 coordinates to preserve its distribution. Reject compensation unless hits increase at equal storage.",
+    "weights",
+    "https://opg.optica.org/ao/abstract.cfm?uri=ao-54-14-4458"
+  ],
+  [
+    "Fuoco con un canale oscurato",
+    "Single-channel blackout",
+    "D=down₃₉, a=DᵀEₓ, zᵧₖ=(Wᵧ·Dₖ)aₖ, sᵧ=Σₖ zᵧₖ−maxₖ zᵧₖ, T[x]=argmaxᵧ∈top16(W Eₓ) sᵧ",
+    "Calcola il fuoco peggiore dopo aver oscurato una colonna dell’esperto condiviso a turno. Salva solo il vincitore e proponi T[xₜ].",
+    "Compute the worst focus after masking each shared expert column in turn. Store only the winner and offer T[xₜ].",
+    "Oscura la colonna di massimo |aₖ| per tutti i rivali. Scarta il mascheramento per rivale se i successi non aumentano sulle stesse rose.",
+    "Mask the column of largest |aₖ| for all rivals. Reject rival-specific masking unless hits rise on the same lists.",
+    "weights",
+    "https://arxiv.org/abs/0910.5436"
+  ]
+]

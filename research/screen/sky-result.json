@@ -1,0 +1,186 @@
+{
+  "archive": "056a095d221969669d4ccd26eb699a41762b65b4ba1bd183166c351f72b8eb3d",
+  "seed": 20261213,
+  "projection": {
+    "steps": 15,
+    "eigenvalues": [
+      28774.140625,
+      586.6444702148438,
+      322.1047058105469,
+      296.8502197265625
+    ],
+    "relativeResidual": [
+      8.733502454560949e-08,
+      7.330109497161175e-07,
+      3.5541663692129077e-06
+    ],
+    "headSHA256": "bb2fcf501e2138b666d476043bfe445e9b18c1ee1468b5822fd60bdc5a2d99e4",
+    "energy3": 29682.89008409511
+  },
+  "primary": {
+    "occupied": 189,
+    "stored": 722,
+    "perTrace": [
+      {
+        "eligible": 511,
+        "covered": 1,
+        "oracle": 1,
+        "top1": 0,
+        "stableOffers": 43,
+        "stableHits": 0,
+        "matchedMarginHits": 0,
+        "self": 1,
+        "anywhere": 125
+      },
+      {
+        "eligible": 507,
+        "covered": 5,
+        "oracle": 5,
+        "top1": 4,
+        "stableOffers": 42,
+        "stableHits": 0,
+        "matchedMarginHits": 2,
+        "self": 4,
+        "anywhere": 153
+      },
+      {
+        "eligible": 506,
+        "covered": 0,
+        "oracle": 0,
+        "top1": 0,
+        "stableOffers": 35,
+        "stableHits": 0,
+        "matchedMarginHits": 0,
+        "self": 0,
+        "anywhere": 86
+      },
+      {
+        "eligible": 507,
+        "covered": 0,
+        "oracle": 0,
+        "top1": 0,
+        "stableOffers": 22,
+        "stableHits": 0,
+        "matchedMarginHits": 0,
+        "self": 1,
+        "anywhere": 160
+      },
+      {
+        "eligible": 510,
+        "covered": 5,
+        "oracle": 4,
+        "top1": 4,
+        "stableOffers": 37,
+        "stableHits": 1,
+        "matchedMarginHits": 0,
+        "self": 5,
+        "anywhere": 133
+      },
+      {
+        "eligible": 506,
+        "covered": 1,
+        "oracle": 1,
+        "top1": 1,
+        "stableOffers": 46,
+        "stableHits": 0,
+        "matchedMarginHits": 0,
+        "self": 1,
+        "anywhere": 120
+      }
+    ],
+    "total": {
+      "eligible": 3047,
+      "covered": 12,
+      "oracle": 11,
+      "top1": 9,
+      "stableOffers": 225,
+      "stableHits": 1,
+      "matchedMarginHits": 2,
+      "self": 12,
+      "anywhere": 777
+    }
+  },
+  "random": {
+    "occupied": 192,
+    "stored": 768,
+    "perTrace": [
+      {
+        "eligible": 511,
+        "covered": 0,
+        "oracle": 0,
+        "top1": 0,
+        "stableOffers": 31,
+        "stableHits": 0,
+        "matchedMarginHits": 0,
+        "self": 0,
+        "anywhere": 23
+      },
+      {
+        "eligible": 511,
+        "covered": 0,
+        "oracle": 0,
+        "top1": 0,
+        "stableOffers": 35,
+        "stableHits": 0,
+        "matchedMarginHits": 0,
+        "self": 2,
+        "anywhere": 23
+      },
+      {
+        "eligible": 511,
+        "covered": 0,
+        "oracle": 0,
+        "top1": 0,
+        "stableOffers": 25,
+        "stableHits": 0,
+        "matchedMarginHits": 0,
+        "self": 0,
+        "anywhere": 6
+      },
+      {
+        "eligible": 511,
+        "covered": 0,
+        "oracle": 0,
+        "top1": 0,
+        "stableOffers": 18,
+        "stableHits": 0,
+        "matchedMarginHits": 0,
+        "self": 0,
+        "anywhere": 10
+      },
+      {
+        "eligible": 511,
+        "covered": 1,
+        "oracle": 1,
+        "top1": 1,
+        "stableOffers": 21,
+        "stableHits": 0,
+        "matchedMarginHits": 1,
+        "self": 0,
+        "anywhere": 9
+      },
+      {
+        "eligible": 511,
+        "covered": 1,
+        "oracle": 1,
+        "top1": 1,
+        "stableOffers": 24,
+        "stableHits": 0,
+        "matchedMarginHits": 0,
+        "self": 0,
+        "anywhere": 8
+      }
+    ],
+    "total": {
+      "eligible": 3066,
+      "covered": 2,
+      "oracle": 2,
+      "top1": 2,
+      "stableOffers": 154,
+      "stableHits": 0,
+      "matchedMarginHits": 1,
+      "self": 2,
+      "anywhere": 79
+    }
+  }
+}

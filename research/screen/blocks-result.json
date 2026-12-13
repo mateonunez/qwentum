@@ -1,0 +1,337 @@
+{
+  "archive": "056a095d221969669d4ccd26eb699a41762b65b4ba1bd183166c351f72b8eb3d",
+  "seed": 20261213,
+  "window": 4,
+  "assumedPrice": 1.0,
+  "policies": {
+    "state": {
+      "perTrace": [
+        {
+          "cutoff": 0.8399632562728379,
+          "attempts": 39,
+          "proposed": 156,
+          "accepted": 39
+        },
+        {
+          "cutoff": 0.7606282421571102,
+          "attempts": 83,
+          "proposed": 332,
+          "accepted": 96
+        },
+        {
+          "cutoff": 0.822162529020694,
+          "attempts": 69,
+          "proposed": 276,
+          "accepted": 110
+        },
+        {
+          "cutoff": 0.7470508990635386,
+          "attempts": 100,
+          "proposed": 387,
+          "accepted": 146
+        },
+        {
+          "cutoff": 0.7469876162880291,
+          "attempts": 95,
+          "proposed": 378,
+          "accepted": 149
+        },
+        {
+          "cutoff": 0.7637833891033528,
+          "attempts": 64,
+          "proposed": 253,
+          "accepted": 64
+        }
+      ],
+      "total": {
+        "attempts": 450,
+        "proposed": 1782,
+        "accepted": 604,
+        "scenarioPercent": 5.013020833333333,
+        "maxWindowCostFor10": 0.6595555555555555
+      }
+    },
+    "compact": {
+      "perTrace": [
+        {
+          "cutoff": 0.8503201586335334,
+          "attempts": 43,
+          "proposed": 172,
+          "accepted": 44
+        },
+        {
+          "cutoff": 0.8508882193554338,
+          "attempts": 41,
+          "proposed": 164,
+          "accepted": 61
+        },
+        {
+          "cutoff": 0.8688692542432545,
+          "attempts": 60,
+          "proposed": 240,
+          "accepted": 96
+        },
+        {
+          "cutoff": 0.7973805398061495,
+          "attempts": 82,
+          "proposed": 325,
+          "accepted": 128
+        },
+        {
+          "cutoff": 0.8389060302469727,
+          "attempts": 61,
+          "proposed": 244,
+          "accepted": 109
+        },
+        {
+          "cutoff": 0.8503041102894284,
+          "attempts": 34,
+          "proposed": 134,
+          "accepted": 36
+        }
+      ],
+      "total": {
+        "attempts": 321,
+        "proposed": 1279,
+        "accepted": 474,
+        "scenarioPercent": 4.98046875,
+        "maxWindowCostFor10": 0.519626168224299
+      }
+    },
+    "suffix": {
+      "perTrace": [
+        {
+          "cutoff": 3.0,
+          "attempts": 54,
+          "proposed": 216,
+          "accepted": 57
+        },
+        {
+          "cutoff": 3.0,
+          "attempts": 49,
+          "proposed": 196,
+          "accepted": 67
+        },
+        {
+          "cutoff": 3.0,
+          "attempts": 51,
+          "proposed": 204,
+          "accepted": 89
+        },
+        {
+          "cutoff": 3.0,
+          "attempts": 55,
+          "proposed": 220,
+          "accepted": 105
+        },
+        {
+          "cutoff": 3.0,
+          "attempts": 50,
+          "proposed": 200,
+          "accepted": 110
+        },
+        {
+          "cutoff": 3.0,
+          "attempts": 41,
+          "proposed": 164,
+          "accepted": 37
+        }
+      ],
+      "total": {
+        "attempts": 300,
+        "proposed": 1200,
+        "accepted": 465,
+        "scenarioPercent": 5.37109375,
+        "maxWindowCostFor10": 0.5259999999999998
+      }
+    },
+    "textGate": {
+      "perTrace": [
+        {
+          "cutoff": 3.0,
+          "attempts": 60,
+          "proposed": 238,
+          "accepted": 52
+        },
+        {
+          "cutoff": 3.0,
+          "attempts": 49,
+          "proposed": 196,
+          "accepted": 67
+        },
+        {
+          "cutoff": 3.0,
+          "attempts": 51,
+          "proposed": 204,
+          "accepted": 89
+        },
+        {
+          "cutoff": 4.0,
+          "attempts": 43,
+          "proposed": 172,
+          "accepted": 87
+        },
+        {
+          "cutoff": 4.0,
+          "attempts": 37,
+          "proposed": 148,
+          "accepted": 90
+        },
+        {
+          "cutoff": 3.0,
+          "attempts": 42,
+          "proposed": 168,
+          "accepted": 37
+        }
+      ],
+      "total": {
+        "attempts": 282,
+        "proposed": 1126,
+        "accepted": 422,
+        "scenarioPercent": 4.557291666666667,
+        "maxWindowCostFor10": 0.40709219858156015
+      }
+    },
+    "coherence": {
+      "perTrace": [
+        {
+          "cutoff": 0.7264797216659702,
+          "attempts": 51,
+          "proposed": 204,
+          "accepted": 55
+        },
+        {
+          "cutoff": 0.7192393234940202,
+          "attempts": 66,
+          "proposed": 264,
+          "accepted": 77
+        },
+        {
+          "cutoff": 0.6958758001992115,
+          "attempts": 76,
+          "proposed": 304,
+          "accepted": 115
+        },
+        {
+          "cutoff": 0.7012778005768503,
+          "attempts": 80,
+          "proposed": 320,
+          "accepted": 118
+        },
+        {
+          "cutoff": 0.81050837759615,
+          "attempts": 40,
+          "proposed": 160,
+          "accepted": 78
+        },
+        {
+          "cutoff": 0.7254576769120791,
+          "attempts": 42,
+          "proposed": 167,
+          "accepted": 39
+        }
+      ],
+      "total": {
+        "attempts": 355,
+        "proposed": 1419,
+        "accepted": 482,
+        "scenarioPercent": 4.134114583333333,
+        "maxWindowCostFor10": 0.49239436619718296
+      }
+    },
+    "tieBreak": {
+      "perTrace": [
+        {
+          "cutoff": 3.217060271441765,
+          "attempts": 42,
+          "proposed": 168,
+          "accepted": 39
+        },
+        {
+          "cutoff": 2.220011762899067,
+          "attempts": 56,
+          "proposed": 224,
+          "accepted": 73
+        },
+        {
+          "cutoff": 3.1951413106856044,
+          "attempts": 44,
+          "proposed": 176,
+          "accepted": 88
+        },
+        {
+          "cutoff": 3.1940903329378014,
+          "attempts": 48,
+          "proposed": 192,
+          "accepted": 102
+        },
+        {
+          "cutoff": 3.1899620866010805,
+          "attempts": 45,
+          "proposed": 180,
+          "accepted": 106
+        },
+        {
+          "cutoff": 2.2244244143051657,
+          "attempts": 43,
+          "proposed": 172,
+          "accepted": 41
+        }
+      ],
+      "total": {
+        "attempts": 278,
+        "proposed": 1112,
+        "accepted": 449,
+        "scenarioPercent": 5.56640625,
+        "maxWindowCostFor10": 0.510071942446043
+      }
+    },
+    "tieGateOnly": {
+      "perTrace": [
+        {
+          "cutoff": 3.217060271441765,
+          "attempts": 42,
+          "proposed": 168,
+          "accepted": 39
+        },
+        {
+          "cutoff": 2.220011762899067,
+          "attempts": 56,
+          "proposed": 224,
+          "accepted": 73
+        },
+        {
+          "cutoff": 3.1951413106856044,
+          "attempts": 45,
+          "proposed": 180,
+          "accepted": 87
+        },
+        {
+          "cutoff": 3.1940903329378014,
+          "attempts": 50,
+          "proposed": 200,
+          "accepted": 100
+        },
+        {
+          "cutoff": 3.1899620866010805,
+          "attempts": 45,
+          "proposed": 180,
+          "accepted": 106
+        },
+        {
+          "cutoff": 2.2244244143051657,
+          "attempts": 44,
+          "proposed": 176,
+          "accepted": 40
+        }
+      ],
+      "total": {
+        "attempts": 282,
+        "proposed": 1128,
+        "accepted": 445,
+        "scenarioPercent": 5.305989583333333,
+        "maxWindowCostFor10": 0.48865248226950336
+      }
+    }
+  }
+}

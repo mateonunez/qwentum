@@ -1,0 +1,112 @@
+[
+  [
+    "Misura a radice quadrata",
+    "Square-root measurement",
+    "J=last4(j<t, xⱼ=xₜ)   H=[hⱼ]ⱼ∈J   a=(HᵀH+0.01I)⁻¹ᐟ²Hᵀhₜ   p(y)=Σⱼ 𝟙[xⱼ₊₁=y] aⱼ² / ‖a‖²",
+    "Misura classica. Offri il successore col massimo p solo se p≥0,80. Salta se H è vuota o a è nullo. Copia dall’ultimo esempio vincente.",
+    "Classical measurement. Offer the highest p successor only for p≥0.80. Skip empty H or zero a. Copy from the latest winning example.",
+    "Stessa soglia con a=Hᵀhₜ. Scarta se il costo in turni + 0,70782 × offerte non cala sui sei prefissi da 512 token con hash identici.",
+    "Same cutoff with a=Hᵀhₜ. Reject unless rounds + 0.70782 × offers falls across six 512-token prefixes with identical hashes.",
+    "prefix",
+    "https://arxiv.org/abs/quant-ph/0005132"
+  ],
+  [
+    "Esclusione sequenziale dei rivali",
+    "Sequential rival exclusion",
+    "Qⱼ=I−hⱼhⱼᵀ   rᵧ=Qⱼₘ⋯Qⱼ₁hₜ   sᵧ=‖rᵧ‖²   j₁<⋯<jₘ<t, xⱼ=xₜ, xⱼ₊₁≠y",
+    "Tra gli ultimi otto casi di xₜ, per ogni successore y elimina in ordine le direzioni rivali. Proponi y con energia residua classica massima.",
+    "For each successor y of the last eight xₜ matches, remove rival directions in order. Offer y with the greatest remaining classical energy.",
+    "Inverti l’ordine degli stessi proiettori. Scarta se l’ordine cronologico non aumenta le proposte corrette a parità di posizioni.",
+    "Reverse the same projectors. Reject if chronological order fails to improve correct offers at identical positions.",
+    "prefix",
+    "https://arxiv.org/abs/2009.04468"
+  ],
+  [
+    "Segno del triangolo di contesto",
+    "Context triangle sign",
+    "uᵢ=unit(hᵢ−mean(h₀…hₜ))   kⱼ=(uₜᵀuⱼ)(uⱼᵀuₜ₋₁)(uₜ₋₁ᵀuₜ)   sᵧ=Σⱼ 𝟙[xⱼ₊₁=y] kⱼ",
+    "Somma i prodotti classici di Kirkwood e Dirac sugli ultimi otto casi di xₜ. La storia immediata può invertire un voto. Offri il massimo.",
+    "Sum classical Kirkwood–Dirac products over the last eight prior xₜ matches. The immediate context can reverse a vote. Offer the top successor.",
+    "Sostituisci kⱼ con il suo modulo. Scarta il segno se il numero di successi non aumenta sulle stesse posizioni ambigue.",
+    "Use absolute kⱼ. Reject the sign if hits do not increase at the same ambiguous positions.",
+    "prefix",
+    "https://arxiv.org/abs/2009.04468"
+  ],
+  [
+    "Separatore spettrale binario",
+    "Binary spectral separator",
+    "ρᵧ=mean(hⱼhⱼᵀ | j<t, xⱼ=xₜ, xⱼ₊₁=y)   D=ρₐ−ρᵦ   s=hₜᵀsign(D)hₜ",
+    "Se gli ultimi sei casi di xₜ hanno due successori a<b, usa il segno degli autovalori nella loro base. Misura classica, proponi a se s>0, altrimenti b.",
+    "When the last six xₜ matches have two successors a<b, take eigenvalue signs in their span. Classical readout picks a for s>0 and b otherwise.",
+    "Usa D senza appiattire gli autovalori. Scarta se i successi non aumentano sugli stessi duelli a due token.",
+    "Use D without flattening its spectrum. Reject unless hits rise on the same token pairs.",
+    "prefix",
+    "https://arxiv.org/abs/quant-ph/0005132"
+  ],
+  [
+    "Cammino tra due vicini lessicali",
+    "Walk between lexical neighbors",
+    "aⱼ=hⱼᵀhₜ   (Rₖa)ⱼ=2 mean(aᵢ | xᵢ₊ₖ=xⱼ₊ₖ)−aⱼ   b=R₋₁R₊₁a   sᵧ=Σⱼ 𝟙[xⱼ₊₁=y] bⱼ²",
+    "Usa gli ultimi 16 casi di xₜ con entrambi i vicini già noti. Rifletti per successore poi per predecessore. Offri il massimo del cammino classico.",
+    "Use the last 16 xₜ matches with both neighbors known. Reflect by successor then by predecessor. Offer the top successor of the classical walk.",
+    "Sostituisci entrambe le riflessioni con medie negli stessi gruppi. Scarta se il cammino non aumenta i successi sulle stesse posizioni.",
+    "Replace each reflection by averaging over the same groups. Reject unless the walk improves hits at matched positions.",
+    "prefix",
+    "https://arxiv.org/abs/quant-ph/0401053"
+  ],
+  [
+    "Disturbo da misura intermedia",
+    "Intermediate measurement disturbance",
+    "P=hₜ₋₁hₜ₋₁ᵀ   qⱼ=(hⱼᵀPhₜ)²+(hⱼᵀ(I−P)hₜ)²   sᵧ=Σⱼ 𝟙[xⱼ₊₁=y] qⱼ",
+    "Separa la parte parallela a hₜ₋₁ da quella ortogonale. Somma le intensità classiche sugli ultimi otto casi di xₜ e proponi il successore più forte.",
+    "Separate components parallel and orthogonal to hₜ₋₁. Pool classical intensities over the last eight xₜ matches and propose the strongest successor.",
+    "Riunisci i due canali prima del quadrato. Scarta se rimuovere il termine incrociato non migliora i successi sulle stesse posizioni.",
+    "Recombine both channels before squaring. Reject if removing the cross term fails to raise hits at the same positions.",
+    "prefix",
+    "https://arxiv.org/abs/2009.04468"
+  ],
+  [
+    "Rotazione tra lettura e ingresso",
+    "Readout to input rotation",
+    "e=unit(E[xₜ])   w=unit(W[xₜ])   u=unit(e+w)   R(v)=2vvᵀ−I   sᵧ=W[y]ᵀR(u)R(w)hₜ",
+    "Con embedding E e uscita W grezzi, ruota w verso e con due riflessioni classiche. Proponi il massimo tra gli ultimi quattro successori distinti di xₜ.",
+    "Use raw embeddings E and output rows W. Rotate w toward e by two classical reflections. Offer the best of the last four distinct successors of xₜ.",
+    "Inverti le riflessioni conservando l’angolo assoluto. Scarta se la direzione verso e non aumenta i successi sugli stessi candidati.",
+    "Reverse the reflections at equal absolute angle. Reject unless rotating toward e improves hits for the same candidates.",
+    "weights",
+    "https://arxiv.org/abs/quant-ph/0401053"
+  ],
+  [
+    "Testimonianza firmata dell’esperto",
+    "Signed expert witness",
+    "k=argmaxⱼ |DⱼᵀE[xₜ]|   d=unit(Dₖ)   wᵧ=unit(W[y])   sᵧ=(hₜᵀd)(dᵀwᵧ)(wᵧᵀhₜ)",
+    "Per embedding scegli la colonna Dⱼ più allineata della down condivisa 39. Il prodotto classico con l’uscita ordina quattro successori recenti di xₜ.",
+    "Cache the most aligned shared layer 39 down column Dⱼ per embedding. The classical product with each output row ranks four recent successors of xₜ.",
+    "Usa |sᵧ| sulle stesse righe. Scarta se il segno della proiezione dell’esperto non migliora i successi a costo uguale.",
+    "Use |sᵧ| on the same rows. Reject if retaining the expert projection sign fails to improve hits at matched cost.",
+    "weights",
+    "https://arxiv.org/abs/2009.04468"
+  ],
+  [
+    "Lettura polare dell’esperto",
+    "Polar expert readout",
+    "M=D₃₉U₃₉   AΣBᵀ=SVD₈(M)   W′=WABᵀ   sᵧ=W′[y]ᵀhₜ",
+    "Usa down e up dell’esperto condiviso. Compila il trasporto polare classico in una testa ausiliaria di rango otto. Offri il migliore dei quattro successori recenti di xₜ.",
+    "Use shared expert down and up matrices. Compile classical polar transport into a rank-eight auxiliary head. Offer the best of four recent xₜ successors.",
+    "Mantieni Σ negli stessi otto modi. Scarta se uniformare i valori singolari non aumenta i successi con le stesse letture.",
+    "Retain Σ on the same eight modes. Reject if leveling singular values fails to increase hits with identical reads.",
+    "weights",
+    "https://arxiv.org/abs/quant-ph/0005132"
+  ],
+  [
+    "Commutatore fra esperti condivisi",
+    "Shared expert commutator",
+    "Pₗ=top4_left(Dₗ)   Qₗ=PₗPₗᵀ   C=Q₃₉Q₃₈−Q₃₈Q₃₉   W′=WC   sᵧ=W′[y]ᵀhₜ",
+    "Dalle matrici down condivise ricava quattro vettori singolari sinistri per strato. Compila la differenza classica fra ordini e ordina quattro successori recenti di xₜ.",
+    "Extract four leading left singular vectors per shared down matrix. Compile the classical difference between orders to rank four recent successors of xₜ.",
+    "Sostituisci la differenza con la somma degli stessi prodotti. Scarta se l’ordine non aumenta i successi allo stesso costo.",
+    "Replace the difference by the sum of the same products. Reject if order sensitivity does not increase hits at matched cost.",
+    "weights",
+    "https://arxiv.org/abs/2009.04468"
+  ]
+]

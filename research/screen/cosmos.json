@@ -1,0 +1,112 @@
+[
+  [
+    "Pulsar in accelerazione",
+    "Accelerating pulsar",
+    "d=t−j, Bⱼ=1[2≤d≤32 ∧ ∃a∈{−1,0,1} (k=j−d+a≥0 ∧ xₖ=xₜ ∧ xₖ₊₁=xⱼ₊₁)], sⱼ=hₜ·hⱼ+Bⱼ/16",
+    "Tra i j<t con xⱼ=xₜ scegli il massimo sⱼ, a parità il più recente. Proponi xⱼ₊₁. Senza j astieniti. Il bonus ammette un periodo che varia di un token.",
+    "Among j<t with xⱼ=xₜ maximize sⱼ, breaking ties by latest j. Offer xⱼ₊₁. Abstain if none. The bonus allows a one-token change in pulse spacing.",
+    "Imponi a=0 a parità di bonus. Scarta se il costo in turni + 0,70782 × proposte non cala sui sei prefissi da 512 token.",
+    "Fix a=0 with the same bonus. Reject unless rounds + 0.70782 × offers falls across the six 512-token prefixes.",
+    "prefix",
+    "https://arxiv.org/abs/astro-ph/0112006"
+  ],
+  [
+    "Arrivo del prossimo impulso",
+    "Next pulse arrival",
+    "uᵧ<vᵧ≤t, Tᵧ=2vᵧ−uᵧ, sⱼ=hₜ·hⱼ+⅛·1[Tᵧ=t+1], y=xⱼ₊₁",
+    "Per ogni successore storico di xₜ prendi le sue ultime due occorrenze ovunque nel prefisso. Senza due arrivi il bonus è zero. Copia il successore col massimo s.",
+    "For every past successor of xₜ take its two latest occurrences anywhere in the prefix. Give no bonus with fewer than two arrivals. Copy the top-scoring successor.",
+    "Sposta la previsione di un passo a Tᵧ+1. Scarta se gli arrivi puntuali non danno più token esatti a pari offerte.",
+    "Shift the forecast to Tᵧ+1. Reject if on-time arrivals yield no extra exact tokens at equal offer count.",
+    "prefix",
+    "https://arxiv.org/abs/astro-ph/0112006"
+  ],
+  [
+    "Impulsi a poli alterni",
+    "Alternating pulse poles",
+    "nᵢ=Σₖ≤ᵢ 1[xₖ=xₜ], pᵢ=nᵢ mod 2, s(y)=Σⱼ 1[pⱼ=pₜ ∧ xⱼ₊₁=y]",
+    "Conta i successori degli ultimi otto j<t con xⱼ=xₜ separando i ritorni pari e dispari. Proponi la moda del polo corrente, a parità il più recente. Senza voti astieniti.",
+    "Count successors of the last eight j<t with xⱼ=xₜ separately for odd and even visits. Offer the current pole's mode, newest on ties. Abstain without votes.",
+    "Usa i ritorni più recenti in pari numero ignorando la parità. Scarta senza aumento dei centri esatti sulle stesse posizioni.",
+    "Use as many latest visits ignoring parity. Reject without a rise in exact hits at the same positions.",
+    "prefix",
+    "https://arxiv.org/abs/astro-ph/0112006"
+  ],
+  [
+    "Ingrandimento vicino alla caustica",
+    "Magnification near a caustic",
+    "Mⱼₖ=‖hⱼ₊₁−hₖ₊₁‖/(0.01+‖hⱼ−hₖ‖), j,k<t",
+    "Trova i due h più vicini tra i precedenti xₜ. Copia dal primo solo se M≤1,5. Una piccola separazione iniziale potrebbe dilatarsi nel passo successivo.",
+    "Find the two closest states among past xₜ visits. Copy from the closest only if M≤1.5. Small initial separations may expand on the next step.",
+    "Sostituisci M con la sola distanza iniziale, a copertura abbinata sullo sviluppo. Scarta se il costo totale non cala.",
+    "Gate on initial distance alone at matched development coverage. Reject unless total cost falls.",
+    "prefix",
+    "https://arxiv.org/abs/astro-ph/0112531"
+  ],
+  [
+    "Mappa celeste a più risoluzioni",
+    "Multiresolution sky map",
+    "rᵢ=unit((hᵢ·h₀,hᵢ·h₁,hᵢ·h₂)), cᵢ(N)=HEALPix(rᵢ,N), N∈{4,2,1}",
+    "Per i≥3 indicizza i ritorni di xₜ per cella. Scendi da N=4 a 1 finché la cella corrente ha due precedenti. Proponi il successore modale o astieniti se mancano.",
+    "Index xₜ visits at i≥3 by cell. Back off from N=4 to 1 until the current cell has two prior visits. Offer its modal successor or abstain if none qualifies.",
+    "Raggruppa i pixel fini in quartetti casuali con lo stesso criterio di arresto. Scarta se la gerarchia spaziale non riduce il costo.",
+    "Group fine pixels into random quartets with the same stopping rule. Reject unless spatial hierarchy reduces cost.",
+    "prefix",
+    "https://arxiv.org/abs/astro-ph/0409513"
+  ],
+  [
+    "Quadrupolo della finestra",
+    "Window quadrupole",
+    "Qᵢ=Σᵢ₋₃≤a<b≤ᵢ (3(hₐ·hᵦ)²−1)/12, sⱼ=hₜ·hⱼ−|Qₜ−Qⱼ|/4",
+    "Riassumi la forma dei quattro stati recenti con la potenza del quadrupolo. Tra i j≥3 precedenti con xⱼ=xₜ copia il successore di quello col massimo s.",
+    "Summarize the shape of the four latest states by quadrupole power. Among earlier j≥3 with xⱼ=xₜ copy the successor of the highest scoring visit.",
+    "Usa il dipolo medio sui medesimi sei prodotti scalari. Scarta se il quadrupolo non migliora i centri esatti a pari offerte.",
+    "Use the mean dipole over the same six dot products. Reject if the quadrupole adds no exact hits at equal offer count.",
+    "prefix",
+    "https://arxiv.org/abs/astro-ph/0409513"
+  ],
+  [
+    "Immagini speculari nella matrice",
+    "Mirror images in the matrix",
+    "u=unit(Wₓ−Eₓ), F(h)=h−(u·h)u+(u·h)²u, x=xₜ",
+    "Ricava l’asse della piega dalle righe di uscita e ingresso di x. Tra i precedenti x scegli il minimo ‖F(hₜ)−F(hⱼ)‖ e proponi xⱼ₊₁.",
+    "Derive a fold axis from the output and embedding rows of x. Among earlier x visits minimize ‖F(hₜ)−F(hⱼ)‖ and offer xⱼ₊₁.",
+    "Sostituisci il quadrato con z|z| per z=u·h. Scarta se unire i due lati non dà più proposte corrette sulle stesse posizioni.",
+    "Replace the square by z|z| for z=u·h. Reject if merging both sides adds no correct offers at the same positions.",
+    "weights",
+    "https://arxiv.org/abs/astro-ph/0112531"
+  ],
+  [
+    "Atlante delle righe di uscita",
+    "Output row atlas",
+    "W=UΣVᵀ, P=[v₁ v₂ v₃]ᵀ, c(y)=HEALPix(unit(PWᵧ),4), q=HEALPix(unit(P(hₜ+unit(Eₓₜ))),4)",
+    "Precalcola per ogni cella i quattro Wᵧ con proiezione più lunga. Nella cella q proponi il massimo Wᵧ·(hₜ+unit(Eₓₜ)). Salta le celle vuote.",
+    "Cache the four Wᵧ rows with longest projections per cell. In cell q offer the maximum Wᵧ·(hₜ+unit(Eₓₜ)). Skip empty cells.",
+    "Usa tre assi ortonormali casuali con la stessa cache. Scarta se la mappa SVD non riduce il costo inclusa la preparazione ammortizzata.",
+    "Use three random orthonormal axes with the same cache. Reject unless the SVD map reduces cost including amortized setup.",
+    "weights",
+    "https://arxiv.org/abs/astro-ph/0409513"
+  ],
+  [
+    "Fasci del router",
+    "Router beams",
+    "B(z)=top8(R₀z), s(y)=|B(hₜ)∩B(Eₓₜ)∩B(Eᵧ)|",
+    "Usa la prima matrice di routing R₀ come mappa di fasci. Precalcola B per gli embedding. Proponi il successore storico di xₜ con più fasci comuni, poi il più recente.",
+    "Use the first router matrix R₀ as a beam map. Cache B for embeddings. Offer the past successor of xₜ sharing most beams, newest on ties.",
+    "Permuta gli indici dei fasci solo per hₜ. Scarta se l’allineamento non dà più proposte corrette a pari lavoro.",
+    "Permute beam indices only for hₜ. Reject if alignment yields no extra correct offers at equal work.",
+    "weights",
+    "https://arxiv.org/abs/astro-ph/0112006"
+  ],
+  [
+    "Centroidi delle immagini gemelle",
+    "Twin image centroids",
+    "a,b=top2ₖ |Dₖ·Eₓₜ|, v=unit(sign(Dₐ·Eₓₜ)Dₐ+sign(Dᵦ·Eₓₜ)Dᵦ), s(y)=Wᵧ·(hₜ+v/4)",
+    "Per ogni embedding memorizza le due colonne più allineate della proiezione discendente del primo esperto condiviso. Usa il baricentro per ordinare i successori di xₜ.",
+    "Cache the two most aligned columns of the first shared expert's down projection for each embedding. Use their centroid to rank historical successors of xₜ.",
+    "Usa solo la prima colonna orientata con lo stesso modulo di correzione. Scarta se la coppia non riduce il costo per token verificato.",
+    "Use only the first oriented column with the same correction norm. Reject unless the pair lowers cost per verified token.",
+    "weights",
+    "https://arxiv.org/abs/astro-ph/0112531"
+  ]
+]

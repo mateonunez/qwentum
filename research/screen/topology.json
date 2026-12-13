@@ -1,0 +1,112 @@
+[
+  [
+    "Voto a lune vuote",
+    "Empty-lune vote",
+    "dᵢⱼ=‖hᵢ−hⱼ‖₂, J=8 nearest j<t with xⱼ=xₜ, L={j∈J | ∄k∈J with max(dₜₖ,dⱼₖ)<dₜⱼ}",
+    "Ordina per distanza da t, poi per j decrescente. Usa fino a 8 vicini. Proponi la moda di xⱼ₊₁ in L, a parità la prima in ordine. Senza vicini astieniti.",
+    "Sort by distance to t then decreasing j. Take up to 8 neighbors. Offer the mode of xⱼ₊₁ in L, breaking ties by first in order. Abstain without neighbors.",
+    "Vota sui primi |L| di J. Scarta se turni + 0,70782 × proposte non cala in totale sui sei prefissi da 512 token o cambia un hash.",
+    "Vote on the first |L| of J. Reject unless total rounds + 0.70782 × offers falls across six 512-token prefixes with all hashes unchanged.",
+    "prefix",
+    "https://doi.org/10.1016/0031-3203(80)90066-7"
+  ],
+  [
+    "Componente più persistente",
+    "Longest-lived component",
+    "V={t}∪8 nearest prior xₜ, E(r)={(i,j) | ‖hᵢ−hⱼ‖₂≤r}, C(r)=component of t",
+    "Tra la prima e l’ultima fusione di C trova l’intervallo più lungo a membri invariati. Vota sui loro successori passati. Senza intervallo astieniti.",
+    "Between the first and last merges of C find the longest interval with unchanged membership. Vote on those past successors. Abstain if no interval exists.",
+    "Consenti solo archi incidenti a t. Scarta se il grafo completo non riduce il costo stimato di verifica a hash invariati.",
+    "Keep only edges incident to t. Reject unless the full graph lowers modeled verification cost at identical hashes.",
+    "prefix",
+    "https://doi.org/10.1007/s00454-002-2885-2"
+  ],
+  [
+    "Anello nella finestra",
+    "Window loop",
+    "pᵢ=max({death−birth | H₁(Rips(hᵢ₋₅…hᵢ),ℤ₂)}∪{0}), sⱼ=hₜ·hⱼ−|pₜ−pⱼ|",
+    "Con distanze euclidee misura la vita massima di un ciclo su sei stati. Tra i j precedenti con xⱼ=xₜ e finestra completa copia xⱼ₊₁ al massimo sⱼ.",
+    "Use Euclidean distances to measure the longest loop lifetime over six states. Among earlier xⱼ=xₜ with full windows copy xⱼ₊₁ at maximum sⱼ.",
+    "Permuta le 15 distanze fra archi con la stessa rotazione di un posto in ordine lessicografico. Scarta senza più successi a pari proposte.",
+    "Shift the 15 edge lengths cyclically by one in lexicographic edge order in every window. Reject without more hits at equal offers.",
+    "prefix",
+    "https://doi.org/10.1007/s00454-002-2885-2"
+  ],
+  [
+    "Profondità nei triangoli",
+    "Triangle depth",
+    "zᵢ=(hᵢ·h₀,hᵢ·h₁), Dᵧ=mean 1[zₜ∈conv(zᵢ,zⱼ,zₖ)] over triples with xᵢ₊₁=xⱼ₊₁=xₖ₊₁=y",
+    "Tra gli ultimi 12 esempi passati di xₜ, calcola D per ogni successore osservato almeno tre volte. Proponi il massimo unico positivo, altrimenti astieniti.",
+    "Within the last 12 earlier occurrences of xₜ compute D for each successor seen at least three times. Offer the unique positive maximum or abstain.",
+    "Sostituisci i triangoli con i loro rettangoli allineati agli assi. Scarta se non cala il costo totale di verifica.",
+    "Replace triangles with their axis-aligned bounding boxes. Reject unless total verification cost falls.",
+    "prefix",
+    "https://doi.org/10.1016/0031-3203(80)90066-7"
+  ],
+  [
+    "Curvatura di tre stati",
+    "Three-state curvature",
+    "a,b,c=side lengths of (hᵢ₋₂,hᵢ₋₁,hᵢ), κᵢ=4 area/(abc), sⱼ=hₜ·hⱼ−|κₜ−κⱼ|/4",
+    "Poni κ a zero per lati nulli. Tra le occorrenze passate di xₜ con due stati precedenti copia il successore che massimizza s.",
+    "Set κ to zero for zero-length sides. Among past occurrences of xₜ with two preceding states copy the successor at the largest s.",
+    "Sostituisci κ con 1 diviso il lato medio, zero se nullo. Scarta se la curvatura non aumenta i successi a pari proposte.",
+    "Replace κ with reciprocal mean side length, zero if undefined. Reject unless curvature increases hits at equal offers.",
+    "prefix",
+    "https://doi.org/10.1016/0031-3203(80)90066-7"
+  ],
+  [
+    "Impronta di Eulero",
+    "Euler fingerprint",
+    "r∈{0.8,1,1.2}, Nᵢ(r)={j∈[i−8,i) | ‖hⱼ−hᵢ‖₂≤r}, Δχᵢ(r)=1−|Nᵢ|+#{edges within Nᵢ of length ≤r}",
+    "Misura come l’inserimento di h cambia vertici meno archi più triangoli. Tra i precedenti xₜ con otto stati di storia copia il seguito al minimo L1 tra impronte.",
+    "Track the change in vertices minus edges plus triangles when inserting h. Among earlier xₜ with eight prior states copy the successor at minimum L1 fingerprint gap.",
+    "Ometti i triangoli alle stesse scale. Scarta se contarli non migliora i successi a parità di proposte.",
+    "Drop triangles at the same scales. Reject if counting them adds no hits at equal offers.",
+    "prefix",
+    "https://doi.org/10.1007/s00454-002-2885-2"
+  ],
+  [
+    "Celle di ordinamento dei pesi",
+    "Weight order cells",
+    "πᵢ=argsort(W₀…₇ hᵢ), sⱼ=hₜ·hⱼ−KendallInversions(πₜ,πⱼ)/28",
+    "Ordina i prodotti delle prime otto righe grezze di uscita con h. Tra i precedenti xₜ copia il seguito al massimo s, penalizzando gli scambi di rango.",
+    "Rank the first eight raw output rows by their dot products with h. Copy the successor of the earlier xₜ maximizing s, penalizing pairwise rank reversals.",
+    "Ruota di una coordinata tutte le righe prima dei prodotti. Scarta se i pesi allineati non aumentano i successi a pari proposte.",
+    "Roll all rows by one coordinate before projection. Reject unless aligned weights improve hits at equal offers.",
+    "weights",
+    "https://doi.org/10.1145/509907.509965"
+  ],
+  [
+    "Passaggi fra porte MLP",
+    "MLP gate crossings",
+    "uᵢ=G₀…₁₅ hᵢ, τᵢₖ=uᵢ₋₁,ₖ/(uᵢ₋₁,ₖ−uᵢₖ), cᵢ=argminₖ{τᵢₖ | 0<τᵢₖ≤1}",
+    "Usa le prime 16 righe gate dell’ultimo MLP come piani. Copia il seguito del precedente xₜ più vicino per coseno con lo stesso primo incrocio. Se manca astieniti.",
+    "Use the first 16 final MLP gate rows as planes. Copy the successor of the cosine-nearest prior xₜ with the same first plane crossed. Abstain without a crossing or match.",
+    "Usa l’ultimo piano attraversato con le stesse righe. Scarta se il primo non riduce il costo stimato di verifica.",
+    "Use the last plane crossed with the same rows. Reject unless the first reduces modeled verification cost.",
+    "weights",
+    "https://doi.org/10.1145/509907.509965"
+  ],
+  [
+    "Ponti tra embedding e uscita",
+    "Embedding to output bridges",
+    "e=unit(E[xₜ]), wᵧ=unit(W[y]), Bᵧ=#{z≠y | max(‖e−w_z‖,‖wᵧ−w_z‖)<‖e−wᵧ‖}",
+    "Per i successori distinti degli ultimi otto xₜ precedenti conta le altre righe di uscita nella luna. Tra quelli con B=0 proponi il più frequente.",
+    "For distinct successors of the last eight prior xₜ count other candidate output rows in the lune. Offer the most frequent successor among those with B=0.",
+    "Ammetti altrettanti candidati per distanza da e. Scarta se le lune non aumentano i successi a pari proposte.",
+    "Keep as many candidates by distance to e. Reject unless the lunes add hits at equal offers.",
+    "weights",
+    "https://doi.org/10.1016/0031-3203(80)90066-7"
+  ],
+  [
+    "Isole nelle colonne MLP",
+    "MLP column islands",
+    "D=last MLP down projection, Aᵢ=top 8 of first 32 unit columns by Dₖ·hᵢ, k∼l iff mutual top 3 by cosine among 32",
+    "Su Aᵢ ordina le taglie delle componenti e completa con zeri fino a otto. Tra gli xₜ passati copia il seguito alla minima distanza L1 tra liste.",
+    "Sort component sizes on Aᵢ and pad to eight with zeros. Among past xₜ copy the successor at the smallest L1 distance between size lists.",
+    "Ruota di uno gli indici del grafo lasciando invariato Aᵢ. Scarta se l’allineamento non dà più successi a pari proposte.",
+    "Rotate graph indices by one while keeping Aᵢ fixed. Reject if alignment brings no extra hits at equal offers.",
+    "weights",
+    "https://doi.org/10.1007/s00454-002-2885-2"
+  ]
+]
