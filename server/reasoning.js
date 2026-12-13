@@ -147,6 +147,7 @@ export function previewServer(root, http) {
     decoder,
     expiry,
     listener,
+    closed = false,
     recording = false
   const clear = () => {
     clearTimeout(expiry)
@@ -158,13 +159,19 @@ export function previewServer(root, http) {
     if (listener?.listening) listener.close()
     opening = undefined
   }
-  http?.once('close', release)
+  // Two rapid config reloads can close the HTTP server while the tokenizer is
+  // loading. A retired receiver must never claim the socket of its successor.
+  http?.once('close', () => {
+    closed = true
+    release()
+  })
   async function start() {
     await mkdir(dir, { recursive: true, mode: 0o700 })
     const info = await lstat(dir)
     if (!info.isDirectory() || info.mode & 0o077 || info.uid !== process.getuid())
       throw Error('Preview folder must be private')
     decoder ??= await localDecoder(root)
+    if (closed) throw Error('Preview closed')
     listener = createServer((socket) => {
       const receive = session(decoder)
       const ids = []
@@ -202,6 +209,10 @@ export function previewServer(root, http) {
       })
     })
     await listen(listener, join(dir, 'out'))
+    if (closed) {
+      release()
+      throw Error('Preview closed')
+    }
     listener.on('error', () => {
       for (const client of clients) client.destroy()
       release()
@@ -209,12 +220,13 @@ export function previewServer(root, http) {
   }
   // Keep the private receiver alive across tabs, even when the browser is closed.
   http?.once('listening', () => {
-    if (http.address()?.port !== 5173) return
+    if (closed || http.address()?.port !== 5173) return
     recording = true
     opening ??= start()
     opening.catch(() => { opening = undefined })
   })
   return async (req, res) => {
+    if (closed) return res.writeHead(503).end()
     if (req.url.startsWith('/history/')) {
       const index = /^\/history\/(short|long)$/.exec(req.url)
       if (index) return res.end(JSON.stringify(await history.index(index[1])))
