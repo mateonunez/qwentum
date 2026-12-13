@@ -28,7 +28,7 @@ export function holm(values){
 }
 
 function planFor(claim,panel) {
-  return {...claim.plan,version:1,split:'fresh',cost:'native',questions:panel.questions,protocol:panel.protocol}
+  return {...claim.plan,questions:panel.questions,protocol:panel.protocol}
 }
 
 export async function sealCampaign(campaign){
@@ -36,9 +36,12 @@ export async function sealCampaign(campaign){
   const {claims, panels, exposed}=campaign
   check(Array.isArray(claims)&&claims.length>0&&claims.length<=300,'claims')
   check(Array.isArray(exposed)&&exposed.every(code),'exposed')
-  const seen=new Set(exposed),names=new Set(),variants=new Set()
+  const seen=new Set(exposed),names=new Set(),variants=new Set(),revisions=new Set()
   for(const c of claims){
     check(code(c.revision)&&Array.isArray(c.parents)&&c.parents.every(code)&&code(c.source),'lineage')
+    check(!revisions.has(c.revision)&&!c.parents.includes(c.revision),'revision')
+    revisions.add(c.revision)
+    check(c.plan?.cost==='native'&&c.plan?.split==='fresh','measurement')
     check(typeof c.prediction==='string'&&c.prediction.trim()&&typeof c.falsifier==='string'&&c.falsifier.trim(),'prediction')
     check(hash(c.discovery)&&hash(c.screen)&&hash(c.environment),'evidence')
     check(Array.isArray(c.targets)&&c.targets.length&&c.targets.every(t=>suites.includes(t)),'targets')
@@ -85,6 +88,7 @@ export async function scoreCampaign(campaign,submission){
   check(submission?.seal===seal&&Array.isArray(submission.trials),'seal')
   const byId=new Map(submission.trials.map(t=>[t.id,t]))
   check(byId.size===submission.trials.length&&submission.trials.every(t=>campaign.claims.some(c=>c.plan.id===t.id)),'unexpected trial')
+  const receipts=new Set()
   const results=campaign.claims.map(c=>{
     const id=c.plan.id, trial=byId.get(id)
     const result={id,source:c.source,revision:c.revision,goal:c.plan.goal,tests:[],p:1,reason:'incomplete',targets:c.targets,openEnded:c.openEnded}
@@ -92,8 +96,13 @@ export async function scoreCampaign(campaign,submission){
     for(const lane of budgets){
       const run=trial[lane],panel=campaign.panels[lane]
       if(!run?.rows||!run.replication)return result
+      check(run.split==='fresh'&&run.cost==='native','measurement')
       check(run.environment===c.environment&&run.protocol===panel.protocol&&run.implementation===c.plan.implementation,'identity')
       check(hash(run.receipt)&&hash(run.repeatReceipt)&&run.repeatReceipt!==run.receipt,'receipts')
+      for(const token of [run.receipt,run.repeatReceipt]){
+        check(!receipts.has(token),'duplicate receipt')
+        receipts.add(token)
+      }
       check(Number.isFinite(run.setupMs)&&run.setupMs>=0&&run.setupMs<=c.plan.setupMs,'setup')
       const plan=planFor(c,panel)
       const first=assess(plan,run.rows,panel.cap),repeat=assess(plan,run.replication,panel.cap)

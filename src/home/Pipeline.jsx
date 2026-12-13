@@ -63,7 +63,7 @@ function Screening({t,names,link}) {
   return <div id="intake">
     <div className="hmLine hpActions"><h2><Radar/>{t('Proposte','Proposals')} · {proposals.length} <span>+ {items?.length??0} {t('locali','local')}</span></h2>
       <button className="primary" onClick={()=>start({})}><Plus/>{t('Nuova idea','New idea')}</button></div>
-    {source&&<Editor t={t} source={source} options={names} onSave={write} onClose={()=>edit(null)}/>}
+    {source&&<Editor key={source.id??"new"} t={t} source={source} options={names} onSave={write} onClose={()=>edit(null)}/>}
     {!items&&<p role="alert">{t('Registro locale non disponibile','Local register unavailable')}</p>}
     {item&&!source&&<section className="hmPanel hpRevision">
       <div className="hmLine"><select aria-label={t('Revisioni','Revisions')} value={item.id} onChange={e=>select(e.target.value)}>{items.map(d=><option key={d.id} value={d.id}>{d.id} · {d.title}</option>)}</select>
@@ -83,6 +83,10 @@ function Review({t,names,short,long,fmt}){
   const [ref,set]=useState('Original')
   const baseline=panel.arms.some(a=>a.name===ref&&a.rows.every(Boolean))?ref:'Original'
   const rows=historical(panel,baseline)
+  const paired=panel.arms.filter(a=>a.name!==baseline&&a.rows.every(Boolean))
+  const reference=panel.arms.find(a=>a.name===baseline)
+  const gains=panel.ids.filter((_,i)=>reference?.rows[i]&&reference.rows[i].status!=='correct'&&paired.some(a=>a.rows[i].status==='correct'))
+  const fixes=gains.filter(q=>reference.rows[panel.ids.indexOf(q)].status==='wrong')
   const metrics=[t('Versione','Version'),t('Correzioni','Fixes'),t('Recuperi','Recovered'),t('Perse','Lost'),t('Δ Errate','Δ Wrong'),t('Δ Formato','Δ Invalid'),t('Δ Limite','Δ Limit'),t('Δ Token','Δ Tokens'),t('Δ Tempo','Δ Time')]
   const pct=v=>v==null?'—':fmt(-v,1)+'%'
   return <>
@@ -92,6 +96,7 @@ function Review({t,names,short,long,fmt}){
       <div className="hmPills"><button aria-pressed={!index} onClick={()=>choose(0)}>{t('Breve','Short')}</button><button aria-pressed={!!index} onClick={()=>choose(1)}>{t('Esteso','Long')}</button>
       <select value={baseline} aria-label={t('Riferimento','Reference')} onChange={e=>set(e.target.value)}>{panel.arms.filter(a=>a.rows.every(Boolean)).map(a=><option key={a.name} value={a.name}>vs {a.name}</option>)}</select></div>
     </div>
+    <div className="hmEst">{t('Domande migliorate da almeno una versione completa','Questions improved by at least one complete version')} · {gains.length}/{panel.n} · {fixes.length} {t('correzioni','fixes')} · {gains.length-fixes.length} {t('recuperi','recoveries')}{gains.length>0&&' · '+gains.map(q=>'E'+q).join(' ')}</div>
     <p className="hpNote">{t('Una correzione risolve un errore esplicito. Un recupero risolve una prova interrotta o non valida. Tempi nascosti se le pause differiscono. Questi risultati guidano la ricerca e non autorizzano il passaggio alle prove finali.','Fixes correct a wrong answer. Recoveries resolve unfinished or invalid trials. Time is hidden for mismatched pacing. Historical data guides research and cannot qualify a finalist.')}</p>
     <div className="hmRanking"><div className="hmScroll"><table><thead><tr>{metrics.map(m=><th key={m}>{m}</th>)}</tr></thead>
     <tbody>{rows.map(r=><tr key={r.id}><th>{r.id} · {names[r.id]}</th>

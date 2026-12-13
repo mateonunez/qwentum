@@ -17,14 +17,14 @@ export function blueprint(items){
       prediction:item.prediction,falsifier:item.falsifier,controlDescription:item.control,mechanism:item.mechanism,
       targets:item.target==='gpqa'?['terminal','deepswe','nl2repo']:[item.target],
       openEnded:false,screen:'',discovery:'',environment:'',
-      plan:{id:item.id,goal:item.goal,family:item.needs==='weights'?'weights':'other',ablation:item.needs==='weights'?'matched-edit':'',
+      plan:{version:1,cost:'native',split:'fresh',id:item.id,goal:item.goal,family:item.needs==='weights'?'weights':'other',ablation:item.needs==='weights'?'matched-edit':'',
         reference:item.reference,control:'',implementation:'',fit:[],supported:false,setupMs:0}
     }))}
 }
 
 function emptyEvidence(campaign,seal){
   return {seal,trials:campaign.claims.map(c=>{
-    const run=lane=>({environment:c.environment,implementation:c.plan.implementation,protocol:campaign.panels[lane].protocol,receipt:'',repeatReceipt:'',setupMs:null,rows:[],replication:[]})
+    const run=lane=>({cost:'native',split:'fresh',environment:c.environment,implementation:c.plan.implementation,protocol:campaign.panels[lane].protocol,receipt:'',repeatReceipt:'',setupMs:null,rows:[],replication:[]})
     return {id:c.plan.id,short:run('short'),long:run('long')}
   })}
 }
@@ -58,7 +58,7 @@ export default function Campaign({t}){
   const statuses={review:t('In revisione','In review'),uncertain:t('Dati insufficienti','Insufficient evidence'),incomplete:t('Incompleto','Incomplete'),rerun:t('Replica necessaria','Repeat required'),lost:t('Corrette perse','Lost correct answers'),time:t('Tempo','Time'),runtime:t('Motore incompatibile','Unsupported runtime'),tokens:t('Token','Tokens'),small:t('Campione ridotto','Small sample'),control:t('Controllo','Control'),single:t('Un solo caso','Single case'),mixed:t('Esiti misti','Mixed'),fixes:t('Poche correzioni','Too few fixes'),early:t('Chiusura prematura','Early errors'),errors:t('Errori','Errors'),sequence:t('Sequenza diversa','Changed sequence'),retained:t('Tempo sulle corrette','Retained cost'),payback:t('Costo iniziale','Setup cost'),prefix:t('Sequenza parziale','Partial stream')}
   return <section className="hmPanel hpCampaign">
     <div className="hmLine"><h2><ShieldCheck/>{t('Conferma e replica','Validation and repeat')}</h2><span>{t('Fino a 300 candidati · solo locale','Up to 300 candidates · local only')}</span></div>
-    <p className="hpNote">{t('Apri il piano completo prima di misurare. Conserva la sua impronta e importa le prove abbinate sui due budget. Una nuova revisione richiede un nuovo piano.','Open the full plan before measurement. Retain its digest and import paired evidence for both budgets. Each revision requires a new plan.')}</p>
+    <p className="hpNote">{t('Apri il piano completo prima di misurare. Conserva la sua impronta e importa le prove abbinate sui due budget. Le ricevute vanno verificate separatamente.','Open the full plan before measurement. Retain its digest and import paired evidence for both budgets. Verify the supplied receipts separately.')}</p>
     <div className="hpActionsRow">
       {upload(false)}
       {locked&&<><button className="hmBtn" onClick={()=>saveJSON(locked.plan.id+'-template',emptyEvidence(locked.plan,locked.seal))}><Download/>{t('Modello prove','Trial template')}</button>{upload(true)}</>}
