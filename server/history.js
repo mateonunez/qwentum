@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto'
-import { lstat, mkdir, readFile, rename, writeFile } from 'node:fs/promises'
+import { lstat, mkdir, readdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
 // Matches confirmation_followup.stamp(list[int]), including the Python separators.
@@ -15,7 +15,23 @@ export function localHistory(root) {
       throw Error('Expected private response history')
   }
   return {
+    async index(lane) {
+      if(!['short','long'].includes(lane))return []
+      try {
+        await check(dir)
+        const keys=[]
+        for(const file of await readdir(dir)){
+          const id=/^(short|long)-(\d{1,4}-[a-f0-9]{64})\.json$/.exec(file)
+          if(id?.[1]===lane)keys.push(id[2])
+        }
+        return keys
+      }catch(e){
+        if(e.code==='ENOENT')return []
+        throw e
+      }
+    },
     async save(frame, ids) {
+      if(!Number.isInteger(frame.question)||frame.question<0||frame.question>9999)return
       if (!frame.done || !['short', 'long'].includes(frame.lane) ||
           frame.emitted !== ids.length || !ids.length || (!frame.naturalEnd && ids.length !== frame.budget)) return
       await mkdir(dir, { recursive: true, mode: 0o700 })

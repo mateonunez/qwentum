@@ -216,6 +216,8 @@ export function previewServer(root, http) {
   })
   return async (req, res) => {
     if (req.url.startsWith('/history/')) {
+      const index = /^\/history\/(short|long)$/.exec(req.url)
+      if (index) return res.end(JSON.stringify(await history.index(index[1])))
       const packet = await history.read(req.url)
       if (!packet) return res.end('null')
       decoder ??= await localDecoder(root)
