@@ -1,0 +1,12 @@
+{
+  "spectral": "faf4f78d5ffce4b76ce477cf434fa023d236e915d8ab1a99667ce609efdef411",
+  "questions": 6,
+  "transitions": 186,
+  "baselineMAE": 0.95324,
+  "geometryMAE": 0.96265,
+  "wins": 2,
+  "reductionPct": -0.988,
+  "shuffledAtLeastAsGood": 38,
+  "shuffles": 99,
+  "previousTokenIds": false
+}

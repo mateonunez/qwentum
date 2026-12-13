@@ -1,0 +1,710 @@
+[
+  {
+    "id": "f6dae8336b957d2e9d53496faad3851bf4773fd7d2d3bb558de7816a562ee316",
+    "spec": {
+      "version": 3,
+      "previous": "b27df7726cd3a23f6e5d19b015647e4eca7e99fe542a4a28e5db7777c1bb0cde",
+      "source": {
+        "parent": "6dba72b9f804962d17a7e5898b081c01ff57b16e587047cd6bfefad9e978a875",
+        "weights": "df96b2cc82ceb5d11d36c6956e27318494840785cb55af74fe8baa20fdd55d7d",
+        "profile": {
+          "duty": 0.5,
+          "workers": 1,
+          "context": 6144,
+          "expertCache": 64,
+          "promptCheckpoints": 1,
+          "sampleSeconds": 5,
+          "criticalPressure": "stop"
+        },
+        "lane": "short",
+        "ids": [
+          27,
+          28,
+          30,
+          36,
+          41,
+          54,
+          62,
+          66,
+          81,
+          90,
+          92
+        ],
+        "budget": 1024,
+        "prompts": "e1874945ff731b37d87a5ff5aa9028bcdb1fff67fc41f5a4e4afbf134a2e85ac",
+        "targets": "a4520f0d62b6b6cfc58508db51153faa8c772a313bf24b8104936ba7fdea734d",
+        "references": [
+          "a9e212262e564d09e917bf2b439b33b9db3ee75fc07732a7039ffdeef30a216c",
+          "a767947d6320533d0f3f8044fc5754eb5291ee7a7918769f2c2b26a8abf439d9"
+        ],
+        "criteria": {
+          "minTokenSavings": 15,
+          "minTimeSavings": 10,
+          "maxLosses": 0,
+          "minNetCorrect": 0,
+          "bootstrapDraws": 20000,
+          "seed": 20261212,
+          "confidence": 0.95,
+          "maxNewWrongNet": 0,
+          "independentConfirmationRequired": true
+        }
+      },
+      "baseline": "H16",
+      "configs": [
+        {
+          "name": "H16.3",
+          "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+          "row": "b4404832798eb7723128c9fd125fdc653794b3ac5a1dd95fd052c2c63b1db046",
+          "info": {
+            "title": [
+              "Equilibrio temporale",
+              "Temporal balance"
+            ],
+            "help": [
+              "Riduce del 25% l\u2019effetto medio di H16 nei primi 80 passi e conserva la media successiva in calibrazione, prima di Q8.",
+              "Reduces H16\u2019s mean shift over the first 80 steps by 25% while preserving the later mean on calibration traces before Q8."
+            ],
+            "rule": "E\u00b7\u0394 = 0.75 E\u00b7\u0394\u2080   \u00b7   L\u00b7\u0394 = L\u00b7\u0394\u2080"
+          }
+        },
+        {
+          "name": "H16.1",
+          "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+          "row": "591c435f7deabf2e5790ab84345433ce06c526a49d4a8789636ccdbc82958cd6",
+          "info": {
+            "title": [
+              "Protezione iniziale",
+              "Early protection"
+            ],
+            "help": [
+              "Penalizza la direzione media dei primi 80 passi. Pu\u00f2 attenuare anche le chiusure successive.",
+              "Penalizes the mean direction of the first 80 steps. It can also weaken later stops."
+            ],
+            "rule": "min \u2016\u0394\u2016\u00b2 + 3 (u\u00b7\u0394)\u00b2"
+          }
+        },
+        {
+          "name": "H16.2",
+          "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+          "row": "2b2e60e3905fc5cf1b69ba6ad4c94760136c494c73e4b716b097af1cf0d6180f",
+          "info": {
+            "title": [
+              "Protezione del prompt",
+              "Prompt protection"
+            ],
+            "help": [
+              "Rimuove le componenti lungo i sei stati iniziali per isolare l\u2019effetto alla fine del prompt.",
+              "Removes components along the six initial states to isolate the effect at the end of the prompt."
+            ],
+            "rule": "h\u1d62(0)\u00b7\u0394 = 0   \u00b7   i = 1\u20266"
+          }
+        }
+      ],
+      "audit": {
+        "targets": [
+          128,
+          256,
+          128,
+          512,
+          512,
+          null
+        ],
+        "baseline": "5a1c40595307c2290fadd56fb1184bf49580fe5e503c3591a4d145bd2ef0a217",
+        "epsilon": 1.0,
+        "earlySteps": 80,
+        "checkedScales": [
+          0.95,
+          1.0,
+          1.05
+        ],
+        "development": {
+          "H16.3": {
+            "minMargin": 0.98501,
+            "norm": 0.382942,
+            "constraints": 2054
+          },
+          "H16.1": {
+            "minMargin": 0.98292,
+            "norm": 0.391237,
+            "constraints": 2054
+          },
+          "H16.2": {
+            "minMargin": 0.986141,
+            "norm": 0.372861,
+            "constraints": 2054
+          }
+        }
+      },
+      "excluded": [
+        30,
+        41
+      ],
+      "inspect": [
+        54
+      ],
+      "before": "long",
+      "generations": 33
+    }
+  },
+  {
+    "id": "00558a5bd359935f67728ba88f922f895e5ac2a97b4a3cd41bd00c13e5f4cf8d",
+    "spec": {
+      "version": 4,
+      "previous": "f6dae8336b957d2e9d53496faad3851bf4773fd7d2d3bb558de7816a562ee316",
+      "source": {
+        "parent": "6dba72b9f804962d17a7e5898b081c01ff57b16e587047cd6bfefad9e978a875",
+        "weights": "df96b2cc82ceb5d11d36c6956e27318494840785cb55af74fe8baa20fdd55d7d",
+        "profile": {
+          "duty": 0.5,
+          "workers": 1,
+          "context": 6144,
+          "expertCache": 64,
+          "promptCheckpoints": 1,
+          "sampleSeconds": 5,
+          "criticalPressure": "stop"
+        },
+        "lane": "short",
+        "ids": [
+          27,
+          28,
+          30,
+          36,
+          41,
+          54,
+          62,
+          66,
+          81,
+          90,
+          92
+        ],
+        "budget": 1024,
+        "prompts": "e1874945ff731b37d87a5ff5aa9028bcdb1fff67fc41f5a4e4afbf134a2e85ac",
+        "targets": "a4520f0d62b6b6cfc58508db51153faa8c772a313bf24b8104936ba7fdea734d",
+        "references": [
+          "a9e212262e564d09e917bf2b439b33b9db3ee75fc07732a7039ffdeef30a216c",
+          "a767947d6320533d0f3f8044fc5754eb5291ee7a7918769f2c2b26a8abf439d9"
+        ],
+        "criteria": {
+          "minTokenSavings": 15,
+          "minTimeSavings": 10,
+          "maxLosses": 0,
+          "minNetCorrect": 0,
+          "bootstrapDraws": 20000,
+          "seed": 20261212,
+          "confidence": 0.95,
+          "maxNewWrongNet": 0,
+          "independentConfirmationRequired": true
+        }
+      },
+      "baseline": "H16",
+      "configs": [
+        {
+          "name": "H25.3-E",
+          "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+          "row": "5b3411a2e7bf035a8af1ce98ad2fc22820170d7b262e9dad1065a3d9ec527ba6",
+          "info": {
+            "title": [
+              "Chiusura anticipata",
+              "Earlier checkpoint"
+            ],
+            "help": [
+              "Sposta un solo obiettivo di H16 da 256 a 80 su Main 69. Conserva gli altri cinque obiettivi in calibrazione.",
+              "Moves one H16 target from 256 to 80 on Main 69. Preserves the other five calibration targets."
+            ],
+            "rule": "Main 69   \u00b7   t = 256 \u2192 80"
+          }
+        },
+        {
+          "name": "H25.3-L",
+          "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+          "row": "e069aa337888db03d1f0fe8bbb1b71e8dd8f51e2d3186fe11ff92f8de6884b15",
+          "info": {
+            "title": [
+              "Chiusura posticipata",
+              "Later checkpoint"
+            ],
+            "help": [
+              "Sposta un solo obiettivo di H16 da 128 a 192 su Diamond 66. Le due varianti usano domande di sviluppo diverse.",
+              "Moves one H16 target from 128 to 192 on Diamond 66. The two variants use different development questions."
+            ],
+            "rule": "Diamond 66   \u00b7   t = 128 \u2192 192"
+          }
+        }
+      ],
+      "audit": {
+        "baseline": "5a1c40595307c2290fadd56fb1184bf49580fe5e503c3591a4d145bd2ef0a217",
+        "epsilon": 1.0,
+        "checkedScales": [
+          0.95,
+          1.0,
+          1.05
+        ],
+        "tested": 11,
+        "nominal": 11,
+        "passed": {
+          "H25.3-E": 3,
+          "H25.3-L": 5
+        },
+        "development": {
+          "H25.3-E": {
+            "targets": [
+              128,
+              80,
+              128,
+              512,
+              512,
+              null
+            ],
+            "question": 1,
+            "distance": 0.118447,
+            "norm": 0.389519,
+            "constraints": 1878,
+            "minMargins": [
+              0.036935,
+              0.98579,
+              0.133584
+            ]
+          },
+          "H25.3-L": {
+            "targets": [
+              128,
+              256,
+              192,
+              512,
+              512,
+              null
+            ],
+            "question": 2,
+            "distance": 0.104456,
+            "norm": 0.391214,
+            "constraints": 2118,
+            "minMargins": [
+              0.024131,
+              0.978448,
+              0.27884
+            ]
+          }
+        }
+      },
+      "excluded": [
+        30,
+        41
+      ],
+      "inspect": [
+        30,
+        41,
+        54
+      ],
+      "before": "long",
+      "generations": 22
+    }
+  },
+  {
+    "id": "b8ec021af8ebc657871ae6f0b9df1c8230438fcbd06f8c231eb57df0e0038546",
+    "spec": {
+      "version": 5,
+      "previous": "00558a5bd359935f67728ba88f922f895e5ac2a97b4a3cd41bd00c13e5f4cf8d",
+      "source": {
+        "parent": "6dba72b9f804962d17a7e5898b081c01ff57b16e587047cd6bfefad9e978a875",
+        "weights": "df96b2cc82ceb5d11d36c6956e27318494840785cb55af74fe8baa20fdd55d7d",
+        "profile": {
+          "duty": 0.5,
+          "workers": 1,
+          "context": 6144,
+          "expertCache": 64,
+          "promptCheckpoints": 1,
+          "sampleSeconds": 5,
+          "criticalPressure": "stop"
+        },
+        "lane": "short",
+        "ids": [
+          27,
+          28,
+          30,
+          36,
+          41,
+          54,
+          62,
+          66,
+          81,
+          90,
+          92
+        ],
+        "budget": 1024,
+        "prompts": "e1874945ff731b37d87a5ff5aa9028bcdb1fff67fc41f5a4e4afbf134a2e85ac",
+        "targets": "a4520f0d62b6b6cfc58508db51153faa8c772a313bf24b8104936ba7fdea734d",
+        "references": [
+          "a9e212262e564d09e917bf2b439b33b9db3ee75fc07732a7039ffdeef30a216c",
+          "a767947d6320533d0f3f8044fc5754eb5291ee7a7918769f2c2b26a8abf439d9"
+        ],
+        "criteria": {
+          "minTokenSavings": 15,
+          "minTimeSavings": 10,
+          "maxLosses": 0,
+          "minNetCorrect": 0,
+          "bootstrapDraws": 20000,
+          "seed": 20261212,
+          "confidence": 0.95,
+          "maxNewWrongNet": 0,
+          "independentConfirmationRequired": true
+        }
+      },
+      "baseline": "H16",
+      "configs": [
+        {
+          "name": "H29",
+          "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+          "row": "59158cf0263748f0278b92a664b3e3f29899743622f5c89331d20092a2ce2863",
+          "info": {
+            "title": [
+              "Margine robusto di chiusura",
+              "Robust stop margin"
+            ],
+            "help": [
+              "Corregge il meno possibile H16.3 per proteggere il margine di chiusura se l\u2019intensit\u00e0 varia del 5%. Dopo Q8 la verifica copre 21 livelli su sei traiettorie di sviluppo.",
+              "Applies the smallest correction to H16.3 that protects the stop margin across a 5% change in strength. After Q8, the check covers 21 levels on six development traces."
+            ],
+            "rule": "min \u2016\u0394 \u2212 \u0394\u2083\u2016\u2082   \u00b7   s(g + \u03b1h\u0394) \u2265 1   \u00b7   \u03b1 \u2208 [0.95, 1.05]"
+          }
+        },
+        {
+          "name": "H31",
+          "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+          "row": "a397c923678e1d4c81c42be4ad520500c5f5ab52038141d275a0574133a3e4b9",
+          "info": {
+            "title": [
+              "Chiusura a costo ridotto",
+              "Cost-aware stopping"
+            ],
+            "help": [
+              "Cerca le chiusure corrette pi\u00f9 brevi sui cinque casi risolvibili di sviluppo. Con il limite di norma di H16.3 si ripete H16, quindi usiamo quello pi\u00f9 ampio di H29. Il margine \u00e8 sottile al 95%.",
+              "Finds the shortest known correct stops on five development cases. The H16.3 norm cap reproduces H16, so this test uses H29\u2019s wider cap. The margin is thin at 95% strength."
+            ],
+            "rule": "\u03a3 t = 1,424 / 1,536   \u00b7   \u2016\u0394\u2016\u2082 \u2264 \u2016\u0394\u2082\u2089\u2016\u2082"
+          }
+        }
+      ],
+      "audit": {
+        "baseline": "5a1c40595307c2290fadd56fb1184bf49580fe5e503c3591a4d145bd2ef0a217",
+        "comparisons": {
+          "H16.3": "b4404832798eb7723128c9fd125fdc653794b3ac5a1dd95fd052c2c63b1db046"
+        },
+        "extraExclusions": [
+          [
+            92
+          ]
+        ],
+        "search": {
+          "tested": 72,
+          "withinCap": 37,
+          "endpointStable": 21,
+          "tied": 2,
+          "cap": 0.419861223,
+          "previousCap": 0.382942282,
+          "previousWinner": "H16",
+          "stoppable": 5,
+          "steps": 1424,
+          "baselineSteps": 1536
+        },
+        "controlMinMargin": 0.038286,
+        "epsilon": 1.0,
+        "development": {
+          "H29": {
+            "targets": [
+              128,
+              256,
+              128,
+              512,
+              512,
+              null
+            ],
+            "constraints": 2054,
+            "norm": 0.419861223,
+            "scales": [
+              0.95,
+              0.955,
+              0.96,
+              0.965,
+              0.97,
+              0.975,
+              0.98,
+              0.985,
+              0.99,
+              0.995,
+              1.0,
+              1.005,
+              1.01,
+              1.015,
+              1.02,
+              1.025,
+              1.03,
+              1.035,
+              1.04,
+              1.045,
+              1.05
+            ],
+            "minMargins": [
+              0.974458,
+              1.075248,
+              1.082497,
+              1.084134,
+              1.089004,
+              1.077509,
+              1.060379,
+              1.049811,
+              1.048208,
+              1.048677,
+              1.042443,
+              1.046552,
+              1.035821,
+              1.037945,
+              0.999119,
+              1.003678,
+              1.009264,
+              1.006393,
+              0.998189,
+              0.992445,
+              0.989171
+            ]
+          },
+          "H31": {
+            "targets": [
+              128,
+              80,
+              192,
+              512,
+              512,
+              null
+            ],
+            "constraints": 1942,
+            "norm": 0.383696351,
+            "scales": [
+              0.95,
+              0.955,
+              0.96,
+              0.965,
+              0.97,
+              0.975,
+              0.98,
+              0.985,
+              0.99,
+              0.995,
+              1.0,
+              1.005,
+              1.01,
+              1.015,
+              1.02,
+              1.025,
+              1.03,
+              1.035,
+              1.04,
+              1.045,
+              1.05
+            ],
+            "minMargins": [
+              0.007827,
+              0.087936,
+              0.204877,
+              0.302975,
+              0.384477,
+              0.478596,
+              0.589798,
+              0.674628,
+              0.797174,
+              0.889242,
+              0.970987,
+              0.908607,
+              0.83166,
+              0.729609,
+              0.639069,
+              0.573838,
+              0.478562,
+              0.400432,
+              0.30571,
+              0.213395,
+              0.127405
+            ]
+          }
+        }
+      },
+      "excluded": [
+        30,
+        41
+      ],
+      "inspect": [
+        30,
+        41,
+        54,
+        92
+      ],
+      "before": "long",
+      "generations": 22
+    }
+  },
+  {
+    "id": "96d91ff192b32ff8cbdf5c437847b1778dcca99936f8cb2ce02329ad738bc664",
+    "spec": {
+      "version": 6,
+      "previous": "b8ec021af8ebc657871ae6f0b9df1c8230438fcbd06f8c231eb57df0e0038546",
+      "source": {
+        "parent": "6dba72b9f804962d17a7e5898b081c01ff57b16e587047cd6bfefad9e978a875",
+        "weights": "df96b2cc82ceb5d11d36c6956e27318494840785cb55af74fe8baa20fdd55d7d",
+        "profile": {
+          "duty": 0.5,
+          "workers": 1,
+          "context": 6144,
+          "expertCache": 64,
+          "promptCheckpoints": 1,
+          "sampleSeconds": 5,
+          "criticalPressure": "stop"
+        },
+        "lane": "short",
+        "ids": [
+          27,
+          28,
+          30,
+          36,
+          41,
+          54,
+          62,
+          66,
+          81,
+          90,
+          92
+        ],
+        "budget": 1024,
+        "prompts": "e1874945ff731b37d87a5ff5aa9028bcdb1fff67fc41f5a4e4afbf134a2e85ac",
+        "targets": "a4520f0d62b6b6cfc58508db51153faa8c772a313bf24b8104936ba7fdea734d",
+        "references": [
+          "a9e212262e564d09e917bf2b439b33b9db3ee75fc07732a7039ffdeef30a216c",
+          "a767947d6320533d0f3f8044fc5754eb5291ee7a7918769f2c2b26a8abf439d9"
+        ],
+        "criteria": {
+          "minTokenSavings": 15,
+          "minTimeSavings": 10,
+          "maxLosses": 0,
+          "minNetCorrect": 0,
+          "bootstrapDraws": 20000,
+          "seed": 20261212,
+          "confidence": 0.95,
+          "maxNewWrongNet": 0,
+          "independentConfirmationRequired": true
+        }
+      },
+      "baseline": "H16",
+      "configs": [
+        {
+          "name": "H31.1",
+          "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+          "row": "146694e41d5329d5d1c311cd9e87d600d63b32eafdc5cff77a72d03199a25e1c",
+          "info": {
+            "title": [
+              "Chiusura breve protetta",
+              "Protected short schedule"
+            ],
+            "help": [
+              "Mantiene le chiusure previste di H31 sui sei casi di sviluppo. Variando l\u2019intensit\u00e0 su 21 livelli dopo Q8, il margine minimo passa da 0,008 a 0,531. L\u2019effetto sulla correttezza resta da misurare.",
+              "Keeps H31\u2019s target stops on six development traces. Across 21 Q8 strengths the minimum margin rises from 0.008 to 0.531. The effect on accuracy remains unverified."
+            ],
+            "rule": "\u03a3 t = 1,424   \u00b7   \u03c1 = 0.55   \u00b7   \u2016\u0394\u2016\u2082 \u2264 \u2016\u0394\u2082\u2089\u2016\u2082"
+          }
+        }
+      ],
+      "audit": {
+        "baseline": "5a1c40595307c2290fadd56fb1184bf49580fe5e503c3591a4d145bd2ef0a217",
+        "direct": "H31",
+        "comparisons": {
+          "H31": "a397c923678e1d4c81c42be4ad520500c5f5ab52038141d275a0574133a3e4b9",
+          "H16.3": "b4404832798eb7723128c9fd125fdc653794b3ac5a1dd95fd052c2c63b1db046"
+        },
+        "extraExclusions": [
+          [
+            92
+          ]
+        ],
+        "cap": 0.419861223,
+        "steps": 1424,
+        "rhoOrder": [
+          0.55,
+          0.275,
+          0.1375,
+          0.06875
+        ],
+        "controlMinMargin": 0.007827,
+        "development": {
+          "H31.1": {
+            "targets": [
+              128,
+              80,
+              192,
+              512,
+              512,
+              null
+            ],
+            "constraints": 1942,
+            "norm": 0.402239685,
+            "scales": [
+              0.95,
+              0.955,
+              0.96,
+              0.965,
+              0.97,
+              0.975,
+              0.98,
+              0.985,
+              0.99,
+              0.995,
+              1.0,
+              1.005,
+              1.01,
+              1.015,
+              1.02,
+              1.025,
+              1.03,
+              1.035,
+              1.04,
+              1.045,
+              1.05
+            ],
+            "minMargins": [
+              0.5383,
+              0.60906,
+              0.696176,
+              0.747047,
+              0.800601,
+              0.863025,
+              0.92784,
+              0.999226,
+              0.993252,
+              0.992367,
+              0.976042,
+              0.986265,
+              0.976487,
+              0.948567,
+              0.883482,
+              0.837882,
+              0.769082,
+              0.710263,
+              0.664298,
+              0.609085,
+              0.53149
+            ],
+            "rho": 0.55
+          }
+        }
+      },
+      "excluded": [
+        30,
+        41
+      ],
+      "inspect": [
+        30,
+        41,
+        54,
+        92
+      ],
+      "before": "long",
+      "generations": 11
+    }
+  }
+]

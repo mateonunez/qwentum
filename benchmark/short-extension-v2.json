@@ -1,0 +1,95 @@
+{
+  "version": 2,
+  "parent": "6dba72b9f804962d17a7e5898b081c01ff57b16e587047cd6bfefad9e978a875",
+  "weights": "df96b2cc82ceb5d11d36c6956e27318494840785cb55af74fe8baa20fdd55d7d",
+  "prior": "e189deef1a0ca464c027641e838419e35fe3d7c630c71228a930513a991b89ec",
+  "checkpoint": "89c1036c5657012aeb00aa33744ce93d94e658433d270cbc2aa45c16e9ff7ff0",
+  "profile": {
+    "duty": 0.5,
+    "workers": 1,
+    "context": 6144,
+    "expertCache": 64,
+    "promptCheckpoints": 1,
+    "sampleSeconds": 5,
+    "criticalPressure": "stop"
+  },
+  "lane": "short",
+  "ids": [
+    27,
+    28,
+    30,
+    36,
+    41,
+    54,
+    62,
+    66,
+    81,
+    90,
+    92
+  ],
+  "prompts": "e1874945ff731b37d87a5ff5aa9028bcdb1fff67fc41f5a4e4afbf134a2e85ac",
+  "targets": "a4520f0d62b6b6cfc58508db51153faa8c772a313bf24b8104936ba7fdea734d",
+  "budget": 1024,
+  "engine": "ca5dc6a15534009f3997cd33ecccc5fd4d9d74b135a0b3ded9b88858b19d0577",
+  "tokenizer": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e",
+  "criteria": {
+    "minTokenSavings": 15,
+    "minTimeSavings": 10,
+    "maxLosses": 0,
+    "minNetCorrect": 0,
+    "bootstrapDraws": 20000,
+    "seed": 20261212,
+    "confidence": 0.95,
+    "maxNewWrongNet": 0,
+    "independentConfirmationRequired": true
+  },
+  "after": "H23",
+  "before": "H11",
+  "baseline": "H7.3",
+  "secondary": "Original",
+  "reused": {
+    "matrix": "a3d8cd33d39a6ab07adbe99eb147904f3a37e38e8af5267f7e5bd925fb3e8ba8",
+    "row": "89b9c659aebb3f4f6bcfb92a12c49ce33901ff0496eb1b2b3c2b2524bd52d332",
+    "sign38": -1,
+    "layer38": "e4469b46a89628954dd99c4494b56da6eaf9cac894c0634241b562cffa8aa446",
+    "name": "H23",
+    "sign39": -1
+  },
+  "replay": {
+    "controls": [
+      "Original",
+      "H9"
+    ],
+    "n": 11,
+    "maxAbsDifference": 0.0
+  },
+  "configs": [
+    {
+      "name": "H24-A",
+      "sign38": 1,
+      "sign39": 1,
+      "row": "89b9c659aebb3f4f6bcfb92a12c49ce33901ff0496eb1b2b3c2b2524bd52d332"
+    },
+    {
+      "name": "H24-B",
+      "sign38": 1,
+      "sign39": -1,
+      "row": "89b9c659aebb3f4f6bcfb92a12c49ce33901ff0496eb1b2b3c2b2524bd52d332"
+    },
+    {
+      "name": "H24-C",
+      "sign38": -1,
+      "sign39": 1,
+      "row": "89b9c659aebb3f4f6bcfb92a12c49ce33901ff0496eb1b2b3c2b2524bd52d332"
+    }
+  ],
+  "generations": 33,
+  "prefix": 0,
+  "contrast": "(H24-A + H23 - H24-B - H24-C) / 4 on signed initial stopLogit",
+  "sensitivity": {
+    "excluded": [
+      30
+    ],
+    "primary": "all 11"
+  }
+}

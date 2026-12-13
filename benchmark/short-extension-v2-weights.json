@@ -1,0 +1,30 @@
+{
+  "extension": "1f4834ff77ae103cfea96087fee58d8211de2348dbb6883542fb56a775952cf7",
+  "previous": "a9e212262e564d09e917bf2b439b33b9db3ee75fc07732a7039ffdeef30a216c",
+  "configs": [
+    {
+      "name": "H24-A",
+      "sign38": 1,
+      "sign39": 1,
+      "row": "89b9c659aebb3f4f6bcfb92a12c49ce33901ff0496eb1b2b3c2b2524bd52d332",
+      "matrix": "8f16d91ec5e11f12b283b57a5251229c9e076813ff76b7bc623b2504c60f6b38",
+      "layer38": "b4780c43f81de0cd4752df96c298addf271ff855b3bbe24a5dcc817b2a61f991"
+    },
+    {
+      "name": "H24-B",
+      "sign38": 1,
+      "sign39": -1,
+      "row": "89b9c659aebb3f4f6bcfb92a12c49ce33901ff0496eb1b2b3c2b2524bd52d332",
+      "matrix": "a3d8cd33d39a6ab07adbe99eb147904f3a37e38e8af5267f7e5bd925fb3e8ba8",
+      "layer38": "b4780c43f81de0cd4752df96c298addf271ff855b3bbe24a5dcc817b2a61f991"
+    },
+    {
+      "name": "H24-C",
+      "sign38": -1,
+      "sign39": 1,
+      "row": "89b9c659aebb3f4f6bcfb92a12c49ce33901ff0496eb1b2b3c2b2524bd52d332",
+      "matrix": "8f16d91ec5e11f12b283b57a5251229c9e076813ff76b7bc623b2504c60f6b38",
+      "layer38": "e4469b46a89628954dd99c4494b56da6eaf9cac894c0634241b562cffa8aa446"
+    }
+  ]
+}
