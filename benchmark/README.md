@@ -1,6 +1,6 @@
 # Qwentum paired benchmark
 
-Open [Results in Italian](http://127.0.0.1:5173/#benchmark) or [English](http://127.0.0.1:5173/#benchmark/en). The [Ultima live view](http://127.0.0.1:5173/#benchmark/ultima/live/en) shows the ranking, plan and individual questions. See [Ultima](ULTIMA.md) for the comparison rules and limits.
+Open the archived results in [Italian](http://127.0.0.1:5173/#archivio/local/it) or [English](http://127.0.0.1:5173/#archivio/local/en). The [Ultima live view](http://127.0.0.1:5173/#ultima/live/en) shows the ranking, plan and individual questions. See [Ultima](ULTIMA.md) for the comparison rules and limits.
 
 History contains the [High reasoning trajectories](TRAJECTORIES.md), [84-question comparison and follow-ups](CONFIRMATION.md), [output edits and validation costs](EFFICIENCY.md), [earlier pilot](HIGH.md), [margin experiment](MARGINS.md) and [phase forecast and GPQA evaluation](GPQA.md). The local test language is independent of the interface language. The app loads the [English run](../public/benchmark-en.json) and the [Italian run](../public/benchmark.json) without starting inference. Open a row for the exact prompt, generated text and first-token probabilities. Download the corresponding JSON for token IDs, model hashes and measurements.
 
