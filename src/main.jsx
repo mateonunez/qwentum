@@ -36,6 +36,8 @@ import '@fontsource/ibm-plex-mono/400.css'
 import './style.css'
 
 const ArchivedReport = React.lazy(() => import('./Benchmark'))
+const HypothesisLibrary = React.lazy(() => import('./library/Library.jsx'))
+import './library/navigation.css'
 const kinds = ['Simulazione', 'Ipotesi', 'Piano', 'Nota']
 const icons = [Waves, Lightbulb, FileText, BookOpen]
 const seeds = [
@@ -319,15 +321,16 @@ function App() {
   const path = section.replace(/\/(en|it)$/, '')
   const home = path.startsWith('home/')
   const ultima = path.startsWith('ultima/')
+  const library = path.split('/')[0] === 'hypotheses'
   const t = (it, en) => (english ? en : it)
   const to = (path) => '#' + path + t('/it', '/en')
   const m = useMemo(() => (data && isLab ? measure(data, p) : null), [p, data, isLab])
   useEffect(() => {
     document.title =
       'Qwentum · ' +
-      (isLab ? (english ? 'Lab' : 'Laboratorio') : home ? 'Home' : ultima ? 'Ultima' : english ? 'Archive' : 'Archivio')
+      (isLab ? (english ? 'Lab' : 'Laboratorio') : home ? 'Home' : library ? t('Ipotesi', 'Hypotheses') : ultima ? 'Ultima' : english ? 'Archive' : 'Archivio')
     document.documentElement.lang = english ? 'en' : 'it'
-  }, [english, home, ultima, isLab])
+  }, [english, home, library, ultima, isLab])
   useEffect(() => {
     if (!isLab || data) return
     let stale = false
@@ -415,6 +418,10 @@ function App() {
               <House />
               Home
             </a>
+            <a className="libraryLink" href={to('hypotheses')} aria-current={library ? 'page' : undefined}>
+              <BookOpen />
+              {t('Ipotesi', 'Hypotheses')}
+            </a>
             <a href={to('ultima/live')} aria-current={ultima ? 'page' : undefined}>
               <ChartColumn />
               Ultima
@@ -423,7 +430,7 @@ function App() {
               <FlaskConical />
               {t('Laboratorio', 'Lab')}
             </a>
-            <a href={to('archivio')} aria-current={!home && !ultima && !isLab ? 'page' : undefined}>
+            <a href={to('archivio')} aria-current={!home && !ultima && !isLab && !library ? 'page' : undefined}>
               <Archive />
               {t('Archivio', 'Archive')}
             </a>
@@ -511,6 +518,10 @@ function App() {
               <span>{t('2.048', '2,048')} × 512</span>
             </footer>
           </>
+        ) : library ? (
+          <React.Suspense fallback={<p role="status">{t('Caricamento…', 'Loading…')}</p>}>
+            <HypothesisLibrary id={path.split('/')[1]} lang={english ? 'en' : 'it'} />
+          </React.Suspense>
         ) : home || ultima ? (
           <UltimaHome section={path} english={english} />
         ) : path.startsWith('archivio/') ? (
