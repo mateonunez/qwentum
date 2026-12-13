@@ -1,6 +1,8 @@
 # Hypotheses
 
-Read one card by ID or open the [machine-readable catalog](catalog.json) and [schema](schema.json). [Methods and limitations](../../docs/METHODS.md) explain the units.
+Start with [a worked comparison](../../docs/METHODS.md), [a simulated result](cards/study/R104.md) or [a proposal](cards/proposal/P001.md).
+
+[Reader and agent guide](../../docs/HYPOTHESES.md) · [JSON catalog](catalog.json) · [JSON Schema](schema.json)
 
 GPQA snapshot 2026-12-13T21:41:07.078Z. Counts refer to entries. Only complete panels carry scores.
 
@@ -199,7 +201,7 @@ GPQA snapshot 2026-12-13T21:41:07.078Z. Counts refer to entries. Only complete p
 | [R107](cards/study/R107.md) | Silent parallel reasoning | pending | open |
 | [R108](cards/study/R108.md) | When to answer early | retire | negative |
 
-## Proposals · 100
+## Proposals · 103
 
 | ID | Name | Topic | Status |
 | --- | --- | --- | --- |
@@ -303,3 +305,6 @@ GPQA snapshot 2026-12-13T21:41:07.078Z. Counts refer to entries. Only complete p
 | [P098](cards/proposal/P098.md) | Shared expert path | Weights and hardware | bounded |
 | [P099](cards/proposal/P099.md) | Abort on first rival | Weights and hardware | bounded |
 | [P100](cards/proposal/P100.md) | Deferred speculative writes | Weights and hardware | bounded |
+| [P101](cards/proposal/P101.md) | The value of the next four tokens | Future-Weight Programming | offline |
+| [P102](cards/proposal/P102.md) | Two anchors for earlier stopping | Future-Weight Programming | offline |
+| [P103](cards/proposal/P103.md) | Protecting the path to the stop | Future-Weight Programming | offline |

@@ -224,7 +224,10 @@ function Screening({ t, names, link }) {
               needs: p.needs,
               mechanism: t(...p.how),
               falsifier: t(...p.test),
-              goal: 'exact',
+              goal: p.goal ?? 'exact',
+              prediction: p.prediction && t(...p.prediction),
+              control: p.control && t(...p.control),
+              reference: p.reference,
             })
           }
         />

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { fields, proposals, requirements, decision, ceiling } from './proposals.js'
+import { fields, firstBatch as proposals, requirements, decision, ceiling } from './proposals.js'
 import archive from './ceilings.json' with { type: 'json' }
 import rivals from './challengers.json' with { type: 'json' }
 import sky from './sky-result.json' with { type: 'json' }

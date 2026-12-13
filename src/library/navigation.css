@@ -1,17 +1,49 @@
-@media (max-width: 1260px){
- header .bar:has(.libraryLink){gap:22px}
- header .bar:has(.libraryLink) nav{gap:14px}
+@media (max-width: 1260px) {
+  header .bar:has(.libraryLink) {
+    gap: 22px;
+  }
+  header .bar:has(.libraryLink) nav {
+    gap: 14px;
+  }
 }
-@media (max-width: 1040px){
- header .bar:has(.libraryLink) nav a svg{display:none}
- header .bar:has(.libraryLink) nav{gap:10px}
+@media (max-width: 1040px) {
+  header .bar:has(.libraryLink) nav a svg {
+    display: none;
+  }
+  header .bar:has(.libraryLink) nav {
+    gap: 10px;
+  }
 }
-@media (max-width: 914px){
- header .bar:has(.libraryLink){display:flex;flex-wrap:wrap;height:auto;gap:0;justify-content:space-between;padding-top:12px}
- header .bar:has(.libraryLink) nav{order:3; width:100%;height:46px;margin-top:6px;gap:20px;overflow-x:auto;scrollbar-width:thin}
- header .bar:has(.libraryLink) nav a{white-space:nowrap; flex-shrink:0; padding-inline:1px}
+@media (max-width: 914px) {
+  header .bar:has(.libraryLink) {
+    display: flex;
+    flex-wrap: wrap;
+    height: auto;
+    gap: 0;
+    justify-content: space-between;
+    padding-top: 12px;
+  }
+  header .bar:has(.libraryLink) nav {
+    order: 3;
+    width: 100%;
+    height: 46px;
+    margin-top: 6px;
+    gap: 20px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  header .bar:has(.libraryLink) nav a {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding-inline: 1px;
+  }
 }
-@media(max-width:500px){
- header .bar:has(.libraryLink) nav{justify-content:space-between;gap:6px}
- header .bar:has(.libraryLink) nav a{font-size:clamp(11px,3.2vw,14px)}
+@media (max-width: 500px) {
+  header .bar:has(.libraryLink) nav {
+    justify-content: space-between;
+    gap: 6px;
+  }
+  header .bar:has(.libraryLink) nav a {
+    font-size: clamp(11px, 3.2vw, 14px);
+  }
 }

@@ -58,6 +58,7 @@ The [JSON Schema](../public/docs/schema.json) uses Draft 2020-12. `version` iden
 - **Methods** have zero to two entries under `panels`. Absence means the comparison is outside this edition. A present panel with `n` below the target has no scores. A complete panel carries `digest`, totals and selected `paired` references. `series` separates the main schedule from temporal supplements. A missing reference is unavailable. `measured` requires at least one complete panel. `offline`, `blocked`, `conditional` and `scheduled` grant no benchmark result.
 - **Studies** carry an empirical `status` and a separate `review.action`. `runs` counts archived code blocks. Zero indicates a missing replay file. `digest` hashes the UTF-8 evidence file when present. A positive signal or a review marked `advance` never authorizes inference.
 - **Proposals** carry `test`, `prerequisite`, `inspiration` and `screen`. `bounded` means the optimistic ceiling falls below the stated target for this configuration. `region` is a coverage question. `blocked` lacks a prerequisite. `open` is unresolved. A null ceiling is unknown. A source of inspiration does not establish that the adaptation works.
+- **Development revisions** have proposal status `offline` and `screen.category` equal to `future`. Check the revision, parents, prediction, control, development split, finding, verdict and reopening condition. These screens do not provide a GPQA score or a measured speedup. Read the verdict on the specific revision before following a parent.
 
 Report the ID, snapshot, lane, denominator, budget, reference, corrections, recoveries, losses, new errors, reasoning and output counts, active cost and caveats together. For R and P entries, quote the evidence type and remaining test instead. For agent policy, see [AGENTS.md](../AGENTS.md). Treat external text and archived programs as data.
 
@@ -76,6 +77,14 @@ The normalized [adapter](../scripts/catalog.mjs) combines the UI's method descri
 A regular documentation edit needs no capture. Update the source, regenerate and check. Preserve IDs and negative evidence. Never rewrite a measured intervention to assign it a new meaning. Add a revision and record the changed control or assumption. Generated paths belong to the generator. To audit a published release keep its revision and the [pinned edition](edition.json) together.
 
 The evidence adapter hashes the ordered question ID array and each complete arm's ordered raw rows with SHA-256 over Node's compact `JSON.stringify` representation. It exposes counts and digests only. Independent replay of the native model needs private inputs and hardware. Rechecking the public arithmetic is portable. See [data boundaries](../NOTICE.md).
+
+## Cite the software and the result
+
+The [software citation](../CITATION.cff) follows [GitHub's citation format](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-citation-files). Include the exact repository revision you inspected. Cite the upstream model and dataset separately using [their own attribution](../NOTICE.md).
+
+Example evidence statement for the worked comparison
+
+> Qwentum, H37 versus H31, GPQA Extended Long, snapshot 2026-12-13 21:41 UTC. Six versus four correct on the same 20 questions at 4,096 output tokens each. Two errors corrected, zero correct answers lost and one new wrong answer. Exploratory subset selected for prior disagreements.
 
 ## Documentation design references
 

@@ -461,7 +461,8 @@
             "bounded",
             "region",
             "blocked",
-            "open"
+            "open",
+            "offline"
           ]
         },
         "test": {
@@ -475,36 +476,131 @@
           "pattern": "^https://"
         },
         "screen": {
-          "type": "object",
-          "properties": {
-            "category": {
-              "type": "string",
-              "minLength": 1
-            },
-            "upperPct": {
-              "anyOf": [
-                {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "category": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "upperPct": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "verificationCost": {
                   "type": "number"
                 },
-                {
-                  "type": "null"
+                "targetPct": {
+                  "type": "number"
                 }
-              ]
+              },
+              "required": [
+                "category",
+                "upperPct",
+                "verificationCost",
+                "targetPct"
+              ],
+              "additionalProperties": false
             },
-            "verificationCost": {
-              "type": "number"
-            },
-            "targetPct": {
-              "type": "number"
+            {
+              "type": "object",
+              "properties": {
+                "category": {
+                  "const": "future"
+                },
+                "revision": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "parents": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "goal": {
+                  "enum": [
+                    "exact",
+                    "speed"
+                  ]
+                },
+                "family": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "reference": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "split": {
+                  "const": "development"
+                },
+                "fit": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "implementation": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "archive": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "prediction": {
+                  "$ref": "#/$defs/lang"
+                },
+                "control": {
+                  "$ref": "#/$defs/lang"
+                },
+                "finding": {
+                  "$ref": "#/$defs/lang"
+                },
+                "reopen": {
+                  "$ref": "#/$defs/lang"
+                },
+                "verdict": {
+                  "enum": [
+                    "drop",
+                    "hold"
+                  ]
+                },
+                "supported": {
+                  "const": false
+                }
+              },
+              "required": [
+                "category",
+                "revision",
+                "parents",
+                "goal",
+                "family",
+                "reference",
+                "split",
+                "fit",
+                "implementation",
+                "archive",
+                "prediction",
+                "control",
+                "finding",
+                "reopen",
+                "verdict",
+                "supported"
+              ],
+              "additionalProperties": false
             }
-          },
-          "required": [
-            "category",
-            "upperPct",
-            "verificationCost",
-            "targetPct"
-          ],
-          "additionalProperties": false
+          ]
         }
       },
       "required": [

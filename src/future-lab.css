@@ -1,0 +1,297 @@
+.fw {
+  margin: 24px auto 44px;
+  line-height: 1.55;
+  max-width: 1270px;
+}
+.fwLine,
+.fwTop span,
+.fwPills,
+.fwLegend,
+.fwLegend span,
+.fwLine label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.fwLine {
+  justify-content: space-between;
+}
+.fwTop,
+.fw button,
+.fw a,
+.fwLine label,
+.fwFoot {
+  font-size: 13px;
+}
+.fwTop {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.fw a,
+.actions a.outline {
+  text-decoration: none;
+}
+.fw a:hover {
+  color: white;
+}
+.fw h1 {
+  font-size: clamp(26px, 3.8vw, 42px);
+  line-height: 1.12;
+  letter-spacing: -0.05em;
+}
+.fw h2 {
+  font-size: 19px;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+.fw p {
+  color: #b6c0d0;
+  margin-top: 9px;
+}
+.fw h1 + p {
+  font-size: 16px;
+}
+.fwTabs {
+  margin: 24px 0 16px;
+}
+.fwPills {
+  gap: 7px;
+}
+.fwPills a,
+.fwPills button,
+.fw select {
+  color: #c3ccdb;
+  padding: 8px 13px;
+  border: 1px solid #343946;
+  background: #10131b;
+  border-radius: 9px;
+  font-weight: 550;
+}
+.fwPills small {
+  font: 12px var(--mono);
+}
+.fwPills [aria-pressed='true'],
+.fwPills [aria-current='page'] {
+  color: var(--lime);
+  border-color: #53713d;
+  background: #1d281d;
+}
+.fwPlanes {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(340px, 1fr);
+  gap: 16px;
+}
+.fwPanel {
+  border: 1px solid var(--edge);
+  background: var(--panel);
+  padding: clamp(15px, 2vw, 24px);
+  border-radius: 16px;
+  min-width: 0;
+}
+.fwLine select {
+  padding: 6px 12px;
+}
+.fwChart {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+  margin: 16px 0 10px;
+}
+.fwChart text {
+  font: 14px var(--mono);
+  fill: #b4bfd2;
+}
+.fwChart .fwAxisTitle {
+  font:
+    15px 'Inter Variable',
+    sans-serif;
+  fill: #dfe4ec;
+}
+.fwGridLine {
+  stroke: #2b303d;
+  stroke-width: 1;
+}
+.fwLegend {
+  color: #c0cbdb;
+  font-size: 13px;
+  gap: 6px 18px;
+}
+.fwLegend span {
+  gap: 6px;
+}
+.fwLegend i {
+  display: inline-block;
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+}
+.fwControl label span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+}
+.fwControl output {
+  font: 26px var(--mono);
+  color: var(--lime);
+}
+.fwControl input {
+  width: 100%;
+  accent-color: var(--lime);
+  margin: 18px 0 12px;
+  cursor: pointer;
+}
+.fwControl button {
+  flex: 1;
+  padding: 7px 4px;
+  font-family: var(--mono);
+}
+.fwReadouts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 24px;
+  gap: 10px;
+}
+.fwPair {
+  display: grid;
+  background: #0b0e15;
+  padding: 12px;
+  border-radius: 10px;
+}
+.fwPair span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.fwPair b {
+  font: 23px var(--mono);
+  margin-top: 4px;
+}
+.fwInsight {
+  border-top: 1px solid var(--edge);
+  margin-top: 20px;
+  padding-top: 17px;
+}
+.fwInsight h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.fwLink,
+.fwDecision summary,
+.fwDecision strong {
+  color: var(--lime);
+  font-weight: 550;
+}
+.fwInsight button,
+.fwDecision summary,
+.fwDecision details a {
+  margin-top: 14px;
+  cursor: pointer;
+}
+.fwDecision {
+  margin-top: 16px;
+}
+.fwDecision code {
+  display: block;
+  font: 14px/1.6 var(--mono);
+  color: #dacafa;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+.fwMatrix table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 5px;
+  font: 14px var(--mono);
+  text-align: center;
+}
+.fwMatrix {
+  margin: 20px -4px 14px;
+}
+.fwMatrix th {
+  font:
+    13px 'Inter Variable',
+    sans-serif;
+  color: #c3ccdb;
+}
+.fwMatrix th:first-child {
+  text-align: left;
+}
+.fwMatrix td {
+  border-radius: 7px;
+  padding: 12px 4px;
+  background: #0c1016;
+}
+.fwMatrix .fwMiss {
+  color: #ffc17d;
+  background: #34281f;
+}
+.fwMatrix .fwMatch {
+  color: var(--lime);
+  background: #253224;
+}
+@media (max-width: 980px) {
+  .fwPlanes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 620px) {
+  .fwTabs .fwPills {
+    flex-wrap: nowrap;
+    width: 100%;
+  }
+  .fwPills a {
+    flex: 1;
+    padding: 7px 2px;
+    font-size: 12px;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0;
+  }
+  .fwChart {
+    width: calc(100% + 24px);
+    margin-left: -12px;
+  }
+  .fwChart text {
+    font-size: 21px;
+  }
+  .fwChart .fwAxisTitle {
+    font-size: 21px;
+  }
+  .fwLegend,
+  .fwLegend span {
+    font-size: 12px;
+  }
+  .fwMatrix table {
+    border-spacing: 2px;
+    table-layout: fixed;
+    font-size: 11px;
+  }
+  .fwMatrix th {
+    font-size: 11px;
+  }
+  .fwMatrix th:first-child {
+    width: 18%;
+  }
+  .fwMatrix td {
+    font-size: clamp(8px, 2.4vw, 12px);
+    padding: 12px 0;
+  }
+  .fwPanel .fwLine {
+    gap: 8px;
+  }
+  .fwTop {
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+  .fw h1 + p {
+    font-size: 14px;
+  }
+  .fw h2 {
+    font-size: 17px;
+  }
+  .fwPair b {
+    font-size: 21px;
+  }
+}

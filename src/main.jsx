@@ -37,6 +37,7 @@ import './style.css'
 
 const ArchivedReport = React.lazy(() => import('./Benchmark'))
 const HypothesisLibrary = React.lazy(() => import('./library/Library.jsx'))
+const FutureLab = React.lazy(() => import('./FutureLab.jsx'))
 import './library/navigation.css'
 const kinds = ['Simulazione', 'Ipotesi', 'Piano', 'Nota']
 const icons = [Waves, Lightbulb, FileText, BookOpen]
@@ -317,6 +318,8 @@ function App() {
   const [toast, setToast] = useState('')
   const [revision, setRevision] = useState(0)
   const isLab = section.startsWith('lab/')
+  const future = section.startsWith('lab/future/')
+  const weightLab = isLab && !future
   const english = section.endsWith('/en')
   const path = section.replace(/\/(en|it)$/, '')
   const home = path.startsWith('home/')
@@ -324,7 +327,7 @@ function App() {
   const library = path.split('/')[0] === 'hypotheses'
   const t = (it, en) => (english ? en : it)
   const to = (path) => '#' + path + t('/it', '/en')
-  const m = useMemo(() => (data && isLab ? measure(data, p) : null), [p, data, isLab])
+  const m = useMemo(() => (data && weightLab ? measure(data, p) : null), [p, data, weightLab])
   useEffect(() => {
     document.title =
       'Qwentum · ' +
@@ -332,7 +335,7 @@ function App() {
     document.documentElement.lang = english ? 'en' : 'it'
   }, [english, home, library, ultima, isLab])
   useEffect(() => {
-    if (!isLab || data) return
+    if (!weightLab || data) return
     let stale = false
     loadWeights()
       .then((weights) => {
@@ -344,7 +347,7 @@ function App() {
     return () => {
       stale = true
     }
-  }, [isLab, data])
+  }, [weightLab, data])
   function close() {
     setModal(null)
     setError('')
@@ -439,7 +442,7 @@ function App() {
             <a className="outline language" href={'#' + path + t('/en', '/it')}>
               {t('English', 'Italiano')}
             </a>
-            {isLab && (
+            {weightLab && (
               <>
                 <button
                   className="model"
@@ -465,7 +468,11 @@ function App() {
         {!saved && (
           <p role="alert">{t('Archivio locale non leggibile.', 'Could not read the local archive.')}</p>
         )}
-        {isLab && !data ? (
+        {future ? (
+          <React.Suspense fallback={<p role="status">{t('Caricamento…', 'Loading…')}</p>}>
+            <FutureLab id={path.split('/')[2]} lang={english ? 'en' : 'it'} t={t} />
+          </React.Suspense>
+        ) : isLab && !data ? (
           weightsError ? (
             <div role="alert">
               {t(weightsError, 'Could not load or verify BF16 weights.')}
@@ -491,6 +498,9 @@ function App() {
                 </div>
               </div>
               <div className="actions">
+                <a className="outline" href={to('lab/future/P102')}>
+                  <Waves /> Future-Weight Programming
+                </a>
                 <button className="outline" onClick={() => setModal('export')}>
                   <Download />
                   {t('Esporta', 'Export')}

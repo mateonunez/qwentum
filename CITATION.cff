@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite Qwentum with the repository revision you used. For results, include the card ID, GPQA snapshot, panel and reference method."
+type: software
+title: Qwentum
+authors:
+  - family-names: Nunez
+    given-names: Mateo
+abstract: "A local research lab for comparing language model weight edits and decoding strategies using paired outcomes, token budgets and timing."
+keywords:
+  - language models
+  - weight-space programming
+  - model evaluation
+  - reproducible research

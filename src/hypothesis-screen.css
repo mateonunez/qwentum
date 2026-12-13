@@ -48,6 +48,9 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-bottom: 14px;
 }
+.hsIdeas .hsCounts {
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+}
 .hsCounts button,
 .hsMetrics {
   padding: 12px;

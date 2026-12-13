@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import {
-  fields,
+  topics as fields,
   proposals,
   requirements,
   decision,
@@ -13,6 +13,7 @@ import rivals from '../research/screen/challengers.json'
 import sky from '../research/screen/sky-result.json'
 import regret from '../research/screen/regret-result.json'
 import FutureEvidence from './FutureEvidence.jsx'
+import {futureLink} from '../research/screen/futureProposals.js'
 
 export default function ProposalExplorer({ t, refine }) {
   const [field, setField] = useState('')
@@ -22,6 +23,7 @@ export default function ProposalExplorer({ t, refine }) {
   const [status, setStatus] = useState('')
   const [beta, setBeta] = useState(verificationCost)
   const labels = {
+    offline: t('Replay offline', 'Offline replay'),
     open: t('Da misurare', 'To measure'),
     region: t('Solo copertura', 'Coverage only'),
     bounded: t('Sotto soglia', 'Below target'),
@@ -202,7 +204,7 @@ export default function ProposalExplorer({ t, refine }) {
             <p>
               {labels[decision(active.kind, beta)]} ·{' '}
               {possible == null
-                ? descriptions[active.kind]
+                ? active.finding ? t(...active.finding) : descriptions[active.kind]
                 : t(
                     `Contro appena ${rivals.rows} righe di uscita restano al massimo ${possible} salti su ${counts.tokens} token`,
                     `Against just ${rivals.rows} output rows, at most ${possible} skips remain over ${counts.tokens} tokens`,
@@ -211,6 +213,12 @@ export default function ProposalExplorer({ t, refine }) {
             </p>
             <code>{active.formula}</code>
             <p>{t(...active.how)}</p>
+            {active.kind === 'future' && <>
+              <p>{t(...active.prediction)}</p>
+              <b>{t('Controllo','Control')}</b>
+              <p>{t(...active.control)}</p>
+              <a href={futureLink(active.id,t('it','en'))}>{t('Esplora il piano in Lab','Explore the plane in Lab')} ↗</a>
+            </>}
             {active.id === 'P028' && (
               <>
                 <p>

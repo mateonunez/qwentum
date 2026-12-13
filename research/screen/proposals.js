@@ -13,6 +13,7 @@ import counts from './ceilings.json' with { type: 'json' }
 import rivals from './challengers.json' with { type: 'json' }
 import sky from './sky-result.json' with { type: 'json' }
 import { policy } from './evaluate.js'
+import {futureTopic, futureTrials} from './futureProposals.js'
 
 export const fields = [
   ['DNA e sequenze', 'DNA and sequences', genome],
@@ -59,13 +60,14 @@ export function ceiling(kind, beta = verificationCost) {
 }
 
 export function decision(kind, beta = verificationCost) {
+  if (kind === 'future') return 'offline'
   if (kind === 'encoding') return 'blocked'
   const upper = ceiling(kind, beta)
   if (upper != null && upper < policy.minTime) return 'bounded'
   return kind === 'region' ? 'region' : 'open'
 }
 
-export const proposals = fields.flatMap(([, , ideas], field) =>
+export const firstBatch = fields.flatMap(([, , ideas], field) =>
   ideas.map(([it, en, formula, howIt, howEn, testIt, testEn, needs, source], i) => ({
     id: 'P' + String(10 * field + i + 1).padStart(3, '0'),
     kind: candidateSet(10 * field + i + 1),
@@ -78,3 +80,6 @@ export const proposals = fields.flatMap(([, , ideas], field) =>
     source,
   })),
 )
+
+export const topics = [...fields, futureTopic]
+export const proposals = [...firstBatch,...futureTrials.map(p=>({...p,field:fields.length}))]
