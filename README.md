@@ -11,7 +11,7 @@
   <a href=".nvmrc"><img src="https://img.shields.io/badge/Node.js-26-green.svg" alt="Node.js 26"></a>
 </p>
 
-[Quick start](#quick-start) · [Hypotheses](public/docs/README.md) · [Contributing](CONTRIBUTING.md)
+[Quick start](#quick-start) · [Hypotheses](public/docs/README.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
 Documentation in [English](docs/index.md) and [Italian](docs/it.md)
 
@@ -68,5 +68,7 @@ An agent can read the [JSON catalog](public/docs/catalog.json) and [schema](publ
 ## Contribute
 
 A useful [hypothesis](.github/ISSUE_TEMPLATE/hypothesis.md) gives a prediction, a cheaper control and a way to prove it wrong. Start with the [contribution guide](CONTRIBUTING.md). Please report sensitive findings [privately](SECURITY.md).
+
+When [citing Qwentum](CITATION.cff), include the Git revision. For experiment results, give the [edition, panel and reference method](docs/HYPOTHESES.md#cite-the-software-and-the-result) so readers can recover the same comparison.
 
 Qwentum’s original code and documentation are [MIT licensed](LICENSE). See [data and attribution](NOTICE.md) for model and dataset sources.
