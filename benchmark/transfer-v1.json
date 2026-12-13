@@ -1,0 +1,852 @@
+{
+  "version": 1,
+  "status": "selection-required",
+  "variants": [],
+  "context": 6144,
+  "tokenizer": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e",
+  "promptDigest": "7d4b82dcd524bf29115e044d600e8ed5346c356da8e9a0e0ae79e0b76cd44a6b",
+  "qwen": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md#benchmark-results",
+  "chart": "https://qianwen-res.oss-cn-beijing.aliyuncs.com/qwen4-35ba3b/score.png",
+  "panels": {
+    "terminal": {
+      "source": "https://github.com/harbor-framework/terminal-bench/tree/4070d6cef56a7d20cb5dc98d5e10ada88a6b9440/tasks",
+      "digest": "4666faacb34004ed6f0106e67016a620202e818e2a0abf48a124865f67ec3d5c",
+      "tasks": [
+        {
+          "id": "coq-block-bound",
+          "input": 288,
+          "title": "Coq",
+          "ramMiB": 4096,
+          "diskMiB": 10240,
+          "seconds": 28800
+        },
+        {
+          "id": "takens-embedding-lean",
+          "input": 356,
+          "title": "Lean 4",
+          "ramMiB": 16384,
+          "diskMiB": 51200,
+          "seconds": 28800
+        }
+      ]
+    },
+    "deepswe": {
+      "source": "https://github.com/datacurve-ai/deep-swe/tree/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/tasks",
+      "digest": "7acb1be5e4e51b5ae6a5e6a78ac7e89f33c59fe3fc1ab444963af52f5ceed0c8",
+      "tasks": [
+        {
+          "id": "adaptix-name-mapping-aliases",
+          "input": 246,
+          "title": "Add input key aliases to name mapping",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        },
+        {
+          "id": "aiomonitor-task-snapshots-diff",
+          "input": 417,
+          "title": "Add task snapshots, inspection, and diffing to aiomonitor",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        },
+        {
+          "id": "bandit-incremental-cache-control",
+          "input": 410,
+          "title": "Add incremental cache controls to Bandit",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        },
+        {
+          "id": "bandit-interprocedural-taint-checks",
+          "input": 320,
+          "title": "Add interprocedural taint checks for Bandit injection sinks",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        },
+        {
+          "id": "bandit-structured-nosec-directives",
+          "input": 602,
+          "title": "Add structured nosec directives for regions and next line",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        },
+        {
+          "id": "cattrs-partial-structuring-recovery",
+          "input": 313,
+          "title": "Add partial structuring with error recovery to cattrs",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        },
+        {
+          "id": "dateutil-rfc5545-timezone-interop",
+          "input": 797,
+          "title": "Add RFC 5545 timezone interoperability to dateutil recurrence parsing",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        },
+        {
+          "id": "fastapi-deprecation-response-headers",
+          "input": 823,
+          "title": "Add deprecation, sunset, and successor headers to FastAPI routes",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        },
+        {
+          "id": "fastapi-implicit-head-options",
+          "input": 388,
+          "title": "Add implicit HEAD and automatic OPTIONS responses to FastAPI routes",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        },
+        {
+          "id": "gql-incremental-graphql-delivery",
+          "input": 326,
+          "title": "Add GraphQL incremental delivery with @defer and @stream",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        },
+        {
+          "id": "httpx-multipart-response-parsing",
+          "input": 496,
+          "title": "Add multipart response parsing to HTTPX",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        },
+        {
+          "id": "httpx-streaming-json-iteration",
+          "input": 605,
+          "title": "Add streaming JSON iteration to HTTPX responses",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        },
+        {
+          "id": "igel-persist-feature-schema",
+          "input": 325,
+          "title": "Persist the fitted feature schema across evaluate, predict, serve, and export",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        },
+        {
+          "id": "ipython-session-bundle-replay",
+          "input": 932,
+          "title": "Add session bundle recording and replay to IPython",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        },
+        {
+          "id": "kombu-single-active-consumer-priority",
+          "input": 941,
+          "title": "Add single-active-consumer priority and cancel tracking to virtual transports",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        },
+        {
+          "id": "kombu-virtual-queue-dead-lettering",
+          "input": 1025,
+          "title": "Add dead-lettering, TTL, and overflow handling to virtual queues",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        },
+        {
+          "id": "koota-entity-snapshot-rollback",
+          "input": 557,
+          "title": "Add entity snapshot and rollback APIs to Koota",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        },
+        {
+          "id": "langchain-request-coalescing",
+          "input": 415,
+          "title": "Add request coalescing to `Runnable`",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        },
+        {
+          "id": "mashumaro-flattened-dataclass-fields",
+          "input": 141,
+          "title": "Add flattened dataclass fields to Mashumaro field options",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        },
+        {
+          "id": "mnamer-daemon-watch-lifecycle",
+          "input": 734,
+          "title": "Validate daemon watch, status, and log lifecycle",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        },
+        {
+          "id": "mobly-grouped-test-barriers",
+          "input": 637,
+          "title": "Add grouped test phases with synchronized barriers",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        },
+        {
+          "id": "narwhals-rolling-window-suite",
+          "input": 545,
+          "title": "Add rolling min, max, median, and quantile methods",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        },
+        {
+          "id": "numba-stencil-boundary-modes",
+          "input": 255,
+          "title": "Add boundary modes to `@stencil`",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        },
+        {
+          "id": "psd-tools-blend-range-api",
+          "input": 634,
+          "title": "Add typed blend range access and blend-if compositing",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        },
+        {
+          "id": "pwntools-tube-multiplexing",
+          "input": 856,
+          "title": "Add tube multiplexing to pwntools",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        },
+        {
+          "id": "python-statemachine-state-data-scoping",
+          "input": 393,
+          "title": "Add scoped state data to state machine callbacks and history",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        },
+        {
+          "id": "returns-validated-error-accumulation",
+          "input": 667,
+          "title": "Add an error-accumulating Validated container",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        },
+        {
+          "id": "skrub-duration-encoding",
+          "input": 808,
+          "title": "Add duration encoding to TableVectorizer",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        },
+        {
+          "id": "sqlfmt-create-table-ddl-formatting",
+          "input": 677,
+          "title": "Format CREATE TABLE DDL and add DDL parsing helpers",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        },
+        {
+          "id": "sqlite-utils-safe-import-checkpoints",
+          "input": 608,
+          "title": "Add safe import checkpoints and invariant validation",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        },
+        {
+          "id": "textual-kitty-key-phases",
+          "input": 402,
+          "title": "Complete Kitty keyboard phases and stable fallback key metadata",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        },
+        {
+          "id": "textual-richlog-follow-state",
+          "input": 360,
+          "title": "Restore RichLog follow-state parity and expand reflow behavior",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        },
+        {
+          "id": "tomlkit-toml-table-converters",
+          "input": 457,
+          "title": "Add bidirectional TOML table converters",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        },
+        {
+          "id": "vulture-persistent-analysis-cache",
+          "input": 541,
+          "title": "Add a persistent analysis cache to Vulture",
+          "ramMiB": 8192,
+          "diskMiB": 20480,
+          "seconds": 10800
+        }
+      ]
+    },
+    "nl2repo": {
+      "source": "https://github.com/multimodal-art-projection/NL2RepoBench/tree/781a1da1ee41fb8edb0bed22f586d69111610edf/test_files",
+      "digest": "9e81daf0a532f4c9152ab1e8e226fd85e437cf8858e4ef8e84ef58aee8abb380",
+      "tasks": [
+        {
+          "id": "aiofiles",
+          "input": 11959,
+          "tests": 211
+        },
+        {
+          "id": "arguably",
+          "input": 16915,
+          "tests": 70
+        },
+        {
+          "id": "arxiv-mcp-server",
+          "input": 7440,
+          "tests": 23
+        },
+        {
+          "id": "asteval",
+          "input": 19044,
+          "tests": 227
+        },
+        {
+          "id": "autojump",
+          "input": 18470,
+          "tests": 23
+        },
+        {
+          "id": "autopep8",
+          "input": 30153,
+          "tests": 564
+        },
+        {
+          "id": "autorccar",
+          "input": 9538,
+          "tests": 13
+        },
+        {
+          "id": "binaryalert",
+          "input": 16579,
+          "tests": 77
+        },
+        {
+          "id": "bleach",
+          "input": 7299,
+          "tests": 448
+        },
+        {
+          "id": "boltons",
+          "input": 75933,
+          "tests": 423
+        },
+        {
+          "id": "boto",
+          "input": 66321,
+          "tests": 1014
+        },
+        {
+          "id": "box",
+          "input": 13125,
+          "tests": 147
+        },
+        {
+          "id": "cachier",
+          "input": 28037,
+          "tests": 180
+        },
+        {
+          "id": "cerberus",
+          "input": 17519,
+          "tests": 249
+        },
+        {
+          "id": "cherry",
+          "input": 10633,
+          "tests": 34
+        },
+        {
+          "id": "cookiecutter",
+          "input": 24003,
+          "tests": 381
+        },
+        {
+          "id": "coverage_shield",
+          "input": 9640,
+          "tests": 11
+        },
+        {
+          "id": "databases",
+          "input": 29473,
+          "tests": 154
+        },
+        {
+          "id": "dbutils",
+          "input": 9862,
+          "tests": 140
+        },
+        {
+          "id": "decouple",
+          "input": 9738,
+          "tests": 67
+        },
+        {
+          "id": "deepdiff",
+          "input": 55288,
+          "tests": 970
+        },
+        {
+          "id": "deslib",
+          "input": 64159,
+          "tests": 532
+        },
+        {
+          "id": "dictdatabase",
+          "input": 42150,
+          "tests": 594
+        },
+        {
+          "id": "docopt-ng",
+          "input": 11125,
+          "tests": 614
+        },
+        {
+          "id": "emoji",
+          "input": 19915,
+          "tests": 102
+        },
+        {
+          "id": "fastapi-users",
+          "input": 16918,
+          "tests": 556
+        },
+        {
+          "id": "flask-restful",
+          "input": 16294,
+          "tests": 362
+        },
+        {
+          "id": "flasky",
+          "input": 14268,
+          "tests": 34
+        },
+        {
+          "id": "freezegun",
+          "input": 12709,
+          "tests": 133
+        },
+        {
+          "id": "frontmatter",
+          "input": 11054,
+          "tests": 55
+        },
+        {
+          "id": "ftfy",
+          "input": 25662,
+          "tests": 336
+        },
+        {
+          "id": "funcy",
+          "input": 12679,
+          "tests": 203
+        },
+        {
+          "id": "fuzzywuzzy",
+          "input": 10312,
+          "tests": 71
+        },
+        {
+          "id": "gitingest",
+          "input": 28546,
+          "tests": 133
+        },
+        {
+          "id": "google-images-download",
+          "input": 4909,
+          "tests": 30
+        },
+        {
+          "id": "graphneuralnetwork",
+          "input": 8179,
+          "tests": 4
+        },
+        {
+          "id": "humanize",
+          "input": 15629,
+          "tests": 607
+        },
+        {
+          "id": "icecream",
+          "input": 6904,
+          "tests": 40
+        },
+        {
+          "id": "ipytest",
+          "input": 7550,
+          "tests": 74
+        },
+        {
+          "id": "jinja",
+          "input": 41409,
+          "tests": 911
+        },
+        {
+          "id": "jsonlines",
+          "input": 3991,
+          "tests": 27
+        },
+        {
+          "id": "justext",
+          "input": 5664,
+          "tests": 61
+        },
+        {
+          "id": "markdownify",
+          "input": 10951,
+          "tests": 83
+        },
+        {
+          "id": "markupsafe",
+          "input": 4477,
+          "tests": 39
+        },
+        {
+          "id": "math-verify",
+          "input": 12782,
+          "tests": 192
+        },
+        {
+          "id": "mechanicalsoup",
+          "input": 12670,
+          "tests": 121
+        },
+        {
+          "id": "mootdx",
+          "input": 40004,
+          "tests": 92
+        },
+        {
+          "id": "more-Itertools",
+          "input": 51187,
+          "tests": 682
+        },
+        {
+          "id": "paillier",
+          "input": 12989,
+          "tests": 234
+        },
+        {
+          "id": "pandarallel",
+          "input": 4674,
+          "tests": 217
+        },
+        {
+          "id": "parse",
+          "input": 8304,
+          "tests": 96
+        },
+        {
+          "id": "pathlib2",
+          "input": 12067,
+          "tests": 344
+        },
+        {
+          "id": "pdfplumber-stable",
+          "input": 35096,
+          "tests": 171
+        },
+        {
+          "id": "plac",
+          "input": 11876,
+          "tests": 28
+        },
+        {
+          "id": "pss",
+          "input": 8391,
+          "tests": 46
+        },
+        {
+          "id": "pyautogui",
+          "input": 10489,
+          "tests": 28
+        },
+        {
+          "id": "pyjwt",
+          "input": 23767,
+          "tests": 299
+        },
+        {
+          "id": "pylama",
+          "input": 15300,
+          "tests": 34
+        },
+        {
+          "id": "pyperclip",
+          "input": 10081,
+          "tests": 2
+        },
+        {
+          "id": "pypinyin",
+          "input": 22975,
+          "tests": 966
+        },
+        {
+          "id": "pyquery",
+          "input": 27666,
+          "tests": 74
+        },
+        {
+          "id": "pysondb-v2",
+          "input": 10007,
+          "tests": 96
+        },
+        {
+          "id": "pytest-cov",
+          "input": 17316,
+          "tests": 184
+        },
+        {
+          "id": "pytestify",
+          "input": 11240,
+          "tests": 122
+        },
+        {
+          "id": "python-dotenv",
+          "input": 7980,
+          "tests": 209
+        },
+        {
+          "id": "python-fsutil",
+          "input": 9451,
+          "tests": 153
+        },
+        {
+          "id": "python-jose",
+          "input": 17174,
+          "tests": 458
+        },
+        {
+          "id": "python-pathspec",
+          "input": 12037,
+          "tests": 119
+        },
+        {
+          "id": "python-patterns",
+          "input": 8540,
+          "tests": 68
+        },
+        {
+          "id": "python-pytest-cases",
+          "input": 52793,
+          "tests": 1372
+        },
+        {
+          "id": "python-slugify",
+          "input": 7076,
+          "tests": 82
+        },
+        {
+          "id": "pythonprojecttemplate",
+          "input": 7861,
+          "tests": 36
+        },
+        {
+          "id": "pytorch-grad-cam",
+          "input": 6265,
+          "tests": 178
+        },
+        {
+          "id": "pytz",
+          "input": 7308,
+          "tests": 235
+        },
+        {
+          "id": "records",
+          "input": 3777,
+          "tests": 31
+        },
+        {
+          "id": "requests-html",
+          "input": 5417,
+          "tests": 41
+        },
+        {
+          "id": "retrying",
+          "input": 6670,
+          "tests": 23
+        },
+        {
+          "id": "rich-click",
+          "input": 53517,
+          "tests": 145
+        },
+        {
+          "id": "schedule-master",
+          "input": 7443,
+          "tests": 81
+        },
+        {
+          "id": "schema",
+          "input": 7639,
+          "tests": 118
+        },
+        {
+          "id": "six",
+          "input": 11526,
+          "tests": 200
+        },
+        {
+          "id": "sklearn",
+          "input": 13252,
+          "tests": 70
+        },
+        {
+          "id": "sortedcontainers",
+          "input": 40574,
+          "tests": 296
+        },
+        {
+          "id": "sqlparse",
+          "input": 25904,
+          "tests": 461
+        },
+        {
+          "id": "stable-baselines3",
+          "input": 89592,
+          "tests": 798
+        },
+        {
+          "id": "stamina",
+          "input": 10050,
+          "tests": 129
+        },
+        {
+          "id": "structlog",
+          "input": 39203,
+          "tests": 828
+        },
+        {
+          "id": "synthetic",
+          "input": 26570,
+          "tests": 93
+        },
+        {
+          "id": "tablib",
+          "input": 17428,
+          "tests": 172
+        },
+        {
+          "id": "tenacity",
+          "input": 15514,
+          "tests": 124
+        },
+        {
+          "id": "tinydb",
+          "input": 12142,
+          "tests": 204
+        },
+        {
+          "id": "tqdm",
+          "input": 23658,
+          "tests": 139
+        },
+        {
+          "id": "trimming",
+          "input": 6735,
+          "tests": 10
+        },
+        {
+          "id": "tsfresh",
+          "input": 35695,
+          "tests": 317
+        },
+        {
+          "id": "typing_extensions",
+          "input": 10574,
+          "tests": 535
+        },
+        {
+          "id": "uiautomator",
+          "input": 22871,
+          "tests": 101
+        },
+        {
+          "id": "unidecode",
+          "input": 11104,
+          "tests": 65
+        },
+        {
+          "id": "unittest-parametrize",
+          "input": 9069,
+          "tests": 26
+        },
+        {
+          "id": "verifiers",
+          "input": 9410,
+          "tests": 171
+        },
+        {
+          "id": "voluptuous",
+          "input": 16069,
+          "tests": 152
+        },
+        {
+          "id": "wifiphisher",
+          "input": 20357,
+          "tests": 43
+        },
+        {
+          "id": "wsgidav",
+          "input": 44063,
+          "tests": 36
+        },
+        {
+          "id": "xlrd",
+          "input": 10287,
+          "tests": 84
+        },
+        {
+          "id": "ydata-profiling",
+          "input": 92113,
+          "tests": 2182
+        }
+      ]
+    }
+  },
+  "independent": {
+    "source": "https://huggingface.co/datasets/MathArena/smallmath/tree/bac2249b870933b3719bb3cc8b947458afbfe0d9",
+    "output": 4096,
+    "counts": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "keyDigest": "22da3a776354fa9a048f4a0d921711f757e97e5b90e28e8b99b175520ed06e26",
+    "maxInput": 945
+  }
+}

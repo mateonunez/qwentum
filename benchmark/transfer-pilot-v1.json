@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "status": "plan-only",
+  "autoStart": false,
+  "catalog": "15ee380d8144d44b5369b3bb896eb1365f365a84e0b98e3f8d739a94177dd10d",
+  "tokenizer": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e",
+  "variants": [
+    {
+      "name": "Original",
+      "phi": null,
+      "a": 0,
+      "b": 0,
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "row": "5adcb7dacb71f65ee75034a8df2201548c30b93cb935ad70a4c8b6e2908179c6"
+    }
+  ],
+  "settings": {
+    "model": "Qwen4-35B-A3B Compact",
+    "effort": "high",
+    "decoding": "greedy",
+    "language": "en",
+    "workers": 1,
+    "caps": [
+      4096,
+      8192,
+      16384
+    ],
+    "counter": "generated-across-turns",
+    "reset": "fresh-workspace-and-session-per-trial",
+    "specification": "full-file-with-paged-reads",
+    "selection": "input-length-quantile-midpoints"
+  },
+  "suites": {
+    "terminal": {
+      "ids": [
+        "coq-block-bound",
+        "takens-embedding-lean"
+      ],
+      "scoring": "proof-verdict",
+      "sourceDigest": "4666faacb34004ed6f0106e67016a620202e818e2a0abf48a124865f67ec3d5c"
+    },
+    "deepswe": {
+      "ids": [
+        "numba-stencil-boundary-modes",
+        "fastapi-implicit-head-options",
+        "tomlkit-toml-table-converters",
+        "bandit-structured-nosec-directives",
+        "sqlfmt-create-table-ddl-formatting",
+        "ipython-session-bundle-replay"
+      ],
+      "scoring": "binary-reward",
+      "sourceDigest": "7acb1be5e4e51b5ae6a5e6a78ac7e89f33c59fe3fc1ab444963af52f5ceed0c8"
+    },
+    "nl2repo": {
+      "ids": [
+        "retrying",
+        "python-fsutil",
+        "pytestify",
+        "humanize",
+        "cookiecutter",
+        "more-Itertools"
+      ],
+      "scoring": "project-pass-fraction",
+      "sourceDigest": "9e81daf0a532f4c9152ab1e8e226fd85e437cf8858e4ef8e84ef58aee8abb380"
+    }
+  },
+  "comparison": {
+    "variants": [],
+    "requires": [
+      "gpqa-short",
+      "gpqa-long",
+      "ranking-review"
+    ]
+  }
+}
