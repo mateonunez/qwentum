@@ -4,9 +4,13 @@
 
 The experiment asks whether a different decision to end reasoning can preserve correct answers while reducing inference cost. It uses Qwen4 Compact, English prompts, High reasoning and greedy decoding. The installed model stays unchanged. All operations run on classical hardware.
 
-[Active GPQA schedule](#focused-gpqa-long) · [H33 coverage screen](H33.md) · [Next cycle · Hypothesis pipeline draft](HYPOTHESIS-PIPELINE.md)
+[Active GPQA schedule](#focused-gpqa-long) · [H33 coverage screen](H33.md) · [Home · Screening and qualification](HYPOTHESIS-PIPELINE.md)
 
 ## Reading Ultima
+
+[Home](http://127.0.0.1:5173/#home/live/en) follows the same validated reports every five seconds. Choose a benchmark to stay on that panel. Click a question cell to inspect it, use arrow keys to move and select **Follow** to resume tracking. A click or tap pins the tooltip. Escape, a second click or a click elsewhere dismisses it. **Saved** filters to questions with matching local sequences. Copy an answer link to reopen that cell, for example [H33.1 on E32](http://127.0.0.1:5173/#home/long/E32/H33.1/en). The link contains identifiers only. Throughput divides charged generated tokens by active seconds. Elapsed time also includes pauses and monitoring.
+
+H33 first reproduces H16.3 on the full panel. A replay marker reports cursor progress. It contributes no H33 grade. The five strategies then share verification requests and publish five decisions together for each question. During this second pass Home displays the recorded base trace when available, the latest five outcomes and each strategy's additional charges. These probes do not stream a second reasoning transcript. Only final decision rows count toward the ranking.
 
 Ultima opens in English. Use the language switch or append `/it` for Italian. Below live reasoning, inspect individual questions, then the ranking and comparison plan. The Short ranking covers all 59 versions. Long covers 35 versions. The combined comparison uses their intersection by name. A dash means no measurement or no comparable rank. Graded includes all completed responses. The estimate follows the current version while the table ranks completed runs. Use the panel selector to inspect a single budget. The [H10 pilot](http://127.0.0.1:5173/#archivio/pilot/en) retains its historical ordering in the archive.
 

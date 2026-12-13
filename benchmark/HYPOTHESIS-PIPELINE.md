@@ -1,10 +1,17 @@
 # Ultima hypothesis pipeline
 
-**Design draft · 13 December 2026** · [Active GPQA schedule](ULTIMA.md#focused-gpqa-long) · [Research screen](../research/screen/README.md) · [Transfer pilot](TRANSFER.md)
+**Home · Local review workflow · 13 December 2026** · [Active GPQA schedule](ULTIMA.md#focused-gpqa-long) · [Research screen](../research/screen/README.md) · [Transfer pilot](TRANSFER.md)
 
 The next cycle should answer one question at each step. What would falsify this conjecture? Can the mechanism work on this model? Does it improve the outcome on unseen questions? Does that benefit survive the move to a specific task?
 
-This draft leaves the active schedule, all three supplements and the transfer hold unchanged. The screen currently produces local reports. No report enrolls a variant or starts inference.
+This workflow leaves the active schedule, all three supplements and the transfer hold unchanged. The screen currently produces local reports. No report enrolls a variant or starts inference.
+
+## Use Home
+
+1. Open [Screening](http://127.0.0.1:5173/#home/screen/en). Create a proposal or refine one from the catalog. Each edit appends a local draft with a parent, prediction, control and rejection criterion. Export the register to preserve it outside this browser. Export the plan draft and fill in the missing evidence before testing.
+2. In [Qualification](http://127.0.0.1:5173/#home/review/en), open one v2 JSON plan for the entire confirmatory family, up to 300 claims. Declare all previously seen group IDs in `exposed`, all training groups in `plan.fit` and the ordered, untouched IDs, protocol digest and token cap per panel. Include source revision, parents, implementation, screen, discovery and environment SHA-256 digests, setup bound and intended tasks. The nested v1 scorer plan requires fresh native tests. Set runtime support and open-ended task readiness from external evidence. The UI cannot establish either from the historical scores.
+3. Preserve the digest and a dated freeze receipt externally. Download the trial template. For each panel provide distinct primary and repeat receipt digests and the measured setup cost. Both `rows` and `replication` require one record per question with `id`, `reference`, `control` and `candidate`. Each arm supplies `status`, active `ms`, `emitted` and `reasoning`. Exact acceleration additionally requires equal sequence hashes, equal choices and `ended: true`. Price verification and rollback in the active cost.
+4. Import the trials together. Check the paired outcomes and sensitivity, then record and export a separate decision for each eligible suite before leaving the page. Home checks consistency of submitted identities and measurements. Authenticity, exhaustiveness of exposure history, independent execution, actual grading and authorization remain external checks. There is no queue writer. Old GPQA comparisons are descriptive.
 
 ## The path through Ultima
 
@@ -97,7 +104,7 @@ Alternate execution order with matched warmups, hardware, runtime, power policy 
 
 Keep the exploration log separate from the confirmatory family. Record all searched configurations. Only a configuration selected entirely on development data can enter a fresh comparison. Lock the complete list of confirmatory claims, including separately tested variants, comparators, budgets and analysis points, before opening the holdout. Running in chunks changes storage only.
 
-The current scorer caps a batch at 100 and applies a fixed factor of 100. For the next cycle, propose a single ordered family and a Holm correction at 5% across its claims. Use raw one-sided paired sign probabilities with one observation per independent question, excluding ties. When both comparators and multiple budgets must pass, take the largest required probability for that claim. Count optional alternative ways to win as separate claims. Retain missing or stopped claims in the family with no rejection. Freeze the repeat rule up front and require both passes. Never pool repeat rows or evaluate until a threshold happens to pass.
+The original research scorer caps a batch at 100 and applies a fixed factor of 100. The [Home evaluator](../src/home/campaign.js) uses one ordered family and a Holm correction at 5% across all its claims, counting incomplete claims at probability one. Use raw one-sided paired sign probabilities with one observation per independent question, excluding ties. When both comparators and multiple budgets must pass, take the largest required probability for that claim. Count optional alternative ways to win as separate claims. Retain missing or stopped claims in the family with no rejection. Freeze the repeat rule up front and require both passes. Never pool repeat rows or evaluate until a threshold happens to pass.
 
 For example, 300 actual confirmatory claims give a first cutoff of 0.05 / 300. Even 12 unanimous, independent wins yield 1 / 4,096, above this cutoff. Thirteen yield 1 / 8,192. An 11-question panel cannot clear this first hurdle. Check attainable sensitivity before allocating hardware. The test addresses direction. Report effect size, uncertainty, task coverage and failures separately. A sparse panel can justify more evidence without proving improvement or failure.
 

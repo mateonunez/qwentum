@@ -1,255 +1,1174 @@
-.shell:has(.hmHome){width:min(96%,1660px);padding-top:0}
-.hmHome{--soft:#aab5c8;--lilac:#c5b3ff;--pad:clamp(14px,1.4vw,24px);display:grid;grid-template-columns:198px minmax(0,1fr);gap:clamp(18px,2.1vw,36px);font-size:13px;font-variant-numeric:tabular-nums}
-.hmHome h1{font-size:clamp(26px,2.2vw,33px);letter-spacing:-.043em;font-weight:650;line-height:1.28;margin:5px 0}
-.hmHome h2{font-size:17px;font-weight:620;letter-spacing:-.03em}
-.hmHome h2 svg,.hmGood{color:var(--lime)}
-.hmHome svg{width:16px;height:16px}
-.hmHome .qlDial svg{width:100%;height:100%}
-.hmMain{min-width:0;padding:24px 0 42px;container-type:inline-size}
-.hmRail{position:sticky;top:0;align-self:start;max-height:100dvh;overflow:auto;scrollbar-width:thin;padding:24px 16px 30px 0;border-right:1px solid var(--edge);min-height:calc(100vh - 75px)}
-.hmRail>strong{display:block;font-size:21px;letter-spacing:-.7px;margin:0 10px 12px}
-.hmMenu{display:grid;gap:3px}
-.hmMenu small,.hmKicker{font:500 11px var(--mono);letter-spacing:.085em;text-transform:uppercase;color:var(--soft)}
-.hmMenu small{margin:23px 10px 6px}
-.hmMenu a{min-height:37px;border-radius:8px;color:var(--soft);font-size:13px;font-weight:520; padding:9px 10px}
-.hmMenu a:hover,.hmIcon:hover,.hmHome .hmToolbar button:hover{color:white;background:#1a1f2a}
-.hmMenu [aria-current],.hmMenu [aria-current]:hover{color:var(--lime);background:#bdf98213}
-.hmMenu em,.hmBatch span{display:block;color:var(--muted);font:11px var(--mono);margin-top:4px}
-.hmBatch{padding:7px 10px;display:grid;gap:5px}
-.hmBatch b{color:#d7deec;font:500 13px var(--mono)}
-.hmBatch span{display:inline}
-.hmBatch>div{display:flex;gap:6px}
-.hmBatch a{font-size:11px;padding:4px 7px;min-height:24px;background:#141821;border-radius:5px;gap:3px}
-.hmBatch i,.hmKicker i{height:6px;width:6px}
-.hmHeading,.hmLine,.hmToolbar,.hmReadTabs,.hmPills,.hmSearch,.hmGrade,.hmLegend,.hmLegend span,.hmMatrixTools,.hmCheck,.hmName,.hmDelta,.hmKicker,.hmFoot summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.hmHeading,.hmLine,.hmProgress>div,.hmDelta{justify-content:space-between}
-.hmHeading{margin-bottom:18px;gap:12px}
-.hmHeading p,.hmEmpty,.hmHome details p,.hmHome .hmToolbar,.hmLine>span{color:var(--soft);line-height:1.55}
-.hmKicker span,.hmState{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.03em;padding:3px 8px;border-radius:5px;background:#202632;color:var(--soft)}
-.hmKicker .hmLive,.hmState.ok{color:var(--lime);background:#bdf98215}
-.hmProgress{width:clamp(248px,28%,370px)}
-.hmProgress>div{display:flex;align-items:baseline;color:var(--soft);font:12px var(--mono)}
-.hmProgress b{color:white;font-size:21px;font-weight:500;line-height:1.1}
-.hmProgress b span{color:var(--soft);font-size:15px}
-.hmProgress strong{color:var(--lime);font-weight:500}
-.hmProgress small{color:var(--lime);font-size:13px}
-.hmHome progress{width:100%;height:5px;display:block;margin:10px 0;border:0;appearance:none;background:#242a35;border-radius:7px;overflow:hidden}
-.hmHome progress::-webkit-progress-bar{background:transparent}
-.hmHome progress::-webkit-progress-value{background:var(--lime);border-radius:7px}
-.hmHome progress::-moz-progress-bar{background:var(--lime)}
-.hmToolbar{margin:12px 0 0;gap:12px;font-size:12px}
-.hmToolbar button,.hmToolbar a,.hmFoot a{gap:6px;color:var(--soft);font-weight:520;border-radius:6px;padding:6px}
-.hmToolbar a,.hmFoot a,.hmHome .hmRight{color:var(--lime)}
-.hmRight{margin-left:auto}
-.hmHome .qLive{margin-top:10px;--ql-height:146px}
-.hmHome .qLive>header{padding:14px var(--pad);flex-wrap:wrap;row-gap:10px}
-.hmHome .qlContext{flex-wrap:wrap;white-space:normal;gap:8px}
-.hmHome .qlPaper{font-size:13px;line-height:1.6}
-.hmHome .qlTools{margin-left:auto}
-.hmPanel,.hmFoot,.hmNow{border-radius:14px;background:var(--panel);border:1px solid var(--edge);padding:var(--pad);min-width:0;margin-top:16px;scroll-margin-top:12px}
-.hmNow{color:var(--lilac);padding:12px 16px}
-.hmNow svg:last-child{margin-left:auto}
-.hmHome .hmPills{gap:4px}
-.hmPills button,.hmBtn,.hmHome select,.hmReadTabs button,.hmIcon{padding:7px 10px;color:var(--soft);font-size:12px;border-radius:7px;gap:6px;min-height:32px;font-weight:530}
-.hmPills button:hover,.hmBtn:hover,.hmReadTabs button:hover{background:#242934}
-.hmHome button[aria-pressed=true]:not(.hmCells button):not(.qlTools button){background:#bdf98212;color:var(--lime);box-shadow:inset 0 0 0 1px #bdf98252}
-.hmHome .hmBtn,.hmHome select,.hmSearch,.hmHome .hmInput{border:1px solid #303845;background:#0d1017;border-radius:8px}
-.hmSearch{padding:0 10px;height:34px;color:var(--soft);gap:6px}
-.hmSearch:focus-within{border-color:var(--lime)}
-.hmSearch input{width:100%;min-width:0;border:0;background:transparent;color:#edf2fc;outline:none;font-size:12px}
-.hmSearch input::placeholder{color:var(--muted)}
-.hmSplit{display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,33%,420px);gap:var(--pad);margin-top:16px}
-.hmMatrix{min-width:0;display:flex;flex-direction:column}
-.hmMatrixTools>.hmSearch{flex:1}
-.hmCheck,.hmLegend{font-size:12px;color:var(--soft);gap:5px}
-.hmCheck input{accent-color:var(--lime)}
-.hmLegend{margin:12px 0;gap:12px}
-.hmLegend span{gap:5px}
-.hmLegend b{display:grid;place-items:center;font-size:12px;width:18px;height:18px;border-radius:4px}
-.hmScroll{overflow:auto;overscroll-behavior:contain;scrollbar-color:#434d60 transparent;scrollbar-width:thin;max-height:460px;min-width:0}
-.hmMatrix .hmScroll{height:378px}
-.hmHome table{border-collapse:separate;border-spacing:0;font:12px var(--mono);width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}
-.hmHome th{font-weight:500;background:var(--panel);color:var(--soft)}
-.hmHome thead th{position:sticky;top:0;z-index:2;font:550 12px 'Inter Variable',sans-serif;box-shadow:inset 0 -1px var(--edge);height:34px}
-.hmHome tr th:first-child{position:sticky;left:0;z-index:1;text-align:left}
-.hmHome thead th:first-child{z-index:3}
-.hmCells th,.hmCells td{padding:2px}
-.hmCells th:first-child{width:84px;min-width:84px}
-.hmCells button{width:100%;min-width:25px;height:25px;border-radius:5px;font:500 13px var(--mono)}
-.hmCells th:first-child button{justify-content:start;padding-left:4px;color:inherit;font-size:12px}
-.hmCells th.on,.hmCells tr.on th{color:var(--lime)}
-.hmCells .dim{opacity:.42}
-.hmCells td button:hover,.hmCells td button:focus-visible{outline:1px solid white;outline-offset:0;opacity:1}
-.hmCells td button[aria-pressed=true]{box-shadow:0 0 0 2px var(--lime);opacity:1}
-.hmHome .g0{color:var(--lime);background:#bdf98222}
-.hmHome .g1{color:#ffa48b;background:#ff917526}
-.hmHome .g2{color:#c3cce0;background:#9aa8c224}
-.hmHome .g3{color:#ccb5ff;background:#b694ff26}
-.hmHome .g4{color:#8590a3;background:#1c212c}
-.hmCells .work{box-shadow:inset 0 0 0 1px var(--lilac);color:white}
-.hmReader,.hmModal{min-width:0;padding:15px 16px;background:#0b0e14;border-radius:11px;border:1px solid var(--edge)}
-.hmReader .hmLine>strong{flex:1;font:550 15px var(--mono);color:var(--lime)}
-.hmReader .hmLine>strong span{color:var(--soft);font:500 12px 'Inter Variable',sans-serif}
-.hmReader .hmIcon{padding:5px;min-height:26px}
-.hmName{margin:7px 0 12px;color:#e3e7ed;font-size:13px;gap:7px}
-.hmName b{font:500 13px var(--mono);color:var(--lilac)}
-.hmGrade{padding:10px;border-radius:7px;font-size:12px;gap:9px}
-.hmGrade b{margin-right:auto}
-.hmGrade span{color:#c6cfdc}
-.hmGrade strong{color:white;font:600 14px var(--mono)}
-.hmStats{display:grid;grid-template-columns:repeat(3,1fr);gap:17px 8px;padding:16px 0}
-.hmStats span,.hmDelta{color:var(--soft);font-size:11px}
-.hmStats strong{display:block;font:500 15px var(--mono);margin-top:4px;white-space:nowrap}
-.hmStats span{white-space:nowrap}
-.hmDelta b{font:12px var(--mono);color:var(--lilac)}
-.hmReadTabs{border-top:1px solid var(--edge);padding-top:10px;margin-top:11px;gap:2px}
-.hmReadTabs button{font-size:11.5px;padding:5px 7px}
-.hmReadTabs button:last-child{margin-left:auto}
-.hmText{font-size:12px;line-height:1.65;color:#bac4d6;overflow:auto;scrollbar-width:thin;max-height:148px;margin-top:10px;overscroll-behavior:contain}
-.hmText pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 var(--mono);margin:0;color:#d9e2ef}
-.hmText small{display:block;margin-bottom:8px;color:var(--lilac)}
-.hmModal{width:min(91vw,880px);padding:24px}
-.hmModal::backdrop{background:#06080dd9}
-.hmModal .hmText{max-height:72vh}
-.hmModal .hmText,.hmModal .hmText pre{font-size:15px;line-height:1.8}
-.hmRankTools{margin:14px 0 9px;font-size:12px}
-.hmRankTools>span{margin-right:auto}
-.hmEst{padding:9px 12px;border-left:2px solid var(--lilac);color:var(--lilac);font:12px var(--mono);background:#b69cff0b;margin:10px 0}
-.hmRanking td,.hmRanking th{padding:8px 10px;text-align:right;border-bottom:1px solid #252b35}
-.hmRanking tbody th{min-width:200px}
-.hmRanking th button{width:100%;justify-content:start;text-align:left;color:#eef3fb}
-.hmRanking th button small{font-size:12px;width:20px;text-align:center;color:var(--muted)}
-.hmRanking th button em{font:12px 'Inter Variable',sans-serif;display:block;color:var(--soft);margin-top:3px}
-.hmRanking th button svg{margin-left:auto;opacity:.5;width:13px}
-.hmRanking td small{display:block;font:11px var(--mono);color:var(--soft);margin-top:2px;min-height:10px}
-.hmRanking .winner th,.hmRanking .winner{color:var(--lime);background:#1b251e}
-.hmRanking .base th,.hmRanking .base{background:#22202f}
-.hmRanking tbody tr:hover,.hmRanking tbody tr:hover th{background:#242c39}
-.hmBad,.hmMain p[role=alert]{color:#ffb19a}
-.hmFoot summary,.hmRanking summary{cursor:pointer;color:var(--soft);font-size:12px}
-.hmRanking summary,.hmHome details p{margin-top:12px}
-.hmFoot p{font:12px/1.8 var(--mono)}
-.hmEmpty{padding:20px 4px}
-@container (max-width:980px){
-  .hmSplit{grid-template-columns:minmax(0,1fr) 315px;gap:12px}
-  .hmMain .uWide,.hmHome .qlContext>span:first-child{display:none}
-  .hmLegend{gap:7px;font-size:11px}
+.shell:has(.hmHome) {
+  width: min(96%, 1660px);
+  padding-top: 0;
 }
-@container (max-width:765px){
-  .hmSplit{grid-template-columns:minmax(0,1fr)}
-  .hmMatrix .hmScroll{height:auto;max-height:300px}
-  .hmProgress{width:100%}
-  .hmMain .qlTools{margin-left:0}
-  .hmHome .hmRankTools .hmSearch{width:48%}
-  .hmRankTools>span{width:100%}
-  .hmCheck{font-size:11px}
-  .hmCells button{min-width:29px;height:29px}
-  .hmHome .hmRanking tbody th{min-width:138px;white-space:normal}
-  .hmHome .hmRanking th button em{font-size:11px}
+.hmHome {
+  --soft: #aab5c8;
+  --lilac: #c5b3ff;
+  --pad: clamp(14px, 1.4vw, 24px);
+  display: grid;
+  grid-template-columns: 198px minmax(0, 1fr);
+  gap: clamp(18px, 2.1vw, 36px);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
 }
-@media(max-width:1000px){
-  .hmHome{grid-template-columns:minmax(0,1fr);gap:0}
-  .hmRail{position:static;min-height:auto;max-height:none;overflow-x:auto;display:flex;gap:10px;white-space:nowrap;padding:12px 0;border:0;border-bottom:1px solid var(--edge);align-items:center}
-  .hmRail>strong,.hmRail .hmMenu>small,.hmRail .hmRailItem em{display:none}
-  .hmMenu{display:flex}
-  .hmBatch{display:flex;align-items:center;gap:7px;padding:0 5px}
-  .hmBatch b{font-size:11px}
-  .hmBatch span{display:none}
-  .hmMain{padding-top:16px}
+.hmHome h1 {
+  font-size: clamp(26px, 2.2vw, 33px);
+  letter-spacing: -0.043em;
+  font-weight: 650;
+  line-height: 1.28;
+  margin: 5px 0;
 }
-@media(max-width:940px){.bar:has(.homeLink) nav{gap:10px}.bar:has(.homeLink){gap:15px}.bar:has(.homeLink) nav a{font-size:13px;gap:5px}}
-@media(max-width:570px){
-  .bar:has(.homeLink) nav{width:100%;justify-content:space-between;gap:3px}
-  .bar:has(.homeLink) nav a svg{display:none}
-  .hmHome .hmIcon svg,.hmHome .hmTools svg{width:15px}
-  .hmRail .hmMenu a{font-size:12px}
-  .hmToolbar{gap:3px}
-  .hmToolbar button,.hmHome .hmToolbar a{font-size:11px;padding:5px 3px}
-  .hmStats strong{font-size:14px}
-  .hmPills button{padding:6px}
-  .hmHome .hmReader{padding:11px}
-  .hmHome .hmReader .hmReadTabs button{padding:5px}
+.hmHome h2 {
+  font-size: 17px;
+  font-weight: 620;
+  letter-spacing: -0.03em;
 }
-.hmHome .hmSearch{flex-wrap:nowrap;min-width:120px}
-.hmHome .hmSearch input{width:auto;flex:1}
-.hmHome .hmReader .hmLine>strong{line-height:1.55}
-.hmHome .hmQuestions,.hmHome .hmRanking{scroll-margin-top:64px}
-.hmHome .hmRail .hmRailItem svg{flex-shrink:0}
-.hmHome .hmRanking .hmScroll{max-height:520px}
-.hmHome .hmRanking th button em{max-width:225px;white-space:normal}
-.hmHome .hmRanking tbody tr:hover button strong{color:var(--lime)}
-.hmHome .qLive>header{gap:10px 12px}
-.hmHome .qLive>header .qlContext>span:first-child{display:none}
-.hmHome .qLive>header .qlContext b{font-size:12px}
-.hmHome .qLive>header .qlContext{gap:12px}
-.hmHome .qlTools button:first-child span{display:none}
-.hmHome .qLive .qlTools button:first-child{width:32px;padding:0}
-.hmHome .qLive>header .qlTools{gap:5px}
-.hmHome .qLive>header .qlTools button{height:30px}
-.hmHome .hmStats{gap:14px 6px}
-.hmHome .hmStats span{white-space:normal}
-.hmHome .hmReader .hmReadTabs{flex-wrap:nowrap}
-.hmHome .hmReader .hmReadTabs button{padding-inline:6px}
-.hmHome .hmReader .hmText .uPrompt{font-size:13px}
-.hmHome .hmMatrixTools .hmSearch{max-width:350px;margin-right:auto}
-.hmHome .hmMatrixTools .hmCheck{cursor:pointer}
-.hmHome .hmReader{display:flex;flex-direction:column}
-.hmHome .hmReader>.hmText{flex:1;min-height:100px}
-.hmHome .hmRail .hmBatch span{color:var(--muted)}
-.hmHome .hmRail .hmMenu a[aria-current] svg{color:var(--lime)}
-@container (max-width:940px){
-  .hmHome .qLive>header .qlContext{order:3;flex:1 0 100%;justify-content:start}
-  .hmHome .qLive>header .qlContext>.qlChoices{margin-left:auto}
+.hmHome h2 svg,
+.hmGood {
+  color: var(--lime);
 }
-@container(max-width:520px){
- .hmHome .qLive>header{gap:5px}
- .hmHome .qLive>header .qlContext{margin-top:5px}
- .hmHome .qLive>header h2{font-size:14px}
- .hmHome .qLive>header .qlStatus{font-size:11px}
- .hmHome .hmMatrixTools .hmSearch{flex-basis:100%}
- .hmHome .hmPills{gap:3px}
- .hmHome .hmPills button{padding:5px 6px;font-size:11px}
- .hmHome .hmReader .hmReadTabs button{font-size:11px}
- .hmHome .hmStats strong{font-size:13px}
- .hmHome .hmSearch input{font-size:14px}
+.hmHome svg {
+  width: 16px;
+  height: 16px;
 }
-.hmStages,.hmPhaseLine{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;font-size:12px;line-height:1.55;color:var(--soft)}
-.hmStages{padding:10px 16px;border-radius:10px;background:#1a1c29;margin-top:8px}
-.hmStages strong{display:flex;align-items:center;gap:7px;color:var(--lilac)}
-.hmStages p{width:100%}
-.hmStages b{font-family:var(--mono);color:#e5e9f4}
-.hmPhaseLine{margin-top:12px}
-.hmPhaseLine span:first-child,.hmAnchor{color:var(--lilac)}
-.hmAnchor{margin:8px 0;font:12px/1.5 var(--mono)}
-.hmCells .replayed{background:#242237;color:var(--lilac)}
-.hmCells .checking,.hmCells .playing{background:#33304e;color:#eeeaff}
-.hmCells th,.hmCells td{border-bottom:0}
-.hmHome .hmCells td button{cursor:pointer;text-decoration:none}
-.hmCells th:not(:first-child){text-align:center}
-.hmHome .hmScroll{scroll-padding-top:34px;scroll-padding-left:88px}
-.hmHome .hmMatrix .hmScroll{height:382px;max-height:382px}
-.hmHome .hmMatrix .hmScroll thead th{height:34px}
-.hmHome .hmMatrix .hmScroll tbody th,.hmHome .hmMatrix .hmScroll td{height:29px}
-.hmHome .hmReader .hmGrade span{display:inline-flex;align-items:baseline;gap:6px}
+.hmHome .qlDial svg {
+  width: 100%;
+  height: 100%;
+}
+.hmMain {
+  min-width: 0;
+  padding: 24px 0 42px;
+  container-type: inline-size;
+}
+.hmRail {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  max-height: 100dvh;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 24px 16px 30px 0;
+  border-right: 1px solid var(--edge);
+  min-height: calc(100vh - 75px);
+}
+.hmRail > strong {
+  display: block;
+  font-size: 21px;
+  letter-spacing: -0.7px;
+  margin: 0 10px 12px;
+}
+.hmMenu {
+  display: grid;
+  gap: 3px;
+}
+.hmMenu small,
+.hmKicker {
+  font: 500 11px var(--mono);
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.hmMenu small {
+  margin: 23px 10px 6px;
+}
+.hmMenu a {
+  min-height: 37px;
+  border-radius: 8px;
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: 520;
+  padding: 9px 10px;
+}
+.hmMenu a:hover,
+.hmIcon:hover,
+.hmHome .hmToolbar button:hover {
+  color: white;
+  background: #1a1f2a;
+}
+.hmMenu [aria-current],
+.hmMenu [aria-current]:hover {
+  color: var(--lime);
+  background: #bdf98213;
+}
+.hmMenu em,
+.hmBatch span {
+  display: block;
+  color: var(--muted);
+  font: 11px var(--mono);
+  margin-top: 4px;
+}
+.hmBatch {
+  padding: 7px 10px;
+  display: grid;
+  gap: 5px;
+}
+.hmBatch b {
+  color: #d7deec;
+  font: 500 13px var(--mono);
+}
+.hmBatch span {
+  display: inline;
+}
+.hmBatch > div {
+  display: flex;
+  gap: 6px;
+}
+.hmBatch a {
+  font-size: 11px;
+  padding: 4px 7px;
+  min-height: 24px;
+  background: #141821;
+  border-radius: 5px;
+  gap: 3px;
+}
+.hmBatch i,
+.hmKicker i {
+  height: 6px;
+  width: 6px;
+}
+.hmHeading,
+.hmLine,
+.hmToolbar,
+.hmReadTabs,
+.hmPills,
+.hmSearch,
+.hmGrade,
+.hmLegend,
+.hmLegend span,
+.hmMatrixTools,
+.hmCheck,
+.hmName,
+.hmDelta,
+.hmKicker,
+.hmFoot summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.hmHeading,
+.hmLine,
+.hmProgress > div,
+.hmDelta {
+  justify-content: space-between;
+}
+.hmHeading {
+  margin-bottom: 18px;
+  gap: 12px;
+}
+.hmHeading p,
+.hmEmpty,
+.hmHome details p,
+.hmHome .hmToolbar,
+.hmLine > span {
+  color: var(--soft);
+  line-height: 1.55;
+}
+.hmKicker span,
+.hmState {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: #202632;
+  color: var(--soft);
+}
+.hmKicker .hmLive,
+.hmState.ok {
+  color: var(--lime);
+  background: #bdf98215;
+}
+.hmProgress {
+  width: clamp(248px, 28%, 370px);
+}
+.hmProgress > div {
+  display: flex;
+  align-items: baseline;
+  color: var(--soft);
+  font: 12px var(--mono);
+}
+.hmProgress b {
+  color: white;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+.hmProgress b span {
+  color: var(--soft);
+  font-size: 15px;
+}
+.hmProgress strong {
+  color: var(--lime);
+  font-weight: 500;
+}
+.hmProgress small {
+  color: var(--lime);
+  font-size: 13px;
+}
+.hmHome progress {
+  width: 100%;
+  height: 5px;
+  display: block;
+  margin: 10px 0;
+  border: 0;
+  appearance: none;
+  background: #242a35;
+  border-radius: 7px;
+  overflow: hidden;
+}
+.hmHome progress::-webkit-progress-bar {
+  background: transparent;
+}
+.hmHome progress::-webkit-progress-value {
+  background: var(--lime);
+  border-radius: 7px;
+}
+.hmHome progress::-moz-progress-bar {
+  background: var(--lime);
+}
+.hmToolbar {
+  margin: 12px 0 0;
+  gap: 12px;
+  font-size: 12px;
+}
+.hmToolbar button,
+.hmToolbar a,
+.hmFoot a {
+  gap: 6px;
+  color: var(--soft);
+  font-weight: 520;
+  border-radius: 6px;
+  padding: 6px;
+}
+.hmToolbar a,
+.hmFoot a,
+.hmHome .hmRight {
+  color: var(--lime);
+}
+.hmRight {
+  margin-left: auto;
+}
+.hmHome .qLive {
+  margin-top: 10px;
+  --ql-height: 146px;
+}
+.hmHome .qLive > header {
+  padding: 14px var(--pad);
+  flex-wrap: wrap;
+  row-gap: 10px;
+}
+.hmHome .qlContext {
+  flex-wrap: wrap;
+  white-space: normal;
+  gap: 8px;
+}
+.hmHome .qlPaper {
+  font-size: 13px;
+  line-height: 1.6;
+}
+.hmHome .qlTools {
+  margin-left: auto;
+}
+.hmPanel,
+.hmFoot,
+.hmNow {
+  border-radius: 14px;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  padding: var(--pad);
+  min-width: 0;
+  margin-top: 16px;
+  scroll-margin-top: 12px;
+}
+.hmNow {
+  color: var(--lilac);
+  padding: 12px 16px;
+}
+.hmNow svg:last-child {
+  margin-left: auto;
+}
+.hmHome .hmPills {
+  gap: 4px;
+}
+.hmPills button,
+.hmBtn,
+.hmHome select,
+.hmReadTabs button,
+.hmIcon {
+  padding: 7px 10px;
+  color: var(--soft);
+  font-size: 12px;
+  border-radius: 7px;
+  gap: 6px;
+  min-height: 32px;
+  font-weight: 530;
+}
+.hmPills button:hover,
+.hmBtn:hover,
+.hmReadTabs button:hover {
+  background: #242934;
+}
+.hmHome button[aria-pressed='true']:not(.hmCells button):not(.qlTools button) {
+  background: #bdf98212;
+  color: var(--lime);
+  box-shadow: inset 0 0 0 1px #bdf98252;
+}
+.hmHome .hmBtn,
+.hmHome select,
+.hmSearch,
+.hmHome .hmInput {
+  border: 1px solid #303845;
+  background: #0d1017;
+  border-radius: 8px;
+}
+.hmSearch {
+  padding: 0 10px;
+  height: 34px;
+  color: var(--soft);
+  gap: 6px;
+}
+.hmSearch:focus-within {
+  border-color: var(--lime);
+}
+.hmSearch input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: #edf2fc;
+  outline: none;
+  font-size: 12px;
+}
+.hmSearch input::placeholder {
+  color: var(--muted);
+}
+.hmSplit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(315px, 33%, 420px);
+  gap: var(--pad);
+  margin-top: 16px;
+}
+.hmMatrix {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.hmMatrixTools > .hmSearch {
+  flex: 1;
+}
+.hmCheck,
+.hmLegend {
+  font-size: 12px;
+  color: var(--soft);
+  gap: 5px;
+}
+.hmCheck input {
+  accent-color: var(--lime);
+}
+.hmLegend {
+  margin: 12px 0;
+  gap: 12px;
+}
+.hmLegend span {
+  gap: 5px;
+}
+.hmLegend b {
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+}
+.hmScroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #434d60 transparent;
+  scrollbar-width: thin;
+  max-height: 460px;
+  min-width: 0;
+}
+.hmMatrix .hmScroll {
+  height: 378px;
+}
+.hmHome table {
+  border-collapse: separate;
+  border-spacing: 0;
+  font: 12px var(--mono);
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.hmHome th {
+  font-weight: 500;
+  background: var(--panel);
+  color: var(--soft);
+}
+.hmHome thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  font:
+    550 12px 'Inter Variable',
+    sans-serif;
+  box-shadow: inset 0 -1px var(--edge);
+  height: 34px;
+}
+.hmHome tr th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  text-align: left;
+}
+.hmHome thead th:first-child {
+  z-index: 3;
+}
+.hmCells th,
+.hmCells td {
+  padding: 2px;
+}
+.hmCells th:first-child {
+  width: 84px;
+  min-width: 84px;
+}
+.hmCells button {
+  width: 100%;
+  min-width: 25px;
+  height: 25px;
+  border-radius: 5px;
+  font: 500 13px var(--mono);
+}
+.hmCells th:first-child button {
+  justify-content: start;
+  padding-left: 4px;
+  color: inherit;
+  font-size: 12px;
+}
+.hmCells th.on,
+.hmCells tr.on th {
+  color: var(--lime);
+}
+.hmCells .dim {
+  opacity: 0.42;
+}
+.hmCells td button:hover,
+.hmCells td button:focus-visible {
+  outline: 1px solid white;
+  outline-offset: 0;
+  opacity: 1;
+}
+.hmCells td button[aria-pressed='true'] {
+  box-shadow: 0 0 0 2px var(--lime);
+  opacity: 1;
+}
+.hmHome .g0 {
+  color: var(--lime);
+  background: #bdf98222;
+}
+.hmHome .g1 {
+  color: #ffa48b;
+  background: #ff917526;
+}
+.hmHome .g2 {
+  color: #c3cce0;
+  background: #9aa8c224;
+}
+.hmHome .g3 {
+  color: #ccb5ff;
+  background: #b694ff26;
+}
+.hmHome .g4 {
+  color: #8590a3;
+  background: #1c212c;
+}
+.hmCells .work {
+  box-shadow: inset 0 0 0 1px var(--lilac);
+  color: white;
+}
+.hmReader,
+.hmModal {
+  min-width: 0;
+  padding: 15px 16px;
+  background: #0b0e14;
+  border-radius: 11px;
+  border: 1px solid var(--edge);
+}
+.hmReader .hmLine > strong {
+  flex: 1;
+  font: 550 15px var(--mono);
+  color: var(--lime);
+}
+.hmReader .hmLine > strong span {
+  color: var(--soft);
+  font:
+    500 12px 'Inter Variable',
+    sans-serif;
+}
+.hmReader .hmIcon {
+  padding: 5px;
+  min-height: 26px;
+}
+.hmName {
+  margin: 7px 0 12px;
+  color: #e3e7ed;
+  font-size: 13px;
+  gap: 7px;
+}
+.hmName b {
+  font: 500 13px var(--mono);
+  color: var(--lilac);
+}
+.hmGrade {
+  padding: 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  gap: 9px;
+}
+.hmGrade b {
+  margin-right: auto;
+}
+.hmGrade span {
+  color: #c6cfdc;
+}
+.hmGrade strong {
+  color: white;
+  font: 600 14px var(--mono);
+}
+.hmStats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px 8px;
+  padding: 16px 0;
+}
+.hmStats span,
+.hmDelta {
+  color: var(--soft);
+  font-size: 11px;
+}
+.hmStats strong {
+  display: block;
+  font: 500 15px var(--mono);
+  margin-top: 4px;
+  white-space: nowrap;
+}
+.hmStats span {
+  white-space: nowrap;
+}
+.hmDelta b {
+  font: 12px var(--mono);
+  color: var(--lilac);
+}
+.hmReadTabs {
+  border-top: 1px solid var(--edge);
+  padding-top: 10px;
+  margin-top: 11px;
+  gap: 2px;
+}
+.hmReadTabs button {
+  font-size: 11.5px;
+  padding: 5px 7px;
+}
+.hmReadTabs button:last-child {
+  margin-left: auto;
+}
+.hmText {
+  font-size: 12px;
+  line-height: 1.65;
+  color: #bac4d6;
+  overflow: auto;
+  scrollbar-width: thin;
+  max-height: 148px;
+  margin-top: 10px;
+  overscroll-behavior: contain;
+}
+.hmText pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 12px/1.6 var(--mono);
+  margin: 0;
+  color: #d9e2ef;
+}
+.hmText small {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--lilac);
+}
+.hmModal {
+  width: min(91vw, 880px);
+  padding: 24px;
+}
+.hmModal::backdrop {
+  background: #06080dd9;
+}
+.hmModal .hmText {
+  max-height: 72vh;
+}
+.hmModal .hmText,
+.hmModal .hmText pre {
+  font-size: 15px;
+  line-height: 1.8;
+}
+.hmRankTools {
+  margin: 14px 0 9px;
+  font-size: 12px;
+}
+.hmRankTools > span {
+  margin-right: auto;
+}
+.hmEst {
+  padding: 9px 12px;
+  border-left: 2px solid var(--lilac);
+  color: var(--lilac);
+  font: 12px var(--mono);
+  background: #b69cff0b;
+  margin: 10px 0;
+}
+.hmRanking td,
+.hmRanking th {
+  padding: 8px 10px;
+  text-align: right;
+  border-bottom: 1px solid #252b35;
+}
+.hmRanking tbody th {
+  min-width: 200px;
+}
+.hmRanking th button {
+  width: 100%;
+  justify-content: start;
+  text-align: left;
+  color: #eef3fb;
+}
+.hmRanking th button small {
+  font-size: 12px;
+  width: 20px;
+  text-align: center;
+  color: var(--muted);
+}
+.hmRanking th button em {
+  font:
+    12px 'Inter Variable',
+    sans-serif;
+  display: block;
+  color: var(--soft);
+  margin-top: 3px;
+}
+.hmRanking th button svg {
+  margin-left: auto;
+  opacity: 0.5;
+  width: 13px;
+}
+.hmRanking td small {
+  display: block;
+  font: 11px var(--mono);
+  color: var(--soft);
+  margin-top: 2px;
+  min-height: 10px;
+}
+.hmRanking .winner th,
+.hmRanking .winner {
+  color: var(--lime);
+  background: #1b251e;
+}
+.hmRanking .base th,
+.hmRanking .base {
+  background: #22202f;
+}
+.hmRanking tbody tr:hover,
+.hmRanking tbody tr:hover th {
+  background: #242c39;
+}
+.hmBad,
+.hmMain p[role='alert'] {
+  color: #ffb19a;
+}
+.hmFoot summary,
+.hmRanking summary {
+  cursor: pointer;
+  color: var(--soft);
+  font-size: 12px;
+}
+.hmRanking summary,
+.hmHome details p {
+  margin-top: 12px;
+}
+.hmFoot p {
+  font: 12px/1.8 var(--mono);
+}
+.hmEmpty {
+  padding: 20px 4px;
+}
+@container (max-width:980px) {
+  .hmSplit {
+    grid-template-columns: minmax(0, 1fr) 315px;
+    gap: 12px;
+  }
+  .hmMain .uWide,
+  .hmHome .qlContext > span:first-child {
+    display: none;
+  }
+  .hmLegend {
+    gap: 7px;
+    font-size: 11px;
+  }
+}
+@container (max-width:765px) {
+  .hmSplit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hmMatrix .hmScroll {
+    height: auto;
+    max-height: 300px;
+  }
+  .hmProgress {
+    width: 100%;
+  }
+  .hmMain .qlTools {
+    margin-left: 0;
+  }
+  .hmHome .hmRankTools .hmSearch {
+    width: 48%;
+  }
+  .hmRankTools > span {
+    width: 100%;
+  }
+  .hmCheck {
+    font-size: 11px;
+  }
+  .hmCells button {
+    min-width: 29px;
+    height: 29px;
+  }
+  .hmHome .hmRanking tbody th {
+    min-width: 138px;
+    white-space: normal;
+  }
+  .hmHome .hmRanking th button em {
+    font-size: 11px;
+  }
+}
+@media (max-width: 1000px) {
+  .hmHome {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .hmRail {
+    position: static;
+    min-height: auto;
+    max-height: none;
+    overflow-x: auto;
+    display: flex;
+    gap: 10px;
+    white-space: nowrap;
+    padding: 12px 0;
+    border: 0;
+    border-bottom: 1px solid var(--edge);
+    align-items: center;
+  }
+  .hmRail > strong,
+  .hmRail .hmMenu > small,
+  .hmRail .hmRailItem em {
+    display: none;
+  }
+  .hmMenu {
+    display: flex;
+  }
+  .hmBatch {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 5px;
+  }
+  .hmBatch b {
+    font-size: 11px;
+  }
+  .hmBatch span {
+    display: none;
+  }
+  .hmMain {
+    padding-top: 16px;
+  }
+}
+@media (max-width: 940px) {
+  .bar:has(.homeLink) nav {
+    gap: 10px;
+  }
+  .bar:has(.homeLink) {
+    gap: 15px;
+  }
+  .bar:has(.homeLink) nav a {
+    font-size: 13px;
+    gap: 5px;
+  }
+}
+@media (max-width: 570px) {
+  .bar:has(.homeLink) nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 3px;
+  }
+  .bar:has(.homeLink) nav a svg {
+    display: none;
+  }
+  .hmHome .hmIcon svg,
+  .hmHome .hmTools svg {
+    width: 15px;
+  }
+  .hmRail .hmMenu a {
+    font-size: 12px;
+  }
+  .hmToolbar {
+    gap: 3px;
+  }
+  .hmToolbar button,
+  .hmHome .hmToolbar a {
+    font-size: 11px;
+    padding: 5px 3px;
+  }
+  .hmStats strong {
+    font-size: 14px;
+  }
+  .hmPills button {
+    padding: 6px;
+  }
+  .hmHome .hmReader {
+    padding: 11px;
+  }
+  .hmHome .hmReader .hmReadTabs button {
+    padding: 5px;
+  }
+}
+.hmHome .hmSearch {
+  flex-wrap: nowrap;
+  min-width: 120px;
+}
+.hmHome .hmSearch input {
+  width: auto;
+  flex: 1;
+}
+.hmHome .hmReader .hmLine > strong {
+  line-height: 1.55;
+}
+.hmHome .hmQuestions,
+.hmHome .hmRanking {
+  scroll-margin-top: 64px;
+}
+.hmHome .hmRail .hmRailItem svg {
+  flex-shrink: 0;
+}
+.hmHome .hmRanking .hmScroll {
+  max-height: 520px;
+}
+.hmHome .hmRanking th button em {
+  max-width: 225px;
+  white-space: normal;
+}
+.hmHome .hmRanking tbody tr:hover button strong {
+  color: var(--lime);
+}
+.hmHome .qLive > header {
+  gap: 10px 12px;
+}
+.hmHome .qLive > header .qlContext > span:first-child {
+  display: none;
+}
+.hmHome .qLive > header .qlContext b {
+  font-size: 12px;
+}
+.hmHome .qLive > header .qlContext {
+  gap: 12px;
+}
+.hmHome .qlTools button:first-child span {
+  display: none;
+}
+.hmHome .qLive .qlTools button:first-child {
+  width: 32px;
+  padding: 0;
+}
+.hmHome .qLive > header .qlTools {
+  gap: 5px;
+}
+.hmHome .qLive > header .qlTools button {
+  height: 30px;
+}
+.hmHome .hmStats {
+  gap: 14px 6px;
+}
+.hmHome .hmStats span {
+  white-space: normal;
+}
+.hmHome .hmReader .hmReadTabs {
+  flex-wrap: nowrap;
+}
+.hmHome .hmReader .hmReadTabs button {
+  padding-inline: 6px;
+}
+.hmHome .hmReader .hmText .uPrompt {
+  font-size: 13px;
+}
+.hmHome .hmMatrixTools .hmSearch {
+  max-width: 350px;
+  margin-right: auto;
+}
+.hmHome .hmMatrixTools .hmCheck {
+  cursor: pointer;
+}
+.hmHome .hmReader {
+  display: flex;
+  flex-direction: column;
+}
+.hmHome .hmReader > .hmText {
+  flex: 1;
+  min-height: 100px;
+}
+.hmHome .hmRail .hmBatch span {
+  color: var(--muted);
+}
+.hmHome .hmRail .hmMenu a[aria-current] svg {
+  color: var(--lime);
+}
+@container (max-width:940px) {
+  .hmHome .qLive > header .qlContext {
+    order: 3;
+    flex: 1 0 100%;
+    justify-content: start;
+  }
+  .hmHome .qLive > header .qlContext > .qlChoices {
+    margin-left: auto;
+  }
+}
+@container (max-width:520px) {
+  .hmHome .qLive > header {
+    gap: 5px;
+  }
+  .hmHome .qLive > header .qlContext {
+    margin-top: 5px;
+  }
+  .hmHome .qLive > header h2 {
+    font-size: 14px;
+  }
+  .hmHome .qLive > header .qlStatus {
+    font-size: 11px;
+  }
+  .hmHome .hmMatrixTools .hmSearch {
+    flex-basis: 100%;
+  }
+  .hmHome .hmPills {
+    gap: 3px;
+  }
+  .hmHome .hmPills button {
+    padding: 5px 6px;
+    font-size: 11px;
+  }
+  .hmHome .hmReader .hmReadTabs button {
+    font-size: 11px;
+  }
+  .hmHome .hmStats strong {
+    font-size: 13px;
+  }
+  .hmHome .hmSearch input {
+    font-size: 14px;
+  }
+}
+.hmStages,
+.hmPhaseLine {
+  display: flex;
+  align-items: center;
+  gap: 8px 18px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--soft);
+}
+.hmStages {
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #1a1c29;
+  margin-top: 8px;
+}
+.hmStages strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--lilac);
+}
+.hmStages p {
+  width: 100%;
+}
+.hmStages b {
+  font-family: var(--mono);
+  color: #e5e9f4;
+}
+.hmPhaseLine {
+  margin-top: 12px;
+}
+.hmPhaseLine span:first-child,
+.hmAnchor {
+  color: var(--lilac);
+}
+.hmAnchor {
+  margin: 8px 0;
+  font: 12px/1.5 var(--mono);
+}
+.hmCells .replayed {
+  background: #242237;
+  color: var(--lilac);
+}
+.hmCells .checking,
+.hmCells .playing {
+  background: #33304e;
+  color: #eeeaff;
+}
+.hmCells th,
+.hmCells td {
+  border-bottom: 0;
+}
+.hmHome .hmCells td button {
+  cursor: pointer;
+  text-decoration: none;
+}
+.hmCells th:not(:first-child) {
+  text-align: center;
+}
+.hmHome .hmScroll {
+  scroll-padding-top: 34px;
+  scroll-padding-left: 88px;
+}
+.hmHome .hmMatrix .hmScroll {
+  height: 382px;
+  max-height: 382px;
+}
+.hmHome .hmMatrix .hmScroll thead th {
+  height: 34px;
+}
+.hmHome .hmMatrix .hmScroll tbody th,
+.hmHome .hmMatrix .hmScroll td {
+  height: 29px;
+}
+.hmHome .hmReader .hmGrade span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
 
-.hmCells td .saved{position:relative}
-.hmCells td .saved:after{content:'';position:absolute;right:3px;top:3px;width:4px;height:4px;border-radius:1px;background:currentColor}
-.hmHome .hmMatrix .hmScroll thead th{background-color:var(--panel)}
-.hmReader .hmGrade strong{margin-left:3px}
-.hmHome .hmPills button{min-height:32px}
-.hmHome .hmPills .hmBtn{white-space:nowrap}
-.hmHome .hmRanking td:last-child{color:inherit}
-@container(max-width:765px){
- .hmHome .hmMatrix .hmScroll{height:auto;max-height:298px}
- .hmHome .hmReader .hmText{max-height:186px}
+.hmCells td .saved:after {
+  content: '';
+  position: absolute;
+  right: 3px;
+  top: 3px;
+  width: 4px;
+  height: 4px;
+  border-radius: 1px;
+  background: currentColor;
 }
-.hmHome .hmVerify{padding-block:14px}
-.hmVerify .hmText{background:#0b0e14;border-radius:8px;padding:12px;max-height:150px}
-.hmVerify .hmLine>span{margin-left:auto;font:12px var(--mono)}
-.hmDecisions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:11px var(--mono);margin-top:12px;color:var(--soft)}
-.hmDecisions span{margin-right:4px}
-.hmDecisions button{border-radius:5px;font:inherit;padding:5px 8px}
-.hmDecisions button:hover{outline:1px solid currentColor}
-.hmLegend .hmKey{background:#293044;color:#eee}
-.hmHome .hmCells td button.saved{position:relative}
-@container(max-width:680px){.hmVerify .hmLine>span{margin:0}}
+.hmHome .hmMatrix .hmScroll thead th {
+  background-color: var(--panel);
+}
+
+.hmHome .hmPills button {
+  min-height: 32px;
+}
+.hmHome .hmPills .hmBtn {
+  white-space: nowrap;
+}
+.hmHome .hmRanking td:last-child {
+  color: inherit;
+}
+@container (max-width:765px) {
+  .hmHome .hmMatrix .hmScroll {
+    height: auto;
+    max-height: 298px;
+  }
+  .hmHome .hmReader .hmText {
+    max-height: 186px;
+  }
+}
+.hmHome .hmVerify {
+  padding-block: 14px;
+}
+.hmVerify .hmText {
+  background: #0b0e14;
+  border-radius: 8px;
+  padding: 12px;
+  max-height: 150px;
+}
+.hmVerify .hmLine > span {
+  margin-left: auto;
+  font: 12px var(--mono);
+}
+.hmDecisions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font: 11px var(--mono);
+  margin-top: 12px;
+  color: var(--soft);
+}
+.hmDecisions span {
+  margin-right: 4px;
+}
+.hmDecisions button {
+  border-radius: 5px;
+  font: inherit;
+  padding: 5px 8px;
+}
+.hmDecisions button:hover {
+  outline: 1px solid currentColor;
+}
+.hmLegend .hmKey {
+  background: #293044;
+  color: #eee;
+}
+.hmHome .hmCells td button.saved {
+  position: relative;
+}
+@container (max-width:680px) {
+  .hmVerify .hmLine > span {
+    margin: 0;
+  }
+}
+
+@container (max-width:520px) {
+  .hmHome .hmFilters {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .hmHome .hmFilters button {
+    white-space: nowrap;
+    justify-content: center;
+    min-height: 34px;
+    background: #191e28;
+  }
+  .hmHome .hmMatrix .hmScroll {
+    max-height: 298px;
+  }
+  .hmHome .hmLegend {
+    gap: 7px 10px;
+  }
+  .hmHome .hmVerify .hmLine > span {
+    display: block;
+    width: 100%;
+    order: 3;
+  }
+}
+.hmHome .hmMethod {
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: 1;
+}
+.hmHome .hmMethod svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  color: var(--soft);
+}
+.hmHome .hmMethod:hover {
+  color: var(--lime);
+}

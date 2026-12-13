@@ -149,6 +149,8 @@ export default function ReasoningLive({ lang, titles, replay }) {
   const [answerKey, setAnswerKey] = useState(null)
   const { current, previous, state } = usePreview(open)
   const frame = frozen || current
+  const arm = replay && frame?.arm === 'H33.1' ? 'H16.3' : frame?.arm
+  const title = arm !== frame?.arm ? t('Base di H33', 'H33 baseline') : titles?.[arm]
   const loop = open && repeatedTail(frame?.text)
   const live = !frozen && state === 'live'
   const output = useRef(null)
@@ -207,7 +209,7 @@ export default function ReasoningLive({ lang, titles, replay }) {
         {frame && open && (
           <div className="qlContext">
             <span>{laneLabels(t)[i]}</span>
-            <b {...hint(t, replay && frame.arm==='H33.1'?'H16.3':frame.arm, replay && frame.arm==='H33.1'?'H16.3':frame.arm)}>{replay && frame.arm==='H33.1' ? 'H16.3 · '+t('Base di H33','H33 baseline') : frame.arm+(titles?.[frame.arm] ? ' · ' + titles[frame.arm] : '')}</b>
+            <b {...hint(t, arm, arm)}>{arm}{title && ' · ' + title}</b>
             <b>{id}</b>
             <Choices frame={frame} answerKey={answerKey} t={t} />
           </div>
