@@ -1,0 +1,368 @@
+{
+  "id": "gpqa-temporal-v3",
+  "builder": "fd3eef3a25304c37d3d3124e16e5395d09aa5b9b20ac0c2d9891765e11612668",
+  "parent": "6dba72b9f804962d17a7e5898b081c01ff57b16e587047cd6bfefad9e978a875",
+  "weights": "df96b2cc82ceb5d11d36c6956e27318494840785cb55af74fe8baa20fdd55d7d",
+  "profile": {
+    "duty": 0.5,
+    "workers": 1,
+    "context": 6144,
+    "expertCache": 64,
+    "promptCheckpoints": 1,
+    "sampleSeconds": 5,
+    "criticalPressure": "stop"
+  },
+  "extension": "4444bca511a3b1f11f259b8311b4be70c19118e91cb9d4fb5d8c845a9b6c3aae",
+  "shortRows": "b77b6c62e5d5a662572755624ae09f3c54b87faef10b020f90aa99152755eec6",
+  "h33": "790bc6857d98478dfd5d4742aae2aa23e2eceddc3e35f280215b24fa7aa45763",
+  "final": "cf7d77037052ad26a067a926bc274a8e4b707391c55ef009ac354ffa9a5e424c",
+  "arms": [
+    "H38-C",
+    "H38.1",
+    "H38.2"
+  ],
+  "configs": [
+    {
+      "name": "H38-C",
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "row": "003a90259f7589f4de84da73e384e1c83b11533388077292663deb7100a4b620"
+    },
+    {
+      "name": "H38.1",
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "row": "c94f041f8c9bf4a69ef6ae31696f34df2ecf736b6be8d8d4dd31338b5c7d782c"
+    },
+    {
+      "name": "H38.2",
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "row": "f21a48d767afadfa176af9d23fa21d1230a1b3ab33541bae5930fa9ab5cde335"
+    }
+  ],
+  "audit": {
+    "H38-C": {
+      "targets": [
+        128,
+        80,
+        192,
+        512,
+        512,
+        null
+      ],
+      "constraints": 1942,
+      "norm": 0.403494764,
+      "scales": [
+        0.95,
+        0.955,
+        0.96,
+        0.965,
+        0.97,
+        0.975,
+        0.98,
+        0.985,
+        0.99,
+        0.995,
+        1.0,
+        1.005,
+        1.01,
+        1.015,
+        1.02,
+        1.025,
+        1.03,
+        1.035,
+        1.04,
+        1.045,
+        1.05
+      ],
+      "minMargins": [
+        0.529086,
+        0.609313,
+        0.675881,
+        0.755386,
+        0.807839,
+        0.854929,
+        0.908797,
+        0.999084,
+        0.988322,
+        0.985858,
+        1.008803,
+        1.004543,
+        0.938354,
+        0.889458,
+        0.841919,
+        0.761546,
+        0.738599,
+        0.692765,
+        0.638689,
+        0.579125,
+        0.541717
+      ],
+      "hash": "003a90259f7589f4de84da73e384e1c83b11533388077292663deb7100a4b620",
+      "shiftAtStart": [
+        0.065959,
+        0.263756,
+        0.099589,
+        0.183872,
+        0.391695,
+        0.070153
+      ]
+    },
+    "H38.1": {
+      "targets": [
+        128,
+        80,
+        192,
+        512,
+        512,
+        null
+      ],
+      "constraints": 1942,
+      "norm": 0.403393511,
+      "scales": [
+        0.95,
+        0.955,
+        0.96,
+        0.965,
+        0.97,
+        0.975,
+        0.98,
+        0.985,
+        0.99,
+        0.995,
+        1.0,
+        1.005,
+        1.01,
+        1.015,
+        1.02,
+        1.025,
+        1.03,
+        1.035,
+        1.04,
+        1.045,
+        1.05
+      ],
+      "minMargins": [
+        0.537139,
+        0.608747,
+        0.671898,
+        0.744991,
+        0.795077,
+        0.864055,
+        0.924122,
+        0.988351,
+        0.991698,
+        1.003188,
+        0.996946,
+        0.992519,
+        0.94537,
+        0.889685,
+        0.826513,
+        0.777825,
+        0.743284,
+        0.697138,
+        0.643375,
+        0.591932,
+        0.533999
+      ],
+      "hash": "c94f041f8c9bf4a69ef6ae31696f34df2ecf736b6be8d8d4dd31338b5c7d782c",
+      "shiftAtStart": [
+        0.220177,
+        0.228087,
+        0.046459,
+        0.00913,
+        0.371778,
+        0.123144
+      ]
+    },
+    "H38.2": {
+      "targets": [
+        128,
+        80,
+        192,
+        512,
+        512,
+        null
+      ],
+      "constraints": 1942,
+      "norm": 0.403693107,
+      "scales": [
+        0.95,
+        0.955,
+        0.96,
+        0.965,
+        0.97,
+        0.975,
+        0.98,
+        0.985,
+        0.99,
+        0.995,
+        1.0,
+        1.005,
+        1.01,
+        1.015,
+        1.02,
+        1.025,
+        1.03,
+        1.035,
+        1.04,
+        1.045,
+        1.05
+      ],
+      "minMargins": [
+        0.5258,
+        0.604439,
+        0.698921,
+        0.758384,
+        0.818549,
+        0.877128,
+        0.938906,
+        0.977553,
+        0.99562,
+        0.985276,
+        0.982753,
+        0.991634,
+        0.963913,
+        0.913389,
+        0.853824,
+        0.803962,
+        0.758479,
+        0.699132,
+        0.655273,
+        0.586792,
+        0.532438
+      ],
+      "hash": "f21a48d767afadfa176af9d23fa21d1230a1b3ab33541bae5930fa9ab5cde335",
+      "shiftAtStart": [
+        -0.025956,
+        0.324244,
+        0.154372,
+        0.359926,
+        0.415877,
+        0.028985
+      ]
+    }
+  },
+  "controls": [
+    "Original",
+    "H31",
+    "H31.1",
+    "H7.2",
+    "H7-3D"
+  ],
+  "info": {
+    "H38-C": {
+      "title": [
+        "Miscela fissa",
+        "Fixed mixture"
+      ],
+      "help": [
+        "Combina in parti uguali le direzioni normalizzate di H7.2 e H7-3D sulla base protetta di H31.",
+        "Mix unit H7.2 and H7-3D directions equally with H31 and apply the same protection."
+      ],
+      "rule": "k = 0"
+    },
+    "H38.1": {
+      "title": [
+        "Interferenza iniziale",
+        "Initial interference"
+      ],
+      "help": [
+        "In sviluppo, se H7.2 spinge molto verso la chiusura rispetto a H31, favorisce H7-3D. Una riga fissa approssima questo effetto.",
+        "During fitting, favor H7-3D when H7.2 pushes strongly toward stopping relative to H31. A fixed row approximates this effect."
+      ],
+      "rule": "k = +1"
+    },
+    "H38.2": {
+      "title": [
+        "Interferenza inversa",
+        "Reversed interference"
+      ],
+      "help": [
+        "Inverte il segnale iniziale per verificare se conta il verso della correzione.",
+        "Reverse the prompt signal to test whether the sign of the correction matters."
+      ],
+      "rule": "k = \u22121"
+    }
+  },
+  "lanes": [
+    {
+      "name": "short",
+      "ids": [
+        27,
+        28,
+        30,
+        36,
+        41,
+        54,
+        62,
+        66,
+        81,
+        90,
+        92
+      ],
+      "budget": 1024,
+      "calibration": [],
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "prompts": "e1874945ff731b37d87a5ff5aa9028bcdb1fff67fc41f5a4e4afbf134a2e85ac",
+      "targets": "a4520f0d62b6b6cfc58508db51153faa8c772a313bf24b8104936ba7fdea734d"
+    },
+    {
+      "name": "long",
+      "ids": [
+        32,
+        33,
+        39,
+        44,
+        47,
+        49,
+        52,
+        57,
+        64,
+        68,
+        70,
+        74,
+        79,
+        80,
+        82,
+        88,
+        89,
+        91,
+        94,
+        95
+      ],
+      "budget": 4096,
+      "calibration": [],
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "prompts": "6de5c51287be9052b934ae0a9ccb388349334ef14aeb2139e9b1d21eaf49aa8a",
+      "targets": "95d87a1e3c96c43738fe11b71d629fa4410e71f13beea8e74951ac7f616cc799"
+    }
+  ],
+  "criteria": {
+    "minTokenSavings": 15,
+    "minTimeSavings": 10,
+    "maxLosses": 0,
+    "minNetCorrect": 0,
+    "bootstrapDraws": 20000,
+    "seed": 20261212,
+    "confidence": 0.95,
+    "maxNewWrongNet": 0,
+    "independentConfirmationRequired": true
+  },
+  "generations": 93,
+  "tokenCap": 279552,
+  "duty": 1.0,
+  "after": "15fd099eb0c74fdc4d2b1027ad85da5e59e3f043cd66d50f1eb41f7ac615698f",
+  "stopBefore": "transfer",
+  "dependencies": [
+    "ac97044fc24f78fda25be170ce8408fc7fa1bd3974183e1a734b642a94d95f20",
+    "138ac9640146084619fe749f45420cd1d691affb168f4edd07274618bd6984fb"
+  ],
+  "contrast": "Opposite signed initial CLOSE logit shifts vs H38-C on matched prompts"
+}

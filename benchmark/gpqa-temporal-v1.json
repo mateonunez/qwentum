@@ -1,0 +1,265 @@
+{
+  "id": "gpqa-temporal-v1",
+  "builder": "ac97044fc24f78fda25be170ce8408fc7fa1bd3974183e1a734b642a94d95f20",
+  "parent": "6dba72b9f804962d17a7e5898b081c01ff57b16e587047cd6bfefad9e978a875",
+  "weights": "df96b2cc82ceb5d11d36c6956e27318494840785cb55af74fe8baa20fdd55d7d",
+  "profile": {
+    "duty": 0.5,
+    "workers": 1,
+    "context": 6144,
+    "expertCache": 64,
+    "promptCheckpoints": 1,
+    "sampleSeconds": 5,
+    "criticalPressure": "stop"
+  },
+  "extension": "4444bca511a3b1f11f259b8311b4be70c19118e91cb9d4fb5d8c845a9b6c3aae",
+  "shortRows": "b77b6c62e5d5a662572755624ae09f3c54b87faef10b020f90aa99152755eec6",
+  "h33": "790bc6857d98478dfd5d4742aae2aa23e2eceddc3e35f280215b24fa7aa45763",
+  "final": "cf7d77037052ad26a067a926bc274a8e4b707391c55ef009ac354ffa9a5e424c",
+  "arms": [
+    "H16.4",
+    "H16.5"
+  ],
+  "configs": [
+    {
+      "name": "H16.4",
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "row": "a6ed38b3b5c474153825bfb0d530e07dc5f973c359d8d344ec3c8cd0a2c35175"
+    },
+    {
+      "name": "H16.5",
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "row": "57aa26f035448d78a94302ba93960d16d08f1774af6efc2b80376a174b236783"
+    }
+  ],
+  "audit": {
+    "H16.4": {
+      "targets": [
+        128,
+        256,
+        128,
+        512,
+        512,
+        null
+      ],
+      "constraints": 2054,
+      "norm": 0.395284178,
+      "scales": [
+        0.95,
+        0.955,
+        0.96,
+        0.965,
+        0.97,
+        0.975,
+        0.98,
+        0.985,
+        0.99,
+        0.995,
+        1.0,
+        1.005,
+        1.01,
+        1.015,
+        1.02,
+        1.025,
+        1.03,
+        1.035,
+        1.04,
+        1.045,
+        1.05
+      ],
+      "minMargins": [
+        0.039694,
+        0.118598,
+        0.229274,
+        0.336297,
+        0.432921,
+        0.523524,
+        0.608993,
+        0.710885,
+        0.794293,
+        0.891187,
+        0.992017,
+        0.909564,
+        0.853936,
+        0.781904,
+        0.701543,
+        0.634194,
+        0.570949,
+        0.472559,
+        0.408931,
+        0.339282,
+        0.246181
+      ],
+      "hash": "a6ed38b3b5c474153825bfb0d530e07dc5f973c359d8d344ec3c8cd0a2c35175",
+      "distanceFromH161": 0.03877219
+    },
+    "H16.5": {
+      "targets": [
+        128,
+        256,
+        128,
+        512,
+        512,
+        null
+      ],
+      "constraints": 2054,
+      "norm": 0.394297836,
+      "scales": [
+        0.95,
+        0.955,
+        0.96,
+        0.965,
+        0.97,
+        0.975,
+        0.98,
+        0.985,
+        0.99,
+        0.995,
+        1.0,
+        1.005,
+        1.01,
+        1.015,
+        1.02,
+        1.025,
+        1.03,
+        1.035,
+        1.04,
+        1.045,
+        1.05
+      ],
+      "minMargins": [
+        0.01453,
+        0.11613,
+        0.218671,
+        0.327435,
+        0.421765,
+        0.525239,
+        0.595866,
+        0.697071,
+        0.791581,
+        0.885341,
+        0.984626,
+        0.914934,
+        0.850268,
+        0.772951,
+        0.693493,
+        0.618493,
+        0.544376,
+        0.483567,
+        0.400534,
+        0.319403,
+        0.248295
+      ],
+      "hash": "57aa26f035448d78a94302ba93960d16d08f1774af6efc2b80376a174b236783",
+      "distanceFromH161": 0.03925148
+    }
+  },
+  "controls": [
+    "Original",
+    "H16.1",
+    "H16",
+    "H16.2",
+    "H16.3",
+    "H31",
+    "H31.1"
+  ],
+  "info": {
+    "H16.4": {
+      "title": [
+        "Valore di continuare",
+        "Value of continuing"
+      ],
+      "help": [
+        "Usa i cambi di correttezza tra checkpoint di sviluppo per orientare la riga di chiusura di H16.1.",
+        "Use correctness changes between development checkpoints to steer the H16.1 stop row."
+      ],
+      "rule": "r = y(t) \u2212 y(next) \u00b7 direction = u"
+    },
+    "H16.5": {
+      "title": [
+        "Direzione in ingresso",
+        "Incoming direction"
+      ],
+      "help": [
+        "Combina posizione e moto dei percorsi di sviluppo in una sola riga statica Q8. Durante la generazione non legge la velocit\u00e0.",
+        "Combine development position and motion in a single static Q8 row. No velocity readout during generation."
+      ],
+      "rule": "direction = unit(u + unit(v \u2212 u(u\u00b7v)))"
+    }
+  },
+  "lanes": [
+    {
+      "name": "short",
+      "ids": [
+        27,
+        28,
+        30,
+        36,
+        41,
+        54,
+        62,
+        66,
+        81,
+        90,
+        92
+      ],
+      "budget": 1024,
+      "calibration": [],
+      "order": [
+        0,
+        1
+      ],
+      "prompts": "e1874945ff731b37d87a5ff5aa9028bcdb1fff67fc41f5a4e4afbf134a2e85ac",
+      "targets": "a4520f0d62b6b6cfc58508db51153faa8c772a313bf24b8104936ba7fdea734d"
+    },
+    {
+      "name": "long",
+      "ids": [
+        32,
+        33,
+        39,
+        44,
+        47,
+        49,
+        52,
+        57,
+        64,
+        68,
+        70,
+        74,
+        79,
+        80,
+        82,
+        88,
+        89,
+        91,
+        94,
+        95
+      ],
+      "budget": 4096,
+      "calibration": [],
+      "order": [
+        0,
+        1
+      ],
+      "prompts": "6de5c51287be9052b934ae0a9ccb388349334ef14aeb2139e9b1d21eaf49aa8a",
+      "targets": "95d87a1e3c96c43738fe11b71d629fa4410e71f13beea8e74951ac7f616cc799"
+    }
+  ],
+  "criteria": {
+    "minTokenSavings": 15,
+    "minTimeSavings": 10,
+    "maxLosses": 0,
+    "minNetCorrect": 0,
+    "bootstrapDraws": 20000,
+    "seed": 20261212,
+    "confidence": 0.95,
+    "maxNewWrongNet": 0,
+    "independentConfirmationRequired": true
+  },
+  "generations": 62,
+  "tokenCap": 186368,
+  "duty": 1.0,
+  "after": "selection",
+  "stopBefore": "transfer"
+}

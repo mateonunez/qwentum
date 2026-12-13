@@ -1,7 +1,9 @@
 """Offline-only checks for the common-lane design. No model calls."""
 
 import json
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 import numpy as np
@@ -12,7 +14,106 @@ from system_sample import memory_mib
 from unified_catalog import CATALOG, catalog
 
 
+class LongHold(unittest.TestCase):
+    def test_only_explicit_release_of_correct_checkpoint_allows_long(self):
+        state = u.initial(u.load(u.PLAN))
+        state["weights"] = "frozen"
+        state["panels"][0]["status"] = "complete"
+        with tempfile.TemporaryDirectory() as folder, patch.object(u, "LONG_HOLD", Path(folder) / "hold"):
+            u.check_long_hold(state, False)
+            u.LONG_HOLD.write_text(json.dumps({"plan": state["plan"], "weights": "frozen", "before": "long"}))
+            with self.assertRaises(SystemExit):
+                u.check_long_hold(state, False)
+            with self.assertRaises(ValueError):
+                u.check_long_hold(dict(state, weights="other"), True)
+            state["panels"][1]["status"] = "running"
+            with self.assertRaises(ValueError):
+                u.check_long_hold(state, True)
+            self.assertTrue(u.LONG_HOLD.exists())
+            state["panels"][1]["status"] = "queued"
+            u.check_long_hold(state, True)
+            self.assertFalse(u.LONG_HOLD.exists())
+
+
+class LongOrder(unittest.TestCase):
+    def test_move_only_original_after_h12_then_resume_without_reordering_the_plan(self):
+        plan = u.load(u.PLAN)
+        order = plan["lanes"][1]["order"].copy()
+        state = u.initial(plan)
+        state.update(stage="score", weights="test")
+        state["panels"][0]["status"] = "complete"
+        arms = state["panels"][1]["arms"]
+        prior = [arms[j] for j in order[:3]]
+        self.assertEqual(u.long_order(plan, state), order)
+        with self.assertRaises(ValueError):
+            u.long_order(plan, state, {})
+        for arm in prior:
+            arm["rows"] = [{"sequence": str(i)} for i in range(20)]
+        request = dict(plan=state["plan"], weights="test", completed=u.stamp(prior),
+                       after="H12", next="Original", before="H11")
+        with self.assertRaises(ValueError):
+            u.long_order(plan, state, dict(request, weights="other"))
+        arms[27]["rows"][0] = {"sequence": "too late"}
+        with self.assertRaises(ValueError):
+            u.long_order(plan, state, request)
+        arms[27]["rows"][0] = None
+        expected = [30, 29, 28, 0] + list(range(27, 0, -1))
+        checkpoint = u.stamp(arms)
+        self.assertEqual(u.long_order(plan, state, request), expected)
+        self.assertEqual(u.stamp(arms), checkpoint)
+        self.assertEqual(plan["lanes"][1]["order"], order)
+        arms[0]["rows"][0] = {"sequence": "resume"}
+        self.assertEqual(u.long_order(plan, state), expected)
+        self.assertEqual(u.long_order(plan, state, request), expected)
+        prior[1]["rows"][0]["sequence"] = "tampered"
+        with self.assertRaises(ValueError):
+            u.long_order(plan, state)
+
+
 class Budget(unittest.TestCase):
+    def test_long_pacing_is_persistent_and_never_relabels_saved_rows(self):
+        state = u.initial(u.load(u.PLAN))
+        state["profile"] = dict(u.LIMITS)
+        with self.assertRaises(ValueError):
+            u.long_pacing(state, True)
+        short, panel = state["panels"][:2]
+        short["status"] = "complete"
+        panel["status"] = "interrupted"
+        rows = panel["arms"][-1]["rows"]
+        rows[0] = {"pauseMs": 500}
+        self.assertEqual(u.long_pacing(state, False), 0.5)
+        self.assertEqual(u.long_pacing(state, True), 1.0)
+        self.assertEqual(rows[0], {"pauseMs": 500})
+        self.assertEqual(state["pacingChange"]["prior"], {"H12-R": [32]})
+        rows[1] = {"targetDuty": 1.0, "pauseMs": 0}
+        self.assertEqual(u.long_pacing(state, False), 1.0)
+        rows[1]["pauseMs"] = 10
+        with self.assertRaises(ValueError):
+            u.long_pacing(state, True)
+
+    def test_unpaced_has_zero_sleep_and_keeps_memory_stop(self):
+        pacer = ResourceBudget(1.0, lambda: 10, self.fail, lambda: {"pressure": "critical"})
+        pacer.settle(9, 36)
+        self.assertEqual(pacer.snapshot()["targetDuty"], 1.0)
+        self.assertEqual(pacer.snapshot()["pauseSeconds"], 0)
+        self.assertEqual(pacer.snapshot()["tokensPerSecond"], 36)
+        with self.assertRaises(MemoryError):
+            pacer.before()
+
+    def test_monitor_samples_on_request_boundaries_every_five_seconds(self):
+        now = [0.0]
+        samples = []
+
+        def sample():
+            samples.append(now[0])
+            return {"pressure": "normal"}
+
+        budget = ResourceBudget(clock=lambda: now[0], probe=sample)
+        for timestamp in (0, 0.1, 4.999, 5, 5.001, 10.1):
+            now[0] = timestamp
+            budget.before()
+        self.assertEqual(samples, [0, 5, 10.1])
+
     def test_equal_pause_and_monitor_time_do_not_change_active_time(self):
         now = [0.0]
 
@@ -60,6 +161,32 @@ Pages occupied by compressor: 64.
 class CommonPlan(unittest.TestCase):
     def setUp(self):
         self.plan = u.load(u.PLAN)
+
+    def test_h9_gate_and_scored_panels_share_the_parent_plan(self):
+        def replay(_, panel, inputs, i, *args, **kwargs):
+            trial = int(i != 0)
+            panel["arms"][i]["rows"] = [
+                dict(status="correct", choice=0, others="same", emitted=100 - 25 * trial, ms=50 - 10 * trial)
+                for _ in panel["ids"]
+            ]
+
+        with (
+            tempfile.TemporaryDirectory() as folder,
+            patch.object(fit, "bank", return_value=([], [])),
+            patch.object(u, "measure", side_effect=replay) as measure,
+        ):
+            result = fit.select_once(Path(folder), b"proposal", self.plan, None)
+            self.assertTrue(result["selected"])
+            self.assertEqual(fit.select_once(Path(folder), b"proposal", self.plan, None), result)
+            self.assertEqual(measure.call_count, 2)
+
+        panel = u.initial(self.plan)["panels"][0]
+        for i in range(len(panel["arms"])):
+            replay(None, panel, None, i)
+        audit = u.judge_panel(self.plan, panel)
+        self.assertEqual(len(audit), len(self.plan["arms"]))
+        self.assertTrue(audit[1]["passed"])
+        self.assertNotIn("plan", panel)
 
     def test_schedule_without_inference(self):
         with patch.object(u, "execute", side_effect=AssertionError("No generation")):

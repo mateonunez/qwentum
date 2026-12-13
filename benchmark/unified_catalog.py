@@ -9,6 +9,21 @@ from unified import CACHE, LIB, PLAN, design, digest, load, save, stamp
 
 CATALOG = LIB / "unified-catalog.json"
 PRIVATE = CACHE / "unified-prompts.json"
+ANSWERS = CACHE / "unified-answers.json"
+
+
+def answer_key(plan, inputs):
+    """Local display only. Bind choices to the exact option order and panel."""
+    data = {"plan": stamp(plan), "lanes": {}}
+    for lane, (prompts, keys) in zip(plan["lanes"][:2], inputs[:2], strict=True):
+        assert lane["name"] in ("short", "long") and len(prompts) == len(keys) == len(lane["ids"])
+        assert stamp(prompts) == lane["prompts"] and digest(bytes(keys)) == lane["targets"]
+        assert all(k in range(4) for k in keys)
+        data["lanes"][lane["name"]] = {
+            "budget": lane["budget"],
+            "choices": {str(q): "ABCD"[k] for q, k in zip(lane["ids"], keys, strict=True)},
+        }
+    return data
 
 
 def catalog(plan, inputs):
@@ -47,6 +62,7 @@ if __name__ == "__main__":
     plan, inputs = design()
     assert plan == load(PLAN)
     public, private = catalog(plan, inputs)
+    save(ANSWERS, answer_key(plan, inputs))
     save(PRIVATE, private)
     save(CATALOG, public)
     for name, items in public["lanes"].items():

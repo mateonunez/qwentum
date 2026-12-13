@@ -32,12 +32,15 @@ from confirmation_followup import stamp
 from confirmation_tasks import transfer
 from efficiency import OPEN
 from resource_budget import LIMITS, budget, execute
+from reasoning_stream import Preview
 from ultima_cycles import RULE
 from ultima_run import EOS, Policy, decide
 
 PLAN = LIB / "unified-plan.json"
 REPORT = LIVE.with_name("dimension-unified.json")
 FREEZE = LIB / "unified-weights.json"
+LONG_HOLD = CACHE / "ultima-before-long.hold"
+LONG_PRIORITY = CACHE / "ultima-long-original-after-h12.json"
 NAMES = [
     "Original",
     "H1",
@@ -228,7 +231,7 @@ def validate(panel, keys, configs):
                 assert row["sequence"] == rows[0]["sequence"]
 
 
-def measure(state, panel, inputs, arm_index, variant, projection, *, calibration=None):
+def measure(state, panel, inputs, arm_index, variant, projection, *, calibration=None, observe=None, finished=None):
     from unified_fit import patch38
 
     spec, matrix, head = variant
@@ -239,7 +242,7 @@ def measure(state, panel, inputs, arm_index, variant, projection, *, calibration
     pending = [i for i, r in enumerate(arm["rows"]) if not r]
     if not pending:
         return
-    tag = f"unified-{panel['name']}-{arm_index}"
+    tag = f"unified-{panel.get('logName', panel['name'])}-{arm_index}"
     prompts, keys = inputs
     dynamic = arm["name"] in DYNAMIC
     current = {}
@@ -255,6 +258,7 @@ def measure(state, panel, inputs, arm_index, variant, projection, *, calibration
         for i in pending:
             live(status="running", item=i, generated=0)
             seq = []
+            preview = Preview(panel["name"], panel.get("previewName", arm["name"]), panel["ids"][i], panel["budget"]) if state else None
             policy = Policy("timer" if arm["name"] == "Timer" else arm["name"])
             current.clear()
             current.update(
@@ -271,6 +275,9 @@ def measure(state, panel, inputs, arm_index, variant, projection, *, calibration
                 eos = seq[-1] in EOS
                 if eos or len(seq) == panel["budget"]:
                     break
+                # The engine has already returned and paced the selected token. Never wait for the UI.
+                if preview and (len(seq) == 1 or len(seq) % 6 == 0):
+                    preview.update(seq)
                 if len(seq) % 128 == 0:
                     live(generated=len(seq))
             sample = {
@@ -286,6 +293,8 @@ def measure(state, panel, inputs, arm_index, variant, projection, *, calibration
                 pauseMs=1000 * (budget.paused - current["paused"]),
                 monitorMs=1000 * (budget.telemetry - current["telemetry"]),
             )
+            if budget.duty != LIMITS["duty"]:
+                row["targetDuty"] = budget.duty
             if dynamic:
                 row.update(
                     selected=policy.row or 1,
@@ -294,6 +303,11 @@ def measure(state, panel, inputs, arm_index, variant, projection, *, calibration
                     maxError=current["error"],
                 )
             arm["rows"][i] = row
+            if preview:
+                preview.update(seq, done=True)
+            if finished:
+                # The answer, sequence hash, and measured clocks are already final.
+                finished(arm["name"], panel["ids"][i], seq[:row["reasoning"]], row["sequence"])
             live(generated=len(seq))
             print(tag, panel["ids"][i], row["status"], len(seq), flush=True)
 
@@ -307,6 +321,8 @@ def measure(state, panel, inputs, arm_index, variant, projection, *, calibration
         if not current["seq"]:
             current["initial"] = values.copy()
             current["first"] = 1000 * (budget.active_clock() - current["start"])
+        if observe:
+            observe(panel["item"], len(current["seq"]), values, token)
         current["seq"].append(token)
 
     live(status="starting", active=arm_index, item=pending[0], generated=0)
@@ -331,32 +347,122 @@ def measure(state, panel, inputs, arm_index, variant, projection, *, calibration
         )
 
 
-def score(plan, state, inputs, variants, projection):
+def judge_panel(plan, panel):
+    # The shared audit expects a standalone report. Ultima stores its plan on the parent.
+    return h53.judge({**panel, "plan": stamp(plan)}, plan["criteria"])
+
+
+def long_order(plan, state, request=None):
+    """Apply one recorded execution-order change. Preserve frozen arm indices and all rows."""
+    order = plan["lanes"][1]["order"]
+    change = state.get("longOrderChange")
+    if change is None and request is None:
+        return order
+    panel = state["panels"][1]
+    arms = panel["arms"]
+    prior = [arms[j] for j in order[:3]]
+    if (panel["name"] != "long" or [a["name"] for a in prior] != ["H12-R", "H12-S", "H12"]
+            or not all(all(a["rows"]) for a in prior) or arms[order[-1]]["name"] != "Original"
+            or arms[order[3]]["name"] != "H11" or sorted(order) != list(range(len(arms)))):
+        raise ValueError("Unexpected GPQA Long ordering or incomplete H12 measurements")
+    moved = order[:3] + order[-1:] + order[3:-1]
+    boundary = {"plan": stamp(plan), "weights": state["weights"], "completed": stamp(prior),
+                "after": "H12", "next": "Original", "before": "H11"}
+    if state["plan"] != boundary["plan"] or (request is not None and request != boundary):
+        raise ValueError("Long priority request does not match the saved run")
+    if change is None:
+        if (state["stage"] != "score" or state["panels"][0]["status"] != "complete"
+                or any(any(arms[j]["rows"]) for j in order[3:])):
+            raise ValueError("Original can move only at the H12 boundary")
+        state["longOrderChange"] = {"at": now(), "boundary": boundary, "order": moved}
+    elif change["boundary"] != boundary or change["order"] != moved:
+        raise ValueError("GPQA Long execution order or H12 checkpoint changed")
+    return moved
+
+
+def score(plan, state, inputs, variants, projection, long_job, *, pilot=None):
+    import long_extension
+    import short_queue
+
     configs = [v[0] for v in variants]
     assert [s["name"] for s in configs] == plan["arms"]
-    assert state.get("weights", stamp(configs)) == stamp(configs)
-    publish(state, stage="score", weights=stamp(configs), status="running")
-    for lane, panel, data in zip(plan["lanes"], state["panels"], inputs, strict=True):
-        if panel["status"] != "complete":
-            for j in lane["order"]:
-                measure(state, panel, data, j, variants[j], projection)
-        validate(panel, data[1], configs)
-        panel["audit"] = h53.judge(panel, plan["criteria"])
+    assert state["weights"] == stamp(configs)
+    short, panel, *later = state["panels"]
+    assert short["status"] == "complete" and panel["name"] == "long"
+    assert all(p["status"] == "queued" and not any(any(a["rows"]) for a in p["arms"]) for p in later)
+    publish(state, stage="score", status="running")
+    if panel["status"] == "queued":
+        # Close only the audited Short batches. No additional generation is allowed here.
+        short_queue.drain(plan, state, inputs[0], variants[0], expected=long_job[0]["batches"])
+    if panel["status"] != "complete":
+        for j in long_order(plan, state):
+            measure(state, panel, inputs[1], j, variants[j], projection)
+            if j == 0 and state.get("longPromotion"):
+                long_extension.promote(state, inputs[1], long_job)
+        validate(panel, inputs[1][1], configs)
+        panel["audit"] = judge_panel(plan, panel)
         panel.update(status="complete", active=None, item=None, generated=0, updated=now())
-        publish(state)
+        publish(state, stage="long-extension")
+    validate(panel, inputs[1][1], configs)
+    long_extension.run(plan, state, inputs[1], long_job)
+    if pilot:
+        publish(state, stage="h33-long")
+        pilot(1)
     assert digest(read_row(GGUF, CLOSE)) == configs[0]["row"]
-    publish(state, status="complete", stage="complete", resources=budget.snapshot())
+    publish(state, status="paused", stage="selection", resources=budget.snapshot())
+    print("GPQA Long complete. Waiting for task selection. Math and Python remain idle.", flush=True)
 
 
-def run(plan, state, inputs):
+def long_pacing(state, unpaced):
+    """Keep the original plan intact and record an explicit change of timing regime."""
+    previous = state.get("pacingChange")
+    if not unpaced and previous is None:
+        return LIMITS["duty"]
+    short, panel = state["panels"][:2]
+    if (short["status"] != "complete" or panel["name"] != "long" or
+            state.get("profile") != LIMITS or state.get("stage") == "selection"):
+        raise ValueError("Pacing changes require an open GPQA Long run with the original profile")
+    if previous is None:
+        if panel["status"] == "complete":
+            raise ValueError("Cannot introduce a timing boundary after the primary panel")
+        previous = {
+            "at": now(),
+            "from": LIMITS["duty"],
+            "to": 1.0,
+            "plan": state["plan"],
+            "prior": {a["name"]: [n for n, r in zip(panel["ids"], a["rows"], strict=True) if r]
+                      for a in panel["arms"] if any(a["rows"])},
+        }
+        state["pacingChange"] = previous
+    if (previous["plan"] != state["plan"] or previous["from"] != LIMITS["duty"] or previous["to"] != 1.0):
+        raise ValueError("Unexpected GPQA timing regime")
+    for arm in panel["arms"]:
+        prior = previous["prior"].get(arm["name"], [])
+        for n, row in zip(panel["ids"], arm["rows"], strict=True):
+            if n in prior:
+                if not row or row.get("targetDuty", LIMITS["duty"]) != previous["from"]:
+                    raise ValueError("Missing or modified paced measurement")
+            elif row and (row.get("targetDuty") != 1.0 or row["pauseMs"] != 0):
+                raise ValueError("Inconsistent unpaced measurement")
+    return 1.0
+
+
+def run(plan, state, inputs, long_job, *, pilot=None, unpaced=False):
     from unified_fit import fit_all
 
-    if state["status"] == "complete":
-        return
     assert load(spectral.PROGRESS)["status"] == "complete"
     if state.get("profile", LIMITS) != LIMITS:
         raise ValueError("The resource profile changed. Keep measurements separate.")
+    budget.duty = long_pacing(state, unpaced)
+    if LONG_PRIORITY.exists() or state.get("longOrderChange"):
+        long_order(plan, state, load(LONG_PRIORITY) if LONG_PRIORITY.exists() else None)
+        priority = state.get("longPromotion", {}).get("names", [])
+        order = " → ".join(["H12", "Original", *priority, "H11"])
+        print(f"GPQA Long: {order}. Preserving frozen arm indices.", flush=True)
     state["profile"] = LIMITS
+    if state.get("pacingChange"):
+        print("GPQA Long: no per-request sleeps. Preserving the recorded timing boundary.", flush=True)
+        publish(state, resources=budget.snapshot())
     budget.observer = lambda sample: publish(state, resources=sample)
     try:
         state.pop("error", None)
@@ -373,7 +479,7 @@ def run(plan, state, inputs):
         }
         ultima.freeze(FREEZE, fingerprint)
         publish(state, audit=audit)
-        score(plan, state, inputs, variants, h52.projection(variants[:3]))
+        score(plan, state, inputs, variants, h52.projection(variants[:3]), long_job, pilot=pilot)
     except BaseException as exc:
         for panel in state["panels"]:
             if panel["status"] in ("running", "starting"):
@@ -384,12 +490,39 @@ def run(plan, state, inputs):
         budget.observer = None
 
 
+def check_long_hold(snapshot, resume):
+    """Keep the saved Short checkpoint idle until the operator explicitly releases it."""
+    if not LONG_HOLD.exists():
+        if resume:
+            raise ValueError("No GPQA Long hold to release")
+        return
+    expected = {"plan": snapshot["plan"], "weights": snapshot.get("weights"), "before": "long"}
+    if load(LONG_HOLD) != expected:
+        raise ValueError("The GPQA Long hold belongs to different inputs")
+    if not resume:
+        raise SystemExit("Paused before GPQA Long. Resume only after approval with --run --resume-long.")
+    short, long, *later = snapshot["panels"]
+    empty_interrupt = (
+        snapshot.get("error") == "KeyboardInterrupt" and snapshot.get("stage") == "score"
+        and long["status"] == "interrupted" and long["item"] == 0
+    )
+    if (short["status"] != "complete" or (long["status"] != "queued" and not empty_interrupt)
+        or any(p["status"] != "queued" for p in later)
+        or any(any(a["rows"]) for p in [long, *later] for a in p["arms"])):
+        raise ValueError("Unexpected checkpoint at the GPQA Long boundary")
+    LONG_HOLD.unlink()
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--run", action="store_true", help="Calibrate and score all arms under the shared lock"
+        "--run", action="store_true", help="Finish H33 Short, then GPQA Long under the shared lock"
     )
+    parser.add_argument("--resume-long", action="store_true", help="Release an approved GPQA Long hold")
+    parser.add_argument("--no-pacing", action="store_true", help="Remove per-request sleeps for remaining Long rows")
     args = parser.parse_args()
+    if args.resume_long and not args.run:
+        parser.error("--resume-long requires --run")
     protocol, tasks = design()
     ultima.freeze(PLAN, protocol)
     if not REPORT.exists():
@@ -399,4 +532,30 @@ if __name__ == "__main__":
     print(protocol["experiment"], len(NAMES), "arms,", protocol["generations"], "generations", flush=True)
     if args.run:
         with guard():
-            run(protocol, snapshot, tasks)
+            if (LIB / "gpqa-focus-v1.json").exists() or REPORT.with_name("dimension-gpqa-focus-v1.json").exists():
+                raise SystemExit("Frozen Long checkpoint. Resume the focused continuation via charge_runner.py.")
+            from long_extension import prepare as prepare_long
+            from short_queue import transaction
+
+            snapshot = load(REPORT)
+            if snapshot.get("stage") == "selection":
+                raise SystemExit("GPQA complete. Math and Python require a separate selection.")
+            if not args.resume_long:
+                check_long_hold(snapshot, False)
+            with transaction():
+                job = prepare_long(protocol, snapshot, tasks)
+            from h33_lane import prepare as prepare_h33
+            from final_gpqa import prepare as prepare_final
+
+            h33 = prepare_h33(protocol, snapshot, tasks, job)
+            final = prepare_final(protocol, snapshot, tasks, job)
+            h33(0)
+            final(0)
+            check_long_hold(snapshot, args.resume_long)
+
+            def finish_long(index):
+                h33(index)
+                final(index)
+
+            print("GPQA Long · 50 versions + 5 H33 policies + 4 final checks · stop before Math", flush=True)
+            run(protocol, snapshot, tasks, job, pilot=finish_long, unpaced=args.no_pacing)

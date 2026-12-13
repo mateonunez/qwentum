@@ -344,14 +344,14 @@ def layer_fit(prefix, dev, progress):
     return effects
 
 
-def select_once(prefix, proposal, criteria, progress):
+def select_once(prefix, proposal, plan, progress):
     """H9 uses real strict generation on a disjoint development gate, never scored prompts."""
     path = prefix / "gate.json"
     if path.exists():
         result = load(path)
         assert result["proposal"] == digest(proposal)
         return result
-    from unified import measure
+    from unified import judge_panel, measure
 
     inputs = bank("0-4")
     data = {
@@ -369,7 +369,7 @@ def select_once(prefix, proposal, criteria, progress):
         measure(None, data, inputs, i, variant, None, calibration=progress)
     for left, right in zip(*(a["rows"] for a in data["arms"]), strict=True):
         assert left["others"] == right["others"]
-    base, trial = h53.judge(data, criteria)
+    base, trial = judge_panel(plan, data)
     score = utility(trial, base, 4, (0.1, 0.25, 1.0))
     ref = utility({**base, "passed": True}, base, 4, (0.1, 0.25, 1.0))
     result = {
@@ -463,7 +463,7 @@ def fit_all(plan, progress):
         matrix,
         base[0][2],
     )
-    gate = select_once(prefix, edits["H9"], plan["criteria"], progress)
+    gate = select_once(prefix, edits["H9"], plan, progress)
     audit["H9"].update(gate)
     for name, row in edits.items():
         spec = {"matrix": digest(raw), "row": digest(row)}

@@ -104,6 +104,7 @@ def execute(
     replay_from=None,
     replay_start=None,
     pacer=None,
+    router_probe=None,
 ):
     cmd = [
         ENGINE,
@@ -142,6 +143,13 @@ def execute(
         STRATA_METAL_KEEPALIVE_MS="0",
         STRATA_DUMP_FIRST_LOGITS=str(dump),
     )
+    if router_probe is not None:
+        # Development capability check only. Never enable on a scored panel.
+        if tag != "dev-router-38" or limit != 1 or warmup is not None:
+            raise ValueError("Router dump requires the isolated one-token development check")
+        env.update(STRATA_DUMP_MOE_INPUT=str(path.parent / "moe"), STRATA_DUMP_MOE_LAYER="38")
+        if router_probe:
+            cmd.extend(["--dump-routing", str(path.parent / "routes")])
     output = []
     answers = []
     samples = []

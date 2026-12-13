@@ -1,0 +1,38 @@
+{
+  "plan": "790bc6857d98478dfd5d4742aae2aa23e2eceddc3e35f280215b24fa7aa45763",
+  "anchor": "9a5d893796bf13c1e4c561601bc247d3b837b7b8593577b0159635c76e2c3d1c",
+  "ids": [
+    27,
+    28,
+    30,
+    36,
+    41,
+    54,
+    62,
+    66,
+    81,
+    90,
+    92
+  ],
+  "armDigests": [
+    "087eb6d40ab8a291cddc186f2bd0801068e783ae8f19e2e93ee299e0464f18e2",
+    "20391f1e55d7b79136825f53a05e1c1ff4345d5c51f008ba1063870f9b9b473c",
+    "4e065d6d55cfc100a2d6874acf23c60e427ecd21c1147c0853949183684ba086",
+    "dd87bade2ccf74b604790573ace7dd5b8ba0507120e26f34f7b23da230313846",
+    "ef7a679f71d01cbbdda8b0715629bc26766dc0f0e549c79445e5567cec2ffe64"
+  ],
+  "counts": {
+    "eligible": 10,
+    "winner": 7,
+    "finalPair": 7,
+    "memoryPair": 8,
+    "rivalChanged": 3,
+    "recoverableWrong": 1,
+    "switched": 0,
+    "explicitFix": 0,
+    "loss": 0,
+    "nativeMatches": 8,
+    "nativeReads": 30,
+    "ineligible": 1
+  }
+}

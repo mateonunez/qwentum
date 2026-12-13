@@ -107,7 +107,60 @@ export function liveCases(cases) {
   })
 }
 
-export function aggregatePanels(lanes, reports, arms, reference = 0) {
+// Compare completed versions on a fixed set of prompts. Once a whole panel
+// closes, include the next panel only when every selected version finishes it.
+export function ultimaStandings(lanes, reports, arms, reference = 0) {
+  const graded = arms.map(() => 0)
+  const panels = lanes.map((lane, index) => {
+    const report = excludeCalibration(reports[index], lane.calibration)
+    const size = lane.ids.filter((id) => !lane.calibration.includes(id)).length
+    const counts = report.arms.map(({ rows }, i) => {
+      const count = rows.filter(Boolean).length
+      graded[i] += count
+      return count
+    })
+    return { lane, report, size, counts, index }
+  })
+  const complete = panels.filter((p) => p.size && p.counts.every((n) => n === p.size))
+  const open = panels.find((p) => p.counts.some(Boolean) && !complete.includes(p))
+  const included = complete.length ? complete : open ? [open] : []
+  const standings = aggregatePanels(
+    included.map((p) => p.lane),
+    included.map(({ report, counts, size }) => ({
+      ids: report.ids,
+      arms: report.arms.map((arm, i) => (counts[i] === size ? arm : { rows: [] })),
+    })),
+    arms,
+    reference,
+  )
+
+  // Only the active version gets a moving estimate. The estimate uses its own
+  // panel and compares the same answered prompts against finished versions.
+  let preview = null
+  if (open) {
+    const { lane, report, counts, size, index } = open
+    const i = counts.findIndex((n) => n > 0 && n < size)
+    if (i !== -1) {
+      const sample = {
+        ids: report.ids,
+        arms: report.arms.map((arm, j) => (i === j || counts[j] === size ? arm : { rows: [] })),
+      }
+      const partial = aggregatePanels([lane], [sample], arms)
+      preview = {
+        index,
+        name: arms[i],
+        done: counts[i],
+        size,
+        correct: partial.rows[i].correct,
+        rank: counts[0] === size ? partial.rows[i].rank : null,
+        versions: partial.rows.filter(Boolean).length,
+      }
+    }
+  }
+  return { ...standings, graded, preview, included: included.map((p) => p.index) }
+}
+
+export function aggregatePanels(lanes, reports, arms, reference = 0, { pilot = false } = {}) {
   const merged = { ids: [], arms: arms.map(() => ({ rows: [] })) }
   for (const [i, lane] of lanes.entries()) {
     const source = reports[i]
@@ -179,6 +232,15 @@ export function aggregatePanels(lanes, reports, arms, reference = 0) {
   const compare = (i, j) => {
     const a = rows[i],
       b = rows[j]
+    if (!pilot) {
+      return (
+        a.originalLosses - b.originalLosses ||
+        b.correct - a.correct ||
+        a.invalid + a.unfinished - (b.invalid + b.unfinished) ||
+        b.efficiency - a.efficiency
+      )
+    }
+    // Keep the historical pilot's original ordering.
     return (
       b.protected - a.protected ||
       b.correct - a.correct ||

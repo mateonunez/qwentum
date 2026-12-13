@@ -1,0 +1,347 @@
+{
+  "id": "gpqa-temporal-v2",
+  "builder": "138ac9640146084619fe749f45420cd1d691affb168f4edd07274618bd6984fb",
+  "parent": "6dba72b9f804962d17a7e5898b081c01ff57b16e587047cd6bfefad9e978a875",
+  "weights": "df96b2cc82ceb5d11d36c6956e27318494840785cb55af74fe8baa20fdd55d7d",
+  "profile": {
+    "duty": 0.5,
+    "workers": 1,
+    "context": 6144,
+    "expertCache": 64,
+    "promptCheckpoints": 1,
+    "sampleSeconds": 5,
+    "criticalPressure": "stop"
+  },
+  "extension": "4444bca511a3b1f11f259b8311b4be70c19118e91cb9d4fb5d8c845a9b6c3aae",
+  "shortRows": "b77b6c62e5d5a662572755624ae09f3c54b87faef10b020f90aa99152755eec6",
+  "h33": "790bc6857d98478dfd5d4742aae2aa23e2eceddc3e35f280215b24fa7aa45763",
+  "final": "cf7d77037052ad26a067a926bc274a8e4b707391c55ef009ac354ffa9a5e424c",
+  "arms": [
+    "H31.2",
+    "H31.3",
+    "H31.4"
+  ],
+  "configs": [
+    {
+      "name": "H31.2",
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "row": "76214862e4d5f1560b384178cdfa4792720702f3ae5b549cdc08b9a25c85b343"
+    },
+    {
+      "name": "H31.3",
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "row": "32b3ff0786723d5a76a816d9e7b32dc919940854c65924458f8bed3bcc3d0d6d"
+    },
+    {
+      "name": "H31.4",
+      "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+      "row": "863104248ffb89f3c66b9df09bef414b1ebf8bf62185b32f50d510aaca3a72f3"
+    }
+  ],
+  "audit": {
+    "H31.2": {
+      "targets": [
+        128,
+        80,
+        192,
+        512,
+        512,
+        null
+      ],
+      "constraints": 1942,
+      "norm": 0.388796291,
+      "scales": [
+        0.95,
+        0.955,
+        0.96,
+        0.965,
+        0.97,
+        0.975,
+        0.98,
+        0.985,
+        0.99,
+        0.995,
+        1.0,
+        1.005,
+        1.01,
+        1.015,
+        1.02,
+        1.025,
+        1.03,
+        1.035,
+        1.04,
+        1.045,
+        1.05
+      ],
+      "minMargins": [
+        0.008572,
+        0.10837,
+        0.193744,
+        0.295325,
+        0.397426,
+        0.493778,
+        0.583598,
+        0.688588,
+        0.793667,
+        0.893106,
+        0.980985,
+        0.909415,
+        0.843833,
+        0.763124,
+        0.688977,
+        0.630767,
+        0.553165,
+        0.474575,
+        0.415011,
+        0.33158,
+        0.251599
+      ],
+      "hash": "76214862e4d5f1560b384178cdfa4792720702f3ae5b549cdc08b9a25c85b343",
+      "distanceFromH31": 0.03643168
+    },
+    "H31.3": {
+      "targets": [
+        128,
+        80,
+        192,
+        512,
+        512,
+        null
+      ],
+      "constraints": 1942,
+      "norm": 0.388284451,
+      "scales": [
+        0.95,
+        0.955,
+        0.96,
+        0.965,
+        0.97,
+        0.975,
+        0.98,
+        0.985,
+        0.99,
+        0.995,
+        1.0,
+        1.005,
+        1.01,
+        1.015,
+        1.02,
+        1.025,
+        1.03,
+        1.035,
+        1.04,
+        1.045,
+        1.05
+      ],
+      "minMargins": [
+        0.033992,
+        0.117457,
+        0.205559,
+        0.289624,
+        0.388616,
+        0.49511,
+        0.617715,
+        0.709788,
+        0.811936,
+        0.897227,
+        0.988218,
+        0.931136,
+        0.861966,
+        0.785599,
+        0.715128,
+        0.649514,
+        0.581158,
+        0.498264,
+        0.426514,
+        0.378218,
+        0.299845
+      ],
+      "hash": "32b3ff0786723d5a76a816d9e7b32dc919940854c65924458f8bed3bcc3d0d6d",
+      "distanceFromH31": 0.03733561
+    },
+    "H31.4": {
+      "targets": [
+        128,
+        192,
+        128,
+        512,
+        512,
+        null
+      ],
+      "constraints": 1990,
+      "norm": 0.385725162,
+      "scales": [
+        0.95,
+        0.955,
+        0.96,
+        0.965,
+        0.97,
+        0.975,
+        0.98,
+        0.985,
+        0.99,
+        0.995,
+        1.0,
+        1.005,
+        1.01,
+        1.015,
+        1.02,
+        1.025,
+        1.03,
+        1.035,
+        1.04,
+        1.045,
+        1.05
+      ],
+      "minMargins": [
+        0.025019,
+        0.133688,
+        0.232544,
+        0.332348,
+        0.419479,
+        0.525295,
+        0.615257,
+        0.716919,
+        0.804862,
+        0.895701,
+        0.985311,
+        0.915549,
+        0.827741,
+        0.734165,
+        0.656638,
+        0.568288,
+        0.490749,
+        0.386301,
+        0.292416,
+        0.207309,
+        0.121684
+      ],
+      "hash": "863104248ffb89f3c66b9df09bef414b1ebf8bf62185b32f50d510aaca3a72f3",
+      "distanceFromH31": 0.22284214
+    }
+  },
+  "controls": [
+    "Original",
+    "H16.1",
+    "H16",
+    "H16.2",
+    "H16.3",
+    "H31",
+    "H31.1",
+    "H16.4",
+    "H16.5"
+  ],
+  "info": {
+    "H31.2": {
+      "title": [
+        "Valore dell\u2019attesa",
+        "Value of waiting"
+      ],
+      "help": [
+        "Orienta H31 con i cambi di correttezza tra checkpoint di sviluppo. Mantiene gli stessi punti di chiusura.",
+        "Steer H31 using changes in development correctness while preserving its target stops."
+      ],
+      "rule": "r = y(t) \u2212 y(next)  \u00b7  \u03a3 t = 1,424"
+    },
+    "H31.3": {
+      "title": [
+        "Moto in ingresso",
+        "Incoming motion"
+      ],
+      "help": [
+        "Aggiunge a H31.2 il moto tra due finestre di sviluppo. La riga resta fissa in generazione.",
+        "Add motion between two development windows to the H31.2 direction. The row stays fixed during generation."
+      ],
+      "rule": "unit(u + unit(v \u2212 u(u\u00b7v)))"
+    },
+    "H31.4": {
+      "title": [
+        "Conferma al secondo punto",
+        "Second checkpoint confirmation"
+      ],
+      "help": [
+        "Se possibile richiede due checkpoint corretti consecutivi in sviluppo e usa il secondo. Non controlla le risposte durante la generazione.",
+        "When possible, require consecutive correct development checkpoints and use the second. No online grading."
+      ],
+      "rule": "y(prev) y(t) = 1 when available  \u00b7  \u03a3 t = 1,472"
+    }
+  },
+  "lanes": [
+    {
+      "name": "short",
+      "ids": [
+        27,
+        28,
+        30,
+        36,
+        41,
+        54,
+        62,
+        66,
+        81,
+        90,
+        92
+      ],
+      "budget": 1024,
+      "calibration": [],
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "prompts": "e1874945ff731b37d87a5ff5aa9028bcdb1fff67fc41f5a4e4afbf134a2e85ac",
+      "targets": "a4520f0d62b6b6cfc58508db51153faa8c772a313bf24b8104936ba7fdea734d"
+    },
+    {
+      "name": "long",
+      "ids": [
+        32,
+        33,
+        39,
+        44,
+        47,
+        49,
+        52,
+        57,
+        64,
+        68,
+        70,
+        74,
+        79,
+        80,
+        82,
+        88,
+        89,
+        91,
+        94,
+        95
+      ],
+      "budget": 4096,
+      "calibration": [],
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "prompts": "6de5c51287be9052b934ae0a9ccb388349334ef14aeb2139e9b1d21eaf49aa8a",
+      "targets": "95d87a1e3c96c43738fe11b71d629fa4410e71f13beea8e74951ac7f616cc799"
+    }
+  ],
+  "criteria": {
+    "minTokenSavings": 15,
+    "minTimeSavings": 10,
+    "maxLosses": 0,
+    "minNetCorrect": 0,
+    "bootstrapDraws": 20000,
+    "seed": 20261212,
+    "confidence": 0.95,
+    "maxNewWrongNet": 0,
+    "independentConfirmationRequired": true
+  },
+  "generations": 93,
+  "tokenCap": 279552,
+  "duty": 1.0,
+  "after": "dd673be6e67d1d04bc56e7d2da13deb77436179b1f093fe447562cd167acec49",
+  "stopBefore": "transfer",
+  "dependency": "ac97044fc24f78fda25be170ce8408fc7fa1bd3974183e1a734b642a94d95f20"
+}
