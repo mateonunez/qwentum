@@ -2,7 +2,7 @@
 
 Baselines and controls · **measured** · method
 
-Compare unchanged weights, simple edits and a timer on the same questions.
+Build the new closing row in the opening and closing plane. H5-3D adds a third direction.
 
 ## GPQA Short · 1024 tokens
 

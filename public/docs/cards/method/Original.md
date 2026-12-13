@@ -2,7 +2,7 @@
 
 Baselines and controls · **measured** · method
 
-Compare unchanged weights, simple edits and a timer on the same questions.
+Measure the unchanged model. Track recoveries from the token limit separately from corrections to wrong answers.
 
 ## GPQA Short · 1024 tokens
 

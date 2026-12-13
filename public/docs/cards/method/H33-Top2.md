@@ -2,7 +2,7 @@
 
 Reversible thought interference · **measured** · method
 
-Control using the final top two and the same two checks Can we recover an answer the model nearly chose?
+Control using the final top two and the same two checks. Can we recover an answer the model nearly chose?
 
 ## GPQA Short · 1024 tokens
 

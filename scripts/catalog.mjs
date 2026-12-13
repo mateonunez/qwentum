@@ -12,7 +12,11 @@ import {read,hash} from './evidence.mjs'
 
 const both=(it,en)=>({en,it})
 const familyNotes={
- 'Ref.':both('Confronta le stesse domande con pesi invariati, modifiche semplici e una soglia temporale.','Compare unchanged weights, simple edits and a timer on the same questions.'),
+ Original:both('Misura la risposta senza modifiche. Un recupero al limite di token è diverso dalla correzione di una risposta errata.','Measure the unchanged model. Track recoveries from the token limit separately from corrections to wrong answers.'),
+ Min:both('Quanto basta spostare la riga di chiusura per rispettare i vincoli? Confronta con la componente spettrale di H5.','How far must the closing row move to satisfy the constraints? Compare against the spectral direction in H5.'),
+ '347°':both('Ruota la proiezione nello strato 39. Il confronto con Original isola la modifica della matrice.','Rotate a projection in layer 39. Compare with Original to isolate the matrix edit.'),
+ Selective:both('Costruisci la nuova riga di chiusura nel piano di apertura e chiusura. H5-3D aggiunge una terza direzione.','Build the new closing row in the opening and closing plane. H5-3D adds a third direction.'),
+ Timer:both('Seleziona in base al tempo trascorso. H10 usa anche la periodicità. Verifica quante volte le due decisioni differiscono.','Use elapsed tokens to choose the edit. H10 uses periodicity. Compare how often their decisions differ.'),
  H1:both('Allontana il vettore di chiusura da quello di apertura. H2 isola il ruolo della norma.','Move the closing vector away from the opening vector. H2 controls for the change in length.'),
  H2:both('Conserva la direzione di chiusura aumentando la norma. Confronta con H1 per isolare la direzione.','Rescale the closing row along its original direction. Compare with H1 to isolate the role of direction.'),
  H3:both('La media dei pesi può avere un comportamento diverso da entrambe le versioni. Controlla le perdite rispetto a ciascuna.','Averaged weights can change which token wins. Inspect losses against each parent separately.'),
@@ -25,7 +29,7 @@ const familyNotes={
  H10:both('Calcola la correlazione sui margini precedenti, con ritardi da 16 a 128. Se la storia è insufficiente scegli H1. Confronta anche con Timer.','Measure correlation over previous margins at lags 16–128. Insufficient history selects H1. Compare routing with Timer.'),
  H11:both('Il tempo trascorso influenza i ritardi disponibili. Confronta con un predittore basato solo sul tempo.','Elapsed time changes the number of eligible lags. Compare against a time-only predictor.'),
  H12:both('Cerca periodi da 16 a 128 token e 360 angoli in sviluppo. Confronta le due basi di controllo a parità di norma prima di Q8.','Search periods of 16–128 tokens and 360 angles on development data. Compare both controls at matched pre-Q8 norm.'),
- H37:both('Preserva quattro obiettivi e anticipa due chiusure in sviluppo. Verifica il segno dopo Q8. Confronta le correzioni e le perdite con H16.3 e H31.','Keep four development targets fixed and advance two stops. Recheck signs after Q8. Compare corrections and losses with H16.3 and H31.'),
+ H37:both('Confronta le correzioni e le perdite con H16.3 e H31.','Compare corrections and losses with H16.3 and H31.'),
 }
 const rules={
  H1:'C′ = 1.5 C − 0.5 O',H2:'C′ = ‖C₁‖ C / ‖C‖',H3:'C′ = (C₁ + C₂) / 2',
@@ -67,8 +71,10 @@ function methods(locale){
    const multiple=g.items.length>1
    const title=names[id]?.[locale]??(multiple?hint:g.title)
    const doc=g.doc??(/^H3[3-7]/.test(id)||id==='H20.1'?'benchmark/H33.md':'src/shortFamilies.js')
-   items[id]={title,summary:[...new Set([hint,g.note??familyNotes[g.id]?.[locale],g.question])].filter(s=>s&&s!==title).join(' '),
-     family:g.title,rule:g.rule||rules[id]||rules[g.id]||null,doc}
+   const note=g.note??(familyNotes[id]??familyNotes[g.id])?.[locale]
+   const phrases=[g.note&&hint.length<45?null:hint,note,g.question].filter(s=>s&&s!==title)
+   const summary=[...new Set(phrases)].map(s=>/[.?!]$/.test(s)?s:s+'.').join(' ')
+   items[id]={title,summary,family:g.title,rule:g.rule||rules[id]||rules[g.id]||null,doc}
  }
  for (const [i,plan] of temporalPlans.entries())for(const id of plan.arms){
    const info=plan.info[id]
@@ -97,8 +103,14 @@ export function records({scores}){
  }
  for (const p of proposals){
    const field=fields[p.field]
+   const retired=['P028','P086'].includes(p.id)
+   const summary=both(...p.how)
+   if(retired){
+     summary.en+=' The follow-up replay retired this specific rule under the tested assumptions.'
+     summary.it+=' Il replay successivo ha escluso questa regola nelle condizioni provate.'
+   }
    entries.push({id:p.id,kind:'proposal',group:'P',status:decision(p.kind),title:both(...p.title),topic:both(...field),
-     summary:both(...p.how),rule:p.formula,source:'research/screen/proposals.js',test:both(...p.test),
+     summary,rule:p.formula,source:retired?'research/screen/future-evidence.md':'research/screen/proposals.js',test:both(...p.test),
      prerequisite:both(...requirements[p.needs]),inspiration:p.source,screen:{category:p.kind,
      upperPct:ceiling(p.kind),verificationCost,targetPct:policy.minTime}})
  }

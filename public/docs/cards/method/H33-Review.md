@@ -2,7 +2,7 @@
 
 Reversible thought interference · **measured** · method
 
-Control with up to 128 more reasoning and answer tokens Can we recover an answer the model nearly chose?
+Control with up to 128 more reasoning and answer tokens. Can we recover an answer the model nearly chose?
 
 ## GPQA Short · 1024 tokens
 

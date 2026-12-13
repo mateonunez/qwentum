@@ -2,7 +2,7 @@
 
 Baselines and controls · **measured** · method
 
-Compare unchanged weights, simple edits and a timer on the same questions.
+Use elapsed tokens to choose the edit. H10 uses periodicity. Compare how often their decisions differ.
 
 ## GPQA Short · 1024 tokens
 

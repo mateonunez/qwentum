@@ -2,7 +2,7 @@
 
 Baselines and controls · **measured** · method
 
-Compare unchanged weights, simple edits and a timer on the same questions.
+How far must the closing row move to satisfy the constraints? Compare against the spectral direction in H5.
 
 ## GPQA Short · 1024 tokens
 
