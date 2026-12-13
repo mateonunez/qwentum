@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.bf16 binary
+*.png binary
+
+# Frozen replay transcripts contain source blocks hashed byte for byte.
+research/evidence/*.md -text whitespace=-trailing-space

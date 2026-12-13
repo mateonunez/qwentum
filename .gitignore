@@ -3,3 +3,25 @@ dist/
 
 .bench-cache/
 __pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+coverage/
+*.log
+.DS_Store
+._*
+
+# Local data, access credentials and runtime output
+.internal/
+.local/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.token
+*.gguf
+*.safetensors
+*.npz
+*.npy
