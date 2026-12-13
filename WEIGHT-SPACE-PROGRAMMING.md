@@ -1,5 +1,7 @@
 # Weight-space programming
 
+**English** · [Guida in italiano](docs/it/pesi.md) · [Documentation](docs/index.md)
+
 ## Qwentum · Direct edits to raw Qwen4 weights
 
 Use the [original Qwen4-35B-A3B BF16 tensors](https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/model.safetensors.index.json) and explicit arithmetic. Can two interfering amplitudes generate useful new weights, and how much of the effect can we predict from the weights?

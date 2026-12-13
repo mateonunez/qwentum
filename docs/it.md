@@ -5,6 +5,8 @@
 | Voglio… | Da dove parto |
 | --- | --- |
 | Esplorare il progetto senza installare il modello | [Ambiente locale](it/ambiente.md) |
+| Riprodurre la modifica a 347° | [Programmare i pesi di un modello](it/pesi.md) · [Risultati locali](http://127.0.0.1:5173/#archivio/local/it) |
+| Capire cosa mostra l’interferenza | [Calcolo quantistico e simulazione classica](it/quantistica.md) |
 | Vedere come un peso può anticipare una decisione | [Future-Weight Programming](it/pesi-futuri.md) · [Laboratorio interattivo](http://127.0.0.1:5173/#lab/future/P102/it) |
 | Capire cosa indicano token, tempi e recuperi | [Glossario](it/glossario.md) e [metodi](it/metodi.md) |
 | Cercare un esperimento o una proposta | [Schede in italiano](../public/docs/index.it.md) · [Guida al catalogo](it/ipotesi.md) · [Interfaccia](http://127.0.0.1:5173/#hypotheses/it) |

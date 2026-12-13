@@ -1,5 +1,7 @@
 # Quantum computing
 
+**English** · [Guida in italiano](docs/it/quantistica.md) · [Documentation](docs/index.md)
+
 **What can we learn from a measurement, and how much work does it take to learn it?** A circuit can change exponentially many amplitudes. One execution usually returns a single bit string. Designing a useful algorithm means arranging interference so the outcomes reveal a property we care about. The same question guides classical simulation. Predicting a few observables can be much cheaper than reconstructing the state.
 
 ## Start with one relative sign
