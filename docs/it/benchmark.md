@@ -2,6 +2,8 @@
 
 [English](../benchmarks.md) · [Home](http://127.0.0.1:5173/#home/live/it) · [Formato del contratto](../../benchmark/CONTRACTS.md)
 
+Parti da [Screening GPQA](screening-gpqa.md) per confrontare i metodi e preparare una conferma indipendente. Torna qui per il piano del singolo compito.
+
 **Ipotesi incluse** indica le modifiche previste nella revisione corrente. **Solo Originale** significa che il piano misura il riferimento. Usa **Scegli ipotesi** e **Salva piano** per creare una revisione di confronto. Ogni ipotesi inclusa riceve le stesse prove e gli stessi budget di Originale.
 
 In **Configura piano** scegli prove, budget e versioni. Il browser conserva separatamente le revisioni. Esporta il piano in JSON per trasferirlo su un altro browser. L’importazione controlla l’impronta del piano, il catalogo delle prove e il registro delle versioni. L’impronta identifica il contenuto. L’avvio richiede un’autorizzazione separata.

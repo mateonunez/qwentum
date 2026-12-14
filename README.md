@@ -34,7 +34,7 @@ What happened when the model actually answered questions? In the [original Engli
 
 Open [Home → Plan and live](http://127.0.0.1:5173/#home/live/en). A fresh browser opens the [budget pilot](benchmark/bench-tonight-v2.json) with Original alone. The three trials cover one Coq proof, one DeepSWE issue and one NL2Repo project.
 
-1. Open **Ideas & evidence** to compare earlier GPQA results. Check how many mistakes were corrected and how many incomplete answers were recovered.
+1. Open [GPQA screening](http://127.0.0.1:5173/#home/gpqa/en) to compare Short and Long results. Check [H37](docs/gpqa-screening.md) against Original and H16.3. You can also select a new proposal and export a screening template.
 2. In **Choose hypotheses → Add from registry**, select [H29](public/docs/cards/method/H29.md) and [H31.4](public/docs/cards/method/H31.4.md). The same three tasks now produce nine planned trials including Original. Saving creates a browser revision. Export its JSON to share the plan.
 3. Check the [budget and scoring rules](docs/benchmarks.md) before interpreting results. The [registry](benchmark/bench-registry-v1.json) identifies ten compatible edits. Each still needs evidence on the new tasks. A saved plan contains no scores and starts no inference.
 

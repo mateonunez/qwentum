@@ -2,6 +2,8 @@
 
 [Italiano](it/benchmark.md) · [Home](http://127.0.0.1:5173/#home/live/en) · [Contract format](../benchmark/CONTRACTS.md)
 
+Start with [GPQA screening](gpqa-screening.md) to compare methods and prepare an independent review. Return here for a task-specific plan.
+
 **Included hypotheses** shows the edits in this revision. **Original only** means the plan measures the baseline. Use **Choose hypotheses** and **Save plan** to create a comparison revision. Every included edit gets the same tasks and budgets as Original.
 
 Open **Configure plan** to choose tasks, budgets and versions. The browser keeps each revision separately. Export a sealed JSON file to move a plan between browsers. Import checks the plan digest, task bank and version registry. A digest identifies content. It grants no permission to run it.

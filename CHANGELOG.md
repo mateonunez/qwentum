@@ -6,6 +6,8 @@
 
 ### Lab and reports
 
+- [GPQA screening](docs/gpqa-screening.md) brings paired Short and Long evidence to Home. Select catalog methods and local revisions, import development measurements and prepare a separate validation on unseen questions.
+
 - Explore a weight transformation, inspect its BF16 rounding and compare it with the [local paired test](benchmark/README.md).
 - Inspect GPQA outcomes by question, reference and output budget in the Archive. Private history requires a matching local record. See the [experiment guide](docs/METHODS.md).
 - Review proposals and track controls, repeated measurements and eligibility for later tasks. Qualification leaves the inference queue unchanged.
