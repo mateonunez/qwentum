@@ -1,6 +1,17 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { caps, contractError, defaultPlan, heldTask, jobs, seal, validate, variants } from './contracts.js'
+import {
+  caps,
+  contractError,
+  defaultPlan,
+  heldTask,
+  jobs,
+  seal,
+  validate,
+  currentRegistry,
+  legacyVariants,
+  variants,
+} from './contracts.js'
 import pilot from '../../benchmark/transfer-pilot-v1.json' with { type: 'json' }
 import tonight from '../../benchmark/bench-tonight-v2.json' with { type: 'json' }
 
@@ -59,7 +70,7 @@ test('Every eligible task appears once per arm and cap. Lean is explicitly held.
     ids: bank.ids.filter((id) => !heldTask(suite, id)),
     caps,
   }))
-  const rows = jobs(await seal({ ...defaultPlan(), mode: 'comparison', variants, lanes }))
+  const rows = jobs(await seal({ ...defaultPlan(), mode: 'comparison', variants: legacyVariants, lanes }))
   assert.equal(rows.length, 13 * 4 * 3)
   assert.equal(
     new Set(rows.map(({ suite, id, variant, cap }) => [suite, id, variant, cap].join('/'))).size,
@@ -116,4 +127,44 @@ test('Draft and import reject unknown IDs, unsafe fields, unreviewed arms and in
     contractError(problem, (it) => it),
     /impronta/,
   )
+})
+
+test('Registry v3 matches Python on the same roster, digest and task rotations', async () => {
+  const draft = {
+    ...defaultPlan(),
+    ...currentRegistry,
+    revision: 2,
+    mode: 'comparison',
+    variants: ['Original', 'H29', 'H31.4', 'H16.1'],
+  }
+  const plan = await seal(draft)
+  assert.equal(plan.digest, '34d959102a733c4f13ed362accabf063c41d83bfe5bb1683218ae822fbd9326e')
+  assert.deepEqual(
+    jobs(plan).map((j) => j.variant),
+    [
+      'Original',
+      'H29',
+      'H31.4',
+      'H16.1',
+      'H29',
+      'H31.4',
+      'H16.1',
+      'Original',
+      'H31.4',
+      'H16.1',
+      'Original',
+      'H29',
+    ],
+  )
+  assert.equal(jobs(await seal({ ...draft, variants })).length, 33)
+  for (const changes of [
+    { version: 2, registry: tonight.registry },
+    { version: 4 },
+    { registry: tonight.registry },
+    { variants: ['Original', 'H33.1'] },
+    { variants: ['Original', 'H29', 'H29'] },
+    { variants: ['Original', 'P001'] },
+    { variants: ['Original', '../../unknown'] },
+  ])
+    await assert.rejects(seal({ ...draft, ...changes }))
 })

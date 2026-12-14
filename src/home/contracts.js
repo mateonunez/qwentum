@@ -1,4 +1,6 @@
-// Home v2. This module compiles plans, with no scheduler or inference side effects.
+// Home v2 and v3. This module compiles plans, with no scheduler or inference side effects.
+import successor from '../../benchmark/bench-v3.json' with { type: 'json' }
+import registry from '../../benchmark/bench-registry-v1.json' with { type: 'json' }
 import spec from '../../benchmark/bench-v2.json' with { type: 'json' }
 import nights from '../../benchmark/transfer-nights-v1.json' with { type: 'json' }
 import pilot from '../../benchmark/transfer-pilot-v1.json' with { type: 'json' }
@@ -7,7 +9,11 @@ import catalog from '../../benchmark/transfer-v1.json' with { type: 'json' }
 export const caps = Object.freeze([...spec.caps])
 export const contexts = Object.freeze([...spec.contexts])
 export const turnCaps = Object.freeze([...spec.turnCaps])
-export const variants = Object.freeze([...nights.rotation])
+export const legacyVariants = Object.freeze([...nights.rotation])
+export const variants = Object.freeze([...registry.rotation])
+
+// Only new drafts opt into the extended registry. Never migrate sealed bytes.
+export const currentRegistry = Object.freeze({ version: successor.version, registry: successor.registry })
 
 export function defaultPlan() {
   return { ...structuredClone(spec.defaults), registry: spec.registry }
@@ -45,13 +51,14 @@ function shape(plan) {
   const keys = [...Object.keys(spec.defaults), 'registry']
   if (plan && Object.hasOwn(plan, 'digest')) keys.push('digest')
   check(fields(plan, keys), 'Invalid plan fields')
-  check(plan.version === 2, 'Unsupported contract version')
-  check(plan.registry === spec.registry, 'Unknown registry')
+  check(plan.version === 2 || plan.version === 3, 'Unsupported contract version')
+  const legacy = plan.version === 2
+  check(plan.registry === (legacy ? spec.registry : successor.registry), 'Unknown registry')
   check(typeof plan.id === 'string' && /^[a-z][a-z0-9-]{0,47}$/.test(plan.id), 'Invalid plan ID')
   check(Number.isInteger(plan.revision) && plan.revision >= 1 && plan.revision <= 999999, 'Invalid revision')
   check(typeof plan.capture === 'boolean', 'Invalid capture setting')
   check(contexts.includes(plan.context) && turnCaps.includes(plan.turnCap), 'Invalid context or turn cap')
-  check(selection(plan.variants, variants), 'Unknown or duplicate version')
+  check(selection(plan.variants, legacy ? legacyVariants : variants), 'Unknown or duplicate version')
   check(plan.variants[0] === 'Original', 'Original must be first')
   check(plan.mode === (plan.variants.length === 1 ? 'pilot' : 'comparison'), 'Mode and versions disagree')
   check(
@@ -96,7 +103,28 @@ async function digest(value) {
   return Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, '0')).join('')
 }
 
-async function verifyRegistry() {
+async function verifyRegistry(version) {
+  if (version === 3) {
+    const pinned = Object.keys(registry.arms)
+    check(
+      successor.version === 3 &&
+        registry.id === 'bench-registry-v1' &&
+        registry.parent === spec.registry &&
+        registry.pilot === nights.pilot &&
+        registry.matrix === nights.matrix &&
+        variants[0] === 'Original' &&
+        variants.length === pinned.length &&
+        selection(variants, pinned) &&
+        legacyVariants.every((id, i) => variants[i] === id && registry.arms[id] === nights.arms[id]) &&
+        pinned.every(
+          (id) =>
+            (id === 'Original' || /^H\d[\w.+-]{0,40}$/.test(id)) && /^[a-f0-9]{64}$/.test(registry.arms[id]),
+        ) &&
+        new Set(Object.values(registry.arms)).size === pinned.length &&
+        (await digest(registry)) === successor.registry,
+      'Variant registry changed',
+    )
+  }
   check((await digest(nights)) === spec.registry, 'Variant registry changed')
   check((await digest(pilot)) === nights.pilot, 'Pilot task set changed')
   check((await digest(catalog)) === pilot.catalog, 'Task catalog changed')
@@ -106,7 +134,7 @@ export async function seal(draft) {
   const plan = structuredClone(draft)
   shape(plan)
   if (Object.hasOwn(plan, 'digest')) return validate(plan)
-  await verifyRegistry()
+  await verifyRegistry(plan.version)
   return { ...plan, digest: await digest(plan) }
 }
 
@@ -115,7 +143,7 @@ export async function validate(input) {
   shape(plan)
   const { digest: expected, ...draft } = plan
   check(typeof expected === 'string' && expected === (await digest(draft)), 'Plan digest mismatch')
-  await verifyRegistry()
+  await verifyRegistry(plan.version)
   return plan
 }
 

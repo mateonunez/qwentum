@@ -21,6 +21,9 @@ export function routeFor(hash) {
   const [, id] = path.split('/')
   let section = 'ultima/live'
   if (!path || path === 'home') return 'home/live' + language
+  if (/^hypotheses\/research\/[a-z0-9-]+$/.test(path)) return path + language
+  if (/^home\/compare\/[\w.+-]+$/.test(path)) return path + language
+  if (/^home\/propose(?:\/[\w.+-]+)?$/.test(path)) return path + language
   if (/^hypotheses(?:\/[\w.+°-]+)?$/.test(path)) return path + language
   if (/^home\/(live|screen|review|terminal|deepswe|nl2repo|(?:v[123]-)?(?:short|long)(?:\/E\d+\/[\w.+°-]+)?)$/.test(path))
     return path + language

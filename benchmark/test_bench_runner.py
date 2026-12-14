@@ -2,6 +2,7 @@
 
 import fcntl
 import json
+import struct
 import tempfile
 import unittest
 from contextlib import nullcontext
@@ -31,6 +32,55 @@ def output(command):
 
 
 class AgentTests(unittest.TestCase):
+    def test_registered_row_locations_and_digest_checks(self):
+        names = ["Original", "H37", "H16.3", *agent.SHORT_ROWS, "H31.4"]
+        rows = {name: bytes([index]) * agent.ROW_SIZE for index, name in enumerate(names)}
+        frozen = {"arms": {name: runner.sha(data) for name, data in rows.items()}}
+        with tempfile.TemporaryDirectory() as tmp, patch.object(agent, "CACHE", Path(tmp).resolve()):
+            for name in names:
+                digest = frozen["arms"][name]
+                if name in ("Original", "H37", "H16.3"):
+                    path = agent.CACHE / "transfer-nights-v1/rows" / f"{name}.q8"
+                elif name == "H31.4":
+                    path = agent.CACHE / "bench-registry-v1/rows" / f"{digest}.q8"
+                else:
+                    path = agent.CACHE / f"short-close-{digest}.q8"
+                with self.subTest(name=name):
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    with self.assertRaisesRegex(ValueError, "Invalid CLOSE row"):
+                        agent.row_file(name, frozen)
+                    path.write_bytes(rows[name])
+                    self.assertEqual(agent.row_bytes(name, frozen), rows[name])
+                    path.write_bytes(b"X" * agent.ROW_SIZE)
+                    with self.assertRaisesRegex(ValueError, "CLOSE row drift"):
+                        agent.row_bytes(name, frozen)
+                    path.write_bytes(b"X")
+                    with self.assertRaisesRegex(ValueError, "Invalid CLOSE row"):
+                        agent.row_bytes(name, frozen)
+            for bad in ("H33.1", "../H37", "unknown"):
+                with self.assertRaisesRegex(ValueError, "Unapproved arm"):
+                    agent.row_bytes(bad, frozen)
+            with self.assertRaisesRegex(ValueError, "Invalid CLOSE identity"):
+                agent.row_file("H29", {"arms": {"H29": "../H37"}})
+
+    def test_registered_files_cannot_follow_symlinks(self):
+        data = bytes(agent.ROW_SIZE)
+        frozen = {"arms": {"Original": runner.sha(data)}}
+        with tempfile.TemporaryDirectory() as tmp, patch.object(agent, "CACHE", Path(tmp).resolve()):
+            folder = agent.CACHE / "transfer-nights-v1/rows"
+            folder.mkdir(parents=True)
+            path = folder / "Original.q8"
+            actual = agent.CACHE / path.name
+            actual.write_bytes(data)
+            path.symlink_to(actual)
+            with self.assertRaisesRegex(ValueError, "Invalid CLOSE row"):
+                agent.row_bytes("Original", frozen)
+            path.unlink()
+            folder.rmdir()
+            folder.symlink_to(agent.CACHE, target_is_directory=True)
+            with self.assertRaisesRegex(ValueError, "Invalid CLOSE row"):
+                agent.row_bytes("Original", frozen)
+
     def simulate(self, answers, capture=True, turn=128, cap=32768):
         self.tok, self.calls, self.events, self.traces = Tokenizer(), [], [], []
         self.tool = Mock(return_value="OK")
@@ -126,6 +176,14 @@ class RunnerTests(unittest.TestCase):
                 verify_materials=Mock(side_effect=AssertionError),
             )
         )
+        self.bindings = {}
+        self.protocol = runner.inspect_plan(self.plan, self.bindings)["protocol"]
+
+    def test_operator_protocol_covers_resolved_image_ids(self):
+        runner.resolve.return_value = ["other", "b"]
+        with self.assertRaisesRegex(ValueError, "identity changed"):
+            runner.release(self.plan, self.plan["digest"], self.protocol)
+        self.assertFalse((self.folder / "protocol.json").exists())
 
     def test_preflight_has_no_side_effects_and_reports_image_failures(self):
         before = list(self.temp.rglob("*"))
@@ -133,6 +191,26 @@ class RunnerTests(unittest.TestCase):
         runner.resolve.side_effect = RuntimeError
         self.assertFalse(runner.inspect_plan(self.plan)["ready"])
         self.assertEqual(list(self.temp.rglob("*")), before)
+
+    def test_synthetic_row_patch_never_writes_original_or_an_unmatched_clone(self):
+        source = self.temp / "synthetic-source"
+        clone = self.temp / "synthetic-copy"
+        name = b"output.weight"
+        layout = struct.pack("<Q", len(name)) + name + struct.pack("<IQQIQ", 2, 2048, 248320, 8, 0)
+        original = layout + bytes(248320)
+        source.write_bytes(original)
+        clone.write_bytes(original)
+        frozen = {"arms": {"Original": runner.sha(b"\x00"), "H37": runner.sha(b"A")}}
+        with patch.multiple(agent, HEADER=len(layout), OUTPUT=0, ROW_SIZE=1):
+            with self.assertRaisesRegex(ValueError, "Unsafe"):
+                agent.apply_row(source, source, b"A", frozen)
+            with self.assertRaisesRegex(ValueError, "Unapproved"):
+                agent.apply_row(clone, source, b"B", frozen)
+            agent.apply_row(clone, source, b"A", frozen)
+            with self.assertRaisesRegex(ValueError, "drift"):
+                agent.apply_row(clone, source, b"A", frozen)
+        self.assertEqual(source.read_bytes(), original)
+        self.assertEqual(clone.read_bytes()[len(layout) + agent.CLOSE], ord("A"))
 
     def test_binds_revision_and_rejects_protocol_changes(self):
         runner.bind(self.folder / "plan.json", self.plan)
@@ -159,7 +237,44 @@ class RunnerTests(unittest.TestCase):
         with patch.object(runner, "safety", return_value=(None, 99)):
             self.assertIsNone(runner.Run(self.plan, self.protocol, self.folder).guard(False))
 
+    def test_explicit_stop_retains_ungraded_progress_and_lease(self):
+        for path, ids in self.bindings.items():
+            runner.bind(path, ids)
+        run = runner.Run(self.plan, self.protocol, self.folder)
+        proc = Mock()
+        proc.poll.return_value = None
+
+        def fake_child(cmd, **kwargs):
+            self.assertTrue(kwargs["start_new_session"])
+            self.assertEqual(kwargs["pass_fds"], (lock.fileno(),))
+            req = runner.read(self.folder / "request.json")
+            slot = self.folder / "0"
+            slot.mkdir()
+            runner.save(slot / "progress.json", {"tag": req["tag"], "phase": "generating", "generated": 123})
+            run.interrupt()
+            return proc
+
+        runner.verify_materials.side_effect = None
+        with (
+            self.lock.open() as lock,
+            patch.object(runner.subprocess, "Popen", side_effect=fake_child),
+            patch.object(runner, "safety", return_value=(None, 100)),
+            patch.object(runner, "awaiting_build", return_value=False),
+            patch.object(runner, "stop") as stop,
+            patch.object(runner, "cleanup") as cleanup,
+        ):
+            run.supervise(lock)
+            stop.assert_called_once_with(proc)
+            report = runner.read(self.folder / "live.json")
+            cleanup.assert_called_once_with(report["current"]["tag"])
+            self.assertEqual(report["state"], "paused")
+            self.assertEqual(report["current"]["generated"], 123)
+            self.assertEqual(report["rows"], [])
+            self.assertEqual(report["holds"], [])
+
     def test_checkpoint_recovery_reuses_only_verified_identical_artifact(self):
+        for path, ids in self.bindings.items():
+            runner.bind(path, ids)
         runner.guest.side_effect = lambda *args: nullcontext(object())
         runner.engine.side_effect = lambda *args: nullcontext(object())
         runner.assess.side_effect = [RuntimeError("Interrupted synthetic grade"), {"reward": 1}]

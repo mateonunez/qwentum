@@ -1,4 +1,4 @@
-"""Validate the public v2 benchmark plan and deterministically enumerate trials.
+"""Validate public v2 and v3 benchmark plans and deterministically enumerate trials.
 
 This module reads public JSON only. A matching digest binds the plan's contents.
 It gives no permission to run a trial or change an existing revision.
@@ -47,6 +47,47 @@ def default_plan():
     return {**deepcopy(_SPEC["defaults"]), "registry": _SPEC["registry"]}
 
 
+def registry(plan):
+    """Resolve only a project-owned registry and recheck its pins at each trust boundary."""
+    version = plan["version"]
+    _require(type(version) is int and version in (2, 3), "Unsupported contract version")
+    nights = _read(_HERE / "transfer-nights-v1.json")
+    _require(_digest(nights) == _SPEC["registry"], "Variant registry changed")
+    if version == 2:
+        _require(plan["registry"] == _SPEC["registry"], "Unknown registry")
+        return nights
+
+    spec = _read(_HERE / "bench-v3.json")
+    _require(
+        type(spec) is dict and type(spec.get("version")) is int
+        and spec["version"] == 3 and plan["registry"] == spec.get("registry"),
+        "Unknown registry",
+    )
+    frozen = _read(_HERE / "bench-registry-v1.json")
+    _require(type(frozen) is dict and _digest(frozen) == plan["registry"], "Variant registry changed")
+    _require(
+        frozen.get("id") == "bench-registry-v1"
+        and frozen.get("parent") == _SPEC["registry"]
+        and frozen.get("pilot") == nights["pilot"]
+        and frozen.get("matrix") == nights["matrix"],
+        "Registry lineage changed",
+    )
+    arms, order = frozen.get("arms"), frozen.get("rotation")
+    _require(
+        type(arms) is dict
+        and type(order) is list
+        and all(type(name) is str and name in arms for name in order)
+        and all(re.fullmatch(r"Original|H[0-9][A-Za-z0-9_.+-]{0,40}", name) for name in arms)
+        and len(arms) == len(order) == len(set(order))
+        and order[: len(nights["rotation"])] == nights["rotation"]
+        and all(arms.get(name) == digest for name, digest in nights["arms"].items())
+        and all(type(h) is str and re.fullmatch(r"[a-f0-9]{64}", h) for h in arms.values())
+        and len(set(arms.values())) == len(arms),
+        "Invalid registry arms",
+    )
+    return frozen
+
+
 def held_task(suite, task):
     for row in _SPEC["held"]:
         if row["suite"] == suite and row["id"] == task:
@@ -78,15 +119,14 @@ def _shape(plan):
         "registry",
     }
     _require(type(plan) is dict and fields == set(plan) - {"digest"}, "Invalid plan fields")
-    _require(type(plan["version"]) is int and plan["version"] == 2, "Unsupported contract version")
-    _require(plan["registry"] == _SPEC["registry"], "Unknown registry")
+    frozen = registry(plan)
     _require(type(plan["id"]) is str and re.fullmatch(r"[a-z][a-z0-9-]{0,47}", plan["id"]), "Invalid plan ID")
     _require(type(plan["revision"]) is int and 1 <= plan["revision"] <= 999999, "Invalid revision")
     _require(type(plan["capture"]) is bool, "Invalid capture setting")
     for field, options in (("context", "contexts"), ("turnCap", "turnCaps")):
         _require(type(plan[field]) is int and plan[field] in _SPEC[options], "Invalid context or turn cap")
     variants = plan["variants"]
-    _selection(variants, _NIGHTS["rotation"], "Unknown or duplicate version")
+    _selection(variants, frozen["rotation"], "Unknown or duplicate version")
     _require(variants[0] == "Original", "Original must be first")
     _require(plan["mode"] == ("pilot" if len(variants) == 1 else "comparison"), "Mode and versions disagree")
     lanes = plan["lanes"]

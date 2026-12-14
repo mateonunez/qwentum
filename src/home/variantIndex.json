@@ -1,0 +1,629 @@
+{
+  "panels": {
+    "short": {
+      "n": 11,
+      "budget": 1024,
+      "order": "d2817ef488596eb006119155e917ad36756a4b5bd710b9cfcdac377ad77829d6"
+    },
+    "long": {
+      "n": 20,
+      "budget": 4096,
+      "order": "23179f3ec96484bebf013bec02dd1c20943644c345554028c8ffdb17bd436e5a"
+    }
+  },
+  "entries": {
+    "Original": {
+      "title": {
+        "en": "Unmodified Qwen4 Compact",
+        "it": "Qwen4 Compact invariato"
+      },
+      "summary": {
+        "en": "Measure the unchanged model. Track recoveries from the token limit separately from corrections to wrong answers.",
+        "it": "Misura la risposta senza modifiche. Un recupero al limite di token è diverso dalla correzione di una risposta errata."
+      },
+      "panels": {
+        "short": {
+          "series": "main",
+          "source": "public/dimension-unified.json",
+          "n": 11,
+          "digest": "ba09d1a27b428f8368683727936880f74fcb02e3253ec8819dc01b6163faab3d",
+          "correct": 5,
+          "wrong": 3,
+          "invalid": 0,
+          "unfinished": 3,
+          "reasoning": 6141,
+          "emitted": 6173,
+          "activeMs": 147039,
+          "vsOriginal": null
+        },
+        "long": {
+          "series": "main",
+          "source": "public/dimension-unified.json",
+          "n": 20,
+          "digest": "7e6b6441254cf4af06143374862927f43c13ac9725e0f6c06853393aafb1a1e9",
+          "correct": 0,
+          "wrong": 1,
+          "invalid": 0,
+          "unfinished": 19,
+          "reasoning": 79065,
+          "emitted": 79070,
+          "activeMs": 1736414,
+          "vsOriginal": null
+        }
+      }
+    },
+    "H37": {
+      "title": {
+        "en": "Adaptive stop weights",
+        "it": "Chiusura statica adattata"
+      },
+      "summary": {
+        "en": "One Q8 row advances two consistently correct development cases and protects difficult prefixes. No extra inference checks. Compare corrections and losses with H16.3 and H31. Does advancing stable stops transfer to new questions?",
+        "it": "Una sola riga Q8. Anticipa due casi sempre corretti in sviluppo e protegge i prefissi difficili. Nessun controllo aggiuntivo in inferenza. Confronta le correzioni e le perdite con H16.3 e H31. Anticipare le chiusure stabili aiuta anche su nuove domande?"
+      },
+      "panels": {
+        "short": {
+          "series": "main",
+          "source": "public/dimension-gpqa-final-v1.json",
+          "n": 11,
+          "digest": "fdb632977d94fab9a1f94a5a991d75763f7ea678172577fa8eb2be9c52e1147a",
+          "correct": 7,
+          "wrong": 3,
+          "invalid": 1,
+          "unfinished": 0,
+          "reasoning": 3581,
+          "emitted": 3686,
+          "activeMs": 100692,
+          "vsOriginal": {
+            "corrections": 0,
+            "recovered": 2,
+            "lost": 0,
+            "newWrong": 0,
+            "newInvalid": 1,
+            "newUnfinished": 0
+          }
+        },
+        "long": {
+          "series": "main",
+          "source": "public/dimension-gpqa-focus-v1.json",
+          "n": 20,
+          "digest": "5bf3633782e6c766b48d533aa9fb4e54368f77ded036ca22cab734e22ffec106",
+          "correct": 6,
+          "wrong": 11,
+          "invalid": 2,
+          "unfinished": 1,
+          "reasoning": 13049,
+          "emitted": 13379,
+          "activeMs": 334566,
+          "vsOriginal": {
+            "corrections": 0,
+            "recovered": 6,
+            "lost": 0,
+            "newWrong": 10,
+            "newInvalid": 2,
+            "newUnfinished": 0
+          }
+        }
+      }
+    },
+    "H16.3": {
+      "title": {
+        "en": "Temporal balance",
+        "it": "Equilibrio temporale"
+      },
+      "summary": {
+        "en": "Reduces H16’s mean shift over the first 80 steps by 25% while preserving the later mean on calibration traces before Q8. Can it keep H16’s correct answers while using fewer tokens and less active time?",
+        "it": "Riduce del 25% l’effetto medio di H16 nei primi 80 passi e conserva la media successiva in calibrazione, prima di Q8. Conserva le risposte corrette di H16 con meno token e tempo attivo?"
+      },
+      "panels": {
+        "short": {
+          "series": "main",
+          "source": "public/dimension-short-queue.json",
+          "n": 11,
+          "digest": "ca0c1099e6e3da3ddd6cc3fdf00424222f9c050a3d910d4a05fce7fd297ec0d5",
+          "correct": 7,
+          "wrong": 3,
+          "invalid": 1,
+          "unfinished": 0,
+          "reasoning": 3200,
+          "emitted": 3317,
+          "activeMs": 93851,
+          "vsOriginal": {
+            "corrections": 0,
+            "recovered": 2,
+            "lost": 0,
+            "newWrong": 0,
+            "newInvalid": 1,
+            "newUnfinished": 0
+          }
+        },
+        "long": {
+          "series": "main",
+          "source": "public/dimension-gpqa-focus-v1.json",
+          "n": 20,
+          "digest": "f0782b1244189256cd136c4b89d70ec3ca471cfa815ef9abe3eeef0abc529380",
+          "correct": 5,
+          "wrong": 13,
+          "invalid": 2,
+          "unfinished": 0,
+          "reasoning": 10575,
+          "emitted": 10760,
+          "activeMs": 275944,
+          "vsOriginal": {
+            "corrections": 0,
+            "recovered": 5,
+            "lost": 0,
+            "newWrong": 12,
+            "newInvalid": 2,
+            "newUnfinished": 0
+          }
+        }
+      }
+    },
+    "H29": {
+      "title": {
+        "en": "Robust stop margin",
+        "it": "Margine robusto di chiusura"
+      },
+      "summary": {
+        "en": "Applies the smallest correction to H16.3 that protects the stop margin across a 5% change in strength. After Q8, the check covers 21 levels on six development traces. Can it keep H16’s correct answers while using fewer tokens and less active time?",
+        "it": "Corregge il meno possibile H16.3 per proteggere il margine di chiusura se l’intensità varia del 5%. Dopo Q8 la verifica copre 21 livelli su sei traiettorie di sviluppo. Conserva le risposte corrette di H16 con meno token e tempo attivo?"
+      },
+      "panels": {
+        "short": {
+          "series": "main",
+          "source": "public/dimension-short-queue.json",
+          "n": 11,
+          "digest": "5f0f8a518d04d5c6a20cbebce5d0271c4d6a0754bc1debe0da1180f3a2bf82a2",
+          "correct": 7,
+          "wrong": 3,
+          "invalid": 1,
+          "unfinished": 0,
+          "reasoning": 3202,
+          "emitted": 3305,
+          "activeMs": 89913,
+          "vsOriginal": {
+            "corrections": 0,
+            "recovered": 2,
+            "lost": 0,
+            "newWrong": 0,
+            "newInvalid": 1,
+            "newUnfinished": 0
+          }
+        },
+        "long": {
+          "series": "main",
+          "source": "public/dimension-gpqa-focus-v1.json",
+          "n": 20,
+          "digest": "d5a464902490d3a67f77f3ffedf869582dfbde52ed36384b53c608ac88de8adb",
+          "correct": 5,
+          "wrong": 12,
+          "invalid": 3,
+          "unfinished": 0,
+          "reasoning": 10798,
+          "emitted": 11147,
+          "activeMs": 281382,
+          "vsOriginal": {
+            "corrections": 0,
+            "recovered": 5,
+            "lost": 0,
+            "newWrong": 11,
+            "newInvalid": 3,
+            "newUnfinished": 0
+          }
+        }
+      }
+    },
+    "H31.4": {
+      "title": {
+        "en": "Second checkpoint confirmation",
+        "it": "Conferma al secondo punto"
+      },
+      "summary": {
+        "en": "When possible, require consecutive correct development checkpoints and use the second. No online grading.",
+        "it": "Se possibile richiede due checkpoint corretti consecutivi in sviluppo e usa il secondo. Non controlla le risposte durante la generazione."
+      },
+      "panels": {
+        "short": {
+          "series": "temporal",
+          "source": "public/dimension-gpqa-temporal-v2.json",
+          "n": 11,
+          "digest": "1c1e0261cb3f03bd95ea619468c86d2da132a15f272c59fd6136746a1fb7563e",
+          "correct": 6,
+          "wrong": 5,
+          "invalid": 0,
+          "unfinished": 0,
+          "reasoning": 3192,
+          "emitted": 3233,
+          "activeMs": 90917,
+          "vsOriginal": {
+            "corrections": 0,
+            "recovered": 2,
+            "lost": 1,
+            "newWrong": 2,
+            "newInvalid": 0,
+            "newUnfinished": 0
+          }
+        },
+        "long": {
+          "series": "temporal",
+          "source": "public/dimension-gpqa-temporal-v2.json",
+          "n": 20,
+          "digest": "d5413e1239d8e4b1a847460513711e01b55cfa2ecb3a5cd1cf647f3e68e36a39",
+          "correct": 4,
+          "wrong": 14,
+          "invalid": 2,
+          "unfinished": 0,
+          "reasoning": 9009,
+          "emitted": 9273,
+          "activeMs": 238559,
+          "vsOriginal": {
+            "corrections": 0,
+            "recovered": 4,
+            "lost": 0,
+            "newWrong": 13,
+            "newInvalid": 2,
+            "newUnfinished": 0
+          }
+        }
+      }
+    },
+    "H16.1": {
+      "title": {
+        "en": "Early protection",
+        "it": "Protezione iniziale"
+      },
+      "summary": {
+        "en": "Penalizes the mean direction of the first 80 steps. It can also weaken later stops. Can it keep H16’s correct answers while using fewer tokens and less active time?",
+        "it": "Penalizza la direzione media dei primi 80 passi. Può attenuare anche le chiusure successive. Conserva le risposte corrette di H16 con meno token e tempo attivo?"
+      },
+      "panels": {
+        "short": {
+          "series": "main",
+          "source": "public/dimension-short-queue.json",
+          "n": 11,
+          "digest": "be125dab87b664a09d4aaabf9e5db370c3668dac96fcb3040ca25e5a639e8e5b",
+          "correct": 7,
+          "wrong": 4,
+          "invalid": 0,
+          "unfinished": 0,
+          "reasoning": 3837,
+          "emitted": 3880,
+          "activeMs": 105041,
+          "vsOriginal": {
+            "corrections": 0,
+            "recovered": 2,
+            "lost": 0,
+            "newWrong": 1,
+            "newInvalid": 0,
+            "newUnfinished": 0
+          }
+        },
+        "long": {
+          "series": "main",
+          "source": "public/dimension-long-extension-v1.json",
+          "n": 20,
+          "digest": "3ac9ac2f2efb83d020866597be0e39ce1a3f23756e612fecc2f53cda9617aa3f",
+          "correct": 2,
+          "wrong": 15,
+          "invalid": 2,
+          "unfinished": 1,
+          "reasoning": 17072,
+          "emitted": 17396,
+          "activeMs": 419229,
+          "vsOriginal": {
+            "corrections": 0,
+            "recovered": 2,
+            "lost": 0,
+            "newWrong": 14,
+            "newInvalid": 2,
+            "newUnfinished": 0
+          }
+        }
+      }
+    },
+    "H16.2": {
+      "title": {
+        "en": "Prompt protection",
+        "it": "Protezione del prompt"
+      },
+      "summary": {
+        "en": "Removes components along the six initial states to isolate the effect at the end of the prompt. Can it keep H16’s correct answers while using fewer tokens and less active time?",
+        "it": "Rimuove le componenti lungo i sei stati iniziali per isolare l’effetto alla fine del prompt. Conserva le risposte corrette di H16 con meno token e tempo attivo?"
+      },
+      "panels": {
+        "short": {
+          "series": "main",
+          "source": "public/dimension-short-queue.json",
+          "n": 11,
+          "digest": "767455430bd4d016c86447c793d614a50b7552c7cd350d6d0028a9f471721ac4",
+          "correct": 7,
+          "wrong": 3,
+          "invalid": 1,
+          "unfinished": 0,
+          "reasoning": 3686,
+          "emitted": 3789,
+          "activeMs": 100956,
+          "vsOriginal": {
+            "corrections": 0,
+            "recovered": 2,
+            "lost": 0,
+            "newWrong": 0,
+            "newInvalid": 1,
+            "newUnfinished": 0
+          }
+        },
+        "long": {
+          "series": "main",
+          "source": "public/dimension-gpqa-focus-v1.json",
+          "n": 20,
+          "digest": "24ae0956ad586065ccda7052ef8d228e65a618a37c7eb3eb94c4ffd22c37b758",
+          "correct": 5,
+          "wrong": 14,
+          "invalid": 0,
+          "unfinished": 1,
+          "reasoning": 13933,
+          "emitted": 14010,
+          "activeMs": 349472,
+          "vsOriginal": {
+            "corrections": 0,
+            "recovered": 5,
+            "lost": 0,
+            "newWrong": 13,
+            "newInvalid": 0,
+            "newUnfinished": 0
+          }
+        }
+      }
+    },
+    "H25.3-E": {
+      "title": {
+        "en": "Earlier checkpoint",
+        "it": "Chiusura anticipata"
+      },
+      "summary": {
+        "en": "Moves one H16 target from 256 to 80 on Main 69. Preserves the other five calibration targets. Can it keep H16’s correct answers while using fewer tokens and less active time?",
+        "it": "Sposta un solo obiettivo di H16 da 256 a 80 su Main 69. Conserva gli altri cinque obiettivi in calibrazione. Conserva le risposte corrette di H16 con meno token e tempo attivo?"
+      },
+      "panels": {
+        "short": {
+          "series": "main",
+          "source": "public/dimension-short-queue.json",
+          "n": 11,
+          "digest": "74604df99721d392decfa63cef8835b0476e5e8de3a4a06c2f97de390d8ba2f4",
+          "correct": 7,
+          "wrong": 3,
+          "invalid": 1,
+          "unfinished": 0,
+          "reasoning": 3367,
+          "emitted": 3472,
+          "activeMs": 95086,
+          "vsOriginal": {
+            "corrections": 0,
+            "recovered": 2,
+            "lost": 0,
+            "newWrong": 0,
+            "newInvalid": 1,
+            "newUnfinished": 0
+          }
+        },
+        "long": {
+          "series": "main",
+          "source": "public/dimension-gpqa-focus-v1.json",
+          "n": 20,
+          "digest": "8cf436fd6445f44c3e96e0939eb8e4bab3215695916dd8077dbf72da602a5d29",
+          "correct": 3,
+          "wrong": 13,
+          "invalid": 3,
+          "unfinished": 1,
+          "reasoning": 12775,
+          "emitted": 13109,
+          "activeMs": 324253,
+          "vsOriginal": {
+            "corrections": 0,
+            "recovered": 3,
+            "lost": 0,
+            "newWrong": 12,
+            "newInvalid": 3,
+            "newUnfinished": 0
+          }
+        }
+      }
+    },
+    "H25.3-L": {
+      "title": {
+        "en": "Later checkpoint",
+        "it": "Chiusura posticipata"
+      },
+      "summary": {
+        "en": "Moves one H16 target from 128 to 192 on Diamond 66. The two variants use different development questions. Can it keep H16’s correct answers while using fewer tokens and less active time?",
+        "it": "Sposta un solo obiettivo di H16 da 128 a 192 su Diamond 66. Le due varianti usano domande di sviluppo diverse. Conserva le risposte corrette di H16 con meno token e tempo attivo?"
+      },
+      "panels": {
+        "short": {
+          "series": "main",
+          "source": "public/dimension-short-queue.json",
+          "n": 11,
+          "digest": "414cc567218ac9a5b2191d0668af986cf10dff1a25ba159a7e32f9f989b41a67",
+          "correct": 6,
+          "wrong": 3,
+          "invalid": 1,
+          "unfinished": 1,
+          "reasoning": 4407,
+          "emitted": 4507,
+          "activeMs": 118184,
+          "vsOriginal": {
+            "corrections": 0,
+            "recovered": 2,
+            "lost": 1,
+            "newWrong": 0,
+            "newInvalid": 1,
+            "newUnfinished": 1
+          }
+        }
+      }
+    },
+    "H31": {
+      "title": {
+        "en": "Cost-aware stopping",
+        "it": "Chiusura a costo ridotto"
+      },
+      "summary": {
+        "en": "Finds the shortest known correct stops on five development cases. The H16.3 norm cap reproduces H16, so this test uses H29’s wider cap. The margin is thin at 95% strength. Can it keep H16’s correct answers while using fewer tokens and less active time?",
+        "it": "Cerca le chiusure corrette più brevi sui cinque casi risolvibili di sviluppo. Con il limite di norma di H16.3 si ripete H16, quindi usiamo quello più ampio di H29. Il margine è sottile al 95%. Conserva le risposte corrette di H16 con meno token e tempo attivo?"
+      },
+      "panels": {
+        "short": {
+          "series": "main",
+          "source": "public/dimension-short-queue.json",
+          "n": 11,
+          "digest": "e31ff972312ab83d7d9e52a2b76512dd6046dd76fd1f76d53cd9db4942294d82",
+          "correct": 7,
+          "wrong": 4,
+          "invalid": 0,
+          "unfinished": 0,
+          "reasoning": 4010,
+          "emitted": 4055,
+          "activeMs": 106684,
+          "vsOriginal": {
+            "corrections": 0,
+            "recovered": 2,
+            "lost": 0,
+            "newWrong": 1,
+            "newInvalid": 0,
+            "newUnfinished": 0
+          }
+        },
+        "long": {
+          "series": "main",
+          "source": "public/dimension-long-extension-v1.json",
+          "n": 20,
+          "digest": "9dc8f3e3635c9ab2a765f0974a7b5fe48c1a2c541bfd1e7b4d150d28f110d314",
+          "correct": 4,
+          "wrong": 12,
+          "invalid": 3,
+          "unfinished": 1,
+          "reasoning": 13992,
+          "emitted": 14482,
+          "activeMs": 346104,
+          "vsOriginal": {
+            "corrections": 0,
+            "recovered": 4,
+            "lost": 0,
+            "newWrong": 11,
+            "newInvalid": 3,
+            "newUnfinished": 0
+          }
+        }
+      }
+    },
+    "H31.1": {
+      "title": {
+        "en": "Protected short schedule",
+        "it": "Chiusura breve protetta"
+      },
+      "summary": {
+        "en": "Keeps H31’s target stops on six development traces. Across 21 Q8 strengths the minimum margin rises from 0.008 to 0.531. The effect on accuracy remains unverified. Can it keep H16’s correct answers while using fewer tokens and less active time?",
+        "it": "Mantiene le chiusure previste di H31 sui sei casi di sviluppo. Variando l’intensità su 21 livelli dopo Q8, il margine minimo passa da 0,008 a 0,531. L’effetto sulla correttezza resta da misurare. Conserva le risposte corrette di H16 con meno token e tempo attivo?"
+      },
+      "panels": {
+        "short": {
+          "series": "main",
+          "source": "public/dimension-short-queue.json",
+          "n": 11,
+          "digest": "43c6697801f92087d61624e5ceef335f60504af43daabda758e1a5f67bcf0ace",
+          "correct": 7,
+          "wrong": 4,
+          "invalid": 0,
+          "unfinished": 0,
+          "reasoning": 4010,
+          "emitted": 4055,
+          "activeMs": 111208,
+          "vsOriginal": {
+            "corrections": 0,
+            "recovered": 2,
+            "lost": 0,
+            "newWrong": 1,
+            "newInvalid": 0,
+            "newUnfinished": 0
+          }
+        },
+        "long": {
+          "series": "main",
+          "source": "public/dimension-long-extension-v1.json",
+          "n": 20,
+          "digest": "4ad238859ee90b4675178a712598b80230491987854e9006794ca43fcdeb0ad8",
+          "correct": 4,
+          "wrong": 13,
+          "invalid": 2,
+          "unfinished": 1,
+          "reasoning": 15050,
+          "emitted": 15500,
+          "activeMs": 361969,
+          "vsOriginal": {
+            "corrections": 0,
+            "recovered": 4,
+            "lost": 0,
+            "newWrong": 12,
+            "newInvalid": 2,
+            "newUnfinished": 0
+          }
+        }
+      }
+    },
+    "H33.1": {
+      "title": {
+        "en": "Two-order verification",
+        "it": "Verifica nei due ordini"
+      },
+      "summary": {
+        "en": "Order reversal. Verify both options in both orders on the same prefix. Switch only if the challenger wins twice. Can we recover an answer the model nearly chose?",
+        "it": "Inversione delle opzioni. Verifichiamo le due candidate in entrambi gli ordini sullo stesso prefisso. Cambiamo risposta solo se la rivale vince entrambe le volte. Possiamo recuperare una risposta che il modello aveva quasi scelto?"
+      },
+      "panels": {
+        "short": {
+          "series": "main",
+          "source": "public/dimension-h33-v1.json",
+          "n": 11,
+          "digest": "5a9d7021e9f196ce3994ad4f24f79c1547d8abe24566fd6463b4d0a63d9912a7",
+          "correct": 7,
+          "wrong": 3,
+          "invalid": 1,
+          "unfinished": 0,
+          "reasoning": 3200,
+          "emitted": 3377,
+          "activeMs": 275780,
+          "vsOriginal": {
+            "corrections": 0,
+            "recovered": 2,
+            "lost": 0,
+            "newWrong": 0,
+            "newInvalid": 1,
+            "newUnfinished": 0
+          }
+        },
+        "long": {
+          "series": "main",
+          "source": "public/dimension-gpqa-focus-v1.json",
+          "n": 20,
+          "digest": "49a5893a5d569a97437f629fa0ababf824791279b2477b4af7be416c7dd15daf",
+          "correct": 6,
+          "wrong": 12,
+          "invalid": 2,
+          "unfinished": 0,
+          "reasoning": 10575,
+          "emitted": 10885,
+          "activeMs": 727228,
+          "vsOriginal": {
+            "corrections": 0,
+            "recovered": 6,
+            "lost": 0,
+            "newWrong": 11,
+            "newInvalid": 2,
+            "newUnfinished": 0
+          }
+        }
+      }
+    }
+  }
+}

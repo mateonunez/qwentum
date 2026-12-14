@@ -15,7 +15,7 @@ import time
 from pathlib import Path
 
 import bench_contract as contract
-from bench_agent import NIGHTS, ROW_SIZE, ROWS, engine, row_bytes, solve
+from bench_agent import engine, row_bytes, row_file, solve
 from transfer import PLAN, ROOT, check, sha, stamp
 from transfer_guest import (
     ENV,
@@ -95,12 +95,13 @@ def identity(plan):
         all((MATERIALS.parent / pkg / "bin/python").is_file() for pkg, *_ in TOOLS.values()),
         "Missing offline parser",
     )
+    frozen = contract.registry(plan)
     for arm in plan["variants"]:
-        path = ROWS / f"{arm}.q8"
-        check(not path.is_symlink() and path.stat().st_size == ROW_SIZE, "Missing Q8 row")
+        row_file(arm, frozen)
     binary = sha(ENGINE.read_bytes())
     check(binary == read(ROOT / "public/benchmark-en.json")["engineSha256"], "Engine drift")
-    source = {name: sha(PLAN.with_name(name).read_bytes()) for name in SOURCES}
+    sources = SOURCES + (("bench-v3.json", "bench-registry-v1.json") if plan["version"] == 3 else ())
+    source = {name: sha(PLAN.with_name(name).read_bytes()) for name in sources}
     assets = [
         GGUF,
         PLE,
@@ -141,8 +142,7 @@ def verify_materials(folder, plan):
             pilot, read(PLAN), read(MATERIALS.parent / "registry-cache.json"), Path(tmp)
         )
         check(observed == ENV and inventory(Path(tmp)) == inventory(MATERIALS), "Sandbox materials drift")
-    frozen = read(NIGHTS)
-    check(stamp(frozen) == plan["registry"], "Registry drift")
+    frozen = contract.registry(plan)
     for arm in plan["variants"]:
         row_bytes(arm, frozen)
 
@@ -157,19 +157,22 @@ def validate_revision(plan):
     return folder
 
 
-def inspect_plan(plan):
+def protocol_hash(runtime, image_ids):
+    return stamp({"runtime": runtime, "images": {path.name: ids for path, ids in image_ids.items()}})
+
+
+def inspect_plan(plan, image_ids=None):
     """No locks, cache writes, parsers, guests, inference or verification on this path."""
     protocol, holds = None, []
+    image_ids = {} if image_ids is None else image_ids
     folder = BASE / plan["digest"]
     try:
         validate_revision(plan)
     except (OSError, ValueError):
         holds.append({"reason": "revision"})
     try:
-        protocol = identity(plan)
+        runtime = identity(plan)
         check(LOCK.is_file() and not LOCK.is_symlink(), "Missing shared lock")
-        if (folder / "protocol.json").exists():
-            check(read(folder / "protocol.json") == {"digest": protocol}, "Protocol drift")
         if (folder / "plan.json").exists():
             check(contract.load(folder / "plan.json") == plan, "Plan drift")
     except (ImportError, OSError, ValueError, KeyError, RuntimeError):
@@ -182,8 +185,14 @@ def inspect_plan(plan):
                 binding = folder / f"images-{suite}-{name}.json"
                 if binding.exists():
                     check(read(binding) == images, "Image drift")
+                image_ids[binding] = images
             except (OSError, ValueError, RuntimeError, subprocess.SubprocessError, KeyError, IndexError):
                 holds.append({"suite": suite, "id": name, "reason": "image"})
+    if not holds:
+        protocol = protocol_hash(runtime, image_ids)
+        binding = folder / "protocol.json"
+        if binding.exists() and read(binding) != {"digest": protocol}:
+            holds.append({"reason": "runtime"})
     return {"ready": not holds, "digest": plan["digest"], "protocol": protocol, "holds": holds}
 
 
@@ -212,7 +221,16 @@ def validate_result(data, job, protocol):
 
 def worker(folder, plan, protocol, job, tag, images):
     suite, name = job["suite"], job["id"]
-    check(identity(plan) == protocol and list(resolve(suite, name)) == images, "Worker inputs changed")
+    image_ids = {}
+    for lane in plan["lanes"]:
+        for task in lane["ids"]:
+            binding = folder / f"images-{lane['suite']}-{task}.json"
+            image_ids[binding] = read(binding)
+    check(
+        protocol_hash(identity(plan), image_ids) == protocol
+        and image_ids[folder / f"images-{suite}-{name}.json"] == images == list(resolve(suite, name)),
+        "Worker inputs changed",
+    )
     path = folder / str(job["index"])
     path.mkdir(exist_ok=True)
     check(not path.is_symlink() and not (path / "result.json").exists(), "Unsafe slot or already graded")
@@ -291,6 +309,7 @@ class Run:
         self.holds = []
         self.rows = []
         self.charge = None
+        self.interrupted = None
         self.stopping = False
         for job in self.jobs:
             self.reload(job)
@@ -309,6 +328,8 @@ class Run:
         return any(row["index"] == job["index"] for row in self.rows)
 
     def publish(self, state, current=None):
+        if current is None and state in ("paused", "power", "storage", "pressure", "watchdog"):
+            current = self.interrupted
         save(
             self.folder / "live.json",
             {
@@ -353,7 +374,10 @@ class Run:
     def attempt(self, job, lock):
         suite, name, index = job["suite"], job["id"], job["index"]
         images = list(resolve(suite, name))
-        bind(self.folder / f"images-{suite}-{name}.json", images)
+        check(read(self.folder / f"images-{suite}-{name}.json") == images, "Image drift")
+        reason = self.guard(True)
+        if reason:
+            return reason
         tag = "qw-pilot-" + secrets.token_hex(8)
         request = {
             "tag": tag,
@@ -380,6 +404,7 @@ class Run:
         path = self.folder / str(index) / "progress.json"
         start = time.monotonic()
         reason = None
+        self.interrupted = None
         self.publish("running", dict(**job, tag=tag, phase="starting"))
         proc = subprocess.Popen(cmd, start_new_session=True, pass_fds=(lock.fileno(),))
         try:
@@ -405,7 +430,8 @@ class Run:
             # Partial attempts never enter the ranking. Preserve their cost separately.
             if not graded:
                 progress = read(path) if path.exists() else {}
-                partial = progress if progress.get("tag") == tag else {"tag": tag}
+                partial = progress if progress.get("tag") == tag else {"tag": tag, "phase": "starting"}
+                self.interrupted = {**job, **partial, "wall": time.monotonic() - start}
                 save(
                     self.folder / f"interrupted-{tag}.json",
                     {
@@ -468,10 +494,17 @@ def check_worker(args, plan):
         "Invalid worker request",
     )
     job = contract.jobs(plan)[req["index"]]
+
+    # SIGTERM from this run's supervisor should unwind the sandbox and model clone.
+    def unwind(*_):
+        raise SystemExit(143)
+
+    signal.signal(signal.SIGTERM, unwind)
     worker(folder, plan, req["protocol"], job, req["tag"], req["images"])
 
 
-def release(plan, approval):
+def release(plan, approval, expected_protocol=None):
+    contract.validate(plan)
     check(approval == plan["digest"], "Explicit approval for this exact digest is required")
     check(LOCK.is_file() and not LOCK.is_symlink(), "Missing shared lock")
     with LOCK.open() as lock:
@@ -479,10 +512,15 @@ def release(plan, approval):
         folder = validate_revision(plan)
         folder.mkdir(parents=True, mode=0o700, exist_ok=True)
         bind(folder / "plan.json", plan)
-        status = inspect_plan(plan)
+        image_ids = {}
+        status = inspect_plan(plan, image_ids)
         if not status["ready"]:
             print(json.dumps(status))
             return 1
+        if expected_protocol is not None:
+            check(status["protocol"] == expected_protocol, "Preflight identity changed")
+        for path, images in image_ids.items():
+            bind(path, images)
         bind(folder / "protocol.json", {"digest": status["protocol"]})
         run = Run(plan, status["protocol"], folder)
         signal.signal(signal.SIGTERM, run.interrupt)
@@ -500,7 +538,7 @@ def release(plan, approval):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--check", action="store_true", help="Read-only prerequisite inspection")
     modes.add_argument("--run", action="store_true", help="Start or resume the approved digest")
@@ -508,6 +546,7 @@ def main():
     parser.add_argument("--fd", type=int, help=argparse.SUPPRESS)
     parser.add_argument("--plan", type=Path, required=True)
     parser.add_argument("--approve", help="Operator-approved SHA-256 digest")
+    parser.add_argument("--protocol", help="Expected protocol hash from the read-only check")
     args = parser.parse_args()
     os.umask(0o077)
     plan = contract.load(args.plan)
@@ -518,7 +557,7 @@ def main():
     if args.worker:
         check_worker(args, plan)
         return 0
-    return release(plan, args.approve)
+    return release(plan, args.approve, args.protocol)
 
 
 if __name__ == "__main__":

@@ -1,7 +1,8 @@
-"""Private, bounded-context High sessions for the second-generation local bench."""
+"""Private, bounded-context High sessions for registered static CLOSE rows."""
 
 import json
 import os
+import re
 import struct
 import subprocess
 import tempfile
@@ -9,11 +10,13 @@ from contextlib import contextmanager
 from pathlib import Path
 from time import monotonic
 
+import bench_contract as contract
 from transfer import ROOT, TOKENIZER, check, sha, stamp
 from transfer_agent import CLOSE, EOS, OPEN, SYSTEM, TEMPLATE, action
 
-NIGHTS = ROOT / "benchmark/transfer-nights-v1.json"
-ROWS = ROOT / ".bench-cache/transfer-nights-v1/rows"
+CACHE = ROOT / ".bench-cache"
+LEGACY_ROWS = ("Original", "H37", "H16.3")
+SHORT_ROWS = ("H16.1", "H16.2", "H25.3-E", "H25.3-L", "H29", "H31", "H31.1")
 ROW_SIZE = 2176
 HEADER = 11026432
 OUTPUT = 3035103232
@@ -21,12 +24,24 @@ TURN_LIMIT = 256
 PREFILL_RATIO = 16
 
 
+def row_file(arm, frozen):
+    """Resolve cache locations from vetted IDs and digests, never user-supplied paths."""
+    check(type(arm) is str and arm in frozen["arms"], "Unapproved arm")
+    key = frozen["arms"][arm]
+    check(type(key) is str and re.fullmatch(r"[a-f0-9]{64}", key), "Invalid CLOSE identity")
+    if arm in LEGACY_ROWS:
+        path = CACHE / "transfer-nights-v1/rows" / f"{arm}.q8"
+    elif arm in SHORT_ROWS:
+        path = CACHE / f"short-close-{key}.q8"
+    else:
+        path = CACHE / "bench-registry-v1/rows" / f"{key}.q8"
+    check(path.resolve() == path and path.is_file() and path.stat().st_size == ROW_SIZE, "Invalid CLOSE row")
+    return path
+
+
 def row_bytes(arm, frozen):
-    check(arm in ("Original", "H37", "H16.3"), "Unapproved arm")
-    path = ROWS / f"{arm}.q8"
-    check(not path.is_symlink() and path.stat().st_size == ROW_SIZE, "Invalid CLOSE row")
-    data = path.read_bytes()
-    check(sha(data) == frozen["arms"][arm], "CLOSE row drift")
+    data = row_file(arm, frozen).read_bytes()
+    check(len(data) == ROW_SIZE and sha(data) == frozen["arms"][arm], "CLOSE row drift")
     return data
 
 
@@ -54,7 +69,8 @@ def engine(directory, variant, plan):
     from tokenizers import Tokenizer
 
     check(__debug__, "Model preparation requires assertions")
-    frozen = json.loads(NIGHTS.read_bytes())
+    frozen = contract.registry(plan)
+    check(variant in plan["variants"], "Variant outside approved plan")
     row = row_bytes(variant, frozen)
     tok = Tokenizer.from_file(str(TOKENIZER))
     with (ROOT / "public/qwen4.bf16").open("rb") as source:

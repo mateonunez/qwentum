@@ -1,13 +1,15 @@
-"""Offline v2 contract fixtures. No worker, guest, verifier or private task data."""
+"""Offline contract fixtures. No worker, guest, verifier or private task data."""
 
 import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import bench_contract as contract
 
 HERE = Path(__file__).parent
+V3 = json.loads((HERE / "bench-v3.json").read_text())
 
 
 class BenchContract(unittest.TestCase):
@@ -85,6 +87,67 @@ class BenchContract(unittest.TestCase):
         self.assertEqual(len(rows), 13 * 4 * 3)
         self.assertEqual(len({(r["suite"], r["id"], r["cap"], r["variant"]) for r in rows}), len(rows))
         self.assertEqual(contract.held_task("terminal", "takens-embedding-lean"), "capacity")
+
+    def test_registered_comparison_matches_browser(self):
+        order = ["Original", "H29", "H31.4", "H16.1"]
+        draft = dict(contract.default_plan(), **V3, revision=2, mode="comparison", variants=order)
+        plan = contract.seal(draft)
+        self.assertEqual(plan["digest"], "34d959102a733c4f13ed362accabf063c41d83bfe5bb1683218ae822fbd9326e")
+        self.assertEqual(
+            [j["variant"] for j in contract.jobs(plan)],
+            order + order[1:] + order[:1] + order[2:] + order[:2],
+        )
+        all_arms = contract.registry(plan)["rotation"]
+        jobs = contract.jobs(contract.seal(dict(draft, variants=all_arms)))
+        self.assertEqual(len(jobs), len(draft["lanes"]) * len(all_arms))
+        for lane in draft["lanes"]:
+            self.assertCountEqual([j["variant"] for j in jobs if j["suite"] == lane["suite"]], all_arms)
+
+    def test_version_cannot_expand_a_prior_plan_or_load_an_unregistered_arm(self):
+        old = contract.default_plan()
+        draft = dict(old, **V3, mode="comparison", variants=["Original", "H29"])
+        for change in [
+            {"version": 2},
+            {"version": 3.0},
+            {"registry": old["registry"]},
+            {"version": 2, "registry": old["registry"]},
+            {"variants": ["Original", "H33.1"]},
+            {"variants": ["Original", "H29", "H29"]},
+            {"variants": ["Original", "H29/../H37"]},
+            {"variants": ["Original", "P-local-deadbeef"]},
+            {"variants": ["H31", "Original"]},
+            {"rows": {"H29": "/tmp/injected.q8"}},
+        ]:
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                contract.seal(dict(draft, **change))
+
+    def test_new_registry_keeps_legacy_data_pinned(self):
+        original = contract.registry(V3)
+        with tempfile.TemporaryDirectory() as tmp, patch.object(contract, "_HERE", Path(tmp)):
+            path = Path(tmp) / "transfer-nights-v1.json"
+            path.write_bytes((HERE / path.name).read_bytes())
+            version = Path(tmp) / "bench-v3.json"
+            table = Path(tmp) / "bench-registry-v1.json"
+            for change in [
+                {"parent": "0" * 64},
+                {"pilot": "0" * 64},
+                {"matrix": "0" * 64},
+                {"arms": dict(original["arms"], H37="0" * 64)},
+                {"arms": dict(original["arms"], H29="bad")},
+                {"arms": dict(original["arms"], H29=original["arms"]["H37"])},
+                {"rotation": original["rotation"][:-1]},
+            ]:
+                # Even a new self-consistent digest cannot change the approved ancestry.
+                data = dict(original, **change)
+                spec = dict(V3, registry=contract._digest(data))
+                version.write_text(json.dumps(spec))
+                table.write_text(json.dumps(data))
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    contract.registry(spec)
+            version.write_text(json.dumps(V3))
+            with self.assertRaisesRegex(ValueError, "registry changed"):
+                contract.registry(V3)
+            self.assertEqual(contract.registry(contract.default_plan())["rotation"], ["Original", "H37", "H16.3"])
 
     def test_invalid_contracts(self):
         plan = contract.default_plan()
