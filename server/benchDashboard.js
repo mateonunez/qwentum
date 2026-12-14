@@ -4,6 +4,8 @@ import { join } from 'node:path'
 import { randomBytes } from 'node:crypto'
 import { execFile, spawn } from 'node:child_process'
 import { promisify } from 'node:util'
+import { checkedHashes, gpqaHistory, gpqaSnapshot, gpqaTrace } from './gpqaReport.js'
+import { runJobs, validateRun } from '../src/home/gpqaRun.js'
 import { jobs, validate } from '../src/home/contracts.js'
 
 const sha = /^[a-f0-9]{64}$/
@@ -151,21 +153,21 @@ async function snapshot(root, digest) {
   return { dir, plan, live: checkedReport(plan, raw) }
 }
 
-async function save(root, plan) {
+async function save(root, plan, gpqa) {
   const dir = join(root, '.bench-cache', 'bench-plans')
   await mkdir(dir, { recursive: true, mode: 0o700 })
-  const file = join(dir, plan.digest + '.json')
+  const file = join(dir, (gpqa ? 'gpqa-' : '') + plan.digest + '.json')
   try {
     await writeFile(file, JSON.stringify(plan) + '\n', { flag: 'wx', mode: 0o600 })
   } catch (e) {
     if (e.code !== 'EEXIST') throw e
   }
-  check((await validate(await json(file))).digest === plan.digest)
+  check((await (gpqa ? validateRun : validate)(await json(file))).digest === plan.digest)
   return file
 }
 
 const uv = '/opt/homebrew/bin/uv'
-function command(root, file) {
+function command(root, file, gpqa) {
   const args = [
     'run',
     '--offline',
@@ -181,7 +183,7 @@ function command(root, file) {
     'python',
     '-B',
     '-u',
-    'benchmark/bench_runner.py',
+    gpqa ? 'benchmark/home_gpqa.py' : 'benchmark/bench_runner.py',
     '--plan',
     file,
   ]
@@ -195,8 +197,8 @@ function command(root, file) {
   }
   return { args, options: { cwd: root, env } }
 }
-async function inspect(root, file) {
-  const { args, options } = command(root, file)
+async function inspect(root, file, gpqa) {
+  const { args, options } = command(root, file, gpqa)
   const result = await promisify(execFile)(uv, [...args, '--check'], { ...options, timeout: 60000 }).catch(
     (err) => {
       if (err.stdout) return err
@@ -207,8 +209,9 @@ async function inspect(root, file) {
   if (result.code) report.ready = false
   return report
 }
-async function start(root, file, digest, protocol) {
-  const { args, options } = command(root, file)
+async function start(root, file, digest, protocol, gpqa, until) {
+  const { args, options } = command(root, file, gpqa)
+  if (gpqa) args.push('--until', until)
   const log = await open(file + '.log', 'a', 0o600)
   try {
     const child = spawn(uv, [...args, '--run', '--approve', digest, '--protocol', protocol], {
@@ -253,24 +256,31 @@ export function benchDashboard(root, services = { inspect, start }) {
     }
     res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
     try {
-      const route = /^\/bench\/([a-f0-9]{64})(?:\/turns\/(0|[1-9]\d{0,3}))?$/.exec(req.url)
+      const gpqa = req.url.startsWith('/bench/gpqa/')
+      const url = gpqa ? req.url.replace('/bench/gpqa/', '/bench/') : req.url
+      const get = gpqa ? gpqaSnapshot : snapshot
+      if (gpqa && url === '/bench/runs' && req.method === 'GET')
+        return send({ ...(await gpqaHistory(root)), worker: worker?.gpqa ? worker.digest : null })
+      const route = /^\/bench\/([a-f0-9]{64})(?:\/turns\/(0|[1-9]\d{0,3}))?$/.exec(url)
       if (route && req.method === 'GET') {
         const [, digest, index] = route
-        const { dir, plan, live } = await snapshot(root, digest)
+        const { dir, plan, live } = await get(root, digest)
         if (index == null)
           return send({
+            ...(gpqa && plan ? { plan } : {}),
             live: live ?? null,
             pending: worker?.digest === digest,
             other: worker && worker.digest !== digest ? worker.digest : null,
             failed: last?.digest === digest && last.failed,
           })
         check(live)
+        if (gpqa) return send(await gpqaTrace({ dir, plan, live }, +index))
         return send(checkedTurns(plan, live, +index, await json(join(dir, index, 'reasoning.json'))))
       }
       check(req.method === 'POST')
       const data = await body(req)
-      if (req.url === '/bench/pause') {
-        const { dir, live } = await snapshot(root, data.digest)
+      if (url === '/bench/pause') {
+        const { dir, live } = await get(root, data.digest)
         check(
           live &&
             live.session === data.session &&
@@ -285,23 +295,34 @@ export function benchDashboard(root, services = { inspect, start }) {
         await rename(tmp, join(dir, 'stop.json'))
         return send({ requested: true })
       }
-      if (req.url === '/bench/check') {
-        const plan = await validate(data.plan)
-        const file = await save(root, plan)
-        const result = await services.inspect(root, file)
+      if (url === '/bench/check') {
+        const plan = await (gpqa ? validateRun : validate)(data.plan)
+        const until = gpqa ? data.until : null
+        if (gpqa) check(['short', 'long'].includes(until))
+        const file = await save(root, plan, gpqa)
+        const result = await services.inspect(root, file, gpqa)
         check(result.digest === plan.digest && Array.isArray(result.holds))
+        let proof = {}
+        if (gpqa && result.ready === true) {
+          const expected = runJobs(plan).filter((j) => until === 'long' || j.lane === 'short').length
+          check(count(result.completed) && result.completed < expected)
+          proof = { hashes: checkedHashes(plan, result.hashes), completed: result.completed }
+        }
         const ready =
           result.ready === true && sha.test(result.protocol) && !result.holds.length && !worker && !launching
         grant = ready
           ? {
               file,
+              gpqa,
+              until,
               digest: plan.digest,
               protocol: result.protocol,
               ticket: token(),
-              until: Date.now() + 120000,
+              expires: Date.now() + 120000,
             }
           : null
         return send({
+          ...proof,
           ready,
           ticket: grant?.ticket,
           protocol: result.protocol,
@@ -310,21 +331,23 @@ export function benchDashboard(root, services = { inspect, start }) {
         })
       }
       check(
-        req.url === '/bench/start' &&
+        url === '/bench/start' &&
           grant &&
+          grant.gpqa === gpqa &&
+          (!gpqa || data.until === grant.until) &&
           grant.ticket === data.ticket &&
           grant.digest === data.approve &&
-          Date.now() < grant.until &&
+          Date.now() < grant.expires &&
           !worker &&
           !launching,
       )
-      const { file, digest, protocol } = grant
+      const { file, digest, protocol, until } = grant
       grant = null
       launching = true
       try {
-        const child = await services.start(root, file, digest, protocol)
+        const child = await services.start(root, file, digest, protocol, gpqa, until)
         last = null
-        worker = { digest }
+        worker = { digest, gpqa }
         child.once('exit', (code) => {
           worker = null
           last = { digest, failed: code !== 0 }
