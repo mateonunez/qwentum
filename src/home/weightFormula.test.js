@@ -80,6 +80,7 @@ test('Local revisions freeze the formula, stay distinct from interpolation, and 
     criterion: 'fewer tokens',
     falsifier: 'loss',
     direction: exampleDirection,
+    goal: 'speed',
     milliNorm: '120',
   }
   const item = proposal('hypothesis', raw)
@@ -88,6 +89,8 @@ test('Local revisions freeze the formula, stay distinct from interpolation, and 
   const next = proposal('hypothesis', { ...editorValues(item), milliNorm: '80' }, item)
   assert.deepEqual(next.parents, [ref(item)])
   assert.equal(next.formula.milliNorm, 80)
+  assert.equal(next.goal, 'speed')
+  assert.throws(() => parseProposal(JSON.stringify({ ...next, goal: 'auto' })))
   assert.deepEqual(item.formula, formula)
   const rows = [item, next].map((template) => ({ id: ref(template), template }))
   const result = await sealEntries(

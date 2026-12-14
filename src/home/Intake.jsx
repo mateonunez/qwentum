@@ -409,7 +409,10 @@ function Details({ selected, items, navigate, t }) {
             {t('Prepara test GPQA','Prepare GPQA test')} <ArrowUpRight />
           </a>
         )}
-        {!hasLater && (
+        {!hasLater && selected.kind==='hypothesis' && <a className="hmBtn" href={'#home/gpqa/create-'+ref(selected)+t('/it','/en')}>
+          {selected.formula?t('Nuova revisione','New revision'):t('Definisci formula GPQA','Define GPQA formula')} <ArrowUpRight/>
+        </a>}
+        {!hasLater && !selected.formula && (
           <button type="button" className="hmBtn" onClick={() => navigate(selected, selected.kind)}>
             <GitBranch />
             {t('Nuova revisione', 'New revision')}
@@ -550,8 +553,8 @@ export default function Intake({ lang, seed, revision }) {
         <strong>{t('Solo in questo browser.', 'Local to this browser.')}</strong>{' '}
         {(kind || selected?.kind) === 'hypothesis'
           ? t(
-              'Dopo il salvataggio puoi associare una variante dei pesi e preparare il test GPQA.',
-              'After saving, you can assign a weight variant and prepare the GPQA test.',
+              'Dopo il salvataggio puoi definire una formula originale o scegliere una variante per GPQA.',
+              'After saving, define an original formula or choose a variant for GPQA.',
             )
           : t(
               'Salva l’idea per la revisione. Il piano e le esecuzioni restano invariati.',
@@ -570,6 +573,9 @@ export default function Intake({ lang, seed, revision }) {
         <Details selected={selected} items={items} navigate={navigate} t={t} />
       ) : (
         <>
+          <a className="hmBtn bxPrimary" href={'#home/gpqa/create'+t('/it','/en')}>
+            <FlaskConical /> {t('Definisci una formula GPQA','Design a GPQA formula')} <ArrowUpRight />
+          </a>
           <div className="qiPair">
             <button
               type="button"

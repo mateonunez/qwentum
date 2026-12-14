@@ -33,6 +33,8 @@ import Campaign from './CampaignReview'
 import GpqaSelection from './GpqaSelection'
 import './pipeline.css'
 import './gpqa.css'
+import GpqaCreate from './GpqaCreate.jsx'
+import { formulaText } from './weightFormula.js'
 import GpqaLocal from './GpqaLocal.jsx'
 import GpqaRuns from './GpqaRuns.jsx'
 import { nativeKind } from './gpqaRun.js'
@@ -150,6 +152,7 @@ function Detail({ row, baseline, lang, included, chosen, toggle, back, review })
         )}
       </div>
       <p className="gsCopy">{row.summary[language]}</p>
+      {template?.formula && <code className="glFormula">{formulaText(template.formula)}</code>}
       {template && (
         <dl className="gsProposal">
           {[
@@ -326,7 +329,8 @@ function Workspace({ lang, records, seed, plan }) {
     seed && rows.find((r) => r.id === seed && !r.measured) ? 'ideas' : 'measured',
   )
   const [term, search] = useState('')
-  const page = seed === 'new' || seed === 'test' || seed?.startsWith('test-')
+  const composing = seed === 'create' || seed?.startsWith('create-')
+  const page = composing || seed === 'new' || seed === 'test' || seed?.startsWith('test-')
     ? 'selection'
     : seed === 'runs' || /^runs-[a-f0-9]{64}$/.test(seed)
       ? 'runs'
@@ -334,7 +338,7 @@ function Workspace({ lang, records, seed, plan }) {
         ? 'validation'
         : 'results'
   function show(next) {
-    if (next === page) return
+    if (next === page && !composing) return
     location.hash = route(t, { results: '', selection: 'test', validation: 'validate', runs: 'runs' }[next])
   }
   const [focused, focus] = useState(seed ?? 'H37')
@@ -411,11 +415,14 @@ function Workspace({ lang, records, seed, plan }) {
           <a className="hmBtn" href={'#home/propose/' + language}>
             {t('Nuova proposta', 'New proposal')}
           </a>
-          {page === 'results' && (
-            <a className="hmBtn bxPrimary" href={route(t, 'new')}>
-              <Plus /> {t('Nuova variante', 'New variant')}
+          {(page === 'results'||composing) && (
+            <a className="hmBtn" href={route(t, 'new')}>
+              {t('Nuova variante', 'New variant')}
             </a>
           )}
+          {!composing && <a className="hmBtn bxPrimary" href={route(t,'create')}>
+            <Plus /> {t('Nuova ipotesi','New hypothesis')}
+          </a>}
         </div>
       </div>
       <div className="gsSteps">
@@ -601,7 +608,8 @@ function Workspace({ lang, records, seed, plan }) {
         </>
       )}
       {page === 'runs' && <GpqaRuns lang={lang} seed={seed} />}
-      {page === 'selection' && <>
+      {composing && <GpqaCreate lang={lang} catalog={rows} origin={seed.slice(7)} setGoal={value=>save(chosen,baseline,value)}/>}
+      {page === 'selection' && !composing && <>
         <GpqaLocal seed={seed} lang={lang} catalog={rows} chosen={chosen} goal={goal}
           setGoal={(value) => save(chosen, baseline, value)} baseline={baseline} />
         <details className="gsMethod">

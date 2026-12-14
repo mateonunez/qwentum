@@ -1,3 +1,4 @@
+import { formulaText } from './weightFormula.js'
 import { useState } from 'react'
 import { Plus, X, SlidersHorizontal } from 'lucide-react'
 import { directions, runLimit, nativeKind, nativePlan } from './gpqaRun.js'
@@ -8,7 +9,7 @@ import './gpqaLocal.css'
 
 const draftKey = 'qwentum.gpqa.editor.v1'
 
-function Setup({ catalog, initial, goal, setGoal, baseline, lang }) {
+function Setup({ catalog, initial, goal: defaultGoal, setGoal, baseline, lang }) {
   const { t } = lang,
     locale = t('it', 'en')
   const seed = JSON.stringify([initial, baseline])
@@ -32,6 +33,9 @@ function Setup({ catalog, initial, goal, setGoal, baseline, lang }) {
   }
   const choices = [...directions, ...catalog.filter((r) => nativeKind(r.id) === 'proposal').map((r) => r.id)]
   const view = previewDraft(drafts, catalog)
+  const objectives = new Set(view.forms.filter((f) => f.kind === 'formula').map((f) => f.row.template.goal))
+  const goal = objectives.size ? [...objectives][0] : defaultGoal
+  const conflict = objectives.size > 1
   const name = (id) =>
     id === 'Original'
       ? t('Originale', 'Original')
@@ -75,8 +79,8 @@ function Setup({ catalog, initial, goal, setGoal, baseline, lang }) {
         </div>
         <p>
           {t(
-            'Scegli un metodo o crea una variante riducendo la forza della modifica. Cambia solo la riga dei pesi che chiude il ragionamento.',
-            'Choose a method or create a variant by reducing its strength. Only the row of weights that ends reasoning changes.',
+            'Confronta formule originali, metodi registrati e varianti. Ogni prova modifica solo la riga di chiusura del ragionamento.',
+            'Compare original formulas, registered methods and variants. Each edit affects only the row that ends reasoning.',
           )}
         </p>
         {lost && (
@@ -105,7 +109,33 @@ function Setup({ catalog, initial, goal, setGoal, baseline, lang }) {
                 </button>
               </div>
               {row?.template && <p>{row.template.criterion || row.summary[locale]}</p>}
-              {kind !== 'unsupported' && (
+              {kind === 'formula' && (
+                <div className="glFormula">
+                  <code>{formulaText(row.template.formula)}</code>
+                  <small>
+                    {t(
+                      'Riferimento · Originale. Controllo · coordinate rimescolate con la stessa norma prima di Q8.',
+                      'Baseline · Original. Control · coordinates shuffled at the same pre-Q8 norm.',
+                    )}
+                  </small>
+                </div>
+              )}
+              {id?.startsWith('P-local-') &&
+                !catalog.some(
+                  (r) =>
+                    r.template?.id === row?.template?.id && r.template?.revision > row?.template?.revision,
+                ) && (
+                  <a className="gsRefine" href={route(t, 'create-' + id)}>
+                    {kind === 'formula'
+                      ? t('Modifica come nuova revisione', 'Edit as a new revision')
+                      : t(
+                          'Crea una formula dai pesi originali',
+                          'Build a formula from the original weights',
+                        )}{' '}
+                    →
+                  </a>
+                )}
+              {kind !== 'unsupported' && kind !== 'formula' && (
                 <>
                   <div className="glFields">
                     <label>
@@ -208,7 +238,7 @@ function Setup({ catalog, initial, goal, setGoal, baseline, lang }) {
         )}
         <label>
           {t('Obiettivo', 'Goal')}
-          <select value={goal} onChange={(e) => setGoal(e.target.value)}>
+          <select value={goal} disabled={!!objectives.size} onChange={(e) => setGoal(e.target.value)}>
             {Object.entries(goalNames(t)).map(([k, v]) => (
               <option key={k} value={k}>
                 {v}
@@ -232,6 +262,23 @@ function Setup({ catalog, initial, goal, setGoal, baseline, lang }) {
                   'Identical sequences and stops, at least 10% time saved.',
                 )}
         </p>
+        {conflict ? (
+          <p className="glWarn" role="alert">
+            {t(
+              'Le formule hanno obiettivi diversi. Separale in due prove.',
+              'The formulas have different goals. Split them into two runs.',
+            )}
+          </p>
+        ) : (
+          !!objectives.size && (
+            <small>
+              {t(
+                'Obiettivo fissato dalla formula. Per cambiarlo crea una revisione.',
+                'The formula fixes the goal. Create a revision to change it.',
+              )}
+            </small>
+          )
+        )}
         {weakReference && (
           <small className="glWarn">
             {weakReference.reference} ·{' '}
@@ -242,7 +289,7 @@ function Setup({ catalog, initial, goal, setGoal, baseline, lang }) {
           </small>
         )}
       </div>
-      {view.valid ? (
+      {view.valid && !conflict ? (
         <Launch
           lang={lang}
           key={JSON.stringify([goal, view.entries])}

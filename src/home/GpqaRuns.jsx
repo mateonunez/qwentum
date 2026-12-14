@@ -1,3 +1,4 @@
+import { formulaText } from './weightFormula.js'
 import { useEffect, useState } from 'react'
 import { Pause } from 'lucide-react'
 import { localRead } from '../unifiedView.js'
@@ -337,7 +338,8 @@ function Snapshot({ digest, lang }) {
           </summary>
           {plan.entries.map((e) => (
             <p key={e.id}>
-              {e.id} · vs {e.reference} · {t('controllo', 'control')} {e.control} · {e.strength}%
+              {e.id} · vs {e.reference} · {t('controllo', 'control')} {e.control} ·{' '}
+              {e.formula ? formulaText(e.formula) : e.strength + '%'}
             </p>
           ))}
           <code>{live.protocol}</code>

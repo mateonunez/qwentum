@@ -1,0 +1,117 @@
+.gfCreate :is(input:not([type='range']), textarea) {
+  font: inherit;
+  color: var(--gsText);
+  width: 100%;
+  min-width: 0;
+  background: #0b0e15;
+  border: 1px solid #353d4c;
+  border-radius: 8px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+}
+.gfCreate .glCard input.gfExpression,
+.gfCreate code {
+  font-family: 'IBM Plex Mono', monospace;
+}
+.gfCreate input.gfExpression {
+  font-size: 15px;
+  color: #d5c7ff;
+}
+.gfCreate summary,
+.gfCreate a {
+  color: var(--lime);
+  font-size: 13px;
+  cursor: pointer;
+}
+.gfCreate details p,
+.gfCreate details label {
+  margin-top: 8px;
+}
+.gfCreate textarea {
+  resize: vertical;
+}
+.gfCreate .gfAxes,
+.gfCreate .gfPresets,
+.gfCreate .gfAxes span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.gfCreate .gfAxes {
+  gap: 16px;
+  font-size: 13px;
+}
+.gfCreate .gfAxes b {
+  background: #212635;
+  min-width: 28px;
+  line-height: 28px;
+  color: #cebcff;
+  text-align: center;
+  border-radius: 6px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+.gfCreate .glLaunch .glFormula code {
+  font-size: 14px;
+  line-height: 1.75;
+}
+.gfCreate .glLaunch p {
+  margin-top: -9px;
+}
+.gfCreate .glLanes p {
+  margin-top: 6px;
+}
+.gfCreate input[aria-invalid='true'] {
+  border-color: #f6af76;
+}
+.gfCreate .glCard .gfPresets .hmBtn {
+  font-size: 12px;
+  padding: 5px 9px;
+  min-height: 32px;
+}
+.gfCreate .glLaunch .hmBtn:disabled {
+  opacity: 0.55;
+}
+.gfCreate :is(input, textarea, button, summary, select):focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+@media (min-width: 941px) {
+  .gfCreate .glLaunch {
+    position: sticky;
+    top: 95px;
+  }
+}
+.gfCreate .glCard .glDose {
+  display: grid;
+  grid-template-columns: auto minmax(65px, 1fr) 43px;
+  align-items: center;
+}
+.gfCreate .glCard .glDose input {
+  padding: 0;
+  border: none;
+}
+.gfCreate .glDose b {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 480px) {
+  .gfCreate .glCard .glDose {
+    grid-template-columns: 1fr 45px;
+  }
+  .gfCreate .glDose input {
+    grid-area: 2/1/2/3;
+  }
+  .gfCreate .glDose b {
+    grid-area: 1/2;
+  }
+}
+.glRuns .glScroll :is(th, td):first-child {
+  max-width: 170px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 560px) {
+  .glRuns .glScroll :is(th, td):first-child {
+    max-width: 105px;
+  }
+}

@@ -51,10 +51,11 @@ function text(value, limit) {
 export function validateProposal(item) {
   const withLab = [2,3].includes(item?.version) && item.kind === 'hypothesis'
   const native = withLab && item.version===3
-  check(exact(item, native ? [...fields,'lab','formula'] : withLab ? [...fields, 'lab'] : fields) &&
+  check(exact(item, native ? [...fields,'lab','formula','goal'] : withLab ? [...fields, 'lab'] : fields) &&
     (withLab || item.version === 1) && item.stage === 'proposal')
   if(native){
     check(item.reference==='Original','reference')
+    check(['speed','quality','exact'].includes(item.goal),'goal')
     validateFormula(item.formula)
   }
   if (withLab) check(validLab(item.lab), 'lab')
@@ -93,7 +94,7 @@ export function proposal(kind, data, base) {
   if (base) parents.unshift(ref(base))
   return validateProposal({
     ...(kind !== 'hypothesis' ? {version:1} : data.direction?.trim()
-      ? {version:3,lab:labFromEditor(data),formula:{tokens:compileDirection(data.direction),milliNorm:Number(data.milliNorm)}}
+      ? {version:3,goal:data.goal,lab:labFromEditor(data),formula:{tokens:compileDirection(data.direction),milliNorm:Number(data.milliNorm)}}
       : {version:2,lab:labFromEditor(data)}),
     stage: 'proposal',
     kind,
@@ -154,7 +155,7 @@ const legacyLimits = {
   source: 500,
 }
 const limits = { ...legacyLimits, metric: 10, baseline: 17, prediction: 17, threshold: 17 }
-const formulaLimits = {...limits,direction:256,milliNorm:3}
+const formulaLimits = {...limits,direction:256,milliNorm:3,goal:7}
 export function editorValues(base, seed) {
   const values = {}
   for (const [field, length] of Object.entries(legacyLimits)) {
@@ -174,7 +175,7 @@ export function editorValues(base, seed) {
   const lab = base?.lab
   return {
     ...values, metric: lab?.metric ?? 'protocol',
-    ...(base?.formula && {direction:printDirection(base.formula.tokens),milliNorm:String(base.formula.milliNorm)}),
+    ...(base?.formula && {goal:base.goal,direction:printDirection(base.formula.tokens),milliNorm:String(base.formula.milliNorm)}),
     baseline: String(lab?.baseline ?? ''), prediction: String(lab?.prediction ?? ''),
     threshold: String(lab?.threshold ?? ''),
   }

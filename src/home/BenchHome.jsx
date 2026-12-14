@@ -8,6 +8,7 @@ import {
   LibraryBig,
   CircleCheck,
   FolderGit2,
+  FlaskConical,
   Radar,
   Pause,
   Plus,
@@ -398,6 +399,10 @@ function Board({ plan, plans, save, lang, section, blocked }) {
             <LibraryBig />
             <span>{t('Studi e fonti', 'Papers & sources')}</span>
           </a>
+          {!screening && <a className="hmBtn" href={link('gpqa/create')}>
+            <FlaskConical />
+            <span>{t('Nuova ipotesi', 'New hypothesis')}</span>
+          </a>}
           <button
             className="hmBtn"
             onClick={() => screening ? go('propose') : open('intake')}
