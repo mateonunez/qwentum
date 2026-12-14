@@ -1,0 +1,239 @@
+.hmHome .rrSuite {
+  padding: 6px 9px;
+  color: var(--soft);
+  font-size: 12px;
+}
+.hmHome .rrSplit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(340px, 36%, 450px);
+  margin-top: 16px;
+  align-items: start;
+  gap: var(--pad);
+}
+.hmHome .rrBoard {
+  min-width: 0;
+}
+.hmHome .rrGrid {
+  max-height: 340px;
+  scroll-padding-left: 110px;
+}
+.hmHome .rrGrid th:first-child {
+  min-width: 102px;
+}
+.hmHome .rrGrid th span {
+  display: block;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: 142px;
+  margin: auto;
+  padding: 4px;
+}
+.hmHome .rrGrid th:first-child span {
+  margin: 0;
+}
+.hmHome .rrGrid th small {
+  display: block;
+  font-size: 11px;
+  color: var(--soft);
+}
+.hmHome .rrGrid td button {
+  min-width: 66px;
+  height: 36px;
+}
+.hmHome .rrGrid table tr.on th,
+.hmHome .rrGrid table th.on {
+  color: var(--lime);
+}
+.hmHome .rrPartial {
+  background: #43391f;
+  color: #ffda84;
+}
+.hmHome .rrQuestions .playing {
+  background: #35314a;
+  color: var(--lilac);
+}
+.hmHome .rrQuestions .hmLegend {
+  margin: 12px 0 0;
+}
+.hmHome .rrSelection {
+  min-width: 0;
+  background: #0c0f16;
+  border: 1px solid var(--edge);
+  padding: 12px 14px;
+  border-radius: 10px;
+}
+.hmHome .rrSelection .hmLine strong {
+  font: 500 13px var(--mono);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.hmHome .rrSelection .hmBtn {
+  padding: 5px 8px;
+  min-height: 28px;
+}
+.hmHome .rrIdentity {
+  color: var(--soft);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  margin-top: 5px;
+}
+.hmHome .rrOutcome {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+  font-size: 12px;
+  color: var(--soft);
+}
+.hmHome .rrOutcome b {
+  font-weight: 550;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.hmHome .rrOutcome strong {
+  color: #eef3fb;
+  font: 500 13px var(--mono);
+}
+.hmHome .rrSelection dl {
+  border-top: 1px solid var(--edge);
+  margin: 0;
+  padding-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 6px;
+}
+.hmHome .rrSelection dt {
+  font-size: 12px;
+  color: var(--soft);
+}
+.hmHome .rrSelection dd {
+  font: 500 13px var(--mono);
+  margin: 4px 0 0;
+}
+.hmHome .rrRanking table tbody th {
+  min-width: 158px;
+}
+.hmHome .rrRanking table th button em {
+  max-width: 160px;
+}
+.hmHome .rrRanking .winner th button strong {
+  color: var(--lime);
+}
+.hmHome .rrRanking th:nth-child(3),
+.hmHome .rrRanking td:nth-child(3) {
+  border-right: 1px solid var(--edge);
+  padding-right: 14px;
+}
+.hmHome .rrRanking th:nth-child(4),
+.hmHome .rrRanking td:nth-child(4) {
+  padding-left: 14px;
+}
+.hmHome .rrRankTools button {
+  min-height: 28px;
+  padding: 4px 8px;
+}
+.hmHome .rrRankTools span {
+  font-size: 12px;
+}
+@container (max-width:930px) {
+  .hmHome .rrSplit {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .hmHome .rrSelection dl {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+@container (max-width:620px) {
+  .hmHome .rrSelection {
+    padding: 10px;
+  }
+  .hmHome .rrQuestions .hmPills {
+    flex-wrap: wrap;
+  }
+  .hmHome .rrGrid {
+    max-height: 256px;
+  }
+  .hmHome .rrGrid td button {
+    min-width: 66px;
+    height: 40px;
+  }
+  .hmHome .rrRanking table tbody th {
+    min-width: 110px;
+  }
+  .hmHome .rrRanking table th button em {
+    max-width: 92px;
+  }
+  .hmHome .rrRanking table td,
+  .hmHome .rrRanking table th {
+    padding: 8px 6px;
+  }
+  .hmHome .rrRanking table th button small {
+    width: 12px;
+  }
+}
+.hmHome .rrList {
+  display: grid;
+  max-height: 340px;
+  gap: 6px;
+}
+.hmHome .rrList button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  text-align: left;
+  gap: 12px;
+  min-height: 62px;
+  padding: 12px;
+  border-radius: 9px;
+  background: #0d1017;
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+.hmHome .rrList button:hover {
+  background: #1b222e;
+}
+.hmHome .rrList b {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 7px;
+}
+.hmHome .rrList strong {
+  font-weight: 550;
+}
+.hmHome .rrList small {
+  display: block;
+  color: var(--soft);
+  font: 11px var(--mono);
+  margin-top: 5px;
+}
+.hmHome .rrList span:nth-child(3) {
+  font-size: 12px;
+  text-align: right;
+}
+.hmHome .rrList svg {
+  color: var(--soft);
+  width: 14px;
+}
+@container (max-width:730px) {
+  .hmHome .rrSelection dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container (max-width:420px) {
+  .hmHome .rrList button {
+    padding: 10px;
+    gap: 8px;
+    grid-template-columns: auto minmax(0, 1fr) minmax(auto, 34%);
+  }
+  .hmHome .rrList svg {
+    display: none;
+  }
+  .hmHome .rrSelection dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hmHome .rrRanking table strong {
+    white-space: normal;
+  }
+}
