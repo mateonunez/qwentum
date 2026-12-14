@@ -1,0 +1,147 @@
+"""Validate the public v2 benchmark plan and deterministically enumerate trials.
+
+This module reads public JSON only. A matching digest binds the plan's contents.
+It gives no permission to run a trial or change an existing revision.
+"""
+
+import hashlib
+import json
+import re
+from copy import deepcopy
+from pathlib import Path
+
+
+def _unique_pairs(pairs):
+    value = dict(pairs)
+    if len(value) != len(pairs):
+        raise ValueError("Duplicate JSON field")
+    return value
+
+
+def _read(path):
+    return json.loads(Path(path).read_bytes(), object_pairs_hook=_unique_pairs)
+
+
+def _require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def _digest(obj):
+    raw = json.dumps(obj, sort_keys=True, ensure_ascii=True, separators=(",", ":"), allow_nan=False)
+    return hashlib.sha256(raw.encode("ascii")).hexdigest()
+
+
+_HERE = Path(__file__).parent
+_SPEC = _read(_HERE / "bench-v2.json")
+_NIGHTS = _read(_HERE / "transfer-nights-v1.json")
+_PILOT = _read(_HERE / "transfer-pilot-v1.json")
+_CATALOG = _read(_HERE / "transfer-v1.json")
+# Each link binds the next. The schedule contains the exact registered Q8 row hashes.
+_require(_digest(_NIGHTS) == _SPEC["registry"], "Variant registry changed")
+_require(_digest(_PILOT) == _NIGHTS["pilot"], "Pilot task set changed")
+_require(_digest(_CATALOG) == _PILOT["catalog"], "Task catalog changed")
+
+
+def default_plan():
+    return {**deepcopy(_SPEC["defaults"]), "registry": _SPEC["registry"]}
+
+
+def held_task(suite, task):
+    for row in _SPEC["held"]:
+        if row["suite"] == suite and row["id"] == task:
+            return row["reason"]
+    return None
+
+
+def _selection(values, options, message):
+    _require(
+        type(values) is list
+        and 0 < len(values) <= len(options)
+        and all(type(v) is type(options[0]) and v in options for v in values)
+        and len(set(values)) == len(values),
+        message,
+    )
+
+
+def _shape(plan):
+    fields = {
+        "version",
+        "id",
+        "revision",
+        "mode",
+        "variants",
+        "capture",
+        "context",
+        "turnCap",
+        "lanes",
+        "registry",
+    }
+    _require(type(plan) is dict and fields == set(plan) - {"digest"}, "Invalid plan fields")
+    _require(type(plan["version"]) is int and plan["version"] == 2, "Unsupported contract version")
+    _require(plan["registry"] == _SPEC["registry"], "Unknown registry")
+    _require(type(plan["id"]) is str and re.fullmatch(r"[a-z][a-z0-9-]{0,47}", plan["id"]), "Invalid plan ID")
+    _require(type(plan["revision"]) is int and 1 <= plan["revision"] <= 999999, "Invalid revision")
+    _require(type(plan["capture"]) is bool, "Invalid capture setting")
+    for field, options in (("context", "contexts"), ("turnCap", "turnCaps")):
+        _require(type(plan[field]) is int and plan[field] in _SPEC[options], "Invalid context or turn cap")
+    variants = plan["variants"]
+    _selection(variants, _NIGHTS["rotation"], "Unknown or duplicate version")
+    _require(variants[0] == "Original", "Original must be first")
+    _require(plan["mode"] == ("pilot" if len(variants) == 1 else "comparison"), "Mode and versions disagree")
+    lanes = plan["lanes"]
+    _require(type(lanes) is list and 0 < len(lanes) <= len(_PILOT["suites"]), "Invalid lanes")
+    seen = set()
+    for lane in lanes:
+        _require(type(lane) is dict and set(lane) == {"suite", "ids", "caps"}, "Invalid lane fields")
+        suite = lane["suite"]
+        _require(
+            type(suite) is str and suite in _PILOT["suites"] and suite not in seen,
+            "Unknown or duplicate benchmark",
+        )
+        seen.add(suite)
+        _selection(lane["ids"], _PILOT["suites"][suite]["ids"], "Unknown or duplicate task")
+        _require(not any(held_task(suite, task) for task in lane["ids"]), "Task on hold for capacity")
+        _selection(lane["caps"], _SPEC["caps"], "Invalid or duplicate budget")
+
+
+def seal(draft):
+    _shape(draft)
+    if "digest" in draft:
+        return deepcopy(validate(draft))
+    return {**deepcopy(draft), "digest": _digest(draft)}
+
+
+def validate(plan):
+    _shape(plan)
+    expected = _digest({k: v for k, v in plan.items() if k != "digest"})
+    _require(plan.get("digest") == expected, "Plan digest mismatch")
+    return plan
+
+
+def load(path):
+    return validate(_read(path))
+
+
+def jobs(plan):
+    """Expand a plan in cap rounds, rotating the first variant across tasks and lanes."""
+    validate(plan)
+    trials = []
+    variants = plan["variants"]
+    for step in range(max(len(lane["caps"]) for lane in plan["lanes"])):
+        for i, lane in enumerate(plan["lanes"]):
+            if step >= len(lane["caps"]):
+                continue
+            for j, task in enumerate(lane["ids"]):
+                start = (i + j + step) % len(variants)
+                for variant in variants[start:] + variants[:start]:
+                    trials.append(
+                        {
+                            "index": len(trials),
+                            "suite": lane["suite"],
+                            "id": task,
+                            "cap": lane["caps"][step],
+                            "variant": variant,
+                        }
+                    )
+    return trials

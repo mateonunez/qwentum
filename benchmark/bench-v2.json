@@ -1,0 +1,24 @@
+{
+  "registry": "e5f03ee48731ac8d3662d2c013abb408148802cac78782cdc546e106a33ab47f",
+  "contexts": [6144, 12288],
+  "turnCaps": [4096, 8192, 16384],
+  "caps": [32768, 65536, 131072, 262144],
+  "held": [
+    { "suite": "terminal", "id": "takens-embedding-lean", "reason": "capacity" }
+  ],
+  "defaults": {
+    "version": 2,
+    "id": "night-01",
+    "revision": 1,
+    "mode": "pilot",
+    "variants": ["Original"],
+    "capture": true,
+    "context": 6144,
+    "turnCap": 8192,
+    "lanes": [
+      { "suite": "terminal", "ids": ["coq-block-bound"], "caps": [65536] },
+      { "suite": "deepswe", "ids": ["fastapi-implicit-head-options"], "caps": [65536] },
+      { "suite": "nl2repo", "ids": ["retrying"], "caps": [131072] }
+    ]
+  }
+}
