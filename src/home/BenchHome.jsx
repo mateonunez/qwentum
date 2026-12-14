@@ -61,10 +61,10 @@ function useRun(plan) {
       if (reading || req.signal.aborted) return
       reading = true
       try {
-        const { live, pending, failed, other } = await localRead('bench/' + digest, req.signal)
+        const { live, pending, failed, other, gpqaWorker } = await localRead('bench/' + digest, req.signal)
         if (req.signal.aborted) return
         const feed = fresh(live, digest)
-        set({ digest, feed, pending, failed, other, loaded: true })
+        set({ digest, feed, pending, failed, other, gpqaWorker, loaded: true })
         requested((prev) =>
           prev &&
           (Date.now() - prev.at > 30000 ||
@@ -269,7 +269,7 @@ function Board({ plan, plans, save, lang, section, blocked }) {
   const fromLink = page === 'propose' || page === 'compare'
   const modal = fromLink ? (page === 'propose' ? 'intake' : 'plan') : dialog
   const [pin, pick] = useState(null)
-  const { feed, error, loaded, failed, pending, other, refresh, request } = useRun(plan)
+  const { feed, error, loaded, failed, pending, other, gpqaWorker, refresh, request } = useRun(plan)
   const list = useMemo(() => jobs(plan), [plan])
   const names = armNames(t)
   const scope = plan.lanes.find((l) => l.suite === page)?.suite
@@ -349,10 +349,11 @@ function Board({ plan, plans, save, lang, section, blocked }) {
           <a href={link('gpqa')} aria-current={screening ? 'page' : undefined}>
             <Radar />
             {t('Screening GPQA','GPQA screening')}
+            {gpqaWorker && <i className="bxActiveDot" aria-label="Live" />}
           </a>
         </div>
         <div className="hmMenu bxLanes">
-          <small>Benchmark</small>
+          <small>{screening ? t('Altri benchmark','Other benchmarks') : 'Benchmark'}</small>
           {plan.lanes.map((l) => {
             const Icon = { terminal: Sigma, deepswe: Braces, nl2repo: FolderGit2 }[l.suite]
             return (
@@ -376,7 +377,7 @@ function Board({ plan, plans, save, lang, section, blocked }) {
           })}
         </div>
         <div className="hmMenu bxVersions">
-          <small>{t('Nel piano', 'In this plan')}</small>
+          <small>{screening ? t('Piano di trasferimento','Transfer plan') : t('Nel piano', 'In this plan')}</small>
           {plan.variants.map((id) => (
             <a key={id} href={'#hypotheses/' + id + t('/it', '/en')}>
               <span>
@@ -464,7 +465,11 @@ function Board({ plan, plans, save, lang, section, blocked }) {
         </div>
         {other && (
           <div className="hmLine bxNotice" role="status">
-            <span>{t('Un’altra revisione è in esecuzione.', 'Another revision is running.')}</span>
+            {gpqaWorker ? (
+              <a className="hmBtn" href={link('gpqa/runs-' + gpqaWorker)}>
+                {t('Segui GPQA in esecuzione','Follow active GPQA')} →
+              </a>
+            ) : <span>{t('Un’altra revisione è in esecuzione.', 'Another revision is running.')}</span>}
             {otherPlan && (
               <button className="hmBtn" onClick={() => changePlan(otherPlan)}>
                 {t('Segui live', 'Follow live')} · {otherPlan.id} r{otherPlan.revision}

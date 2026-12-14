@@ -100,6 +100,7 @@ test('GPQA needs a same-origin one-use ticket for this exact digest and stopping
   assert.equal((await send('gpqa/start', confirm)).status, 200)
   assert.deepEqual(calls, [[digest, protocol, true, 'short']])
   assert.equal((await send('gpqa/' + digest)).data.pending, true)
+  assert.equal((await send((await seal(defaultPlan())).digest)).data.gpqaWorker, digest)
   assert.equal((await send('check', { plan: await seal(defaultPlan()) })).data.ready, false)
   child.emit('exit', 0)
   assert.equal((await send('gpqa/start', confirm)).status, 400)

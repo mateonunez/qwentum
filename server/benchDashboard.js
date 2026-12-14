@@ -271,6 +271,7 @@ export function benchDashboard(root, services = { inspect, start }) {
             live: live ?? null,
             pending: worker?.digest === digest,
             other: worker && worker.digest !== digest ? worker.digest : null,
+            ...(worker?.gpqa ? { gpqaWorker: worker.digest } : {}),
             failed: last?.digest === digest && last.failed,
           })
         check(live)

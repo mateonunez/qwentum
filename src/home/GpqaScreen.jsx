@@ -7,6 +7,7 @@ import {
   Search,
   ArrowLeft,
   Bookmark,
+  Activity,
   BarChart3,
   ShieldCheck,
 } from 'lucide-react'
@@ -32,6 +33,10 @@ import Campaign from './CampaignReview'
 import GpqaSelection from './GpqaSelection'
 import './pipeline.css'
 import './gpqa.css'
+import GpqaLocal from './GpqaLocal.jsx'
+import GpqaRuns from './GpqaRuns.jsx'
+import { nativeKind } from './gpqaRun.js'
+import { route } from './GpqaLaunch.jsx'
 
 const paper = 'https://arxiv.org/html/2611.36676v1'
 const signed = (n, fmt, unit = '') => (n == null ? '—' : (n > 0 ? '+' : '') + fmt(n, unit ? 1 : 0) + unit)
@@ -109,6 +114,11 @@ function Detail({ row, baseline, lang, included, chosen, toggle, back, review })
       </div>
       <h2>{row.title[language]}</h2>
       <div className="gsActions">
+        {nativeKind(id) !== 'unsupported' && (
+          <a className="hmBtn bxPrimary" href={route(t, 'test-' + id)}>
+            {t('Prova su GPQA', 'Test on GPQA')} <ArrowUpRight />
+          </a>
+        )}
         {id !== 'Original' && (
           <button className="hmBtn" aria-pressed={chosen} onClick={toggle}>
             {chosen ? <Check /> : <Plus />}
@@ -117,7 +127,7 @@ function Detail({ row, baseline, lang, included, chosen, toggle, back, review })
         )}
         {row.registered && (
           <a className="hmBtn" href={link(included ? 'home/live' : 'home/compare/' + id)}>
-            {included ? t('Già nel piano', 'In plan') : t('Aggiungi alla bozza', 'Add to draft')}
+            {included ? t('Nel piano di trasferimento', 'In transfer plan') : t('Aggiungi al trasferimento', 'Add to transfer')}
             <ArrowUpRight />
           </a>
         )}
@@ -316,7 +326,17 @@ function Workspace({ lang, records, seed, plan }) {
     seed && rows.find((r) => r.id === seed && !r.measured) ? 'ideas' : 'measured',
   )
   const [term, search] = useState('')
-  const [page, show] = useState('results')
+  const page = seed === 'new' || seed === 'test' || seed?.startsWith('test-')
+    ? 'selection'
+    : seed === 'runs' || /^runs-[a-f0-9]{64}$/.test(seed)
+      ? 'runs'
+      : seed === 'validate'
+        ? 'validation'
+        : 'results'
+  function show(next) {
+    if (next === page) return
+    location.hash = route(t, { results: '', selection: 'test', validation: 'validate', runs: 'runs' }[next])
+  }
   const [focused, focus] = useState(seed ?? 'H37')
   const list = useRef(null),
     detail = useRef(null)
@@ -357,7 +377,8 @@ function Workspace({ lang, records, seed, plan }) {
   const missing = seed && !rows.some((r) => r.id === seed)
   const buttons = [
     ['results', t('Confronta', 'Compare'), BarChart3],
-    ['selection', t('Selezione', 'Selection') + ' · ' + chosen.length, Bookmark],
+    ['selection', t('Prepara', 'Prepare') + (chosen.length ? ' · ' + chosen.length : ''), Bookmark],
+    ['runs', 'Live', Activity],
     ['validation', t('Conferma', 'Validate'), ShieldCheck],
   ]
   const categories = [
@@ -377,16 +398,25 @@ function Workspace({ lang, records, seed, plan }) {
         <div>
           <h1>{t('Screening GPQA', 'GPQA screening')}</h1>
           <p>
-            {t(
-              'Risultati esplorativi · domande diverse per ogni gruppo.',
-              'Exploratory results · each panel uses different questions.',
-            )}
+            {page === 'selection'
+              ? t('Qwen4 Compact · High · esecuzione locale', 'Qwen4 Compact · High · local execution')
+              : page === 'runs'
+                ? t('Risultati e ragionamento su questo Mac', 'Results and reasoning on this Mac')
+                : page === 'validation'
+                  ? t('Verifica indipendente su nuove domande', 'Independent validation on new questions')
+                  : t('Esplora i risultati di Ultima o avvia una nuova prova locale.', 'Explore Ultima results or prepare a local run.')}
           </p>
         </div>
-        <a className="hmBtn" href={'#home/propose/' + language}>
-          <Plus />
-          {t('Nuova proposta', 'New proposal')}
-        </a>
+        <div className="gsActions">
+          <a className="hmBtn" href={'#home/propose/' + language}>
+            {t('Nuova proposta', 'New proposal')}
+          </a>
+          {page === 'results' && (
+            <a className="hmBtn bxPrimary" href={route(t, 'new')}>
+              <Plus /> {t('Nuova variante', 'New variant')}
+            </a>
+          )}
+        </div>
       </div>
       <div className="gsSteps">
         {buttons.map(([p, label, Icon]) => (
@@ -399,8 +429,8 @@ function Workspace({ lang, records, seed, plan }) {
       {storageError && (
         <p role="alert">
           {t(
-            'Selezione locale non disponibile. Esporta la bozza prima di uscire.',
-            'Selection storage unavailable. Export the draft before leaving.',
+            'Memoria del browser non disponibile. Le selezioni andranno perse cambiando pagina.',
+            'Browser storage unavailable. Selections will be lost on navigation.',
           )}
         </p>
       )}
@@ -570,7 +600,12 @@ function Workspace({ lang, records, seed, plan }) {
           </div>
         </>
       )}
-      <div hidden={page !== 'selection'}>
+      {page === 'runs' && <GpqaRuns lang={lang} seed={seed} />}
+      {page === 'selection' && <>
+        <GpqaLocal seed={seed} lang={lang} catalog={rows} chosen={chosen} goal={goal}
+          setGoal={(value) => save(chosen, baseline, value)} baseline={baseline} />
+        <details className="gsMethod">
+        <summary>{t('Avanzate · selezione salvata e test esterni', 'Advanced · saved selection and external tests')}</summary>
         <GpqaSelection
           lang={lang}
           goal={goal}
@@ -583,7 +618,8 @@ function Workspace({ lang, records, seed, plan }) {
           back={() => show('results')}
           next={() => show('validation')}
         />
-      </div>
+        </details>
+      </>}
       <div hidden={page !== 'validation'}>
         <Campaign t={t} guard={checkFresh} />
       </div>

@@ -400,13 +400,13 @@ function Details({ selected, items, navigate, t }) {
             <FlaskConical /> {t('Apri nel Lab', 'Open in Lab')}
           </a>
         )}
-        <button type="button" className="hmBtn bxPrimary" onClick={() => download(selected)}>
+        <button type="button" className={selected.kind === 'hypothesis' ? 'hmBtn' : 'hmBtn bxPrimary'} onClick={() => download(selected)}>
           <Download />
           {t('Esporta JSON', 'Export JSON')}
         </button>
         {selected.kind === 'hypothesis' && (
-          <a className="hmBtn" href={'#home/gpqa/' + ref(selected) + t('/it','/en')}>
-            {t('Screening GPQA','GPQA screening')} <ArrowUpRight />
+          <a className="hmBtn bxPrimary" href={'#home/gpqa/test-' + ref(selected) + t('/it','/en')}>
+            {t('Prepara test GPQA','Prepare GPQA test')} <ArrowUpRight />
           </a>
         )}
         {!hasLater && (
@@ -548,14 +548,14 @@ export default function Intake({ lang, seed, revision }) {
       )}
       <p className="qiIntro">
         <strong>{t('Solo in questo browser.', 'Local to this browser.')}</strong>{' '}
-        {selected && !kind
+        {(kind || selected?.kind) === 'hypothesis'
           ? t(
-              'Esporta la proposta per la revisione. Per entrare nel piano servono implementazione e verifica.',
-              'Export the proposal for review. Inclusion in a plan requires implementation and validation.',
+              'Dopo il salvataggio puoi associare una variante dei pesi e preparare il test GPQA.',
+              'After saving, you can assign a weight variant and prepare the GPQA test.',
             )
           : t(
-              'Salva l’idea ed esportala per la revisione. Il piano e le esecuzioni restano invariati.',
-              'Save the idea and export it for review. The plan and runs stay unchanged.',
+              'Salva l’idea per la revisione. Il piano e le esecuzioni restano invariati.',
+              'Save the idea for review. The plan and runs stay unchanged.',
             )}
       </p>
       {unavailable && <p role="alert">{message('storage', t)}</p>}

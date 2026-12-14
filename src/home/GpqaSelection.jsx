@@ -4,8 +4,8 @@ import { saveJSON } from './CampaignReview'
 import { validationDraft, minimumSigns, panels, lanes, minFixes, compare } from './gpqa.js'
 import { discoveryDraft, inspectFile, signals, interventions } from './gpqaTrial.js'
 
-function Trial({ result, t }) {
-  const labels = {
+export function trialLabels(t) {
+  return {
     fresh: t('Verifica indipendente', 'Independent check'),
     incomplete: t('Incompleto', 'Incomplete'),
     fixes: t('Poche correzioni', 'Few fixes'),
@@ -23,6 +23,10 @@ function Trial({ result, t }) {
     prefix: t('Prefisso', 'Prefix'),
     early: t('Uscita prematura', 'Early errors'),
   }
+}
+
+function Trial({ result, t }) {
+  const labels = trialLabels(t)
   return (
     <div className="gsTrial">
       <strong>{result.id}</strong>

@@ -1,0 +1,303 @@
+.glSetup,
+.glRuns,
+.glCard,
+.glLaunch,
+.glEntry,
+.glTrace,
+.glReview {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  min-width: 0;
+}
+.glSetup,
+.glRuns {
+  font-size: 14px;
+  margin: 12px 0 20px;
+  overflow-wrap: anywhere;
+}
+.glSetup {
+  grid-template-columns: minmax(0, 1.3fr) minmax(340px, 1fr);
+  align-items: start;
+}
+.glCard,
+.glLaunch {
+  padding: clamp(14px, 1.6vw, 24px);
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+}
+.glLaunch {
+  border-top: 2px solid var(--lime);
+}
+.glSetup :is(p, small),
+.glRuns p {
+  font-size: 13px;
+}
+.gsScreen :is(.glCard, .glLaunch, .glRuns) h2 {
+  font-size: 18px;
+  letter-spacing: -0.03em;
+}
+.glLine,
+.glArms,
+.glAdd,
+.glStats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.glLine,
+.glStats {
+  justify-content: space-between;
+}
+.glLine :is(strong, b) {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 15px;
+}
+.glLine > strong {
+  min-width: 0;
+}
+.glLine > span,
+.glArms,
+.glRuns code {
+  font-size: 12px;
+}
+.glArms code,
+.glFormula {
+  color: #cebcff;
+  background: #211e31;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.glEntry,
+.glLanes > div,
+.glTrace {
+  background: #0b0e15;
+  border: 1px solid var(--edge);
+  border-radius: 11px;
+  padding: 14px;
+}
+.glEntry .hmBtn {
+  padding: 5px;
+  min-height: 32px;
+}
+.glFields {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 12px;
+}
+.glSetup label,
+.glLaunch label,
+.glFormula,
+.glStats > div {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  min-width: 0;
+}
+.glAdd select {
+  flex: 1 1 200px;
+}
+.gsScreen :is(.glSetup, .glRuns) select {
+  max-width: 100%;
+  min-width: 0;
+  color: var(--gsText);
+  border: 1px solid #353d4c;
+  background: #0d1018;
+  border-radius: 8px;
+  padding: 9px;
+  font: inherit;
+  text-overflow: ellipsis;
+}
+.glEntry .glDose {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.glDose input {
+  min-width: 50px;
+  flex: 1;
+  accent-color: var(--lime);
+}
+.glDose strong {
+  font-variant-numeric: tabular-nums;
+}
+.glFormula {
+  padding: 9px 12px;
+}
+.glFormula small {
+  color: var(--soft);
+}
+.glStats,
+.glGrid,
+.glRuns table {
+  font-variant-numeric: tabular-nums;
+}
+.glLanes {
+  display: grid;
+  gap: 6px;
+}
+.glLanes > div {
+  padding: 10px 14px;
+}
+.glLanes .glHeld {
+  background: transparent;
+  border-style: dashed;
+}
+.glLanes .glHeld b {
+  color: var(--soft);
+}
+.glLaunch :is(summary, code),
+.glRuns summary,
+.glEmpty a,
+.glWarn a,
+.glReview strong {
+  color: var(--lime);
+  cursor: pointer;
+}
+.glLaunch code {
+  cursor: inherit;
+}
+.glNote,
+.glWarn,
+.glReview {
+  border-left: 2px solid var(--lime);
+  background: #18201d;
+  padding: 12px 14px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.glWarn {
+  border-color: #f6af76;
+  color: #efc29c;
+  background: #241e1f;
+}
+.glEmpty {
+  justify-items: start;
+}
+.glRuns progress {
+  width: 100%;
+  height: 6px;
+  accent-color: var(--lime);
+}
+.glScroll {
+  max-width: 100%;
+  overflow: auto;
+}
+.glRuns table {
+  width: 100%;
+  white-space: nowrap;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+.glScroll :is(th, td) {
+  text-align: right;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--edge);
+}
+.glScroll :is(th, td):first-child {
+  position: sticky;
+  left: 0;
+  background: var(--panel);
+  text-align: left;
+  z-index: 1;
+}
+.glScroll td {
+  color: var(--gsText);
+}
+.glScroll th {
+  font-weight: 550;
+}
+.glGrid :is(td, th):not(:first-child) {
+  padding: 3px;
+  text-align: center;
+  border: 0;
+  font-size: 12px;
+}
+.glGrid td {
+  min-width: 40px;
+}
+.glMark {
+  display: inline-grid;
+  place-items: center;
+  padding: 2px;
+  min-width: 21px;
+  height: 21px;
+  border-radius: 5px;
+  background: #242835;
+  color: var(--soft);
+}
+.glGrid .glMark {
+  width: 100%;
+  height: 31px;
+  font-size: 15px;
+}
+.glMark.correct {
+  color: var(--lime);
+  background: #27362c;
+}
+.glMark.wrong {
+  color: #faa285;
+  background: #3a282a;
+}
+.glMark.invalid {
+  color: #cebcff;
+  background: #302942;
+}
+.glMark.running {
+  color: var(--lime);
+  outline: 1px dashed;
+}
+.glGrid button.glMark[aria-pressed='true'] {
+  outline: 2px solid #fafafa;
+  outline-offset: 0;
+}
+.glTrace pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 22rem;
+  overflow: auto;
+  min-width: 0;
+  margin: 0;
+  color: #dfe3ed;
+  font:
+    13px/1.65 ui-monospace,
+    monospace;
+}
+@media (max-width: 940px) {
+  .glSetup {
+    grid-template-columns: 100%;
+  }
+}
+@media (max-width: 580px) {
+  .glFields {
+    grid-template-columns: 100%;
+  }
+  .glSetup,
+  .glRuns,
+  .glLaunch,
+  .glCard {
+    gap: 11px;
+  }
+  .glCard,
+  .glLaunch,
+  .glEntry,
+  .glTrace {
+    padding: 12px;
+  }
+  .glAdd > * {
+    width: 100%;
+  }
+  .gsScreen .gsSteps button {
+    font-size: 12px;
+  }
+  .glLine > .hmBtn {
+    max-width: 100%;
+    white-space: normal;
+  }
+}
