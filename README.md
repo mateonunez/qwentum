@@ -1,17 +1,13 @@
 # Qwentum
 
-**A local lab for testing changes to language models.** Explore a weight edit, follow it into a benchmark and see exactly which answers changed, how many tokens they took and what they cost.
-
-<p align="center">
-  <a href="docs/assets/weight-interference.png"><img src="docs/assets/weight-interference.png" width="900" alt="Qwentum Lab showing how two Qwen4 weight columns mix at a 90 degree phase and how BF16 rounding changes the result."></a>
-</p>
+**A local lab for testing language model edits.** Design a weight change, compare answers question by question and see what it costs in reasoning tokens and time.
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license"></a>
   <a href=".nvmrc"><img src="https://img.shields.io/badge/Node.js-26-green.svg" alt="Node.js 26"></a>
 </p>
 
-[Quick start](#quick-start) · [Plan a comparison](#plan-a-comparison) · [Hypotheses](public/docs/README.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+[Quick start](#quick-start) · [Try a hypothesis](#try-a-new-hypothesis) · [Plan a comparison](#plan-a-comparison) · [Hypotheses](public/docs/README.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
 Documentation in [English](docs/index.md) and [Italian](docs/it.md)
 
@@ -24,29 +20,38 @@ npm ci
 npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Open the [Lab](http://127.0.0.1:5173/#lab/en) to find a hypothesis, compare paired answers or explore a scenario. Try [H37 on E30](http://127.0.0.1:5173/#lab/view/H37/short/Original/reasoning/E30/en) or [create a reusable Lab view](docs/HYPOTHESES.md#lab-contract).
+The links below open the local app on port 5173. Keep the development server on loopback. For a read-only deployment, use the [static build](docs/local-development.md#explore-the-public-build).
 
-For the [BF16 weights](http://127.0.0.1:5173/#lab/weights/en), keep columns **233** and **466**, set the mixing angle to **45°** and move the relative phase from **90°** to **347°**. Watch the projection change. **Save to archive** keeps the experiment in this browser.
+## Try a new hypothesis
 
-What happened when the model actually answered questions? In the [original English experiment](benchmark/README.md), the 347° edit changed 4,086 weight values. All 48 generated token sequences stayed identical. The lab runs classical calculations. The wave display illustrates the math.
+Can a model stop reasoning sooner and still keep every answer it got right? Give the idea a name and a prediction, then check it against a control.
+
+1. Open [Home → GPQA screening → New hypothesis](http://127.0.0.1:5173/#home/gpqa/create/en). Name it **Orthogonal close**.
+2. Select **Projection** to enter `perp(O - E, C)`. Keep the edit norm at `0.120` and the goal **Save time and tokens**.
+3. Choose **Save and prepare**. Inspect the three versions and 93 planned generations. This saves a local revision and leaves the model idle.
+
+Here C closes reasoning, O opens it and E ends a message. The formula removes the part of O − E that points along C. Qwentum adds the resulting direction to C at the chosen size. It also prepares a shuffled direction of equal size before Q8 rounding. Comparing both edits with Original helps separate the effect of direction from the effect of changing the weights at all.
+
+<p align="center">
+  <a href="docs/assets/new-hypothesis.png"><img src="docs/assets/new-hypothesis.png" width="900" alt="A new GPQA hypothesis with its formula, expected savings, shuffled control and Short and Long plans. The preview has no measured results."></a>
+</p>
+
+On a [prepared operator Mac](docs/gpqa-screening.md), **Check plan** rebuilds the edits, checks the local model and reports how many weights actually changed. **Confirm and start** is a separate action. [Live](http://127.0.0.1:5173/#home/gpqa/runs/en) shows the results, traces and pause or resume controls. The formula above is an example to test. No accuracy or speed gain is implied.
 
 ## Plan a comparison
 
-Open [Home → Plan and live](http://127.0.0.1:5173/#home/live/en). A fresh browser opens the [budget pilot](benchmark/bench-tonight-v2.json) with Original alone. The three trials cover one Coq proof, one DeepSWE issue and one NL2Repo project.
-
-1. Open [GPQA screening](http://127.0.0.1:5173/#home/gpqa/en) to compare Short and Long results. Check [H37](docs/gpqa-screening.md) against Original and H16.3. Use [New variant](http://127.0.0.1:5173/#home/gpqa/new/en) to adjust a static edit and preview both panels. On a prepared Mac, check the plan, confirm a local run and follow [Live](http://127.0.0.1:5173/#home/gpqa/runs/en) without exchanging files.
-2. In **Choose hypotheses → Add from registry**, select [H29](public/docs/cards/method/H29.md) and [H31.4](public/docs/cards/method/H31.4.md). The same three tasks now produce nine planned trials including Original. Saving creates a browser revision. Export its JSON to share the plan.
-3. Check the [budget and scoring rules](docs/benchmarks.md) before interpreting results. The [registry](benchmark/bench-registry-v1.json) identifies ten compatible edits. Each still needs evidence on the new tasks. A saved plan contains no scores and starts no inference.
-
-### What can I reproduce?
-
-| Goal | What you need | What you can check |
+| Goal | Start here | Available with a fresh checkout |
 | --- | --- | --- |
-| Audit a reported result | [Catalog and archived reports](public/docs/README.md) | Matched question counts, scores and cost at the cited edition |
-| Recreate a plan | Browser lab and exported plan JSON | Revision, task IDs, limits, variants and trial order |
-| Generate and grade new submissions | [Prepared operator Mac](docs/benchmarks.md), local Compact model, tokenizer, runtime, task assets and isolated environments | Fresh outputs and measured cost for that setup |
+| Understand an edit | [Lab](http://127.0.0.1:5173/#lab/weights/en) | Inspect a BF16 weight slice, change the angle and phase, save a browser experiment. |
+| Design a GPQA experiment | [New hypothesis](http://127.0.0.1:5173/#home/gpqa/create/en) or [New variant](http://127.0.0.1:5173/#home/gpqa/new/en) | Create a direction from the original output rows or scale a registered edit. Preview the panel sizes and token budgets. |
+| Audit a result | [GPQA screening](http://127.0.0.1:5173/#home/gpqa/en) and [catalog](public/docs/README.md) | Compare paired answers, corrections, recoveries, losses and cost. |
+| Plan transfer | [Plan and live](http://127.0.0.1:5173/#home/live/en) | Choose compatible methods, check budgets and save revisions. |
 
-The source release includes a [small BF16 extract](NOTICE.md#model-extract). Local inference uses a separate quantized model. The recorded comparisons use selected tasks and local settings. They cannot establish parity with full benchmark leaderboards.
+Fresh inference requires a separate Qwen4 Compact model, pinned runtime and private task data. The [small BF16 extract](NOTICE.md#model-extract) supports browser experiments. The lab runs classical computations. In one [347° experiment](benchmark/README.md), 4,086 weights changed while all 48 generated sequences stayed identical.
+
+**GPQA Short and Long use different questions.** The panels contain 11 and 20 selected questions. Their results are exploratory. Testing another idea on the same questions cannot establish independent replication.
+
+The [transfer pilot](docs/benchmarks.md) starts with Original on one Coq proof, one DeepSWE issue and one NL2Repo project. Adding [H29](public/docs/cards/method/H29.md) and [H31.4](public/docs/cards/method/H31.4.md) yields nine planned trials. The pilot measures local feasibility. The [registry](benchmark/bench-registry-v1.json) records compatibility, and each target task needs separate evidence.
 
 ## Read a result in one minute
 
@@ -73,9 +78,15 @@ Open the archived [GPQA Short → E30 → H16.1](http://127.0.0.1:5173/#home/sho
 | [Ultima](http://127.0.0.1:5173/#ultima/tests/en) | Inspect benchmark membership, token limits, scoring and the order of the tests. |
 | [Archive](http://127.0.0.1:5173/#archivio/en) | Inspect previous GPQA panels, supplements and the stopped budget pilot. |
 
-Keep the development server on loopback. Private traces and grading inputs stay on the operator’s machine. For a read-only view of the recorded results, serve the [static build](docs/local-development.md#explore-the-public-build).
+In the [weight explorer](http://127.0.0.1:5173/#lab/weights/en), keep columns **233** and **466**, set the mixing angle to **45°** and move the relative phase from **90°** to **347°**. Watch how BF16 rounding changes the result.
+
+<p align="center">
+  <a href="docs/assets/weight-interference.png"><img src="docs/assets/weight-interference.png" width="900" alt="Qwentum Lab showing how two Qwen4 weight columns mix at a 90 degree phase and how BF16 rounding changes the result."></a>
+</p>
 
 ## Work from the terminal
+
+Inspect a record, list studies and check the catalog against the pinned edition. The full [contribution checks](CONTRIBUTING.md#local-checks) include a separate model-free Python suite.
 
 ```sh
 node scripts/docs.mjs show H16.1

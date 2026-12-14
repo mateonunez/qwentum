@@ -14,6 +14,8 @@
 
 ### Benchmark plans
 
+- [Build a new weight direction](docs/gpqa-screening.md#what-changes-in-the-model) from the original output rows in Home. Save a versioned prediction and review the decoded Q8 edit alongside a shuffled control before authorizing a local run.
+
 - Prepare, check, launch, pause and resume [local GPQA runs](docs/gpqa-screening.md) in Home. Compare registered Q8 edits or a reduced-strength variant against a baseline and control. Local results and traces stay separate from the public edition.
 
 - [Home](docs/benchmarks.md) prepares budget pilots and comparisons across Terminal-Bench, DeepSWE and NL2Repo tasks. A separate local action releases a run.

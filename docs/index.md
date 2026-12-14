@@ -6,7 +6,7 @@
 | --- | --- |
 | Reproduce a hypothesis visually | [Lab](http://127.0.0.1:5173/#lab/en) · [Reading a graph and saving a revision](HYPOTHESES.md#lab-contract) |
 | Draft a comparison without running a model | [Plan and live](http://127.0.0.1:5173/#home/live/en) · [Add a registered edit](benchmarks.md#add-a-registered-hypothesis) |
-| Screen a new or measured hypothesis | [GPQA screening](gpqa-screening.md) · [New variant](http://127.0.0.1:5173/#home/gpqa/new/en) · [Live](http://127.0.0.1:5173/#home/gpqa/runs/en) · [Compare H37](http://127.0.0.1:5173/#home/gpqa/H37/en) |
+| Screen a new or measured hypothesis | [GPQA screening](gpqa-screening.md) · [New hypothesis](http://127.0.0.1:5173/#home/gpqa/create/en) · [New variant](http://127.0.0.1:5173/#home/gpqa/new/en) · [Live](http://127.0.0.1:5173/#home/gpqa/runs/en) · [Compare H37](http://127.0.0.1:5173/#home/gpqa/H37/en) |
 | Trace a paper to a proposal | [Research and sources](http://127.0.0.1:5173/#hypotheses/research/en) · [Worked example](benchmarks.md#from-a-paper-to-a-proposal) |
 | Set up a local trial and interpret the ranking | [Home and benchmark plans](benchmarks.md) · [Plan schema and registry](../benchmark/CONTRACTS.md) |
 | Explore without a model | [Local setup](local-development.md) or [Guida in italiano](it.md) |

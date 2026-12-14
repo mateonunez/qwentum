@@ -8,4 +8,6 @@ The Vite development server can read local prompts, grading keys, saved response
 
 Files in `public/` can be served to the browser and copied to the build. Inspect both assets and bundled imports before sharing. Git ignore rules do not restrict what a server can read.
 
+The GPQA formula editor accepts a small set of vector operations. The local worker checks the operations, input hashes and output row before applying a change to a private clone. A saved proposal or a plan preview cannot authorize inference. Keep local plans, receipts and traces under `.bench-cache` private.
+
 Treat proposed scripts, dataset instructions, generated patches and verifier code as untrusted. Use separate disposable environments for generation and grading. Keep model access, the checkout, host credentials and scoring data outside those environments. See the [transfer protocol](benchmark/TRANSFER.md) for the limits of the current isolation checks.

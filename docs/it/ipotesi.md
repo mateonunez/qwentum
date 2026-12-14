@@ -20,13 +20,15 @@ Scegli **Apri nel Lab** da qualsiasi ipotesi. Cerca per codice, titolo o formula
 
 ### Nuove ipotesi
 
-In [Home](http://127.0.0.1:5173/#home/propose/it) scegli **Nuova ipotesi** e completa **Riproduci nel Lab**. Ogni nuova proposta locale di ipotesi usa la versione 2 e richiede una [vista dichiarativa](../../src/lab/contract.js). Usa `{"version":1,"view":"protocol"}` per uno schema senza stime. Per uno scenario, questo esempio va nel campo `lab` della proposta.
+In [Home](http://127.0.0.1:5173/#home/propose/it) scegli **Nuova ipotesi** e completa **Riproduci nel Lab**. Questo modulo usa la versione 2 e richiede una [vista dichiarativa](../../src/lab/contract.js). Usa `{"version":1,"view":"protocol"}` per uno schema senza stime. Per uno scenario, questo esempio va nel campo `lab` della proposta.
 
 ```json
 {"version":1,"view":"coverage","metric":"emitted","baseline":1000,"prediction":850,"threshold":900}
 ```
 
 Con quota modificata `x` fra 0 e 1, la media simulata è `(1 − x) × baseline + x × prediction`. Al 50% l’esempio dà 925, sopra il limite di 900 token. Si assume un effetto uniforme. Le medie per domanda di `reasoning`, `emitted` e `ms` hanno una soglia massima. Per la percentuale di corrette (`accuracy`, 0–100%) la soglia è minima. Lo scenario non verifica correttezza o velocità. Le stime sono numeriche. Per cambiarle crea una nuova revisione.
+
+L’[editor di formule GPQA](screening-gpqa.md) salva una revisione versione 3 con direzione, norma, obiettivo e schema del test. La revisione registra una proposta. Prima di attribuirle un effetto misurato verifica la prova privata corrispondente.
 
 Usa **Copia link alla vista** per conservare confronto, metrica e domanda oppure il valore del cursore. Un link locale richiede la stessa revisione. Per aprirlo su un altro browser, esporta prima il JSON e importalo in Home. Le proposte v1 e il registro D mantengono lo schema. Le voci D restano locali al browser. Le proposte di benchmark mantengono la versione 1. Il campo `lab` rifiuta link, script, percorsi del modello e opzioni eseguibili.
 

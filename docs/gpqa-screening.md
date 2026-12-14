@@ -4,15 +4,28 @@
 
 ## Run a local comparison in Home
 
-1. Open [New variant](http://127.0.0.1:5173/#home/gpqa/new/en). For example, choose H37 at 75% against Original. To repeat a registered method at full strength, open it in **Compare** and choose **Test on GPQA**. For several methods, tick the rows and open **Prepare**.
-2. For a named idea, save a hypothesis in [New proposal](http://127.0.0.1:5173/#home/propose/en), choose **Prepare GPQA test**, then select a direction. The plan binds the revision digest and keeps its declared baseline. Use this path only if the formula below implements the proposed change. A new decoder, a new weight direction or a verifier such as H33.1 needs a dedicated implementation.
-3. Choose the goal and stop point. **Short → Long** uses all 31 questions. **Short only** stops after 11. Shared controls run once per panel. The H37 example needs 33 Short and 60 Long generations for Original, H37 and Mix-H37-75. This is a new run, with no grades copied from the archive.
+1. Choose [New hypothesis](http://127.0.0.1:5173/#home/gpqa/create/en) to write a new direction from the original weights. Give it a name, choose a goal, enter the direction, review the control and select **Save and prepare**. A new revision preserves the earlier formula and its results. Change the goal by creating a revision. Compare formulas with different goals in separate runs.
+2. To scale an existing edit, open [New variant](http://127.0.0.1:5173/#home/gpqa/new/en). For a full-strength method, open **Compare → Test on GPQA**. Tick multiple rows and open **Prepare** for a group. For an existing written proposal, choose **Define GPQA formula** to create a revision. A different decoder, target layer or verifier needs its own implementation.
+3. Choose **Short → Long** or **Short only**. The first uses all 31 questions, the second stops after 11. For one formula, Original, the shuffled control and the candidate generate 33 Short answers and 60 Long answers. Shared versions run once per panel. No grades come from the archive.
 4. **Check plan** validates the local assets and resources without inference. Review the counts and weights. **Confirm and start** authorizes only this plan and stop point. A changed plan or expired check requires another check. Draft edits survive a refresh in the same tab. Launch tickets do not.
 5. [Live](http://127.0.0.1:5173/#home/gpqa/runs/en) refreshes every five seconds. Pick a question to inspect its local trace, active time and tokens. **Pause** requests a stop at the next check. To continue, select the same run in Live, check it again and choose **Confirm and resume**. Only ungraded work repeats. Starting from Prepare creates a separate run.
 
 ### What changes in the model
 
-The local worker accepts up to 12 candidates from the ten registered static edits and their reduced-strength variants. For the latter, it decodes the original closing row C and registered row D, then encodes `Q8(C + s/100 × (D − C))` once at an integer strength from 1 to 99. The control uses the full edit D. The comparison baseline can differ from C. Identical encoded rows block launch. The worker applies each row to a private clone. Proposal text never executes.
+The [formula editor](http://127.0.0.1:5173/#home/gpqa/create/en) uses three pinned 2,048-dimensional rows of the local Compact output matrix. C closes reasoning, O opens reasoning and E ends a message. The input is a direction. The only modified row is C on a private clone.
+
+| Expression | Meaning |
+| --- | --- |
+| `perp(O - E, C)` | Remove the projection of O − E onto C. |
+| `reflect(E, O - C)` | Flip the component of E parallel to O − C. |
+| `tanh(C * O) - E * roll(C)` | Multiply matching coordinates, apply tanh elementwise and shift C right one position with wraparound. |
+| `unit(O) - 0.3 * unit(E)` | Normalize the two inputs separately before subtraction. |
+
+Use `+`, `-`, `*`, parentheses and numbers up to 9.9999 with at most four decimal places. The [parser](../src/home/weightFormula.js) limits programs to 31 operands and operations in total. The [worker](../benchmark/home_formula.py) checks the types again. It accepts a vector result and computes `Q8(C + r × unit(direction))`. The chosen norm r ranges from 0.010 to 0.420 in steps of 0.001. This design limit brackets the sizes of the registered edits on this model. It carries no guarantee about accuracy.
+
+The control shuffles the coordinates of the edit once with seed 74112. The two norms match before encoding. **Check plan** reports their decoded norms and changed coordinate counts relative to C. A zero direction, duplicate encoded row or source mismatch blocks launch. One shuffle is a diagnostic control. It cannot establish that the direction generalizes.
+
+Up to 12 candidates can share a plan. The ten registered edits also support interpolation with `Q8(C + s/100 × (D − C))`, where D is a registered row and s is an integer from 1 to 99. The control in that case uses D at full strength. Formula runs use `qwentum.gpqa.local.v2`. Old v1 plans remain readable. The local plan records program tokens and the revision digest. The descriptive text stays in browser storage. The worker never runs pasted code.
 
 Local execution needs the development service (`npm run dev`), the prepared macOS/APFS environment, Qwen4 Compact, pinned Strata, tokenizer, English GPQA assets and the private Q8 registry. The public build can preview the plan. The [worker](../benchmark/home_gpqa.py) shares the benchmark lock, runs one worker at 50% target duty and requires AC power, at least 70% charge at launch and 12 GiB free. Unplugging, 10% charge or less, unsafe memory pressure or insufficient space stops work. Plans, reports and traces under `.bench-cache` are private.
 

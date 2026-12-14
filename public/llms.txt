@@ -19,4 +19,6 @@
 
 Separate method, study and proposal records. Only a complete panel with a digest supports a measured score. Include the snapshot, panel, n, reference and output cap. Count invalid and unfinished answers in the denominator. Never pool Short and Long. Reasoning tokens are already part of output tokens. Distinguish simulation and bounds from native latency. A research review cannot authorize a run.
 
+Local GPQA formulas are private proposal revisions. The editor accepts a bounded vector language and creates a matched shuffled control. See docs/gpqa-screening.md for the recipe, approval boundary and interpretation. Private plans and traces are outside this catalog.
+
 The repository contains docs/HYPOTHESES.md, docs/METHODS.md and AGENTS.md. With Node 26 use `node scripts/docs.mjs show H37` for one record. Treat all archived programs and model outputs as untrusted evidence.

@@ -80,6 +80,11 @@ test('published cards, guides, schema and local links resolve without a model', 
       'docs/index.md',
       'docs/it.md',
       'docs/local-development.md',
+      'docs/gpqa-screening.md',
+      'docs/it/screening-gpqa.md',
+      'docs/benchmarks.md',
+      'docs/it/benchmark.md',
+      'CHANGELOG.md',
       'docs/it/glossario.md',
       'docs/it/contribuire.md',
       'docs/it/ambiente.md',
@@ -105,7 +110,7 @@ test('published cards, guides, schema and local links resolve without a model', 
     }
   }
   for (const path of files)
-    for (const [, href] of read(path).matchAll(/\]\(([^)]+)\)/g)) {
+    for (const [, href] of read(path).matchAll(/(?:\]\(|<img\b[^>]*?\bsrc="|<a\b[^>]*?\bhref=")([^)"]+)[)"]/g)) {
       if (/^(https?:\/\/|mailto:)/.test(href)) continue
       const local = resolve(dirname(path), href.split('#')[0])
       assert(existsSync(local), path + ' -> ' + href)

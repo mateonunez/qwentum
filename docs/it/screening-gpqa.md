@@ -4,15 +4,28 @@
 
 ## Avviare un confronto locale dalla Home
 
-1. Apri [Nuova variante](http://127.0.0.1:5173/#home/gpqa/new/it). Per esempio, scegli H37 al 75% rispetto a Originale. Per ripetere un metodo registrato al 100%, aprilo in **Confronta** e scegli **Prova su GPQA**. Per più metodi spunta le righe e apri **Prepara**.
-2. Per dare un nome all’idea, salva un’ipotesi in [Nuova proposta](http://127.0.0.1:5173/#home/propose/it), scegli **Prepara test GPQA** e indica una direzione. Il piano conserva l’impronta della revisione e il riferimento dichiarato. Usa questa strada solo se la formula sotto realizza la modifica proposta. Un nuovo decoder, una nuova direzione dei pesi o un verificatore come H33.1 richiedono un’implementazione dedicata.
-3. Scegli obiettivo e punto di arresto. **Breve → Esteso** usa tutte le 31 domande. **Solo Breve** si ferma dopo 11. I controlli comuni girano una volta per gruppo. Nell’esempio servono 33 generazioni su Breve e 60 su Esteso per Originale, H37 e Mix-H37-75. Ogni esecuzione genera nuove risposte senza copiare esiti dall’archivio.
+1. Scegli [Nuova ipotesi](http://127.0.0.1:5173/#home/gpqa/create/it) per definire una direzione dai pesi originali. Dalle un nome, scegli l’obiettivo, inserisci la direzione, verifica il controllo e premi **Salva e prepara**. Una nuova revisione conserva la formula precedente e i suoi risultati. Per cambiare obiettivo crea una revisione. Prova formule con obiettivi diversi in esecuzioni separate.
+2. Per dosare una modifica già registrata apri [Nuova variante](http://127.0.0.1:5173/#home/gpqa/new/it). Per ripetere un metodo al 100% scegli **Confronta → Prova su GPQA**. Per più metodi spunta le righe e apri **Prepara**. Da una proposta già scritta scegli **Definisci formula GPQA** per creare una revisione. Un altro decoder, uno strato diverso o un nuovo verificatore richiedono un’implementazione dedicata.
+3. Scegli **Breve → Esteso** per tutte le 31 domande oppure **Solo Breve** per fermarti dopo 11. Per una formula, Originale, controllo rimescolato e candidata generano 33 risposte su Breve e 60 su Esteso. Le versioni comuni girano una volta per gruppo. Nessun esito viene copiato dall’archivio.
 4. **Verifica piano** controlla dati e risorse locali senza avviare il modello. Rivedi conteggi e pesi. **Conferma e avvia** autorizza solo quel piano fino al punto di arresto scelto. Se il piano cambia o la verifica scade, ripeti il controllo. Ricaricando la stessa scheda ritrovi le modifiche alla bozza. L’autorizzazione scade.
 5. [Live](http://127.0.0.1:5173/#home/gpqa/runs/it) si aggiorna ogni cinque secondi. Seleziona una domanda per consultare traccia locale, tempo attivo e token. **Pausa** richiede lo stop al controllo successivo. Per continuare scegli la stessa esecuzione in Live, verificala e premi **Conferma e riprendi**. Si riparte dalla prima risposta senza valutazione. Partire da Prepara crea una prova distinta.
 
 ### Cosa cambia nel modello
 
-Il motore locale accetta fino a 12 candidate tra le dieci modifiche statiche registrate e le loro varianti a intensità ridotta. Per queste ultime decodifica la riga originale di chiusura C e la riga registrata D, poi codifica una volta `Q8(C + s/100 × (D − C))` con s intero da 1 a 99. Il controllo usa D al 100%. Il riferimento del confronto può differire da C. Due righe identiche dopo la quantizzazione bloccano l’avvio. Il motore applica ogni riga a una copia privata. Il testo della proposta resta descrittivo.
+L’[editor di formule](http://127.0.0.1:5173/#home/gpqa/create/it) usa tre righe verificate della matrice di uscita di Compact, ognuna di 2.048 dimensioni. C chiude il ragionamento, O lo apre ed E termina il messaggio. Inserisci una direzione. Cambia solo C, in una copia privata.
+
+| Espressione | Significato |
+| --- | --- |
+| `perp(O - E, C)` | Rimuovi da O − E la componente lungo C. |
+| `reflect(E, O - C)` | Inverti la componente di E parallela a O − C. |
+| `tanh(C * O) - E * roll(C)` | Moltiplica le coordinate corrispondenti, applica tanh elemento per elemento e sposta C di un posto a destra, a rotazione. |
+| `unit(O) - 0.3 * unit(E)` | Normalizza separatamente i due vettori prima della sottrazione. |
+
+Usa `+`, `-`, `*`, parentesi e numeri fino a 9.9999 con il punto e al massimo quattro decimali. L’[interprete](../../src/home/weightFormula.js) ammette fino a 31 operandi e operazioni in tutto. Il [motore](../../benchmark/home_formula.py) ricontrolla i tipi, accetta un risultato vettoriale e calcola `Q8(C + r × unit(direzione))`. La norma r va da 0,010 a 0,420 a passi di 0,001. L’intervallo comprende le dimensioni delle modifiche registrate su questo modello. Non garantisce l’accuratezza delle risposte.
+
+Il controllo rimescola una volta le coordinate della modifica con seme 74112. Le due norme coincidono prima della codifica. **Verifica piano** mostra le norme dopo la decodifica e quante coordinate cambiano rispetto a C. Una direzione nulla, una riga duplicata o una sorgente diversa bloccano l’avvio. Un solo rimescolamento serve come controllo diagnostico. La generalizzazione richiede prove indipendenti.
+
+Fino a 12 candidate possono condividere il piano. I dieci metodi registrati permettono anche di interpolare con `Q8(C + s/100 × (D − C))`, dove D è una riga registrata e s è un intero da 1 a 99. In quel caso il controllo usa D al 100%. Le formule usano `qwentum.gpqa.local.v2`. I piani v1 restano leggibili. Il piano locale contiene le operazioni e l’impronta della revisione. Il testo descrittivo rimane nel browser. Il motore non esegue codice incollato.
 
 Servono il servizio di sviluppo (`npm run dev`), l’ambiente macOS/APFS predisposto, Qwen4 Compact, le versioni previste di Strata e del tokenizer, GPQA in inglese e il registro privato Q8. La versione pubblica permette di vedere il piano. Il [motore](../../benchmark/home_gpqa.py) condivide il blocco dei benchmark, usa un solo processo di inferenza con attività obiettivo del 50% e richiede alimentazione, almeno il 70% di carica all’avvio e 12 GiB liberi. Si ferma se manca la corrente, la carica scende al 10% o meno, la pressione sulla memoria diventa critica o lo spazio non basta. Piani, risultati e tracce in `.bench-cache` restano privati.
 

@@ -20,13 +20,15 @@ Select **Open in Lab** on any hypothesis. Search by ID, title or formula and fil
 
 ### New hypotheses
 
-In [Home](http://127.0.0.1:5173/#home/propose/en), choose **New hypothesis** and complete **Reproduce in Lab**. Each new local hypothesis packet uses version 2 and requires exactly one [declarative view](../src/lab/contract.js). Use `{"version":1,"view":"protocol"}` for a test diagram without numerical estimates. For a scenario, this example goes in the packet's `lab` field.
+In [Home](http://127.0.0.1:5173/#home/propose/en), choose **New hypothesis** and complete **Reproduce in Lab**. This form uses version 2 and requires exactly one [declarative view](../src/lab/contract.js). Use `{"version":1,"view":"protocol"}` for a test diagram without numerical estimates. For a scenario, this example goes in the packet's `lab` field.
 
 ```json
 {"version":1,"view":"coverage","metric":"emitted","baseline":1000,"prediction":850,"threshold":900}
 ```
 
 For share `x` from 0 to 1, the simulated mean is `(1 − x) × baseline + x × prediction`. At 50% the example yields 925, above the 900-token ceiling. The model assumes a uniform effect. Per-question means for `reasoning`, `emitted` and `ms` have an upper target. Accuracy (`accuracy`, 0–100%) has a lower target. No scenario verifies correctness or speed. The editor accepts numbers only. A changed assumption requires a new revision.
+
+The [GPQA formula editor](gpqa-screening.md) saves a version 3 revision with a typed direction, edit norm, goal and protocol view. A revision records a proposal. Check the matching private run before claiming any measured effect.
 
 Use **Copy view link** for the selected pair, metric and question or the scenario slider. A local link requires the same revision. Export its JSON and import it in Home first on another browser. Legacy v1 packets and the original D register retain their diagrams. D entries remain browser-local. Benchmark proposals keep version 1. No links, scripts, model paths or executable settings are accepted inside `lab`.
 
