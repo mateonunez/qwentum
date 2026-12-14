@@ -11,7 +11,7 @@
   <a href=".nvmrc"><img src="https://img.shields.io/badge/Node.js-26-green.svg" alt="Node.js 26"></a>
 </p>
 
-[Quick start](#quick-start) · [Hypotheses](public/docs/README.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+[Quick start](#quick-start) · [Plan a comparison](#plan-a-comparison) · [Hypotheses](public/docs/README.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
 Documentation in [English](docs/index.md) and [Italian](docs/it.md)
 
@@ -28,9 +28,27 @@ Open the [Lab](http://127.0.0.1:5173/#lab/en). Keep columns **233** and **466**,
 
 What happened when the model actually answered questions? In the [original English experiment](benchmark/README.md), the 347° edit changed 4,086 weight values. All 48 generated token sequences stayed identical. The lab runs classical calculations. The wave display illustrates the math.
 
+## Plan a comparison
+
+Open [Home → Plan and live](http://127.0.0.1:5173/#home/live/en). A fresh browser opens the [budget pilot](benchmark/bench-tonight-v2.json) with Original alone. The three trials cover one Coq proof, one DeepSWE issue and one NL2Repo project.
+
+1. Open **Ideas & evidence** to compare earlier GPQA results. Check how many mistakes were corrected and how many incomplete answers were recovered.
+2. In **Choose hypotheses → Add from registry**, select [H29](public/docs/cards/method/H29.md) and [H31.4](public/docs/cards/method/H31.4.md). The same three tasks now produce nine planned trials including Original. Saving creates a browser revision. Export its JSON to share the plan.
+3. Check the [budget and scoring rules](docs/benchmarks.md) before interpreting results. The [registry](benchmark/bench-registry-v1.json) identifies ten compatible edits. Each still needs evidence on the new tasks. A saved plan contains no scores and starts no inference.
+
+### What can I reproduce?
+
+| Goal | What you need | What you can check |
+| --- | --- | --- |
+| Audit a reported result | [Catalog and archived reports](public/docs/README.md) | Matched question counts, scores and cost at the cited edition |
+| Recreate a plan | Browser lab and exported plan JSON | Revision, task IDs, limits, variants and trial order |
+| Generate and grade new submissions | [Prepared operator Mac](docs/benchmarks.md), local Compact model, tokenizer, runtime, task assets and isolated environments | Fresh outputs and measured cost for that setup |
+
+The source release includes a [small BF16 extract](NOTICE.md#model-extract). Local inference uses a separate quantized model. The recorded comparisons use selected tasks and local settings. They cannot establish parity with full benchmark leaderboards.
+
 ## Read a result in one minute
 
-Open [GPQA Short → E30 → H16.1](http://127.0.0.1:5173/#home/short/E30/H16.1/en). Original reached the 1,024-token limit. H16.1 used 237 reasoning tokens and answered correctly. Select **Ranking → All metrics** to see how that example fits the panel.
+Open the archived [GPQA Short → E30 → H16.1](http://127.0.0.1:5173/#home/short/E30/H16.1/en). Original reached the 1,024-token limit. H16.1 used 237 reasoning tokens and answered correctly. Select **Ranking → All metrics** to see how that example fits the panel.
 
 <p align="center">
   <a href="docs/assets/paired-results.png"><img src="docs/assets/paired-results.png" width="900" alt="Question E30 selected for H16.1. The grid pairs answers by question and the inspector shows 237 reasoning tokens, 240 total tokens and 7.90 seconds of active time."></a>
@@ -47,13 +65,13 @@ Open [GPQA Short → E30 → H16.1](http://127.0.0.1:5173/#home/short/E30/H16.1/
 
 | Open locally | What you can do |
 | --- | --- |
-| [Home](http://127.0.0.1:5173/#home/live/en) | Inspect a question, switch the reference and compare completed panels. |
-| [Screening](http://127.0.0.1:5173/#home/screen/en) | Refine a proposal, name its control and describe a result that would rule it out. |
+| [Home](http://127.0.0.1:5173/#home/live/en) | Choose benchmarks and edits, review the trial order and follow a local run. |
+| [Proposals](http://127.0.0.1:5173/#home/propose/en) | Define the control and a result that would rule out your idea. |
 | [Hypotheses](http://127.0.0.1:5173/#hypotheses/en) | Search bilingual cards by ID or name. Open the source, evidence and limits. |
 | [Ultima](http://127.0.0.1:5173/#ultima/tests/en) | Inspect benchmark membership, token limits, scoring and the order of the tests. |
-| [Archive](http://127.0.0.1:5173/#archivio/en) | Revisit early experiments and saved lab settings. |
+| [Archive](http://127.0.0.1:5173/#archivio/en) | Inspect previous GPQA panels, supplements and the stopped budget pilot. |
 
-**Status.** This is an experimental, local-first project. The included snapshots reflect their capture time. Opening the dashboard starts no inference. Live responses, private prompts and answer keys require a separately prepared local environment. Keep the development server on loopback. See [local setup](docs/local-development.md).
+Keep the development server on loopback. Private traces and grading inputs stay on the operator’s machine. For a read-only view of the recorded results, serve the [static build](docs/local-development.md#explore-the-public-build).
 
 ## Work from the terminal
 

@@ -7,11 +7,20 @@
 ### Lab and reports
 
 - Explore a weight transformation, inspect its BF16 rounding and compare it with the [local paired test](benchmark/README.md).
-- Inspect GPQA outcomes by question, reference and output budget in Home. Private history requires a matching local record. See the [experiment guide](docs/METHODS.md).
+- Inspect GPQA outcomes by question, reference and output budget in the Archive. Private history requires a matching local record. See the [experiment guide](docs/METHODS.md).
 - Review proposals and track controls, repeated measurements and eligibility for later tasks. Qualification leaves the inference queue unchanged.
+
+### Benchmark plans
+
+- [Home](docs/benchmarks.md) prepares budget pilots and comparisons across Terminal-Bench, DeepSWE and NL2Repo tasks. A separate local action releases a run.
+- Choose up to ten static edits alongside Original in [v3](benchmark/CONTRACTS.md). Existing v2 plans retain their registry and digest. Compare prior GPQA results separately from new trials.
+- Trace a paper to a catalog entry and draft a revision with a prediction, control and falsifier. Proposals require review before registration.
+- Follow the next trial per plan and drill down to a single benchmark. Simulate a generation rate against the safety deadlines before approving work.
+- Review individual turns, first-token latency and context reductions. Inspect gains and losses on shared tasks and check how much a single omission changes the score gap.
+- Export graded measurements as JSON with public IDs, settings and digests. Private text, paths and credentials stay local.
 
 ### Evidence and tooling
 
 - Browse methods, research studies and proposals in [English](public/docs/README.md) or [Italian](public/docs/index.it.md). Each card links its source and distinguishes recorded results from exploratory estimates.
 - Audit programs with replay digests and check the catalog against a [dated edition](docs/edition.json). Follow the [local setup guide](docs/local-development.md) to run checks without installing a model.
-- Include attribution and runtime dependency licenses with the static build.
+- Bundle project and dependency notices alongside the Apache 2.0 license for the BF16 extract in the static build.

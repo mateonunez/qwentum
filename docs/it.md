@@ -4,6 +4,9 @@
 
 | Voglio… | Da dove parto |
 | --- | --- |
+| Preparare un confronto senza avviare un modello | [Piano e live](http://127.0.0.1:5173/#home/live/it) · [Scegliere le ipotesi](it/benchmark.md) |
+| Passare da uno studio a una proposta | [Ricerca e fonti](http://127.0.0.1:5173/#hypotheses/research/it) · [Esempio](it/benchmark.md#da-uno-studio-a-una-proposta) |
+| Preparare una prova locale e interpretare la classifica | [Home e piani di confronto](it/benchmark.md) · [Contratti](../benchmark/CONTRACTS.md) |
 | Esplorare il progetto senza installare il modello | [Ambiente locale](it/ambiente.md) |
 | Riprodurre la modifica a 347° | [Programmare i pesi di un modello](it/pesi.md) · [Risultati locali](http://127.0.0.1:5173/#archivio/local/it) |
 | Capire cosa mostra l’interferenza | [Calcolo quantistico e simulazione classica](it/quantistica.md) |
@@ -27,9 +30,19 @@ npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 1. Apri il [Laboratorio](http://127.0.0.1:5173/#lab/it). Lascia le colonne 233 e 466, porta la fase a 347° e osserva la proiezione. Sotto il grafico vedi quanti pesi cambiano dopo l’arrotondamento.
 2. Vai alla [domanda E30 con H16.1](http://127.0.0.1:5173/#home/short/E30/H16.1/it). Seleziona la stessa colonna per Originale e confronta risposta, token e tempo attivo.
 3. Nella [scheda H16.1](http://127.0.0.1:5173/#hypotheses/H16.1/it) guarda le coppie. Su 11 domande il modello passa da 5 a 7 risposte corrette. Due delle tre risposte rimaste in sospeso diventano corrette, la terza diventa errata. Nessun errore esplicito viene corretto.
-4. Su [Screening](http://127.0.0.1:5173/#home/screen/it) puoi proporre una variante e indicare come smentirla. Salvare una revisione la conserva nel browser. Per ammetterla a un test serve una decisione separata.
+4. Su [Home](http://127.0.0.1:5173/#home/live/it) scegli **Nuova proposta** per descrivere una variante e indicare come smentirla. Salvare una revisione la conserva nel browser. Per ammetterla a un test serve una decisione separata.
 
 Le prove Breve ed Esteso usano domande diverse. Per isolare l’effetto del budget servirebbero le stesse domande a entrambi i limiti. I dati inclusi sono fotografie del momento in cui sono stati salvati. Il testo privato delle domande e lo storico del ragionamento richiedono l’ambiente locale originale.
+
+## Riprodurre un confronto
+
+**Prima di una prova**, esamina il [pilota con tre compiti](../benchmark/bench-tonight-v2.json). Un browser nuovo parte con il solo Originale. Prova ad [aggiungere H29 alla bozza](http://127.0.0.1:5173/#home/compare/H29/it) e poi H31.4 dal registro. Con i compiti e i budget iniziali ottieni nove prove. Esporta il piano salvato in JSON e importalo in un altro profilo del browser per controllare impronta e ordine. Il [registro v3](../benchmark/bench-registry-v1.json) comprende Originale e dieci modifiche compatibili. La sola scheda di catalogo non abilita l’esecuzione di un metodo.
+
+**Dopo una prova**, annota revisione del software, impronta del piano, protocollo di esecuzione, ID del compito, variante, budget e riferimento. Distingui il motivo dell’arresto dal punteggio. Un file salvato prima della scadenza può superare i test. Se la verifica non produce un voto valido, il dato rimane assente. Confronta soltanto compiti comuni nelle stesse condizioni. Una prova per benchmark serve a verificarne la fattibilità. Per confermare un miglioramento servono nuovi compiti.
+
+**Per la revisione pubblica**, condividi il piano e una sintesi controllata. Escludi prompt, chiavi di risposta, tracce private, percorsi locali e cache. La [versione statica](it/ambiente.md) consente di consultare i risultati registrati e preparare un piano. Per ripetere l’inferenza servono l’ambiente originale, il modello locale e i materiali dei compiti. La licenza MIT riguarda codice e documentazione di Qwentum. L’[estratto dei pesi e i dati di terzi](../NOTICE.md) conservano le proprie condizioni.
+
+Per confronto, [Harbor](https://docs.harborframework.com/jobs/error-classification) distingue la ripetizione di un tentativo, la valutazione e la validità del punteggio. [Inspect](https://inspect.aisi.org.uk/eval-logs.html) conserva i metadati originali insieme alle modifiche successive. [SWE-bench](https://www.swebench.com/SWE-bench/guides/evaluation/) documenta la valutazione di una patch in un contenitore. Sono esempi indipendenti. Il [protocollo locale](../benchmark/CONTRACTS.md) definisce il comportamento di Qwentum.
 
 ## Da dove arrivano i dati
 

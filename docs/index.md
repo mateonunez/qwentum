@@ -4,6 +4,9 @@
 
 | I want to… | Start here |
 | --- | --- |
+| Draft a comparison without running a model | [Plan and live](http://127.0.0.1:5173/#home/live/en) · [Add a registered edit](benchmarks.md#add-a-registered-hypothesis) |
+| Trace a paper to a proposal | [Research and sources](http://127.0.0.1:5173/#hypotheses/research/en) · [Worked example](benchmarks.md#from-a-paper-to-a-proposal) |
+| Set up a local trial and interpret the ranking | [Home and benchmark plans](benchmarks.md) · [Plan schema and registry](../benchmark/CONTRACTS.md) |
 | Explore without a model | [Local setup](local-development.md) or [Guida in italiano](it.md) |
 | See how a weight can move a future decision | [Future-Weight Programming](../research/screen/FUTURE-WEIGHTS.md) · [Interactive Lab](http://127.0.0.1:5173/#lab/future/P102/en) |
 | Inspect historical rival recovery and switch margins | [Historical Rival Distillation](../research/screen/HISTORICAL-RIVAL.md) · [Interactive Lab](http://127.0.0.1:5173/#lab/future/P106/en) |
@@ -18,6 +21,16 @@
 | Test a proposal cheaply | [Screening](../research/screen/README.md) and [replay archive](../research/README.md) |
 | Review the next evaluation | [Screening and qualification](../benchmark/HYPOTHESIS-PIPELINE.md) and [transfer preparation](../benchmark/TRANSFER.md) |
 | Make a change | [Contributing](../CONTRIBUTING.md), [agent guide](../AGENTS.md) and [data boundaries](../NOTICE.md) |
+
+## Reproduce a comparison
+
+**Before a run**, inspect [the three-task pilot](../benchmark/bench-tonight-v2.json). A new browser starts with Original. Try [adding H29 to the draft](http://127.0.0.1:5173/#home/compare/H29/en) and then H31.4 from the registry. With the default tasks and budgets the result is nine trials. Export the saved JSON and import it into another browser profile to check the plan digest and order. The [v3 registry](../benchmark/bench-registry-v1.json) lists Original and ten compatible edits. A catalog card alone cannot place a method in a run.
+
+**After a run**, record the software revision, plan digest, runtime protocol, task ID, variant, budget and reference. Keep the stop reason separate from the grade. A file saved before a timeout can pass tests. If verification fails to produce a valid grade, the result stays missing. Compare only shared tasks under the same conditions. A single task per suite tests feasibility. Confirm any apparent improvement on fresh tasks.
+
+**For public review**, share the plan and an appropriately reviewed summary. Leave prompts, keys, private traces, local machine paths and cache files out. The [static build](local-development.md#explore-the-public-build) can display recorded evidence and prepare a plan. Repeating inference requires the original setup, including local model and task assets. Qwentum's code and documentation use MIT. The [weight extract and third-party data](../NOTICE.md) retain their upstream terms.
+
+For comparison, [Harbor](https://docs.harborframework.com/jobs/error-classification) treats retries, grading and valid rewards as distinct decisions. [Inspect](https://inspect.aisi.org.uk/eval-logs.html) retains the original evaluation metadata alongside later edits. [SWE-bench](https://www.swebench.com/SWE-bench/guides/evaluation/) documents how to grade a supplied patch in a container. These are independent reference implementations. Qwentum's [local protocol](../benchmark/CONTRACTS.md) defines its own behavior.
 
 ## Where the numbers come from
 
