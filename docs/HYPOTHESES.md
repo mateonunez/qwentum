@@ -4,6 +4,32 @@
 
 **Question to try** — Did H37 fix mistakes, or did it finish more answers? Open [its card](../public/docs/cards/method/H37.md). Select GPQA Long in the [local app](http://127.0.0.1:5173/#hypotheses/H37/en), then switch the reference from Original to H31. [Walk through the arithmetic](METHODS.md#h37--what-actually-changed). The reference changes which problem the method appears to solve.
 
+## Lab contract
+
+Select **Open in Lab** on any hypothesis. Search by ID, title or formula and filter by view. **Hypothesis card** returns to the source. The Lab works from public files and local proposals. It never writes to the queue or loads a model.
+
+| View | What you can reproduce |
+| --- | --- |
+| [H37 on E30](http://127.0.0.1:5173/#lab/view/H37/short/Original/reasoning/E30/en) | The purple bar shows Original and the green bar shows H37. This unfinished answer became correct with 237 instead of 1,024 reasoning tokens. The change counts as a recovery. A correction starts from an explicit wrong answer. |
+| [R104](http://127.0.0.1:5173/#lab/view/R104/en) | Inspect archived round counts, review and proposed test. The study selector counts archived runs. Those runs may share inputs. |
+| [P001](http://127.0.0.1:5173/#lab/view/P001/en) and [P086](http://127.0.0.1:5173/#lab/view/P086/en) | Vary verification cost to recompute an upper bound or omit a trace to check coverage. Neither reports measured acceleration. |
+| [P115](http://127.0.0.1:5173/#lab/view/P115/en) | Inspect development data. Reset restores the registered starting point. Wide view opens the same experiment at its defaults. |
+| Test diagram | Follow the mechanism through its controls and decision criteria. The view identifies missing evidence. |
+
+**Recompute** reloads both GPQA sources. The reader checks the panel size, budget, ordered question IDs and both row digests. A missing or mismatched row stops the comparison. The time selector requires zero pauses and full duty for every row in both arms. These archived panels use 1,024 or 4,096 tokens per answer. Treat results as descriptive. The [supplement index](../src/lab/supplements.json) fills only complete gaps in this edition. Inspect the proposed index with `node scripts/lab-supplements.mjs` and check source parity with `node --test src/lab/lab.test.js`. Preserve the original receipts.
+
+### New hypotheses
+
+In [Home](http://127.0.0.1:5173/#home/propose/en), choose **New hypothesis** and complete **Reproduce in Lab**. Each new local hypothesis packet uses version 2 and requires exactly one [declarative view](../src/lab/contract.js). Use `{"version":1,"view":"protocol"}` for a test diagram without numerical estimates. For a scenario, this example goes in the packet's `lab` field.
+
+```json
+{"version":1,"view":"coverage","metric":"emitted","baseline":1000,"prediction":850,"threshold":900}
+```
+
+For share `x` from 0 to 1, the simulated mean is `(1 − x) × baseline + x × prediction`. At 50% the example yields 925, above the 900-token ceiling. The model assumes a uniform effect. Per-question means for `reasoning`, `emitted` and `ms` have an upper target. Accuracy (`accuracy`, 0–100%) has a lower target. No scenario verifies correctness or speed. The editor accepts numbers only. A changed assumption requires a new revision.
+
+Use **Copy view link** for the selected pair, metric and question or the scenario slider. A local link requires the same revision. Export its JSON and import it in Home first on another browser. Legacy v1 packets and the original D register retain their diagrams. D entries remain browser-local. Benchmark proposals keep version 1. No links, scripts, model paths or executable settings are accepted inside `lab`.
+
 ## Find the right record
 
 | You want to… | Read | What qualifies as evidence |

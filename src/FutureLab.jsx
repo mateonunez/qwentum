@@ -11,9 +11,6 @@ import './future-lab.css'
 
 const { P101: priceData, P102: mix, P103: guard } = experiment
 const colors = ['var(--lime)', 'var(--violet)', '#ffc17d']
-const order = ['P102', 'P103', 'P101', 'P104', 'P105', 'P106', 'P107', 'P108', 'P109', 'P110', 'P111',
-  'P112', 'P113', 'P114', 'P115']
-
 function Plane({ t, caption, labels, ticks, xTitle, children, onPick }) {
   const x = (fraction) => 72 + fraction * 624
   return (
@@ -490,41 +487,27 @@ const planes = {
   P101: Costs,
   P102: Crossing,
   P103: Protection,
-  P109: StabilityLab,
-  P110: StabilityLab,
-  P111: StabilityLab,
+  'answer-stability-v1': StabilityLab,
+  'historical-rival-v1': RivalLab,
+  'phase-memory-v1': PhaseMemoryLab,
 }
-export default function FutureLab({ id, t, lang }) {
+export default function FutureLab({ id, t, lang, embedded = false, expected }) {
   const [revision, reset] = useState(0)
   const proposal = futureTrials.find((p) => p.id === id)
-  const phase = proposal.family === 'phase-memory-v1'
-  const View = phase ? PhaseMemoryLab : planes[id] ?? RivalLab
+  const phase = proposal?.family === 'phase-memory-v1'
+  const View = planes[id] ?? planes[proposal?.family]
+  if (!proposal || !View || (expected && proposal.revision !== expected))
+    return <p role="alert">{t('Vista non disponibile per questa revisione.', 'View unavailable for this revision.')}</p>
   const rivals = View === RivalLab
   const fmt = (v, d) =>
     v.toLocaleString(lang === 'it' ? 'it-IT' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d })
-  const names = [
-    t('La soglia', 'The threshold'),
-    t('Le protezioni', 'The constraints'),
-    t('Il costo', 'The cost'),
-    t('Rivale', 'Rival'),
-    t('Stato', 'State'),
-    t('Quarta', 'Fourth'),
-    t('Righe', 'Rows'),
-    t('Margine', 'Margin'),
-    t('Stabilità', 'Stability'),
-    t('Direzione', 'Direction'),
-    t('Residuo', 'Residual'),
-    t('Fase', 'Phase'),
-    '64D',
-    'KV',
-    t('Insieme', 'Joint'),
-  ]
   return (
     <div className="fw">
+      {!embedded && <>
       <div className="fwLine fwTop">
-        <a href={'#lab/' + lang}>
+        <a href={'#lab/view/' + id + '/' + lang}>
           <ArrowLeft />
-          {t('Pesi BF16', 'BF16 weights')}
+          {t('Laboratorio', 'Lab')} · {id}
         </a>
         <span>
           <FlaskConical /> Qwen4 Compact ·{' '}
@@ -553,15 +536,16 @@ export default function FutureLab({ id, t, lang }) {
                 'Can we use what happens a few tokens later to build a weight that acts now?',
               )}
       </p>
-      <div className="fwLine fwTabs">
-        <div className="fwPills">
-          {order.map((key, i) => (
-            <a key={key} href={futureLink(key, lang)} aria-current={key === id ? 'page' : undefined}>
-              <small>{key}</small>
-              {names[i]}
-            </a>
-          ))}
-        </div>
+      </>}
+      <div className="fwLine fwPicker">
+        {embedded ? <a href={futureLink(id, lang)}>
+          {t('Vista ampia', 'Wide view')} <ArrowUpRight /></a> :
+          <select aria-label={t('Esperimento', 'Experiment')} value={id}
+            onChange={(e) => { location.hash = futureLink(e.target.value, lang) }}>
+            {futureTrials.map((trial) => <option key={trial.id} value={trial.id}>
+              {trial.id} · {t(...trial.title)}
+            </option>)}
+          </select>}
         <button onClick={() => reset((x) => x + 1)}>
           <RotateCcw />
           {t('Ripristina', 'Reset')}

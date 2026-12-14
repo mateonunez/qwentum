@@ -5,6 +5,7 @@ import { proposalSeed, paperSeed } from '../science/research.js'
 export default function ProposalBridge({ lang, id }) {
   const { t } = lang
   if (!id) return <Intake lang={lang} />
+  if (/^P-local-[a-f0-9]{8}\.v[1-9]\d{0,5}$/.test(id)) return <Intake lang={lang} key={id} revision={id} />
   const paper = paperSeed(id)
   if (paper) return <Intake lang={lang} key={id} seed={paper} />
   const language = t('it', 'en')

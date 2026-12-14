@@ -8,6 +8,8 @@ Open **Configure plan** to choose tasks, budgets and versions. The browser keeps
 
 **New proposal** records a hypothesis or a proposed benchmark locally. Describe the mechanism, reference, control and what would falsify the idea. Keep the revision and its parents when exchanging JSON. A proposal requires review, a supported implementation, private inputs and an isolated scoring path before inclusion in an executable registry. Never paste secrets or private prompts into a proposal.
 
+Choose a [Lab view](HYPOTHESES.md#lab-contract) for each new hypothesis. After saving, use **Open in Lab** to inspect the diagram or vary the assumptions. The visual contract stays outside the executable plan.
+
 ## Add a registered hypothesis
 
 In **Choose hypotheses** open **Add from registry**, search by code or name and select an edit. You can also use **Add to draft** on a compatible catalog record such as [H29](http://127.0.0.1:5173/#hypotheses/H29/en). Review the task count and save. With three pilot tasks, adding H29 and H31.4 to Original gives nine trials. Opening the link leaves the saved plan unchanged.

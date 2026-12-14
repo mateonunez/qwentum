@@ -1,0 +1,582 @@
+.lx {
+  --surface: #0c0f16;
+  line-height: 1.5;
+  margin: 0 auto 54px;
+  overflow-wrap: anywhere;
+}
+.lxHead,
+.lxLine,
+.lxLegend,
+.lxFooter,
+.lxList a > div,
+.lxCompare,
+.lxFlow > div,
+.lxFlow span,
+.lxLineage,
+.lxCopy {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.lxHead,
+.lxLine,
+.lxFooter,
+.lxList a > div {
+  justify-content: space-between;
+}
+.lxHead {
+  margin: 0 0 23px;
+}
+.lxHead h1 {
+  font-size: clamp(26px, 3.2vw, 36px);
+  letter-spacing: -0.05em;
+}
+.lxHead p,
+.lxNote,
+.lx small,
+.lxCompare,
+.lxCaption {
+  color: var(--muted);
+}
+.lxHead p {
+  margin-top: 5px;
+}
+.lxGrid {
+  display: grid;
+  grid-template-columns: clamp(270px, 22vw, 335px) minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+.lxPicker,
+.lxWork {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 17px;
+  min-width: 0;
+}
+.lxPicker {
+  position: sticky;
+  top: 14px;
+  overflow: hidden;
+}
+.lxToggle {
+  display: none;
+}
+.lxFields {
+  display: grid;
+  padding: 14px;
+  gap: 10px;
+}
+.lxSearch,
+.lx select,
+.lxAction,
+.lxFlow button {
+  min-height: 37px;
+  border: 1px solid #343b48;
+  border-radius: 9px;
+  font-size: 13px;
+  padding: 7px 12px;
+  background: var(--surface);
+  color: #e6ebf4;
+  min-width: 0;
+  max-width: 100%;
+}
+.lxAction {
+  font-weight: 550;
+}
+.lxAction:hover,
+.lxFlow button:hover,
+.lx select:hover {
+  border-color: var(--lime);
+}
+.lxText,
+.lxReceipt a,
+.lxCopy a,
+.lxFooter button,
+.lxLineage a {
+  color: var(--lime);
+  font-size: 13px;
+}
+.lxText:hover,
+.lxReceipt a:hover,
+.lxLineage a:hover {
+  text-decoration: underline;
+}
+.lxSearch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+}
+.lxSearch input {
+  width: 100%;
+  min-width: 0;
+  background: none;
+  border: 0;
+  color: white;
+}
+.lxSearch input::placeholder {
+  color: var(--muted);
+}
+.lxSearch:focus-within {
+  border-color: var(--lime);
+}
+.lxSearch input:focus {
+  outline: none;
+}
+.lxList {
+  max-height: min(660px, calc(100dvh - 224px));
+  overflow: auto;
+  position: relative;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  padding: 0 8px;
+}
+.lxList a {
+  display: block;
+  line-height: 1.38;
+  padding: 11px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  border: 1px solid transparent;
+}
+.lxList a > div {
+  margin-bottom: 4px;
+}
+.lxList b,
+.lxWork > h2 span,
+.lxInspect b {
+  font-family: var(--mono);
+  color: var(--lime);
+}
+.lxList a:hover,
+.lxStudies a:hover {
+  background: #1b202b;
+}
+.lxList a[aria-current],
+.lxTabs [aria-pressed='true'],
+.lxFlow [aria-pressed='true'],
+.lxStudies a[aria-current] {
+  background: #202b23;
+  border-color: #53713d;
+  color: var(--lime);
+}
+.lxList small {
+  font-size: 11px;
+}
+.lxFooter {
+  min-height: 45px;
+  padding: 7px 16px;
+  border-top: 1px solid var(--edge);
+}
+.lxWork {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: clamp(16px, 2.2vw, 30px);
+  container-type: inline-size;
+}
+.lxWork > h2 {
+  display: block;
+  font-size: clamp(20px, 2.2vw, 28px);
+  letter-spacing: -0.035em;
+  line-height: 1.22;
+}
+.lxWork > h2 span {
+  font-size: 0.88em;
+  margin-right: 5px;
+}
+.lxWork > .lxSummary {
+  margin-top: -7px;
+  color: #c1cad8;
+  max-width: 90ch;
+}
+.lxIntro {
+  color: #c1cad8;
+  margin-top: -7px;
+  font-size: 13px;
+}
+.lxIntro summary {
+  cursor: pointer;
+}
+.lxIntro p {
+  max-width: 90ch;
+  margin-top: 6px;
+}
+.lxBadge,
+.lxCaption,
+.lxNote,
+.lxCompare,
+.lxWork > small {
+  font-size: 12px;
+}
+.lxBadge {
+  color: #d3c3ff;
+  font-weight: 600;
+  padding: 4px 9px;
+  background: #282239;
+  border-radius: 6px;
+}
+.lxTabs {
+  display: flex;
+  padding: 3px;
+  background: var(--surface);
+  border-radius: 10px;
+}
+.lxTabs button {
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  border-radius: 7px;
+}
+.lxLine + small {
+  margin-top: -10px;
+}
+.lxStats,
+.lxInspect {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1.35fr 1fr 1fr 0.75fr;
+}
+.lxStats {
+  border-block: 1px solid var(--edge);
+  padding: 15px 0;
+}
+.lxStats strong {
+  display: block;
+  font-size: 20px;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.lxStats small,
+.lxInspect small,
+.lxLegend small {
+  font-size: 12px;
+}
+.lxCaption {
+  margin-right: 10px;
+}
+.lxTotals,
+.lxInspect span,
+.lxMeasures b {
+  font: 13px var(--mono);
+}
+.lxTotals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lxTotals b {
+  color: var(--lime);
+}
+.lxGrades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.lxGrades b {
+  white-space: nowrap;
+}
+.lxPlot,
+.lxMeasures,
+.lxFlow {
+  background: var(--surface);
+  padding: 17px;
+  border-radius: 13px;
+}
+.lxLegend {
+  gap: 8px 18px;
+  font-size: 13px;
+}
+.lxLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.lxLegend span::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--violet);
+}
+.lxLegend span:nth-child(2)::before {
+  background: var(--lime);
+}
+.lxLegend small {
+  margin-left: auto;
+}
+.lxScroll,
+.lxStudies {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.lxBars {
+  display: flex;
+  height: 167px;
+  margin: 22px 4px 38px 0;
+  background: repeating-linear-gradient(to top, var(--edge) 0 1px, transparent 1px 25%);
+  border-top: 1px solid var(--edge);
+}
+.lxYAxis {
+  flex: 0 0 58px;
+  display: flex;
+  margin-block: -7px;
+  padding-right: 8px;
+  background: var(--surface);
+  flex-direction: column;
+  align-items: end;
+  justify-content: space-between;
+  color: var(--muted);
+  font: 11px var(--mono);
+}
+.lxBars button {
+  flex: 1;
+  position: relative;
+  align-items: end;
+  gap: 5%;
+  color: var(--muted);
+  font: 11px var(--mono);
+}
+.lxBars button i {
+  width: 31%;
+  max-width: 20px;
+  background: var(--violet);
+  border-radius: 3px 3px 0 0;
+}
+.lxBars button i + i {
+  background: var(--lime);
+}
+.lxBars button span {
+  position: absolute;
+  top: calc(100% + 9px);
+}
+.lxBars button:hover,
+.lxBars button[aria-pressed='true'] {
+  background: #ffffff10;
+  color: white;
+}
+.lxBars button[aria-pressed='true'] span {
+  color: var(--lime);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.lxInspect {
+  grid-template-columns: 1fr 1fr 1fr 0.7fr;
+  align-items: center;
+  border-top: 1px solid var(--edge);
+  padding-top: 13px;
+}
+.lxInspect > div {
+  display: grid;
+  gap: 4px;
+}
+.lxInspect .lxStep {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+.lxStep button {
+  min-width: 32px;
+  min-height: 36px;
+  border-radius: 6px;
+}
+.lxStep button:enabled:hover {
+  background: var(--edge);
+}
+.lxInspect b {
+  font-size: 17px;
+}
+.lx-correct {
+  color: var(--lime);
+}
+.lx-wrong {
+  color: #ffab91;
+}
+.lx-invalid {
+  color: #cbb0ff;
+}
+.lx-unfinished {
+  color: #f6cc92;
+}
+.lxReceipt {
+  max-width: 100%;
+  min-width: 0;
+  font-size: 13px;
+}
+.lxReceipt summary {
+  color: var(--muted);
+  cursor: pointer;
+}
+.lxWork code {
+  display: block;
+  color: #bec9dd;
+  font: 12px/1.6 var(--mono);
+  overflow-wrap: anywhere;
+}
+.lxReceipt code {
+  margin: 5px 0 10px;
+}
+.lxCurve {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 275px;
+  margin: 17px auto;
+}
+.lxCurve text {
+  fill: #c7d0de;
+  font: 13px var(--mono);
+}
+.lxRange {
+  display: grid;
+  gap: 10px;
+  color: var(--lime);
+  font: 13px var(--mono);
+}
+.lxRange input {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--lime);
+  cursor: pointer;
+}
+.lxMeasures > div {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+  align-items: center;
+}
+.lxMeasures > div > div {
+  background: var(--edge);
+  border-radius: 7px;
+}
+.lxMeasures i {
+  display: block;
+  background: var(--violet);
+  height: 11px;
+  border-radius: 7px;
+}
+.lxMeasures > :last-child i {
+  background: var(--lime);
+}
+.lxFlow p {
+  margin-top: 14px;
+}
+.lxStudies {
+  display: flex;
+  gap: 3px;
+  padding: 5px;
+}
+.lxStudies a {
+  flex-direction: column;
+  justify-content: end;
+  flex: 1;
+  min-width: 42px;
+  padding: 6px 2px;
+  font: 11px var(--mono);
+  border-radius: 5px;
+}
+.lxStudies i {
+  width: 60%;
+  background: var(--violet);
+  border-radius: 3px;
+}
+.lxStudies a[aria-current] i {
+  background: var(--lime);
+}
+.lxWork .fw {
+  margin: 0;
+  width: 100%;
+}
+.lxWork .fwPicker {
+  margin-top: 0;
+}
+.lxWork .raCard {
+  min-width: 0;
+  overflow-x: auto;
+}
+.lxWork .raCard:empty {
+  display: none;
+}
+.lxBottom {
+  border-top: 1px solid var(--edge);
+  padding-top: 14px;
+}
+.lxLineage {
+  font: 13px var(--mono);
+}
+.lxLineage a {
+  background: var(--surface);
+  padding: 5px 9px;
+  border-radius: 7px;
+}
+@container (max-width: 860px) {
+  .lxWork .fwPlanes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container (max-width: 560px) {
+  .lxStats,
+  .lxInspect {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lxLegend small {
+    margin: 0;
+    width: 100%;
+  }
+  .lxCurve text {
+    font-size: 19px;
+  }
+  .lxPlot {
+    padding: 12px;
+  }
+  .lxCaption {
+    display: block;
+    margin-bottom: 5px;
+  }
+  .lxMeasures > div {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lxMeasures > div > div {
+    grid-row: 2;
+    grid-column: span 2;
+  }
+}
+@media (max-width: 900px) {
+  .lx {
+    margin-top: -10px;
+  }
+  .lxHead p {
+    font-size: 13px;
+  }
+  .lxWork {
+    gap: 13px;
+  }
+  .lxGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .lxPicker {
+    position: static;
+  }
+  .lxToggle {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    min-height: 45px;
+    padding: 10px 15px;
+  }
+  #lxChoices:not(.lxOpen) {
+    display: none;
+  }
+  .lxList {
+    max-height: 40dvh;
+  }
+  .lxHead {
+    margin-bottom: 14px;
+  }
+}

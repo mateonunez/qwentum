@@ -13,7 +13,7 @@ import rivals from '../research/screen/challengers.json'
 import sky from '../research/screen/sky-result.json'
 import regret from '../research/screen/regret-result.json'
 import FutureEvidence from './FutureEvidence.jsx'
-import {futureLink} from '../research/screen/futureProposals.js'
+import { labLink } from './lab/contract.js'
 
 export default function ProposalExplorer({ t, refine }) {
   const [field, setField] = useState('')
@@ -217,7 +217,6 @@ export default function ProposalExplorer({ t, refine }) {
               <p>{t(...active.prediction)}</p>
               <b>{t('Controllo','Control')}</b>
               <p>{t(...active.control)}</p>
-              <a href={futureLink(active.id,t('it','en'))}>{t('Esplora il piano in Lab','Explore the plane in Lab')} ↗</a>
             </>}
             {active.id === 'P028' && (
               <>
@@ -243,6 +242,7 @@ export default function ProposalExplorer({ t, refine }) {
             )}
             <b>{t('Come smentirla', 'How to refute it')}</b>
             <p>{t(...active.test)}</p>
+            <a href={labLink(active.id, t('it','en'))}>{t('Apri nel Lab', 'Open in Lab')} ↗</a>
             {refine && <button className="hmBtn" onClick={()=>refine(active)}>{t('Raffina questa proposta','Refine this proposal')}</button>}
             <a target="_blank" rel="noopener noreferrer" href={active.source}>
               {t('Fonte di ispirazione', 'Source of inspiration')} ↗

@@ -1,6 +1,6 @@
 # Programmare i pesi di un modello
 
-[English](../../WEIGHT-SPACE-PROGRAMMING.md) · **Italiano** · [Documentazione](../it.md) · [Laboratorio](http://127.0.0.1:5173/#lab/it)
+[English](../../WEIGHT-SPACE-PROGRAMMING.md) · **Italiano** · [Documentazione](../it.md) · [Laboratorio](http://127.0.0.1:5173/#lab/weights/it)
 
 Nel *weight-space programming* si leggono i parametri di una rete per capire quale calcolo eseguano, poi si costruisce una modifica esplicita. In Qwentum possiamo seguire la stessa idea in tre passaggi. Prima osserviamo i pesi, poi misuriamo l’effetto locale della modifica, infine confrontiamo le risposte del modello.
 
@@ -20,7 +20,7 @@ Il secondo ingresso non cambia perché la seconda componente è zero. Qualunque 
 
 ## Riprodurre l’interferenza
 
-Apri il [Laboratorio](http://127.0.0.1:5173/#lab/it) seguendo la [guida locale](ambiente.md). L’[estratto](../../public/qwen4.bf16) contiene la proiezione di uscita dell’esperto condiviso allo strato 39 di Qwen4, con 2.048 righe e 512 colonne, più 13 righe della matrice di uscita. Il [codice](../../src/physics.js) espone l’impronta e la provenienza.
+Apri il [Laboratorio](http://127.0.0.1:5173/#lab/weights/it) seguendo la [guida locale](ambiente.md). L’[estratto](../../public/qwen4.bf16) contiene la proiezione di uscita dell’esperto condiviso allo strato 39 di Qwen4, con 2.048 righe e 512 colonne, più 13 righe della matrice di uscita. Il [codice](../../src/physics.js) espone l’impronta e la provenienza.
 
 1. Seleziona le colonne 233 e 466. Gli indici partono da zero. Ogni coppia di righe adiacenti diventa la parte reale e quella immaginaria di un numero complesso.
 2. Fissa l’angolo di mescolamento a 45°. Con fase relativa di 90°, il primo valore della riga 8 diventa `(W[8,233] − W[9,466]) / √2`, circa −0,023651 prima dell’arrotondamento.

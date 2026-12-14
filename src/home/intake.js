@@ -1,4 +1,6 @@
-// Local proposals are discussion packets. They carry neither run settings nor evidence.
+import { validLab, labFromEditor } from '../lab/contract.js'
+
+// Local proposals carry visualization assumptions, never run settings or evidence.
 const prefix = 'qwentum.home.proposal.v1.'
 const local = /^P-local-[a-f0-9]{8}$/
 const related = /^(?:[PRHD]\d[\w.+-]{0,40}|P-local-[a-f0-9]{8}\.v[1-9]\d{0,5})$/
@@ -46,7 +48,10 @@ function text(value, limit) {
 }
 
 export function validateProposal(item) {
-  check(exact(item, fields) && item.version === 1 && item.stage === 'proposal')
+  const withLab = item?.version === 2 && item.kind === 'hypothesis'
+  check(exact(item, withLab ? [...fields, 'lab'] : fields) &&
+    (withLab || item.version === 1) && item.stage === 'proposal')
+  if (withLab) check(validLab(item.lab), 'lab')
   check(['hypothesis', 'benchmark'].includes(item.kind))
   check(typeof item.id === 'string' && local.test(item.id))
   check(Number.isSafeInteger(item.revision) && item.revision >= 1 && item.revision <= 999999)
@@ -81,7 +86,7 @@ export function proposal(kind, data, base) {
     .filter(Boolean)
   if (base) parents.unshift(ref(base))
   return validateProposal({
-    version: 1,
+    ...(kind === 'hypothesis' ? { version: 2, lab: labFromEditor(data) } : { version: 1 }),
     stage: 'proposal',
     kind,
     id,
@@ -129,7 +134,7 @@ export function addProposal(item, store = localStorage) {
 }
 
 // A catalogue entry can suggest editable text, never an identity, stage or plan setting.
-const limits = {
+const legacyLimits = {
   en: 90,
   it: 90,
   reference: 42,
@@ -140,9 +145,10 @@ const limits = {
   falsifier: 1000,
   source: 500,
 }
+const limits = { ...legacyLimits, metric: 10, baseline: 17, prediction: 17, threshold: 17 }
 export function editorValues(base, seed) {
   const values = {}
-  for (const [field, length] of Object.entries(limits)) {
+  for (const [field, length] of Object.entries(legacyLimits)) {
     const input = base ?? seed
     const name = field === 'en' || field === 'it'
     const raw = name ? input?.title?.[field] : input?.[field]
@@ -156,7 +162,12 @@ export function editorValues(base, seed) {
     : typeof parent === 'string' && related.test(parent)
       ? parent
       : ''
-  return values
+  const lab = base?.lab
+  return {
+    ...values, metric: lab?.metric ?? 'protocol',
+    baseline: String(lab?.baseline ?? ''), prediction: String(lab?.prediction ?? ''),
+    threshold: String(lab?.threshold ?? ''),
+  }
 }
 
 export function catalogueHref(id, language) {
@@ -188,7 +199,7 @@ export function citationHref(source) {
   }
 }
 
-// Session-only working copies are separate from v1 records. Revising and starting
+// Session-only working copies are separate from saved records. Revising and starting
 // from a catalogue entry must never overwrite each other or a free-form idea.
 const draftPrefix = 'qwentum.home.draft.v1.'
 const catalogueControls = ['Original', 'Timer', 'Min', 'Selective', '347°']
@@ -214,13 +225,14 @@ export function readDrafts(store = sessionStorage) {
       continue
     try {
       const values = JSON.parse(store.getItem(key))
+      const schema = exact(values, Object.keys(legacyLimits)) ? legacyLimits : limits
       if (
-        exact(values, Object.keys(limits)) &&
-        Object.entries(limits).every(
+        exact(values, Object.keys(schema)) &&
+        Object.entries(schema).every(
           ([name, max]) => typeof values[name] === 'string' && values[name].length <= max,
         )
       ) {
-        drafts.push({ key, kind, origin, values })
+        drafts.push({ key, kind, origin, values: { ...editorValues(), ...values } })
       }
     } catch {
       /* Leave unrecognised drafts untouched. */

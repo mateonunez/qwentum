@@ -52,28 +52,12 @@
 .fw h1 + p {
   font-size: 16px;
 }
-.fwTabs {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 7px;
-  margin: 24px 0 16px;
+.fwPicker {
+  margin: 20px 0 16px;
 }
-.fwTabs .fwPills {
-  display: contents;
-}
-.fwTabs a,
-.fwTabs button {
-  justify-content: center;
-  text-align: center;
-}
-.fwTabs .fwPills a {
-  padding: 8px 3px;
-}
-@media (max-width: 480px) {
-  .fwTabs {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+.fwPicker select {
+  max-width: 100%;
+  min-width: 0;
 }
 .pmBar { margin: 15px 0; }
 .pmBar > div + div { margin-top: 6px; border-radius: 6px; background: #222834; }
@@ -269,12 +253,6 @@
   }
 }
 @media (max-width: 620px) {
-  .fwTabs button {
-    flex-direction: column;
-    font-size: 12px;
-    padding: 2px;
-    gap: 2px;
-  }
   .fwPills a {
     flex: 1;
     padding: 7px 2px;

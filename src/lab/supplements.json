@@ -1,0 +1,162 @@
+{
+  "H33.1": {
+    "long": {
+      "source": "public/dimension-gpqa-focus-v1.json",
+      "digest": "49a5893a5d569a97437f629fa0ababf824791279b2477b4af7be416c7dd15daf",
+      "n": 20,
+      "series": "main"
+    }
+  },
+  "H33.3": {
+    "long": {
+      "source": "public/dimension-gpqa-focus-v1.json",
+      "digest": "d1ff7e40312e5fdc399ee73f6c69aec0983efd2b81519c0cc36d1dbc48cb6889",
+      "n": 20,
+      "series": "main"
+    }
+  },
+  "H33.4": {
+    "long": {
+      "source": "public/dimension-gpqa-focus-v1.json",
+      "digest": "d4adb5bd888b4b5da7b03b7abb8a29b0bea390995a9df3a60572321c76d712dc",
+      "n": 20,
+      "series": "main"
+    }
+  },
+  "H33-Top2": {
+    "long": {
+      "source": "public/dimension-gpqa-focus-v1.json",
+      "digest": "30217035632db039a4f30fbff1988f386716cfa90374bc013f53bdd5221cb43d",
+      "n": 20,
+      "series": "main"
+    }
+  },
+  "H33-Review": {
+    "long": {
+      "source": "public/dimension-gpqa-focus-v1.json",
+      "digest": "78f2f500f8b389d2fee31296aad2878646d241ea8727c03da09ee57c712ed9df",
+      "n": 20,
+      "series": "main"
+    }
+  },
+  "H36": {
+    "long": {
+      "source": "public/dimension-gpqa-focus-v1.json",
+      "digest": "1e8cc91254a2d81951da6fd93dd10c512d235113a7a4c3ba5599b3a0e89e2418",
+      "n": 20,
+      "series": "main"
+    }
+  },
+  "H16.4": {
+    "short": {
+      "source": "public/dimension-gpqa-temporal-v1.json",
+      "digest": "744775bdcbbc58ec44bc9d7e4d63afc0b73ee15f1ce96b4a84697bb009f9640d",
+      "n": 11,
+      "series": "temporal"
+    },
+    "long": {
+      "source": "public/dimension-gpqa-temporal-v1.json",
+      "digest": "c2960af18bea5e4c591ba237d43c8f78c96ee2c5684c7204c4818ab439347988",
+      "n": 20,
+      "series": "temporal"
+    }
+  },
+  "H16.5": {
+    "short": {
+      "source": "public/dimension-gpqa-temporal-v1.json",
+      "digest": "467fcd67bd8f31fad2ec5228a31482e1509000f4d142a16bfea45f6eaa6d524c",
+      "n": 11,
+      "series": "temporal"
+    },
+    "long": {
+      "source": "public/dimension-gpqa-temporal-v1.json",
+      "digest": "48b31f0343e401e57418168d2a835126a73c0644f9ef3cc508bb792217779ebd",
+      "n": 20,
+      "series": "temporal"
+    }
+  },
+  "H31.2": {
+    "short": {
+      "source": "public/dimension-gpqa-temporal-v2.json",
+      "digest": "f8be5b916c37f2a40c31b678d6c7d6468d7ce83cbd8dff367aae3640d03ae452",
+      "n": 11,
+      "series": "temporal"
+    },
+    "long": {
+      "source": "public/dimension-gpqa-temporal-v2.json",
+      "digest": "78278d7c28ffe95f9c5f9618ae844b09ba1669eeac127ccf74f267895d71f64f",
+      "n": 20,
+      "series": "temporal"
+    }
+  },
+  "H31.3": {
+    "short": {
+      "source": "public/dimension-gpqa-temporal-v2.json",
+      "digest": "7459a0c3da13d4dfdc2706ae969a1e073fc4f09df298ef170eb2134fac8895fc",
+      "n": 11,
+      "series": "temporal"
+    },
+    "long": {
+      "source": "public/dimension-gpqa-temporal-v2.json",
+      "digest": "499bcb5a82e0e16087792b93207deb77f0043128c1ddf0ce5c8b80f0bda3cb79",
+      "n": 20,
+      "series": "temporal"
+    }
+  },
+  "H31.4": {
+    "short": {
+      "source": "public/dimension-gpqa-temporal-v2.json",
+      "digest": "1c1e0261cb3f03bd95ea619468c86d2da132a15f272c59fd6136746a1fb7563e",
+      "n": 11,
+      "series": "temporal"
+    },
+    "long": {
+      "source": "public/dimension-gpqa-temporal-v2.json",
+      "digest": "d5413e1239d8e4b1a847460513711e01b55cfa2ecb3a5cd1cf647f3e68e36a39",
+      "n": 20,
+      "series": "temporal"
+    }
+  },
+  "H38-C": {
+    "short": {
+      "source": "public/dimension-gpqa-temporal-v3.json",
+      "digest": "062df8af4585e702e0bef6ebcbcffb6a8f8953b6780f6e13e10b65709d9ef622",
+      "n": 11,
+      "series": "temporal"
+    },
+    "long": {
+      "source": "public/dimension-gpqa-temporal-v3.json",
+      "digest": "57a9bf81fe5a428cfe8bac83e68783f561ecaddb3d3ec4f68eab9d2325f3aeaf",
+      "n": 20,
+      "series": "temporal"
+    }
+  },
+  "H38.1": {
+    "short": {
+      "source": "public/dimension-gpqa-temporal-v3.json",
+      "digest": "bd4cf62cf20d321c3919917c63a127ba25370681385859ae3bb685e06b9ec6e0",
+      "n": 11,
+      "series": "temporal"
+    },
+    "long": {
+      "source": "public/dimension-gpqa-temporal-v3.json",
+      "digest": "88710283068397561d21fe347034f0f4d6260289c59cc102516b3755c5a15242",
+      "n": 20,
+      "series": "temporal"
+    }
+  },
+  "H38.2": {
+    "short": {
+      "source": "public/dimension-gpqa-temporal-v3.json",
+      "digest": "031559b20d565c0c5d9befcba359657b705b1d804d2c9cd007bfc89ecec92bb5",
+      "n": 11,
+      "series": "temporal"
+    },
+    "long": {
+      "source": "public/dimension-gpqa-temporal-v3.json",
+      "digest": "d9c20fc63bc36ebe5c88f29ac763e8f1efe69778e8d445f70f3ace28182171c6",
+      "n": 20,
+      "series": "temporal"
+    }
+  }
+}

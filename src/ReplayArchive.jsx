@@ -45,7 +45,7 @@ export function replayGroups(t) {
     .reverse()
 }
 
-function testFor(n, t) {
+export function testFor(n, t) {
   if (n === 105)
     return t(
       'Usare più domande con le posizioni A–D bilanciate. Tenere intere famiglie di domande fuori dalla stima dei pesi.',
@@ -563,21 +563,9 @@ function CutoffComparison({ t, fmt }) {
   )
 }
 
-export default function ReplayArchive({ group, t, fmt, onNavigate, sequence }) {
-  const { n, id, formula, status } = group
-  const review = decisions.get(n)
-  const index = sequence.findIndex((g) => g.id === id)
-  const previous = sequence[index - 1]
-  const next = sequence[index + 1]
+export function StudyVisuals({ n, t, fmt }) {
   return (
-    <div className="raCard">
-      {review && (
-        <div className="raReview" data-decision={review.decision}>
-          <strong>{reviewLabels(t)[review.decision]}</strong>
-          <p>{t(review.it, review.en)}</p>
-        </div>
-      )}
-      <code>{formula}</code>
+    <>
       {comparisons[n] && <Segments rows={comparisons[n]} t={t} fmt={fmt} />}
       {n === 108 && <FutureReadouts t={t} fmt={fmt} />}
       {n === 104 && (
@@ -616,6 +604,26 @@ export default function ReplayArchive({ group, t, fmt, onNavigate, sequence }) {
           )}
         </p>
       )}
+    </>
+  )
+}
+
+export default function ReplayArchive({ group, t, fmt, onNavigate, sequence }) {
+  const { n, id, formula, status } = group
+  const review = decisions.get(n)
+  const index = sequence.findIndex((g) => g.id === id)
+  const previous = sequence[index - 1]
+  const next = sequence[index + 1]
+  return (
+    <div className="raCard">
+      {review && (
+        <div className="raReview" data-decision={review.decision}>
+          <strong>{reviewLabels(t)[review.decision]}</strong>
+          <p>{t(review.it, review.en)}</p>
+        </div>
+      )}
+      <code>{formula}</code>
+      <StudyVisuals n={n} t={t} fmt={fmt} />
       <div className="lgSource">{t('Come metterla alla prova', 'How to challenge it')}</div>
       <p>{testFor(n, t)}</p>
       <p>

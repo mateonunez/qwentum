@@ -4,6 +4,7 @@
 
 | Voglio… | Da dove parto |
 | --- | --- |
+| Riprodurre il grafico di un’ipotesi | [Laboratorio](http://127.0.0.1:5173/#lab/it) · [Leggere un grafico e salvare una revisione](it/ipotesi.md#contratto-del-lab) |
 | Preparare un confronto senza avviare un modello | [Piano e live](http://127.0.0.1:5173/#home/live/it) · [Scegliere le ipotesi](it/benchmark.md) |
 | Passare da uno studio a una proposta | [Ricerca e fonti](http://127.0.0.1:5173/#hypotheses/research/it) · [Esempio](it/benchmark.md#da-uno-studio-a-una-proposta) |
 | Preparare una prova locale e interpretare la classifica | [Home e piani di confronto](it/benchmark.md) · [Contratti](../benchmark/CONTRACTS.md) |
@@ -28,7 +29,7 @@ npm ci
 npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-1. Apri il [Laboratorio](http://127.0.0.1:5173/#lab/it). Lascia le colonne 233 e 466, porta la fase a 347° e osserva la proiezione. Sotto il grafico vedi quanti pesi cambiano dopo l’arrotondamento.
+1. Apri i [pesi BF16 nel Laboratorio](http://127.0.0.1:5173/#lab/weights/it). Lascia le colonne 233 e 466, porta la fase a 347° e osserva la proiezione. Sotto il grafico vedi quanti pesi cambiano dopo l’arrotondamento.
 2. Vai alla [domanda E30 con H16.1](http://127.0.0.1:5173/#home/short/E30/H16.1/it). Seleziona la stessa colonna per Originale e confronta risposta, token e tempo attivo.
 3. Nella [scheda H16.1](http://127.0.0.1:5173/#hypotheses/H16.1/it) guarda le coppie. Su 11 domande il modello passa da 5 a 7 risposte corrette. Due delle tre risposte rimaste in sospeso diventano corrette, la terza diventa errata. Nessun errore esplicito viene corretto.
 4. Su [Home](http://127.0.0.1:5173/#home/live/it) scegli **Nuova proposta** per descrivere una variante e indicare come smentirla. Salvare una revisione la conserva nel browser. Per ammetterla a un test serve una decisione separata.

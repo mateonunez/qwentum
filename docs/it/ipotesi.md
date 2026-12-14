@@ -4,6 +4,32 @@
 
 **H37 corregge risposte sbagliate o riesce a terminare più spesso?** Apri [H37](http://127.0.0.1:5173/#hypotheses/H37/it), seleziona Esteso e cambia il riferimento da Original a H31. Confronta le correzioni, i recuperi e le risposte corrette perse. La stessa variante può risolvere problemi diversi a seconda del riferimento scelto.
 
+## Contratto del Lab
+
+Scegli **Apri nel Lab** da qualsiasi ipotesi. Cerca per codice, titolo o formula e filtra per vista. **Scheda ipotesi** torna alla fonte. Il laboratorio legge i file pubblici e le proposte locali. Non carica il modello e non scrive nella coda.
+
+| Vista | Cosa puoi riprodurre |
+| --- | --- |
+| [H37 su E30](http://127.0.0.1:5173/#lab/view/H37/short/Original/reasoning/E30/it) | La barra viola mostra Original, la verde H37. Da incompleta la risposta diventa corretta con 237 token di ragionamento invece di 1.024. Conta come recupero. Una correzione parte da una risposta esplicitamente errata. |
+| [R104](http://127.0.0.1:5173/#lab/view/R104/it) | Esamina i turni in archivio, la decisione e il test proposto. Il selettore degli studi conta le prove archiviate, che possono riutilizzare dati. |
+| [P001](http://127.0.0.1:5173/#lab/view/P001/it) e [P086](http://127.0.0.1:5173/#lab/view/P086/it) | Varia il costo di verifica per ricalcolare un limite teorico oppure escludi una traccia per controllare la copertura. Nessuna delle due viste misura un’accelerazione reale. |
+| [P115](http://127.0.0.1:5173/#lab/view/P115/it) | Esplora i dati di sviluppo. **Ripristina** recupera i parametri iniziali. **Vista ampia** apre lo stesso esperimento con i valori iniziali. |
+| Schema del test | Segui il meccanismo, i controlli e i criteri di decisione. La vista segnala quali dati mancano. |
+
+**Ricalcola** rilegge le due fonti GPQA. Il lettore verifica dimensione del gruppo, limite di token, ordine delle domande e impronte delle due serie. Una riga mancante o diversa blocca il confronto. Il selettore dei tempi richiede zero pause e piena attività documentata per tutte le righe delle due varianti. I gruppi storici hanno limiti di 1.024 o 4.096 token per risposta. I risultati sono descrittivi. L’[indice dei supplementi](../../src/lab/supplements.json) aggiunge solo gruppi completi assenti dall’edizione. Controlla l’indice proposto con `node scripts/lab-supplements.mjs` e la corrispondenza con le fonti con `node --test src/lab/lab.test.js`. Conserva gli originali.
+
+### Nuove ipotesi
+
+In [Home](http://127.0.0.1:5173/#home/propose/it) scegli **Nuova ipotesi** e completa **Riproduci nel Lab**. Ogni nuova proposta locale di ipotesi usa la versione 2 e richiede una [vista dichiarativa](../../src/lab/contract.js). Usa `{"version":1,"view":"protocol"}` per uno schema senza stime. Per uno scenario, questo esempio va nel campo `lab` della proposta.
+
+```json
+{"version":1,"view":"coverage","metric":"emitted","baseline":1000,"prediction":850,"threshold":900}
+```
+
+Con quota modificata `x` fra 0 e 1, la media simulata è `(1 − x) × baseline + x × prediction`. Al 50% l’esempio dà 925, sopra il limite di 900 token. Si assume un effetto uniforme. Le medie per domanda di `reasoning`, `emitted` e `ms` hanno una soglia massima. Per la percentuale di corrette (`accuracy`, 0–100%) la soglia è minima. Lo scenario non verifica correttezza o velocità. Le stime sono numeriche. Per cambiarle crea una nuova revisione.
+
+Usa **Copia link alla vista** per conservare confronto, metrica e domanda oppure il valore del cursore. Un link locale richiede la stessa revisione. Per aprirlo su un altro browser, esporta prima il JSON e importalo in Home. Le proposte v1 e il registro D mantengono lo schema. Le voci D restano locali al browser. Le proposte di benchmark mantengono la versione 1. Il campo `lab` rifiuta link, script, percorsi del modello e opzioni eseguibili.
+
 ## Cerca il codice giusto
 
 | Se vuoi… | Esempio | Come leggerlo |

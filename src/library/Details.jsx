@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { entries, registered, eligibility, gpqaOnly } from '../home/variants.js'
-import { ArrowUpRight, ArrowLeft, Link2, Download, Copy, Check, FilePlus2 } from 'lucide-react'
+import { ArrowUpRight, ArrowLeft, Link2, Download, Copy, Check, FilePlus2, FlaskConical } from 'lucide-react'
+import { labLink } from '../lab/contract.js'
 import { Evidence } from './Evidence.jsx'
 import { label, link, stamp } from './Labels.js'
 import { derivedProposals, proposalLink } from './records.js'
@@ -85,6 +86,9 @@ export default function Details({ data, r, t, lang }) {
           {t('Catalogo', 'Catalog')}
         </a>
         <div className="ql-links">
+          <a className="ql-propose" href={labLink(r.id, lang)}>
+            <FlaskConical /> {t('Apri nel Lab', 'Open in Lab')}
+          </a>
           <CopyAction key={url} text={url} t={t} icon={Link2}>
             {t('Copia link', 'Copy link')}
           </CopyAction>

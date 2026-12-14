@@ -39,6 +39,7 @@ const ArchivedReport = React.lazy(() => import('./Benchmark'))
 const Reader = React.lazy(() => import('./science/Reader.jsx'))
 const HypothesisLibrary = React.lazy(() => import('./library/Library.jsx'))
 const FutureLab = React.lazy(() => import('./FutureLab.jsx'))
+const Laboratory = React.lazy(() => import('./lab/Laboratory.jsx'))
 import './library/navigation.css'
 const kinds = ['Simulazione', 'Ipotesi', 'Piano', 'Nota']
 const icons = [Waves, Lightbulb, FileText, BookOpen]
@@ -320,7 +321,7 @@ function App() {
   const [revision, setRevision] = useState(0)
   const isLab = section.startsWith('lab/')
   const future = section.startsWith('lab/future/')
-  const weightLab = isLab && !future
+  const weightLab = section.startsWith('lab/weights/')
   const english = section.endsWith('/en')
   const path = section.replace(/\/(en|it)$/, '')
   const home = path.startsWith('home/')
@@ -470,7 +471,11 @@ function App() {
           <React.Suspense fallback={<p role="status">{t('Caricamento…', 'Loading…')}</p>}>
             <FutureLab id={path.split('/')[2]} lang={english ? 'en' : 'it'} t={t} />
           </React.Suspense>
-        ) : isLab && !data ? (
+        ) : isLab && !weightLab ? (
+          <React.Suspense fallback={<p role="status">{t('Caricamento…', 'Loading…')}</p>}>
+            <Laboratory path={path} lang={english ? 'en' : 'it'} t={t} />
+          </React.Suspense>
+        ) : weightLab && !data ? (
           weightsError ? (
             <div role="alert">
               {t(weightsError, 'Could not load or verify BF16 weights.')}
@@ -496,6 +501,9 @@ function App() {
                 </div>
               </div>
               <div className="actions">
+                <a className="outline" href={to('lab')}>
+                  <FlaskConical /> {t('Esplora ipotesi', 'Explore hypotheses')}
+                </a>
                 <a className="outline" href={to('lab/future/P102')}>
                   <Waves /> Future-Weight Programming
                 </a>
@@ -545,7 +553,7 @@ function App() {
               english={english}
               open={(phi) => {
                 apply({ ...defaults, phi })
-                location.hash = to('lab')
+                location.hash = to('lab/weights')
               }}
             />
           </React.Suspense>
@@ -556,7 +564,7 @@ function App() {
               saved={saved}
               open={(r) => {
                 apply(r.p)
-                location.hash = to('lab')
+                location.hash = to('lab/weights')
               }}
               remove={setModal}
               create={() => setModal('save')}
@@ -713,5 +721,7 @@ function App() {
     </>
   )
 }
-const root = createRoot(document.getElementById('root'))
+// Reuse the mounted root when Vite replaces the application shell during editing.
+const root = import.meta.hot?.data.root ?? createRoot(document.getElementById('root'))
+if (import.meta.hot) import.meta.hot.data.root = root
 root.render(<App />)

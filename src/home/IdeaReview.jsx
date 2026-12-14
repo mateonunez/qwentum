@@ -3,6 +3,7 @@ import { ArrowUpRight, ArrowRight } from 'lucide-react'
 import { ResearchLinks } from '../science/ResearchLinks.jsx'
 import { entries, panels, eligibility, registered, gpqaOnly, recommended } from './variants.js'
 import { arm } from './benchWorkspace.js'
+import { labLink } from '../lab/contract.js'
 
 export default function IdeaReview({ lang, plan, toggle, configure }) {
   const { t, fmt } = lang
@@ -131,6 +132,9 @@ export default function IdeaReview({ lang, plan, toggle, configure }) {
           <div className="hmLine">
             <a href={'#hypotheses/' + id + '/' + locale} target="_blank" rel="noreferrer">
               {t('Apri scheda', 'Open record')} <ArrowUpRight />
+            </a>
+            <a href={labLink(id, locale)} target="_blank" rel="noreferrer">
+              {t('Apri nel Lab', 'Open in Lab')} <ArrowUpRight />
             </a>
             {id !== 'Original' && (
               <a href={'#home/propose/' + id + '/' + locale} target="_blank" rel="noreferrer">

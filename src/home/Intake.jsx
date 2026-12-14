@@ -1,5 +1,6 @@
 import { sources } from '../science/sources.js'
 import { researchPath } from '../science/research.js'
+import { labLink, labFromEditor, metrics, projection, validLab } from '../lab/contract.js'
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowLeft,
@@ -45,6 +46,7 @@ function download(item) {
 
 function message(error, t) {
   const notes = {
+    lab: t('Verifica le tre stime del Lab e la metrica.', 'Check the three Lab estimates and the metric.'),
     duplicate: t('Questa revisione è già presente.', 'That revision already exists.'),
     conflict: t('Questo ID ha già un altro tipo.', 'This ID already belongs to another type.'),
     title: t('Inserisci entrambi i nomi.', 'Enter both names.'),
@@ -181,12 +183,53 @@ function drafts() {
   }
 }
 
+function LabFields({ data, bind, t }) {
+  const lab = labFromEditor(data)
+  const numeric = data.metric && data.metric !== 'protocol'
+  return (
+    <fieldset>
+      <legend><span>04</span> {t('Riproduci nel Lab', 'Reproduce in Lab')}</legend>
+      <label>
+        {t('Cosa vuoi visualizzare?', 'What should the Lab show?')}
+        <select {...bind('metric')} required>
+          <option value="">{t('Scegli una vista', 'Choose a view')}</option>
+          <option value="protocol">{t('Schema del test · senza stime', 'Test diagram · no estimates')}</option>
+          {Object.entries(metrics).map(([id, name]) =>
+            <option key={id} value={id}>{t('Scenario', 'Scenario')} · {t(...name)}</option>)}
+        </select>
+      </label>
+      {numeric ? <>
+        <small>{t('Stime medie per domanda. Il grafico varia la quota di domande a cui applichi la modifica.',
+          'Estimates per question. Vary the share of questions that receive the change.')}</small>
+        <div className="qiPair">
+          {[
+            ['baseline', data.reference || t('Riferimento', 'Baseline')],
+            ['prediction', t('Con la modifica', 'With the change')],
+            ['threshold', (data.metric === 'accuracy' ? '≥ ' : '≤ ') + t('Soglia di successo', 'Success threshold')],
+          ].map(([field, name]) => (
+            <label key={field}>{name}
+              <input {...bind(field)} type="number" step="0.000001" min="0"
+                max={data.metric === 'accuracy' ? 100 : 1e9} required />
+            </label>
+          ))}
+        </div>
+        {validLab(lab) && <small role="status">{t('Al 50% di copertura', 'At 50% coverage')} ·{' '}
+          {projection(lab, 50).value.toLocaleString(t('it-IT', 'en-US'), { maximumFractionDigits: 6 })}
+          {' · '}{t('Simulazione', 'Simulation')}</small>}
+      </> : data.metric && <small>{t('Il Lab collega idea, controllo, previsione e criterio di confutazione.',
+        'The Lab links the mechanism, control, prediction and falsifier.')}</small>}
+    </fieldset>
+  )
+}
+
 function Editor({ kind, base, seed, onSave, t, error }) {
   const benchmark = kind === 'benchmark'
   const key = draftKey(kind, base, seed)
   const paper = seed && sources.find((item) => seed.id === 'paper-' + item.id)
   const [restored] = useState(() => drafts().find((d) => d.key === key))
-  const [data, setData] = useState(() => restored?.values ?? editorValues(base, seed))
+  const [data, setData] = useState(() => restored?.values ?? {
+    ...editorValues(base, seed), ...(!benchmark && !base?.lab && { metric: '' }),
+  })
   const [status, setStatus] = useState(restored ? 'restored' : '')
   const sample = example(benchmark, t)
   function change(values) {
@@ -263,7 +306,9 @@ function Editor({ kind, base, seed, onSave, t, error }) {
                 : t('Evita prompt o dati privati.', 'Keep private prompts and data out.')}
         </small>
         {blank && (
-          <button className="hmBtn" type="button" onClick={() => change(sample)}>
+          <button className="hmBtn" type="button" onClick={() => change(benchmark ? sample : {
+            ...sample, metric: 'emitted', baseline: '1000', prediction: '850', threshold: '900',
+          })}>
             {t('Compila con un esempio', 'Fill with an example')}
           </button>
         )}
@@ -331,6 +376,7 @@ function Editor({ kind, base, seed, onSave, t, error }) {
           </small>
         </label>
       </fieldset>
+      {!benchmark && <LabFields data={data} bind={bind} t={t} />}
       {error && <p role="alert">{message(error, t)}</p>}
       <button className="hmBtn bxPrimary" type="submit">
         {t('Salva proposta locale', 'Save local proposal')}
@@ -349,6 +395,11 @@ function Details({ selected, items, navigate, t }) {
         <small>{t(selected.title.en, selected.title.it)}</small>
       </div>
       <div className="qiBar">
+        {selected.kind === 'hypothesis' && (
+          <a className="hmBtn" href={labLink(ref(selected), t('it', 'en'))}>
+            <FlaskConical /> {t('Apri nel Lab', 'Open in Lab')}
+          </a>
+        )}
         <button type="button" className="hmBtn bxPrimary" onClick={() => download(selected)}>
           <Download />
           {t('Esporta JSON', 'Export JSON')}
@@ -400,10 +451,10 @@ function Details({ selected, items, navigate, t }) {
   )
 }
 
-export default function Intake({ lang, seed }) {
+export default function Intake({ lang, seed, revision }) {
   const { t } = lang
   const [library, setLibrary] = useState(load)
-  const [selected, select] = useState(null)
+  const [selected, select] = useState(() => library.items.find((item) => ref(item) === revision) ?? null)
   const [origin, derive] = useState(seed)
   const [kind, edit] = useState(seed ? 'hypothesis' : null)
   const [error, setError] = useState('')

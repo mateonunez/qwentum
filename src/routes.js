@@ -1,3 +1,5 @@
+import { futureTrials } from '../research/screen/futureProposals.js'
+
 const historical = new Set([
   'pilot',
   'h5-history',
@@ -24,12 +26,16 @@ export function routeFor(hash) {
   if (/^hypotheses\/research\/[a-z0-9-]+$/.test(path)) return path + language
   if (/^home\/compare\/[\w.+-]+$/.test(path)) return path + language
   if (/^home\/propose(?:\/[\w.+-]+)?$/.test(path)) return path + language
+  if (/^home\/screen\/D\d{3,}$/.test(path)) return path + language
   if (/^hypotheses(?:\/[\w.+°-]+)?$/.test(path)) return path + language
   if (/^home\/(live|screen|review|terminal|deepswe|nl2repo|(?:v[123]-)?(?:short|long)(?:\/E\d+\/[\w.+°-]+)?)$/.test(path))
     return path + language
-  if (path === 'lab') return 'lab' + language
+  if (path === 'lab' || path === 'lab/weights') return path + language
+  if (/^lab\/view\/[\w.+°-]+(?:\/(?:short|long)\/[\w.+°-]+\/(?:reasoning|emitted|ms)\/E\d+|\/(?:coverage|cost|omit|step)\/\d+)?$/.test(path))
+    return path + language
   if (path === 'lab/future') return 'lab/future/P102' + language
-  if (/^lab\/future\/P1(?:0[1-9]|1[0-5])$/.test(path)) return path + language
+  if (path.startsWith('lab/future/') && futureTrials.some((trial) => path === 'lab/future/' + trial.id))
+    return path + language
   if (path === 'archivio') section = 'archivio'
   else if (/^(archivio|benchmark)\/[^/]+$/.test(path) && historical.has(id)) section = 'archivio/' + id
   else if (path === 'benchmark/ultima') section = 'ultima/theory'

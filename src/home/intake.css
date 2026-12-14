@@ -70,6 +70,7 @@
   align-content: start;
 }
 .hmHome .qi label input,
+.hmHome .qi label select,
 .hmHome .qiSearch,
 .hmHome .qi textarea {
   background: #0c0f16;

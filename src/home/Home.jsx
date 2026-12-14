@@ -378,7 +378,8 @@ export default function Home({ section, lang, data, short, temporal, resources, 
             <Budget key={page} group={page} lang={lang} names={names} feed={pilot} />
           ) : ['screen', 'review'].includes(page) ? (
             <Pipeline
-              key={page}
+              key={section}
+              selected={question}
               page={page}
               link={link}
               short={short}

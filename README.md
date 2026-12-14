@@ -24,7 +24,9 @@ npm ci
 npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Open the [Lab](http://127.0.0.1:5173/#lab/en). Keep columns **233** and **466**, set the mixing angle to **45°** and move the relative phase from **90°** to **347°**. Watch the projection change. **Save to archive** keeps the experiment in this browser.
+Open the [Lab](http://127.0.0.1:5173/#lab/en) to find a hypothesis, compare paired answers or explore a scenario. Try [H37 on E30](http://127.0.0.1:5173/#lab/view/H37/short/Original/reasoning/E30/en) or [create a reusable Lab view](docs/HYPOTHESES.md#lab-contract).
+
+For the [BF16 weights](http://127.0.0.1:5173/#lab/weights/en), keep columns **233** and **466**, set the mixing angle to **45°** and move the relative phase from **90°** to **347°**. Watch the projection change. **Save to archive** keeps the experiment in this browser.
 
 What happened when the model actually answered questions? In the [original English experiment](benchmark/README.md), the 347° edit changed 4,086 weight values. All 48 generated token sequences stayed identical. The lab runs classical calculations. The wave display illustrates the math.
 

@@ -14,6 +14,8 @@ Le nuove revisioni usano il [registro v3](../../benchmark/bench-registry-v1.json
 
 **Nuova proposta** salva localmente un’ipotesi o un nuovo benchmark. Indica il meccanismo, il riferimento, il controllo e il risultato che smentirebbe l’idea. Conserva revisione e riferimenti alle proposte precedenti nello scambio JSON. Per ammettere una proposta nel registro eseguibile servono revisione, implementazione supportata, dati locali e valutazione isolata. Evita credenziali o testi privati nelle proposte.
 
+Scegli una [vista del Lab](ipotesi.md#contratto-del-lab) per ogni nuova ipotesi. Dopo il salvataggio, **Apri nel Lab** mostra lo schema o permette di variare le stime. Il contratto della vista resta separato dal piano eseguibile.
+
 ## Da uno studio a una proposta
 
 1. Apri **Idee e prove** nella Home. Scegli due metodi da affiancare a Originale e seleziona Breve o Esteso. La tabella affianca alle descrizioni dell’[edizione pubblica](../../public/docs/catalog.json) i risultati GPQA in archivio, inclusi i supplementi successivi. Ogni confronto considera le stesse domande del gruppo. Un trattino indica un dato assente o non applicabile.

@@ -7,8 +7,8 @@ import { historical } from '../../research/screen/evaluate.js'
 import '../hypothesis-screen.css'
 import Campaign, { saveJSON, blueprint } from './CampaignReview.jsx'
 import './pipeline.css'
+import { labLink, screeningKey as key } from '../lab/contract.js'
 
-const key = 'qwentum.home.revisions.v1'
 function read() {
   try {
     const data = JSON.parse(localStorage.getItem(key) ?? '[]')
@@ -112,10 +112,10 @@ function Editor({ source, onClose, onSave, t, options }) {
   )
 }
 
-function Screening({ t, names, link }) {
+function Screening({ t, names, link, selected }) {
   const [items, set] = useState(read)
   const [source, edit] = useState(null)
-  const [revision, select] = useState(items?.at(-1)?.id)
+  const [revision, select] = useState(selected ?? items?.at(-1)?.id)
   const item = items?.find((i) => i.id === revision)
   const start = (value) => {
     edit(value)
@@ -196,6 +196,9 @@ function Screening({ t, names, link }) {
           </p>
           {item.change && <p>{item.change}</p>}
           <div className="hmLine">
+            <a className="hmBtn" href={labLink(item.id, t('it', 'en'))}>
+              <FlaskConical /> {t('Apri nel Lab', 'Open in Lab')}
+            </a>
             <button className="hmBtn" onClick={() => start(item)}>
               <GitBranch />
               {t('Raffina', 'Refine')}
@@ -372,7 +375,7 @@ function Review({ t, names, short, long, fmt }) {
   )
 }
 
-export default function Pipeline({ lang: { t, fmt }, page, link, names, short, long, resources }) {
+export default function Pipeline({ lang: { t, fmt }, page, link, names, short, long, resources, selected }) {
   return (
     <>
       <div className="hmHeading">
@@ -402,7 +405,7 @@ export default function Pipeline({ lang: { t, fmt }, page, link, names, short, l
         ))}
       </ol>
       {page === 'screen' ? (
-        <Screening t={t} names={names} link={link} />
+        <Screening t={t} names={names} link={link} selected={selected} />
       ) : (
         <Review t={t} fmt={fmt} names={names} short={short} long={long} />
       )}
