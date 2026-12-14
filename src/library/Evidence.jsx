@@ -228,14 +228,16 @@ export function Evidence({ r, data, t, lang }) {
           <p>
             <b>{t('Criterio', 'Decision rule')}</b> · {r.test[lang]}
           </p>
-          <h3>{t('Replay di sviluppo', 'Development replay')}</h3>
+          <h3>{s.family === 'phase-memory-v1' ? t('Verifica preliminare', 'Preliminary screen') : t('Replay di sviluppo', 'Development replay')}</h3>
           <p>{s.finding[lang]}</p>
           <h3>{t('Quando riprovare', 'When to revisit')}</h3>
           <p>
             <CardText text={s.reopen[lang]} data={data} lang={lang} id={r.id} />
           </p>
           <p className="ql-note">
-            {s.family === 'answer-stability-v1'
+            {s.family === 'phase-memory-v1'
+              ? t('Archivio già osservato. Nessun test nativo della proposta.', 'Previously inspected archive. No native test of this proposal.')
+              : s.family === 'answer-stability-v1'
               ? t(
                   'Domande già viste. Nessuna nuova inferenza.',
                   'Previously seen questions. No new inference.',

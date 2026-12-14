@@ -54,7 +54,7 @@
 }
 .fwTabs {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: stretch;
   gap: 7px;
   margin: 24px 0 16px;
@@ -70,11 +70,20 @@
 .fwTabs .fwPills a {
   padding: 8px 3px;
 }
-@media (max-width: 1030px) {
+@media (max-width: 480px) {
   .fwTabs {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+.pmBar { margin: 15px 0; }
+.pmBar > div + div { margin-top: 6px; border-radius: 6px; background: #222834; }
+.pmBar i { display: block; height: 9px; border-radius: 6px; background: var(--lime); }
+.pmBar .pmBound { background: var(--violet); }
+.pmSelect { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.pmPhase { display: grid; grid-template-columns: auto 1fr 1fr; align-items: center; gap: 6px; margin: 22px 0; }
+.pmPhase span { padding: 8px 0; text-align: center; background: #293920; color: var(--lime); border-radius: 6px; }
+.pmPhase span:first-of-type { grid-column: span 2; }
+.pmPhase span:last-of-type { background: #222834; color: #dce5f0; }
 .fwPills {
   gap: 7px;
 }

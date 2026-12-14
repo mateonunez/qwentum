@@ -203,7 +203,7 @@ GPQA snapshot 2026-12-13T21:41:07.078Z. Counts refer to entries. Only complete p
 | [R107](cards/study/R107.md) | Silent parallel reasoning | pending | open |
 | [R108](cards/study/R108.md) | When to answer early | retire | negative |
 
-## Proposals · 111
+## Proposals · 115
 
 | ID | Name | Topic | Status |
 | --- | --- | --- | --- |
@@ -318,3 +318,7 @@ GPQA snapshot 2026-12-13T21:41:07.078Z. Counts refer to entries. Only complete p
 | [P109](cards/proposal/P109.md) | Stability at matched confidence | Future-Weight Programming | offline |
 | [P110](cards/proposal/P110.md) | Motion toward the rival | Future-Weight Programming | offline |
 | [P111](cards/proposal/P111.md) | Memory in the null space | Future-Weight Programming | offline |
+| [P112](cards/proposal/P112.md) | Restore the row after the first close | Future-Weight Programming | offline |
+| [P113](cards/proposal/P113.md) | A 64-coordinate suffix tie-break | Future-Weight Programming | offline |
+| [P114](cards/proposal/P114.md) | Attention memory for continuation selection | Future-Weight Programming | offline |
+| [P115](cards/proposal/P115.md) | Compressed memory during reasoning | Future-Weight Programming | offline |

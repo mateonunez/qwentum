@@ -1,0 +1,307 @@
+{
+  "family": "phase-memory-v1",
+  "split": "development",
+  "archive": "056a095d221969669d4ccd26eb699a41762b65b4ba1bd183166c351f72b8eb3d",
+  "implementation": "9bfbd719e6ec3113a5d2a973263ac211a9389f836ec9fdabbf3975c701f71fea",
+  "registry": "69444952387134d4d7f4bba92c56af03f6c8b6734c4e15b568b85de9d4a1a44b",
+  "stops": "510c12fd673f9bd1d57873ff735f11cf9acf0796ccfd08c62b98ef280e6acc13",
+  "close": {
+    "short": {
+      "questions": 11,
+      "arms": 11,
+      "missing": [],
+      "invalid": 6,
+      "repeated": 0,
+      "shared": 21,
+      "collisions": []
+    },
+    "long": {
+      "questions": 20,
+      "arms": 10,
+      "missing": [
+        "H25.3-L"
+      ],
+      "invalid": 19,
+      "repeated": 3,
+      "shared": 37,
+      "collisions": [
+        {
+          "id": 91,
+          "reasoning": 114,
+          "count": 5
+        }
+      ]
+    }
+  },
+  "all": [
+    {
+      "group": 1,
+      "tokens": 512,
+      "text": {
+        "checks": 54,
+        "accepted": 57
+      },
+      "compact": {
+        "checks": 53,
+        "accepted": 58
+      },
+      "bounds": [
+        {
+          "price": 0.5,
+          "lexical": 118.5,
+          "shortlist": 125.5
+        },
+        {
+          "price": 1,
+          "lexical": 82,
+          "shortlist": 89
+        }
+      ]
+    },
+    {
+      "group": 2,
+      "tokens": 512,
+      "text": {
+        "checks": 49,
+        "accepted": 67
+      },
+      "compact": {
+        "checks": 50,
+        "accepted": 66
+      },
+      "bounds": [
+        {
+          "price": 0.5,
+          "lexical": 129,
+          "shortlist": 131
+        },
+        {
+          "price": 1,
+          "lexical": 83,
+          "shortlist": 85
+        }
+      ]
+    },
+    {
+      "group": 3,
+      "tokens": 512,
+      "text": {
+        "checks": 51,
+        "accepted": 89
+      },
+      "compact": {
+        "checks": 52,
+        "accepted": 88
+      },
+      "bounds": [
+        {
+          "price": 0.5,
+          "lexical": 132.5,
+          "shortlist": 136
+        },
+        {
+          "price": 1,
+          "lexical": 98,
+          "shortlist": 101
+        }
+      ]
+    },
+    {
+      "group": 4,
+      "tokens": 512,
+      "text": {
+        "checks": 55,
+        "accepted": 105
+      },
+      "compact": {
+        "checks": 55,
+        "accepted": 105
+      },
+      "bounds": [
+        {
+          "price": 0.5,
+          "lexical": 152,
+          "shortlist": 153
+        },
+        {
+          "price": 1,
+          "lexical": 111,
+          "shortlist": 112
+        }
+      ]
+    },
+    {
+      "group": 5,
+      "tokens": 512,
+      "text": {
+        "checks": 50,
+        "accepted": 110
+      },
+      "compact": {
+        "checks": 51,
+        "accepted": 109
+      },
+      "bounds": [
+        {
+          "price": 0.5,
+          "lexical": 148.5,
+          "shortlist": 148
+        },
+        {
+          "price": 1,
+          "lexical": 109,
+          "shortlist": 108
+        }
+      ]
+    },
+    {
+      "group": 6,
+      "tokens": 512,
+      "text": {
+        "checks": 41,
+        "accepted": 37
+      },
+      "compact": {
+        "checks": 40,
+        "accepted": 38
+      },
+      "bounds": [
+        {
+          "price": 0.5,
+          "lexical": 101,
+          "shortlist": 99.5
+        },
+        {
+          "price": 1,
+          "lexical": 69,
+          "shortlist": 68
+        }
+      ]
+    }
+  ],
+  "capped": [
+    {
+      "group": 1,
+      "tokens": 129,
+      "text": {
+        "checks": 5,
+        "accepted": 2
+      },
+      "compact": {
+        "checks": 5,
+        "accepted": 2
+      },
+      "bounds": [
+        {
+          "price": 0.5,
+          "lexical": 11,
+          "shortlist": 11
+        },
+        {
+          "price": 1,
+          "lexical": 7,
+          "shortlist": 7
+        }
+      ]
+    },
+    {
+      "group": 2,
+      "tokens": 81,
+      "text": {
+        "checks": 1,
+        "accepted": 3
+      },
+      "compact": {
+        "checks": 1,
+        "accepted": 3
+      },
+      "bounds": [
+        {
+          "price": 0.5,
+          "lexical": 4,
+          "shortlist": 4
+        },
+        {
+          "price": 1,
+          "lexical": 3,
+          "shortlist": 3
+        }
+      ]
+    },
+    {
+      "group": 3,
+      "tokens": 81,
+      "text": {
+        "checks": 1,
+        "accepted": 1
+      },
+      "compact": {
+        "checks": 1,
+        "accepted": 1
+      },
+      "bounds": [
+        {
+          "price": 0.5,
+          "lexical": 3,
+          "shortlist": 3
+        },
+        {
+          "price": 1,
+          "lexical": 2,
+          "shortlist": 2
+        }
+      ]
+    },
+    {
+      "group": 4,
+      "tokens": 513,
+      "text": {
+        "checks": 55,
+        "accepted": 105
+      },
+      "compact": {
+        "checks": 55,
+        "accepted": 105
+      },
+      "bounds": [
+        {
+          "price": 0.5,
+          "lexical": 152,
+          "shortlist": 153
+        },
+        {
+          "price": 1,
+          "lexical": 111,
+          "shortlist": 112
+        }
+      ]
+    },
+    {
+      "group": 5,
+      "tokens": 513,
+      "text": {
+        "checks": 50,
+        "accepted": 110
+      },
+      "compact": {
+        "checks": 51,
+        "accepted": 109
+      },
+      "bounds": [
+        {
+          "price": 0.5,
+          "lexical": 148.5,
+          "shortlist": 148
+        },
+        {
+          "price": 1,
+          "lexical": 109,
+          "shortlist": 108
+        }
+      ]
+    }
+  ],
+  "censored": [
+    6
+  ]
+}

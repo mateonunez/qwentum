@@ -146,7 +146,9 @@ export function markdown(lang) {
     } else if (r.screen.category === 'future') {
       const s = r.screen
       lines.push(
-        t('## Development replay', '## Replay sui dati di sviluppo'),
+        s.family === 'phase-memory-v1'
+          ? t('## Preliminary screen', '## Verifica preliminare')
+          : t('## Development replay', '## Replay sui dati di sviluppo'),
         '',
         code(s.revision) +
           ' · ' +
@@ -171,7 +173,9 @@ export function markdown(lang) {
         '',
         text(s.reopen),
         '',
-        s.family === 'answer-stability-v1'
+        s.family === 'phase-memory-v1'
+          ? t('Exposed data only. No native trial or new grades.', 'Solo dati già visti. Nessuna prova nativa o nuova valutazione.')
+          : s.family === 'answer-stability-v1'
           ? t(
               'Exploratory analysis of previously seen questions. No new native timing or grades.',
               'Analisi esplorativa su domande già viste. Nessun nuovo tempo o punteggio nativo.',

@@ -29,7 +29,7 @@ export function routeFor(hash) {
     return path + language
   if (path === 'lab') return 'lab' + language
   if (path === 'lab/future') return 'lab/future/P102' + language
-  if (/^lab\/future\/P1(?:0[1-9]|1[01])$/.test(path)) return path + language
+  if (/^lab\/future\/P1(?:0[1-9]|1[0-5])$/.test(path)) return path + language
   if (path === 'archivio') section = 'archivio'
   else if (/^(archivio|benchmark)\/[^/]+$/.test(path) && historical.has(id)) section = 'archivio/' + id
   else if (path === 'benchmark/ultima') section = 'ultima/theory'

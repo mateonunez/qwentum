@@ -2,6 +2,70 @@
 // catalog records. Local outcomes and enrollment always come from the corresponding reports.
 export const sources = [
   {
+    id: 'stopping-audit',
+    title: 'Early Stopping in Large Reasoning Models: A Survey and Empirical Audit of Efficiency and Reliability',
+    year: 2026,
+    authors: 'Quang Hung Nguyen et al.',
+    url: 'https://arxiv.org/abs/2611.00166',
+    ids: ['P112'],
+    supports: {
+      en: 'The audit counts verification and answer tokens and finds that reasoning can continue after a forced stop.',
+      it: 'Lo studio conta verifica e risposta e rileva casi in cui il ragionamento prosegue dopo una chiusura forzata.',
+    },
+    limit: {
+      en: 'The audit does not test restoring one Qwen4 output row after the first close.',
+      it: 'Resta da provare il ripristino di una riga di uscita di Qwen4 dopo la prima chiusura.',
+    },
+  },
+  {
+    id: 'predictive-geometry',
+    title: 'Predictive Geometry of Hidden Trajectories in Transformers',
+    year: 2026,
+    authors: 'Timur Mudarisov, Mikhail Burtsev, Tatiana Petrova, Radu State',
+    url: 'https://arxiv.org/abs/2609.37717',
+    ids: ['P113'],
+    supports: {
+      en: 'The authors identify directions in hidden states with different effects on model predictions.',
+      it: 'Gli autori identificano direzioni negli stati nascosti che incidono in modo diverso sulle previsioni.',
+    },
+    limit: {
+      en: 'Our fixed coordinate sample does not estimate the paper’s Fisher operator.',
+      it: 'Il nostro campione di coordinate fisse non stima l’operatore di Fisher dello studio.',
+    },
+  },
+  {
+    id: 'kvshot',
+    title: 'When Hidden States Drift: Can KV Caches Rescue Long-Range Speculative Decoding?',
+    year: 2026,
+    authors: 'Tianyu Liu et al.',
+    url: 'https://arxiv.org/abs/2604.26412',
+    ids: ['P114'],
+    supports: {
+      en: 'KV reuse improved longer draft acceptance on Qwen3-8B with limited end-to-end speed gains.',
+      it: 'Su Qwen3-8B la cache KV aiuta ad accettare sequenze più lunghe, con guadagni di velocità limitati.',
+    },
+    limit: {
+      en: 'Qwen4 needs aligned attention data, read costs and a matched text-only comparison.',
+      it: 'Per Qwen4 servono dati di attenzione allineati, costi di lettura e un confronto a parità di budget con il solo testo.',
+    },
+  },
+  {
+    id: 'adapld',
+    title: 'AdaPLD: Adaptive Retrieval and Reuse for Efficient Model-Free Speculative Decoding',
+    year: 2026,
+    authors: 'Runheng Liu, Jincheng Xie, Wen Hu, Xingchen Xiao, Heyan Huang',
+    url: 'https://arxiv.org/abs/2606.05742',
+    ids: ['P115'],
+    supports: {
+      en: 'AdaPLD combines lexical and semantic retrieval to propose continuations for verification.',
+      it: 'AdaPLD unisce ricerca testuale e semantica per proporre continuazioni da verificare.',
+    },
+    limit: {
+      en: 'Our phase switch and the incremental value of attention memory require separate controls.',
+      it: 'Il cambio di fase e il contributo della memoria dell’attenzione richiedono controlli distinti.',
+    },
+  },
+  {
     id: 'stratedit',
     title: 'StratEdit: Curing Overthinking via 0.3% Weight Edits Without RL',
     year: 2026,

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ArrowLeft, ArrowUpRight, FlaskConical, RotateCcw } from 'lucide-react'
 import StabilityLab from './StabilityLab.jsx'
+import PhaseMemoryLab from './PhaseMemoryLab.jsx'
 import RivalLab from './RivalLab.jsx'
 import experiment from '../research/screen/future-weights-v1.json'
 import refit from '../research/screen/future-refit-v2.json'
@@ -10,7 +11,8 @@ import './future-lab.css'
 
 const { P101: priceData, P102: mix, P103: guard } = experiment
 const colors = ['var(--lime)', 'var(--violet)', '#ffc17d']
-const order = ['P102', 'P103', 'P101', 'P104', 'P105', 'P106', 'P107', 'P108', 'P109', 'P110', 'P111']
+const order = ['P102', 'P103', 'P101', 'P104', 'P105', 'P106', 'P107', 'P108', 'P109', 'P110', 'P111',
+  'P112', 'P113', 'P114', 'P115']
 
 function Plane({ t, caption, labels, ticks, xTitle, children, onPick }) {
   const x = (fraction) => 72 + fraction * 624
@@ -495,7 +497,8 @@ const planes = {
 export default function FutureLab({ id, t, lang }) {
   const [revision, reset] = useState(0)
   const proposal = futureTrials.find((p) => p.id === id)
-  const View = planes[id] ?? RivalLab
+  const phase = proposal.family === 'phase-memory-v1'
+  const View = phase ? PhaseMemoryLab : planes[id] ?? RivalLab
   const rivals = View === RivalLab
   const fmt = (v, d) =>
     v.toLocaleString(lang === 'it' ? 'it-IT' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d })
@@ -511,6 +514,10 @@ export default function FutureLab({ id, t, lang }) {
     t('Stabilità', 'Stability'),
     t('Direzione', 'Direction'),
     t('Residuo', 'Residual'),
+    t('Fase', 'Phase'),
+    '64D',
+    'KV',
+    t('Insieme', 'Joint'),
   ]
   return (
     <div className="fw">
@@ -521,7 +528,7 @@ export default function FutureLab({ id, t, lang }) {
         </a>
         <span>
           <FlaskConical /> Qwen4 Compact ·{' '}
-          {View === StabilityLab
+          {phase ? t('Verifica offline', 'Offline screen') : View === StabilityLab
             ? t('Stabilità · replay offline', 'Stability · offline replay')
             : rivals
               ? t('Analisi offline · H33.1', 'Offline analysis · H33.1')
@@ -530,7 +537,8 @@ export default function FutureLab({ id, t, lang }) {
       </div>
       <h1>Future-Weight Programming</h1>
       <p>
-        {View === StabilityLab
+        {phase ? t('Quanto possiamo anticipare durante il ragionamento, e cosa succede dopo la prima chiusura?',
+          'How far can we draft during reasoning, and what happens after the first close?') : View === StabilityLab
           ? t(
               'Possiamo distinguere una risposta corretta da una risposta sicura ma errata?',
               'Can we distinguish a correct answer from a confident mistake?',

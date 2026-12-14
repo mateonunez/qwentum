@@ -1,5 +1,6 @@
 // Development revisions. Each changes one mechanism and keeps the original evidence intact.
 import { stabilityTrials } from './stabilityProposals.js'
+import { phaseTrials } from './phaseProposals.js'
 import { rivalTrials } from './rivalProposals.js'
 import evidence from './future-weights-v1.json' with { type: 'json' }
 
@@ -123,5 +124,5 @@ const originalTrials = [
   archive: evidence.archive,
 }))
 
-export const futureTrials = [...originalTrials, ...rivalTrials, ...stabilityTrials]
+export const futureTrials = [...originalTrials, ...rivalTrials, ...stabilityTrials, ...phaseTrials]
 export const futureLink = (id, lang) => '#lab/future/' + id + '/' + lang
