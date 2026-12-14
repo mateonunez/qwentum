@@ -94,7 +94,7 @@
 .ql-pagination,
 .ql-pagination > div,
 .ql-compare label,
-.ql-detailtop > div,
+.ql-detailtop .ql-links > div,
 .ql-copy {
   display: flex;
   align-items: center;
@@ -111,14 +111,34 @@
   font-size: 13px;
   font-weight: 530;
 }
+.ql-links {
+  flex-wrap: wrap;
+}
+.ql-links .ql-research-link {
+  color: var(--lime);
+  border-color: #506c3b;
+}
+.ql-links .ql-research-link:hover {
+  background: #222c22;
+}
+.ql .ql-propose {
+  color: #141d0e;
+  background: var(--lime);
+  border-color: var(--lime);
+  font-weight: 630;
+}
+.ql .ql-propose:hover {
+  color: #141d0e;
+  filter: brightness(1.08);
+}
 .ql-top p {
   font-size: 16px;
 }
 .ql-covers {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin: 26px 0 34px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0 30px;
 }
 .ql-cover {
   display: flex;
@@ -128,18 +148,19 @@
   border-radius: 14px;
   border: 1px solid var(--edge);
   background: linear-gradient(115deg, color-mix(in srgb, var(--accent) 5%, var(--panel)), var(--panel) 90%);
-  padding: 19px 21px;
+  padding: 16px 18px;
+  font-size: 14px;
   color: var(--sub);
 }
 .ql-cover:hover {
   border-color: var(--accent);
 }
 .ql-cover strong {
-  font-size: clamp(17px, 1.35vw, 22px);
+  font-size: clamp(16px, 1.22vw, 20px);
   font-weight: 575;
   color: var(--ink);
   letter-spacing: -0.028em;
-  margin-top: 8px;
+  margin-top: 5px;
 }
 .ql .ql-code,
 .ql-table code,
@@ -233,6 +254,12 @@
   width: 100%;
   padding: 0;
   color: var(--ink);
+}
+.ql-shortcut {
+  font: 12px var(--mono);
+  flex-shrink: 0;
+  white-space: nowrap;
+  color: var(--lime);
 }
 .ql-search input::placeholder {
   color: var(--sub);
@@ -396,8 +423,43 @@
   color: var(--ink);
   background: var(--panel);
 }
+.ql a.ql-reference {
+  display: inline;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.ql a.ql-reference:hover {
+  text-decoration-color: currentColor;
+}
+.ql-source-slot:empty,
+.ql-copy + span:empty {
+  display: none;
+}
+.ql-inspiration > a {
+  overflow-wrap: anywhere;
+  color: var(--sky);
+}
+.ql-downloads > a {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 12px;
+}
+.ql .ql-net {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin: 15px 0 10px;
+}
+.ql-net strong {
+  font: 550 19px var(--mono);
+}
 .ql-box {
-  padding: 23px;
+  padding: 20px;
   border: 1px solid var(--edge);
   border-radius: 15px;
   background: var(--panel);
@@ -579,6 +641,7 @@
 }
 @media (max-width: 1050px) {
   .ql-covers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 9px;
   }
   .ql-cover {
@@ -606,6 +669,20 @@
   .ql-detail {
     grid-template-columns: 100%;
   }
+  .ql-body,
+  .ql-side {
+    display: contents;
+  }
+  .ql-lead {
+    order: -2;
+  }
+  .ql-source-slot,
+  .ql-inspiration {
+    order: -1;
+  }
+  .ql-shortcut {
+    display: none;
+  }
   .ql .ql-line {
     grid-template-columns: 75px 1fr auto 16px;
   }
@@ -627,6 +704,9 @@
   }
 }
 @media (max-width: 650px) {
+  .ql-detailtop .ql-links {
+    gap: 6px;
+  }
   .ql-top p {
     font-size: 14px;
   }
@@ -789,4 +869,47 @@
   .ql .ql-primer {
     margin: -10px 0 18px;
   }
+}
+
+.ql-plan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #131a1d;
+  border: 1px solid #304038;
+  border-radius: 12px;
+  margin: 18px 0;
+  padding: 14px 16px;
+  font-size: 13px;
+}
+.ql-plan div {
+  display: grid;
+  gap: 4px;
+  color: var(--sub);
+}
+.ql-plan strong {
+  color: var(--ink);
+}
+.ql-plan a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: #bdf98213;
+  color: var(--lime);
+  border: 1px solid #bdf98244;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.ql-plan a:hover {
+  background: #bdf98222;
+}
+.ql-plan a svg {
+  width: 16px;
+  height: 16px;
+}
+.ql-lead .ql-code .ql-status {
+  white-space: normal;
 }

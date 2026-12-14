@@ -2,6 +2,7 @@
 const prefix = 'qwentum.home.proposal.v1.'
 const local = /^P-local-[a-f0-9]{8}$/
 const related = /^(?:[PRHD]\d[\w.+-]{0,40}|P-local-[a-f0-9]{8}\.v[1-9]\d{0,5})$/
+const baseline = /^(?:Original|H\d[\w.+-]{0,40})$/
 const fields = [
   'version',
   'stage',
@@ -63,10 +64,7 @@ export function validateProposal(item) {
     exact(title, ['en', 'it']) && [title.en, title.it].every((v) => text(v, 90) && !v.includes('\n')),
     'title',
   )
-  check(
-    typeof item.reference === 'string' && /^(?:Original|H\d[\w.+-]{0,40})$/.test(item.reference),
-    'reference',
-  )
+  check(typeof item.reference === 'string' && baseline.test(item.reference), 'reference')
   for (const field of ['mechanism', 'control', 'criterion', 'falsifier'])
     check(text(item[field], 1000), 'content')
   check((item.kind === 'hypothesis' && item.source === '') || text(item.source, 500), 'source')
@@ -128,4 +126,105 @@ export function addProposal(item, store = localStorage) {
   check(store.getItem(key) === null, 'duplicate')
   check(!items.some((row) => row.id === item.id && row.kind !== item.kind), 'conflict')
   store.setItem(key, JSON.stringify(item))
+}
+
+// A catalogue entry can suggest editable text, never an identity, stage or plan setting.
+const limits = {
+  en: 90,
+  it: 90,
+  reference: 42,
+  parents: 350,
+  mechanism: 1000,
+  control: 1000,
+  criterion: 1000,
+  falsifier: 1000,
+  source: 500,
+}
+export function editorValues(base, seed) {
+  const values = {}
+  for (const [field, length] of Object.entries(limits)) {
+    const input = base ?? seed
+    const name = field === 'en' || field === 'it'
+    const raw = name ? input?.title?.[field] : input?.[field]
+    values[field] =
+      typeof raw === 'string' ? (name ? raw.replace(/\s+/g, ' ') : raw).trim().slice(0, length) : ''
+  }
+  if (!baseline.test(values.reference)) values.reference = 'Original'
+  const parent = seed?.parent ?? seed?.id
+  values.parents = base
+    ? base.parents.slice(base.revision === 1 ? 0 : 1).join(', ')
+    : typeof parent === 'string' && related.test(parent)
+      ? parent
+      : ''
+  return values
+}
+
+export function catalogueHref(id, language) {
+  if (typeof id !== 'string' || (id !== 'Original' && !(related.test(id) && /^[HRP]\d/.test(id)))) return null
+  const record = id.replace(/^(P\d+)\.v\d+$/, '$1')
+  return '#hypotheses/' + encodeURIComponent(record) + (language === 'it' ? '/it' : '/en')
+}
+
+// Imported citations are plain text unless the entire field points to a known research host.
+const publications = new Set([
+  'arxiv.org',
+  'doi.org',
+  'opg.optica.org',
+  'www.nature.com',
+  'pubmed.ncbi.nlm.nih.gov',
+  'pmc.ncbi.nlm.nih.gov',
+  'openreview.net',
+  'aclanthology.org',
+  'github.com',
+  'huggingface.co',
+])
+export function citationHref(source) {
+  if (typeof source !== 'string' || !/^https:\/\/[a-z\d.-]+\/[^\s\\]+$/i.test(source)) return null
+  try {
+    const url = new URL(source)
+    return publications.has(url.hostname) ? url.href : null
+  } catch {
+    return null
+  }
+}
+
+// Session-only working copies are separate from v1 records. Revising and starting
+// from a catalogue entry must never overwrite each other or a free-form idea.
+const draftPrefix = 'qwentum.home.draft.v1.'
+const catalogueControls = ['Original', 'Timer', 'Min', 'Selective', '347°']
+export function draftKey(kind, base, seed) {
+  return draftPrefix + kind + '.' + (base ? ref(base) : (seed?.id ?? 'new'))
+}
+export function readDrafts(store = sessionStorage) {
+  const drafts = []
+  for (let i = 0; i < store.length; i++) {
+    const key = store.key(i)
+    if (!key?.startsWith(draftPrefix)) continue
+    const [kind, ...parts] = key.slice(draftPrefix.length).split('.')
+    const origin = parts.join('.')
+    if (
+      !['hypothesis', 'benchmark'].includes(kind) ||
+      !(
+        origin === 'new' ||
+        related.test(origin) ||
+        catalogueControls.includes(origin) ||
+        /^paper-[a-z0-9-]{1,60}$/.test(origin)
+      )
+    )
+      continue
+    try {
+      const values = JSON.parse(store.getItem(key))
+      if (
+        exact(values, Object.keys(limits)) &&
+        Object.entries(limits).every(
+          ([name, max]) => typeof values[name] === 'string' && values[name].length <= max,
+        )
+      ) {
+        drafts.push({ key, kind, origin, values })
+      }
+    } catch {
+      /* Leave unrecognised drafts untouched. */
+    }
+  }
+  return drafts
 }

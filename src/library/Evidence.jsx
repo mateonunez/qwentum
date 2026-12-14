@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { CardText } from './CardText.jsx'
 import { label, format, stamp, link } from './Labels.js'
 
 function Band({ id, s, t, lang }) {
@@ -33,11 +34,11 @@ function Band({ id, s, t, lang }) {
   )
 }
 
-function Panel({ data, r, lane, lang, t }) {
+function Panel({ data, r, lane, lang, t, selected, select }) {
   const s = r.panels[lane],
     spec = data.panels[lane]
   const refs = Object.keys(s.paired ?? {})
-  const [ref, select] = useState(refs.includes('Original') ? 'Original' : refs[0])
+  const ref = refs.includes(selected) ? selected : refs.includes('Original') ? 'Original' : refs[0]
   if (!s.digest)
     return (
       <p>
@@ -46,13 +47,14 @@ function Panel({ data, r, lane, lang, t }) {
       </p>
     )
   const compare = data.records.find((item) => item.id === ref)?.panels[lane]
-  const diff = s.paired[ref]
+  const diff = s.paired?.[ref]
   const fmt = (n, d = 0) => format(n, lang, d)
   const metrics = [
     ['reasoning', t('Token di ragionamento', 'Reasoning tokens')],
     ['emitted', t('Token totali in uscita', 'Total output tokens')],
     ['activeMs', t('Tempo attivo', 'Active time')],
   ]
+  const net = diff && diff.corrections + diff.recovered - diff.lost
   const switches = [
     ['corrections', t('Errata → corretta', 'Wrong → correct')],
     ['recovered', t('Incompleta o non valida → corretta', 'Unfinished or invalid → correct')],
@@ -84,7 +86,15 @@ function Panel({ data, r, lane, lang, t }) {
       </div>
       {diff && (
         <>
-          <h3>{t('Cosa cambia sulle stesse domande', 'What changed on the same questions')}</h3>
+          <h3 className="ql-net">
+            <span>
+              {t('Variazione delle corrette', 'Net change in correct answers')} · vs {ref}
+            </span>
+            <strong>
+              {net > 0 ? '+' : ''}
+              {net}
+            </strong>
+          </h3>
           <dl className="ql-switches">
             {switches.map(([key, title]) => (
               <div key={key}>
@@ -95,8 +105,8 @@ function Panel({ data, r, lane, lang, t }) {
           </dl>
           <p className="ql-small">
             {t(
-              'Le voci possono sovrapporsi. Una risposta corretta diventata errata conta anche come nuova errata.',
-              'Counts can overlap. A lost correct answer that becomes wrong also counts as a new wrong answer.',
+              'Il saldo somma errori corretti e recuperi e sottrae le perdite. Le nuove errate possono includere risposte corrette perse.',
+              'Net change adds corrections and recoveries, then subtracts losses. A new wrong answer can also be a lost correct answer.',
             )}
           </p>
         </>
@@ -153,13 +163,16 @@ function Panel({ data, r, lane, lang, t }) {
 
 export function Evidence({ r, data, t, lang }) {
   const [lane, setLane] = useState(r.panels?.long?.digest ? 'long' : 'short')
+  const [selected, select] = useState('Original')
   if (r.kind === 'study')
     return (
       <div className="ql-box">
         <h2>
           {t('Decisione di ricerca', 'Research decision')} · {label(r.review.action, lang)}
         </h2>
-        <p>{r.review.reason[lang]}</p>
+        <p>
+          <CardText text={r.review.reason[lang]} data={data} lang={lang} id={r.id} />
+        </p>
         <p className="ql-note">
           {t(
             'Questa decisione orienta la ricerca. Un risultato simulato richiede una verifica sul modello prima di stimare il tempo risparmiato.',
@@ -206,30 +219,38 @@ export function Evidence({ r, data, t, lang }) {
           <h3>{t('Previsione', 'Prediction')}</h3>
           <p>{s.prediction[lang]}</p>
           <h3>
-            {t('Controllo', 'Control')} · {s.reference}
+            {t('Controllo', 'Control')} ·{' '}
+            <a className="ql-reference" href={link(s.reference, lang)}>
+              {s.reference}
+            </a>
           </h3>
           <p>{s.control[lang]}</p>
-          <p>{r.test[lang]}</p>
+          <p>
+            <b>{t('Criterio', 'Decision rule')}</b> · {r.test[lang]}
+          </p>
           <h3>{t('Replay di sviluppo', 'Development replay')}</h3>
           <p>{s.finding[lang]}</p>
-          <p>{s.reopen[lang]}</p>
+          <h3>{t('Quando riprovare', 'When to revisit')}</h3>
+          <p>
+            <CardText text={s.reopen[lang]} data={data} lang={lang} id={r.id} />
+          </p>
           <p className="ql-note">
             {s.family === 'answer-stability-v1'
-              ? t('Domande già viste. Nessuna nuova inferenza.', 'Previously seen questions. No new inference.')
-              : s.family === 'historical-rival-v1'
               ? t(
-                  'Sei gruppi di sviluppo e due gruppi GPQA già osservati. Nessun nuovo test nativo.',
-                  'Six development groups and two GPQA panels already inspected. No new native trial.',
+                  'Domande già viste. Nessuna nuova inferenza.',
+                  'Previously seen questions. No new inference.',
                 )
-              : t(
-                  'Sei tracce già osservate. Nessuna prova nativa.',
-                  'Six previously seen traces. No native trial.',
-                )}
+              : s.family === 'historical-rival-v1'
+                ? t(
+                    'Sei gruppi di sviluppo e due gruppi GPQA già osservati. Nessun nuovo test nativo.',
+                    'Six development groups and two GPQA panels already inspected. No new native trial.',
+                  )
+                : t(
+                    'Sei tracce già osservate. Nessuna prova nativa.',
+                    'Six previously seen traces. No native trial.',
+                  )}
           </p>
           <a href={'#lab/future/' + r.id + '/' + lang}>{t('Esplora in Lab', 'Explore in Lab')} ↗</a>
-          <a href={r.inspiration} target="_blank" rel="noopener noreferrer">
-            {t('Fonte di ispirazione', 'Source of inspiration')} ↗
-          </a>
         </div>
       )
     }
@@ -262,16 +283,18 @@ export function Evidence({ r, data, t, lang }) {
             'Optimistic screen on six development traces. Cost is relative to one normal step. A dash means no numerical bound is available. The proposal has no measured latency.',
           )}
         </p>
-        <a href={r.inspiration} target="_blank" rel="noopener noreferrer">
-          {t('Fonte di ispirazione', 'Source of inspiration')} ↗
-        </a>
       </div>
     )
   }
   return (
     <div className="ql-box">
       <div className="ql-panelhead">
-        <h2>GPQA Extended</h2>
+        <div>
+          <h2>GPQA Extended</h2>
+          <span className="ql-stamp">
+            {t('Edizione', 'Snapshot')} · {stamp(data, lang)}
+          </span>
+        </div>
         {Object.keys(r.panels).length > 0 && (
           <div role="group" aria-label="GPQA" className="ql-tabs">
             {Object.keys(r.panels).map((k) => (
@@ -286,9 +309,14 @@ export function Evidence({ r, data, t, lang }) {
         )}
       </div>
       {r.panels[lane] ? (
-        <Panel key={lane} {...{ r, data, t, lang, lane }} />
+        <Panel {...{ r, data, t, lang, lane, selected, select }} />
       ) : (
-        <p>{t('Nessun risultato GPQA per questa voce.', 'No GPQA results for this entry.')}</p>
+        <p>
+          {t(
+            'Questa edizione non include misure GPQA per questa voce.',
+            'This snapshot has no GPQA measurements for this entry.',
+          )}
+        </p>
       )}
       {r.panels.short && !r.panels.long && (
         <p>{t('Fuori dal gruppo Esteso selezionato.', 'Outside the selected Long panel.')}</p>
@@ -301,7 +329,6 @@ export function Evidence({ r, data, t, lang }) {
           )}
         </p>
       )}
-      <span className="ql-stamp">{stamp(data, lang)}</span>
     </div>
   )
 }

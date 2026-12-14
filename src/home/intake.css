@@ -109,3 +109,106 @@
   line-height: 1.4;
   color: #ffad9d;
 }
+.hmHome .qi p,
+.hmHome .qiIdentity h3 {
+  margin: 0;
+}
+.hmHome .qi .qiIntro {
+  padding: 10px 12px;
+  background: #c5b3ff0b;
+  border-left: 2px solid var(--lilac);
+  margin: 0;
+}
+.hmHome .qiIntro strong,
+.hmHome .qi small[role='status'] {
+  color: var(--lilac);
+}
+.hmHome .qiPair > button span {
+  display: grid;
+  gap: 4px;
+}
+.hmHome .qiPair > button:has(span) {
+  align-items: flex-start;
+  gap: 10px;
+}
+.hmHome .qiForm fieldset {
+  margin: 0;
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+  padding: 12px 0 6px;
+  border: 0;
+  border-top: 1px solid var(--edge);
+}
+.hmHome .qiForm legend {
+  padding: 0 12px 0 0;
+  font-weight: 600;
+  font-size: 15px;
+}
+.hmHome .qiForm legend span {
+  color: var(--lime);
+  font: 13px var(--mono);
+  margin-right: 5px;
+}
+.hmHome .qiDraftStatus {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 32px;
+}
+.hmHome .qiDraftStatus button {
+  justify-self: start;
+  color: var(--lime);
+}
+.hmHome .qiForm label {
+  color: #d3dae7;
+  font-size: 13px;
+}
+.hmHome .qi textarea::placeholder {
+  color: #8995aa;
+}
+.hmHome .qi textarea:focus,
+.hmHome .qi input:focus {
+  outline: 1px solid var(--lime);
+  outline-offset: 0;
+}
+.hmHome .qi a {
+  display: inline;
+  color: var(--lime);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #bdf98266;
+}
+.hmHome .qi a:hover {
+  text-decoration-color: currentColor;
+}
+.hmHome .qi a svg {
+  vertical-align: middle;
+  width: 14px;
+  height: 14px;
+}
+.hmHome .qiLineage {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.hmHome .qiDraft {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+.hmHome .qiItem {
+  min-width: 0;
+}
+
+@supports (field-sizing: content) {
+  .hmHome .qi textarea {
+    min-height: 4.5em;
+    max-height: 14em;
+    field-sizing: content;
+  }
+}

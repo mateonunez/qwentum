@@ -2,6 +2,11 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
   addProposal,
+  catalogueHref,
+  citationHref,
+  draftKey,
+  editorValues,
+  readDrafts,
   maxBytes,
   parseProposal,
   proposal,
@@ -93,4 +98,80 @@ test('Corrupt local records are left in place and unrelated storage is ignored',
   assert.throws(() => addProposal(first, store), /duplicate/)
   assert.equal(store.getItem(key), '{')
   assert.equal(store.getItem('qwentum.other'), '{}')
+})
+
+test('Catalogue seeds create editable suggestions without copying an ID, stage or plan settings', () => {
+  const values = editorValues(null, {
+    ...form,
+    id: 'P101',
+    title: { en: 'First hit', it: form.it },
+    parents: 'R104',
+    reference: 'P101',
+    revision: 45,
+    stage: 'promoted',
+    launch: true,
+  })
+  const item = proposal('hypothesis', values)
+  assert.equal(item.reference, 'Original')
+  assert.equal(item.stage, 'proposal')
+  assert.deepEqual(item.parents, ['P101'])
+  assert.equal(item.revision, 1)
+  assert.match(item.id, /^P-local-/)
+  assert.equal('launch' in item, false)
+  const revised = proposal('hypothesis', editorValues(item), item)
+  assert.deepEqual(revised.parents, [ref(item), 'P101'])
+  assert.deepEqual(proposal('hypothesis', editorValues(revised), revised).parents, [ref(revised), 'P101'])
+  const partial = editorValues(null, { id: '../test', reference: 'H16.3', title: { it: 'x'.repeat(120) } })
+  assert.equal(partial.reference, 'H16.3')
+  assert.equal(partial.it.length, 90)
+  assert.equal(partial.parents, '')
+  assert.equal(partial.en, '')
+  assert.throws(() => proposal('hypothesis', partial), /title/)
+})
+
+test('Only safe public IDs and explicit research URLs become links in a saved proposal', () => {
+  assert.equal(catalogueHref('H18+', 'it'), '#hypotheses/H18%2B/it')
+  for (const id of ['P101', 'Original', 'R104', 'H16.3'])
+    assert.equal(catalogueHref(id, 'en'), '#hypotheses/' + id + '/en')
+  for (const id of ['P-local-12345678.v1', 'D42', 'H12/en', 'R1#url', '..'])
+    assert.equal(catalogueHref(id, 'en'), null)
+  for (const url of ['https://doi.org/10.1000/test', 'https://arxiv.org/abs/1234.56789'])
+    assert.equal(citationHref(url), url)
+  for (const bad of [
+    'http://arxiv.org/abs/1234',
+    'https://arxiv.org@evil.com/',
+    'https://arxiv.org.evil.com/paper',
+    'https://arxiv.org\\@evil.com/',
+    'javascript:alert(1)',
+    'Signed paper',
+    'file:///etc/hosts',
+    'https://127.0.0.1/test',
+  ])
+    assert.equal(citationHref(bad), null)
+})
+
+test('Tab drafts survive incomplete input, stay isolated by kind and origin, and never count as proposals', () => {
+  const store = storage()
+  const base = proposal('hypothesis', form)
+  const values = editorValues()
+  values.mechanism = 'Still drafting'
+  for (const [kind, item, seed] of [
+    ['hypothesis'],
+    ['benchmark'],
+    ['hypothesis', base],
+    ['hypothesis', null, { id: 'H16.3' }],
+  ]) {
+    store.setItem(draftKey(kind, item, seed), JSON.stringify(values))
+  }
+  store.setItem(draftKey('hypothesis', null, { id: 'P101' }), 'invalid')
+  store.setItem(
+    draftKey('hypothesis', null, { id: 'R104' }),
+    JSON.stringify({ ...values, stage: 'accepted' }),
+  )
+  assert.equal(readDrafts(store).length, 4)
+  assert.deepEqual(
+    readDrafts(store).map((d) => d.origin),
+    ['new', 'new', ref(base), 'H16.3'],
+  )
+  assert.deepEqual(readProposals(store), { items: [], invalid: 0 })
 })

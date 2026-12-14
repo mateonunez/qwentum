@@ -1,6 +1,29 @@
+import { sources } from '../science/sources.js'
+import { researchPath } from '../science/research.js'
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ChevronRight, Download, FlaskConical, GitBranch, ListChecks, Upload } from 'lucide-react'
-import { addProposal, maxBytes, parseProposal, proposal, readProposals, ref } from './intake.js'
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  ChevronRight,
+  Download,
+  FlaskConical,
+  GitBranch,
+  ListChecks,
+  Upload,
+} from 'lucide-react'
+import {
+  addProposal,
+  catalogueHref,
+  citationHref,
+  draftKey,
+  editorValues,
+  maxBytes,
+  parseProposal,
+  proposal,
+  readDrafts,
+  readProposals,
+  ref,
+} from './intake.js'
 import './intake.css'
 
 function load() {
@@ -30,7 +53,7 @@ function message(error, t) {
       'Check the IDs. Use up to 8 distinct references.',
     ),
     reference: t('Usa Original o un ID come H16.3.', 'Use Original or an ID like H16.3.'),
-    source: t('Indica la fonte del benchmark.', 'Provide the benchmark source.'),
+    source: t('Indica un riferimento valido per la fonte.', 'Provide a valid source reference.'),
     content: t('Verifica che i campi siano compilati.', 'Check the required fields.'),
     storage: t('Impossibile salvare nel browser.', 'Could not save to this browser.'),
   }
@@ -71,16 +94,135 @@ function topics(benchmark, t) {
   ]
 }
 
-function Editor({ kind, base, onSave, t }) {
+function example(benchmark, t) {
+  if (benchmark)
+    return {
+      en: 'Example · Addition with carrying',
+      it: 'Esempio · Addizioni con riporto',
+      mechanism: t(
+        'Genera 20 addizioni con riporto e altre 10 per una conferma indipendente.',
+        'Generate 20 additions with carrying and another 10 for independent confirmation.',
+      ),
+      control: t(
+        'Stesso ordine, istruzioni e limite di token per ogni versione.',
+        'Keep order, instructions and token cap identical across versions.',
+      ),
+      criterion: t(
+        'Conta le somme esatte su 20. Separa risposte errate, non valide e incomplete.',
+        'Count exact sums out of 20. Separate wrong, invalid and unfinished answers.',
+      ),
+      falsifier: t(
+        'Scarta il confronto se una domanda compare anche tra gli esempi di calibrazione.',
+        'Reject the comparison if any task also appears in calibration.',
+      ),
+      source: t(
+        'Esempio illustrativo · generatore locale di addizioni, versione 1',
+        'Illustrative example · local addition generator, version 1',
+      ),
+    }
+  return {
+    en: 'Example · Repetition check',
+    it: 'Esempio · Controllo ripetizioni',
+    mechanism: t(
+      'Dopo due frasi identiche chiedi al modello di verificare la risposta una sola volta.',
+      'After two identical sentences, ask the model to check its answer once.',
+    ),
+    control: t(
+      'Fai la stessa verifica a un numero fisso di token, a parità di budget.',
+      'Run the same check at a fixed token count with the same budget.',
+    ),
+    criterion: t(
+      'Ridurre i token totali di almeno il 10% rispetto a Original, mantenendo tutte le risposte corrette.',
+      'Use at least 10% fewer total tokens than Original while retaining all correct answers.',
+    ),
+    falsifier: t(
+      'Una risposta corretta persa o lo stesso risparmio con il controllo a tempo fisso.',
+      'One lost correct answer or equal savings from the fixed-time control.',
+    ),
+  }
+}
+
+function Citation({ value }) {
+  const href = citationHref(value)
+  return href ? (
+    <a href={href} target="_blank" rel="noopener noreferrer">
+      {value}
+      <ArrowUpRight />
+    </a>
+  ) : (
+    value
+  )
+}
+
+function Related({ id, t, items, navigate }) {
+  const previous = items.find((row) => ref(row) === id)
+  const href = catalogueHref(id, t('it', 'en'))
+  if (previous)
+    return (
+      <button type="button" className="hmBtn" onClick={() => navigate(previous)}>
+        {id}
+      </button>
+    )
+  return href ? (
+    <a href={href} target="_blank" rel="noopener noreferrer">
+      {id}
+      <ArrowUpRight />
+    </a>
+  ) : (
+    <code>{id}</code>
+  )
+}
+
+function drafts() {
+  try {
+    return readDrafts()
+  } catch {
+    return []
+  }
+}
+
+function Editor({ kind, base, seed, onSave, t, error }) {
   const benchmark = kind === 'benchmark'
-  const related = base?.parents.slice(base.revision === 1 ? 0 : 1)
+  const key = draftKey(kind, base, seed)
+  const paper = seed && sources.find((item) => seed.id === 'paper-' + item.id)
+  const [restored] = useState(() => drafts().find((d) => d.key === key))
+  const [data, setData] = useState(() => restored?.values ?? editorValues(base, seed))
+  const [status, setStatus] = useState(restored ? 'restored' : '')
+  const sample = example(benchmark, t)
+  function change(values) {
+    const next = { ...data, ...values }
+    setData(next)
+    try {
+      sessionStorage.setItem(key, JSON.stringify(next))
+      setStatus('draft')
+    } catch {
+      setStatus('failed')
+    }
+  }
+  function bind(name) {
+    return { name, value: data[name], onChange: (e) => change({ [name]: e.target.value }) }
+  }
+  const descriptions = topics(benchmark, t)
+  const textBox = ([field, label]) => (
+    <label key={field}>
+      {label}
+      <textarea
+        {...bind(field)}
+        rows={field === 'mechanism' ? 3 : 2}
+        required
+        maxLength={1000}
+        placeholder={sample[field]}
+      />
+    </label>
+  )
+  const [idea, ...test] = descriptions
+  const blank = !base && !seed && !Object.keys(sample).some((name) => data[name])
   return (
     <form
       className="qiForm"
       onSubmit={(event) => {
         event.preventDefault()
-        const fields = Object.fromEntries(new FormData(event.currentTarget))
-        onSave(() => proposal(kind, fields, base))
+        onSave(() => proposal(kind, data, base), key)
       }}
     >
       {base && (
@@ -89,48 +231,107 @@ function Editor({ kind, base, onSave, t }) {
           {base.revision + 1}
         </small>
       )}
-      <div className="qiPair">
-        <label>
-          {t('Nome inglese', 'English name')}
-          <input name="en" lang="en" defaultValue={base?.title.en} required maxLength={90} />
-        </label>
-        <label>
-          {t('Nome italiano', 'Italian name')}
-          <input name="it" lang="it" defaultValue={base?.title.it} required maxLength={90} />
-        </label>
+      {paper ? (
+        <small>
+          {t('Fonte della proposta', 'Proposal source')} ·{' '}
+          <a target="_blank" rel="noreferrer" href={researchPath(t('it', 'en'), paper.id)} lang="en">
+            {paper.title} <ArrowUpRight />
+          </a>
+          <br />
+          {paper.limit[t('it', 'en')]}
+        </small>
+      ) : (
+        seed && (
+          <small>
+            {t('Spunto dal catalogo', 'Catalogue inspiration')} ·{' '}
+            <Related id={seed.parent || seed.id} t={t} items={[]} /> ·{' '}
+            {t('Verifica i campi prima di salvare.', 'Review the fields before saving.')}
+          </small>
+        )
+      )}
+      <div className="qiDraftStatus">
+        <small role="status">
+          {status === 'failed'
+            ? t(
+                'Bozza non salvata. Mantieni aperto il modulo.',
+                'Draft storage unavailable. Keep this form open.',
+              )
+            : status === 'restored'
+              ? t('Bozza recuperata da questa scheda.', 'Draft restored from this tab.')
+              : status === 'draft'
+                ? t('Bozza conservata in questa scheda.', 'Draft kept in this tab.')
+                : t('Evita prompt o dati privati.', 'Keep private prompts and data out.')}
+        </small>
+        {blank && (
+          <button className="hmBtn" type="button" onClick={() => change(sample)}>
+            {t('Compila con un esempio', 'Fill with an example')}
+          </button>
+        )}
       </div>
-      <div className="qiPair">
+      <fieldset>
+        <legend>
+          <span>01</span>{' '}
+          {benchmark
+            ? t('Che cosa misuri?', 'What will you measure?')
+            : t('Qual è l’idea?', 'What’s the idea?')}
+        </legend>
+        <div className="qiPair">
+          <label>
+            {t('Nome inglese', 'English name')}
+            <input {...bind('en')} lang="en" required maxLength={90} />
+          </label>
+          <label>
+            {t('Nome italiano', 'Italian name')}
+            <input {...bind('it')} lang="it" required maxLength={90} />
+          </label>
+        </div>
+        {textBox(idea)}
+      </fieldset>
+      <fieldset>
+        <legend>
+          <span>02</span> {t('Come valuti il risultato?', 'How will you judge the result?')}
+        </legend>
         <label>
           {t('Modello di riferimento', 'Baseline')}
-          <input name="reference" defaultValue={base?.reference ?? 'Original'} required maxLength={42} />
+          <input {...bind('reference')} required maxLength={42} placeholder="Original, H16.3" />
         </label>
+        {test.map(textBox)}
+      </fieldset>
+      <fieldset>
+        <legend>
+          <span>03</span> {t('Fonti e precedenti', 'Sources and prior work')}
+        </legend>
         <label>
-          {t('ID collegati · facoltativi', 'Related IDs · optional')}
-          <input
-            name="parents"
-            defaultValue={related?.join(', ')}
-            maxLength={350}
-            placeholder="P101, R104, H16.3"
+          {benchmark
+            ? t('Fonte dei dati', 'Data source')
+            : t('Riferimento scientifico', 'Research reference')}
+          {!benchmark && t(' · facoltativa', ' · optional')}
+          <textarea
+            {...bind('source')}
+            rows={2}
+            placeholder={t(
+              'Articolo, DOI, versione del dataset o link HTTPS',
+              'Paper, DOI, dataset version or HTTPS link',
+            )}
+            required={benchmark}
+            maxLength={500}
           />
         </label>
-      </div>
-      {topics(benchmark, t).map(([field, label]) => (
-        <label key={field}>
-          {label}
-          <textarea name={field} rows={2} defaultValue={base?.[field]} required maxLength={1000} />
+        {citationHref(data.source) && (
+          <small>
+            {t('Apri la fonte', 'Open source')} · <Citation value={data.source} />
+          </small>
+        )}
+        <label>
+          {t('ID collegati · facoltativi', 'Related IDs · optional')}
+          <input {...bind('parents')} maxLength={350} placeholder="P101, R104, H16.3" />
+          <small>
+            {t('Proposte P, studi R, ipotesi H. Massimo ', 'Proposals P, studies R, hypotheses H. Up to ')}
+            {base ? 7 : 8}.
+          </small>
         </label>
-      ))}
-      <label>
-        {t('Fonte', 'Source')}
-        {!benchmark && t(' · facoltativa', ' · optional')}
-        <input
-          name="source"
-          placeholder={t('Documento, dataset o URL', 'Document, dataset or URL')}
-          defaultValue={base?.source}
-          required={benchmark}
-          maxLength={500}
-        />
-      </label>
+      </fieldset>
+      {error && <p role="alert">{message(error, t)}</p>}
       <button className="hmBtn bxPrimary" type="submit">
         {t('Salva proposta locale', 'Save local proposal')}
       </button>
@@ -138,13 +339,76 @@ function Editor({ kind, base, onSave, t }) {
   )
 }
 
-export default function Intake({ lang }) {
+function Details({ selected, items, navigate, t }) {
+  const hasLater = items.some((item) => item.id === selected.id && item.revision > selected.revision)
+  return (
+    <>
+      <div className="qiIdentity">
+        <code>{ref(selected)}</code>
+        <h3>{t(selected.title.it, selected.title.en)}</h3>
+        <small>{t(selected.title.en, selected.title.it)}</small>
+      </div>
+      <div className="qiBar">
+        <button type="button" className="hmBtn bxPrimary" onClick={() => download(selected)}>
+          <Download />
+          {t('Esporta JSON', 'Export JSON')}
+        </button>
+        {!hasLater && (
+          <button type="button" className="hmBtn" onClick={() => navigate(selected, selected.kind)}>
+            <GitBranch />
+            {t('Nuova revisione', 'New revision')}
+          </button>
+        )}
+      </div>
+      <dl>
+        {topics(selected.kind === 'benchmark', t).map(([field, name]) => (
+          <div key={field}>
+            <dt>{name}</dt>
+            <dd>{selected[field]}</dd>
+          </div>
+        ))}
+        <div>
+          <dt>{t('Riferimento', 'Baseline')}</dt>
+          <dd>
+            <Related id={selected.reference} t={t} items={items} navigate={navigate} />
+          </dd>
+        </div>
+        {!!selected.parents.length && (
+          <div>
+            <dt>{t('Deriva da', 'Based on')}</dt>
+            <dd className="qiLineage">
+              {selected.parents.map((id) => (
+                <Related key={id} id={id} t={t} items={items} navigate={navigate} />
+              ))}
+            </dd>
+          </div>
+        )}
+        {selected.source && (
+          <div>
+            <dt>
+              {selected.kind === 'benchmark'
+                ? t('Fonte dei dati', 'Data source')
+                : t('Riferimento scientifico', 'Research reference')}
+            </dt>
+            <dd>
+              <Citation value={selected.source} />
+            </dd>
+          </div>
+        )}
+      </dl>
+    </>
+  )
+}
+
+export default function Intake({ lang, seed }) {
   const { t } = lang
   const [library, setLibrary] = useState(load)
   const [selected, select] = useState(null)
-  const [kind, edit] = useState(null)
+  const [origin, derive] = useState(seed)
+  const [kind, edit] = useState(seed ? 'hypothesis' : null)
   const [error, setError] = useState('')
   const [query, search] = useState('')
+  const [copies, updateCopies] = useState(drafts)
   const file = useRef(null)
   const top = useRef(null)
   useEffect(() => {
@@ -153,19 +417,30 @@ export default function Intake({ lang }) {
     return () => window.removeEventListener('storage', refresh)
   }, [])
   useEffect(() => {
-    top.current?.scrollIntoView({ block: 'start' })
+    top.current?.closest('.bxBody')?.scrollTo({ top: 0 })
+    if (kind) top.current?.querySelector('[name=en]')?.focus({ preventScroll: true })
   }, [selected, kind])
 
-  function navigate(item, mode = null) {
+  function navigate(item, mode = null, source = null) {
     setError('')
-    if (!item && !mode) search('')
     select(item)
     edit(mode)
+    derive(source)
+    updateCopies(drafts())
   }
-  function save(factory) {
+  function discard(key) {
+    try {
+      sessionStorage.removeItem(key)
+      updateCopies(drafts())
+    } catch {
+      setError('storage')
+    }
+  }
+  function save(factory, key) {
     try {
       const item = factory()
       addProposal(item)
+      if (key) discard(key)
       setLibrary(load())
       navigate(item)
     } catch (problem) {
@@ -189,30 +464,43 @@ export default function Intake({ lang }) {
   const label = (type) => (type === 'benchmark' ? 'Benchmark' : t('Ipotesi', 'Hypothesis'))
   const rows = items
     .filter((item) =>
-      [ref(item), item.title.en, item.title.it, label(item.kind)]
+      [
+        ref(item),
+        item.title.en,
+        item.title.it,
+        label(item.kind),
+        item.source,
+        item.reference,
+        ...item.parents,
+        item.mechanism,
+      ]
         .join(' ')
         .toLowerCase()
         .includes(query.trim().toLowerCase()),
     )
     .sort((a, b) => a.id.localeCompare(b.id) || b.revision - a.revision)
-  const hasLater =
-    selected && items.some((item) => item.id === selected.id && item.revision > selected.revision)
   return (
-    <section className="qi" ref={top}>
+    <section className="qi" ref={top} aria-label={t('Proposte', 'Proposals')}>
       {(selected || kind) && (
         <div className="qiBar">
           <button type="button" className="hmBtn" onClick={() => navigate(kind ? selected : null)}>
             <ArrowLeft />
-            {kind ? t('Annulla', 'Cancel') : t('Proposte', 'Proposals')}
+            {kind && selected ? t('Revisione', 'Revision') : t('Proposte', 'Proposals')}
           </button>
           <strong>{label(kind || selected.kind)}</strong>
         </div>
       )}
       <p className="qiIntro">
-        {t(
-          'Solo in questo browser. Le proposte richiedono una revisione prima di entrare nel piano.',
-          'Saved in this browser only. Proposals need review before they can enter a plan.',
-        )}
+        <strong>{t('Solo in questo browser.', 'Local to this browser.')}</strong>{' '}
+        {selected && !kind
+          ? t(
+              'Esporta la proposta per la revisione. Per entrare nel piano servono implementazione e verifica.',
+              'Export the proposal for review. Inclusion in a plan requires implementation and validation.',
+            )
+          : t(
+              'Salva l’idea ed esportala per la revisione. Il piano e le esecuzioni restano invariati.',
+              'Save the idea and export it for review. The plan and runs stay unchanged.',
+            )}
       </p>
       {unavailable && <p role="alert">{message('storage', t)}</p>}
       {!!invalid && (
@@ -221,42 +509,9 @@ export default function Intake({ lang }) {
         </p>
       )}
       {kind ? (
-        <Editor kind={kind} base={selected} onSave={save} t={t} />
+        <Editor kind={kind} base={selected} seed={origin} onSave={save} t={t} error={error} />
       ) : selected ? (
-        <>
-          <div className="qiIdentity">
-            <code>{ref(selected)}</code>
-            <h3>{t(selected.title.it, selected.title.en)}</h3>
-            <small>{t(selected.title.en, selected.title.it)}</small>
-          </div>
-          <dl>
-            {[
-              ['reference', t('Riferimento', 'Baseline')],
-              ['parents', t('Deriva da', 'Based on')],
-              ...topics(selected.kind === 'benchmark', t),
-              ['source', t('Fonte', 'Source')],
-            ].map(([field, name]) =>
-              selected[field].length ? (
-                <div key={field}>
-                  <dt>{name}</dt>
-                  <dd>{field === 'parents' ? selected.parents.join(', ') : selected[field]}</dd>
-                </div>
-              ) : null,
-            )}
-          </dl>
-          <div className="qiBar">
-            <button type="button" className="hmBtn bxPrimary" onClick={() => download(selected)}>
-              <Download />
-              {t('Esporta JSON', 'Export JSON')}
-            </button>
-            {!hasLater && (
-              <button type="button" className="hmBtn" onClick={() => navigate(selected, selected.kind)}>
-                <GitBranch />
-                {t('Nuova revisione', 'New revision')}
-              </button>
-            )}
-          </div>
-        </>
+        <Details selected={selected} items={items} navigate={navigate} t={t} />
       ) : (
         <>
           <div className="qiPair">
@@ -267,7 +522,10 @@ export default function Intake({ lang }) {
               onClick={() => navigate(null, 'hypothesis')}
             >
               <FlaskConical />
-              {t('Nuova ipotesi', 'New hypothesis')}
+              <span>
+                {t('Nuova ipotesi', 'New hypothesis')}
+                <small>{t('Una modifica e la sua previsione', 'A change and its prediction')}</small>
+              </span>
             </button>
             <button
               type="button"
@@ -276,12 +534,54 @@ export default function Intake({ lang }) {
               onClick={() => navigate(null, 'benchmark')}
             >
               <ListChecks />
-              {t('Nuovo benchmark', 'New benchmark')}
+              <span>
+                {t('Nuovo benchmark', 'New benchmark')}
+                <small>{t('Prove, dati e valutazione', 'Tasks, data and scoring')}</small>
+              </span>
             </button>
           </div>
+          {copies.length > 0 && <strong>{t('Bozze in questa scheda', 'Drafts in this tab')}</strong>}
+          {copies.map((copy) => {
+            const previous = items.find((item) => ref(item) === copy.origin)
+            const fromRevision = copy.origin.startsWith('P-local-')
+            const fromSeed = copy.origin !== 'new' && !fromRevision
+            return (
+              <div key={copy.key} className="qiDraft">
+                <button
+                  type="button"
+                  className="qiItem"
+                  disabled={!previous && fromRevision}
+                  onClick={() => navigate(previous ?? null, copy.kind, fromSeed ? { id: copy.origin } : null)}
+                >
+                  <span>
+                    <small>
+                      {label(copy.kind)}
+                      {copy.origin !== 'new' ? ' · ' + copy.origin : ''}
+                    </small>
+                    <strong>
+                      {t(copy.values.it, copy.values.en) ||
+                        copy.values.en ||
+                        copy.values.it ||
+                        t('Riprendi bozza', 'Resume draft')}
+                    </strong>
+                  </span>
+                  <ChevronRight />
+                </button>
+                <button
+                  type="button"
+                  className="hmBtn"
+                  onClick={() => {
+                    if (window.confirm(t('Eliminare questa bozza?', 'Discard this draft?'))) discard(copy.key)
+                  }}
+                >
+                  {t('Elimina', 'Discard')}
+                </button>
+              </div>
+            )
+          })}
           <div className="qiBar">
             <strong>
-              {t('Proposte locali', 'Local proposals')} · {items.length}
+              {t('Revisioni locali', 'Local revisions')} · {items.length}
             </strong>
             <button
               type="button"
@@ -294,12 +594,13 @@ export default function Intake({ lang }) {
             </button>
             <input ref={file} type="file" accept=".json,application/json" hidden onChange={importFile} />
           </div>
+          {error && <p role="alert">{message(error, t)}</p>}
           {items.length > 0 && (
             <input
               className="qiSearch"
               type="search"
               aria-label={t('Cerca proposte', 'Search proposals')}
-              placeholder={t('ID, tipo o nome', 'ID, type or name')}
+              placeholder={t('ID, nome, idea o fonte', 'ID, name, idea or source')}
               value={query}
               onChange={(event) => search(event.target.value)}
             />
@@ -320,14 +621,13 @@ export default function Intake({ lang }) {
               {items.length
                 ? t('Nessuna corrispondenza.', 'No matches.')
                 : t(
-                    'Crea una proposta o importa una revisione esportata da Home.',
-                    'Create a proposal or import a revision exported from Home.',
+                    'Scegli un tipo di proposta e prova l’esempio, oppure importa una revisione JSON.',
+                    'Choose a proposal type to try an example, or import a JSON revision.',
                   )}
             </p>
           )}
         </>
       )}
-      {error && <p role="alert">{message(error, t)}</p>}
     </section>
   )
 }

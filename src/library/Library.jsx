@@ -1,3 +1,4 @@
+import CatalogData from '../science/CatalogData.jsx'
 import Index from './Index.jsx'
 import Details from './Details.jsx'
 import { link } from './Labels.js'
@@ -6,40 +7,7 @@ import { useEffect, useState } from 'react'
 
 export default function Library({ id, lang }) {
   const t = (it, en) => (lang === 'en' ? en : it)
-  const [data, setData] = useState(null)
-  const [failed, fail] = useState(false)
-  const [attempt, retry] = useState(0)
-  useEffect(() => {
-    const abort = new AbortController()
-    fail(false)
-    fetch('/docs/catalog.json', { signal: abort.signal })
-      .then((r) => {
-        if (!r.ok) throw Error('Catalog missing')
-        return r.json()
-      })
-      .then((d) => {
-        if (d.version !== 1 || !d.records?.length) throw Error('Unknown catalog')
-        setData(d)
-      })
-      .catch(() => {
-        if (!abort.signal.aborted) fail(true)
-      })
-    return () => abort.abort()
-  }, [attempt])
-  if (failed)
-    return (
-      <div role="alert">
-        {t('Catalogo non disponibile.', 'Catalog unavailable.')}{' '}
-        <button className="outline" onClick={() => retry((a) => a + 1)}>
-          {t('Riprova', 'Try again')}
-        </button>{' '}
-        <a className="outline" href="/docs/README.md">
-          Markdown
-        </a>
-      </div>
-    )
-  if (!data) return <p role="status">{t('Caricamento…', 'Loading…')}</p>
-  return <Catalog {...{ data, id, lang, t }} />
+  return <CatalogData t={t}>{(data) => <Catalog {...{ data, id, lang, t }} />}</CatalogData>
 }
 
 function Catalog({ data, id, lang, t }) {

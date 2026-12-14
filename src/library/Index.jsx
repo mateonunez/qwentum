@@ -10,39 +10,28 @@ import {
   Layers3,
   Microscope,
   Lightbulb,
+  LibraryBig,
 } from 'lucide-react'
 import { label, link, stamp } from './Labels.js'
+import { searchRecords } from './records.js'
 
 const kinds = ['all', 'method', 'study', 'proposal']
 const icons = { method: Layers3, study: Microscope, proposal: Lightbulb }
-const fold = (s) =>
-  s
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
 const limit = 18
 
 function Covers({ t, lang, data }) {
   const prompts = [
+    ['H37', t('Corregge errori o completa più risposte?', 'Does it fix errors or finish more answers?')],
     [
-      'H37',
-      t('Quante risposte ha davvero corretto?', 'How many mistakes did it fix?'),
-      t('Confronta due modelli sulle stesse domande.', 'Compare two methods on the same questions.'),
+      'H16.3',
+      t('Meno token a parità di risposte corrette?', 'Can it keep correct answers with fewer tokens?'),
     ],
-    [
-      'R104',
-      t('Meno passaggi, meno tempo?', 'Do fewer steps save time?'),
-      t('Distingui i turni simulati dal tempo misurato.', 'Separate simulated rounds from measured time.'),
-    ],
-    [
-      'P001',
-      t('Conviene fare questo test?', 'Is this test worth running?'),
-      t('Verifica il limite teorico di una proposta.', 'Inspect the best case for a proposal.'),
-    ],
+    ['R104', t('Meno passi simulati fanno risparmiare tempo?', 'Do fewer simulated steps save time?')],
+    ['P001', t('Qual è il massimo risparmio possibile?', 'How much could it save in the best case?')],
   ]
   return (
     <div className="ql-covers">
-      {prompts.map(([id, prompt, sub]) => {
+      {prompts.map(([id, prompt]) => {
         const item = data.records.find((r) => r.id === id)
         if (!item) return null
         const Icon = icons[item.kind]
@@ -51,11 +40,11 @@ function Covers({ t, lang, data }) {
             <span className="ql-code">
               <Icon />
               <b>{id}</b> <span> / </span>
-              {label(item.kind, lang)}
+              {item.kind === 'method' ? 'GPQA' : label(item.kind, lang)}
               <ArrowUpRight />
             </span>
-            <strong>{prompt}</strong>
-            <span>{sub}</span>
+            <strong>{item.title[lang]}</strong>
+            <span>{prompt}</span>
           </a>
         )
       })}
@@ -63,31 +52,41 @@ function Covers({ t, lang, data }) {
   )
 }
 
+function caption(r, t, lang) {
+  if (r.kind === 'study') return t('Revisione', 'Review') + ' · ' + label(r.review.action, lang)
+  if (r.status === 'measured')
+    return (
+      'GPQA · ' +
+      Object.entries(r.panels)
+        .filter(([, p]) => p.digest)
+        .map(([k]) => label(k, lang))
+        .join(' + ')
+    )
+  if (r.screen?.revision)
+    return (
+      r.screen.revision +
+      ' · ' +
+      (r.screen.verdict === 'drop' ? t('Scartata', 'Dropped') : t('Sospesa', 'On hold'))
+    )
+  return r.title[lang] === r.topic[lang] ? label(r.kind, lang) : r.topic[lang]
+}
+
 export default function Index({ data, t, lang, filter, setFilter }) {
   const { kind, q, status, page } = filter
   const set = (part) => setFilter({ ...filter, page: 0, ...part })
   const reset = () => set({ q: '', kind: 'all', status: '' })
-  const query = fold(q.trim())
-  const pool = data.records.filter((r) => kind === 'all' || r.kind === kind)
-  const states = [...new Set(pool.map((r) => r.status))]
-  const matches = pool.filter(
-    (r) =>
-      (!status || status === r.status) &&
-      (!query ||
-        fold(
-          [
-            r.id,
-            r.group,
-            ...Object.values(r.title),
-            ...Object.values(r.topic),
-            ...Object.values(r.summary),
-            r.rule,
-            label(r.status, lang),
-            r.review?.action,
-          ].join(' '),
-        ).includes(query)),
-  )
-  if (query) matches.sort((a, b) => Number(fold(b.id) === query) - Number(fold(a.id) === query))
+  const results = searchRecords(data.records, q)
+  const pool = results.filter((r) => kind === 'all' || r.kind === kind)
+  const states = [
+    ...new Set(data.records.filter((r) => kind === 'all' || r.kind === kind).map((r) => r.status)),
+  ]
+  const matches = status ? pool.filter((r) => r.status === status) : pool
+  const query = q.trim().toLowerCase()
+  const shortcut =
+    query &&
+    (matches.length === 1 ||
+      matches[0]?.id.toLowerCase() === query ||
+      matches[0]?.screen?.revision?.toLowerCase() === query)
   const pages = Math.ceil(matches.length / limit)
   const gotoPage = (n) => {
     set({ page: n })
@@ -105,12 +104,16 @@ export default function Index({ data, t, lang, filter, setFilter }) {
           <h1 tabIndex={-1}>{t('Ipotesi', 'Hypotheses')}</h1>
           <p>
             {t(
-              'Esplora le idee, i test e i limiti degli esperimenti su Qwen4 Compact.',
-              'Explore the ideas, tests and limits of experiments on Qwen4 Compact.',
+              'Esplora un’idea, verifica i dati e prepara una proposta locale.',
+              'Explore an idea, inspect the evidence and draft a local proposal.',
             )}
           </p>
         </div>
         <div className="ql-links">
+          <a className="ql-research-link" href={'#hypotheses/research/' + lang}>
+            <LibraryBig />
+            {t('Fonti scientifiche', 'Research sources')} <ArrowUpRight />
+          </a>
           <a href={'#ultima/hypotheses/' + lang}>
             <BookOpen />
             {t('Esperimenti Ultima', 'Ultima experiments')} <ArrowUpRight />
@@ -145,7 +148,7 @@ export default function Index({ data, t, lang, filter, setFilter }) {
       </details>
       <div className="ql-section">
         <div>
-          <h2>{t('Catalogo', 'Catalog')}</h2>
+          <h2>{t('Catalogo', 'Catalog')} · Qwen4 Compact</h2>
           <p>
             {t(
               families +
@@ -172,7 +175,7 @@ export default function Index({ data, t, lang, filter, setFilter }) {
               aria-pressed={kind === k}
               onClick={() => set({ kind: k, status: '' })}
             >
-              {label(k, lang)} <span>{data.records.filter((r) => k === 'all' || r.kind === k).length}</span>
+              {label(k, lang)} <span>{results.filter((r) => k === 'all' || r.kind === k).length}</span>
             </button>
           ))}
         </div>
@@ -182,10 +185,24 @@ export default function Index({ data, t, lang, filter, setFilter }) {
             id="ql-search"
             type="search"
             aria-label={t('Cerca nel catalogo', 'Search catalog')}
-            placeholder={t('ID, titolo o concetto…', 'ID, title or concept…')}
+            placeholder={t('ID, idea, autore o articolo…', 'ID, idea, author or paper…')}
             value={q}
             onChange={(e) => set({ q: e.target.value })}
+            onKeyDown={(e) => {
+              if (shortcut && e.key === 'Enter' && !e.nativeEvent.isComposing) {
+                window.location.hash = link(matches[0].id, lang)
+              }
+            }}
           />
+          {shortcut && (
+            <a
+              className="ql-shortcut"
+              href={link(matches[0].id, lang)}
+              aria-label={t('Apri ', 'Open ') + matches[0].id}
+            >
+              ↵ {matches[0].id}
+            </a>
+          )}
           {q && (
             <button aria-label={t('Cancella', 'Clear')} onClick={() => set({ q: '' })}>
               <X />
@@ -264,7 +281,7 @@ export default function Index({ data, t, lang, filter, setFilter }) {
               <span className="ql-code">{r.id}</span>
               <span className="ql-name">
                 <strong>{r.title[lang]}</strong>
-                <span>{r.title[lang] === r.topic[lang] ? label(r.kind, lang) : r.topic[lang]}</span>
+                <span>{caption(r, t, lang)}</span>
               </span>
               <span className="ql-summary">{r.summary[lang]}</span>
               <span className="ql-status">{label(r.status, lang)}</span>
