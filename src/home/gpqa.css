@@ -1,0 +1,604 @@
+.gsScreen {
+  color: var(--soft);
+  line-height: 1.55;
+  --gsText: #f0f3fa;
+}
+.gsScreen h1,
+.gsScreen h2,
+.gsScreen h3,
+.gsScreen b,
+.gsScreen strong {
+  color: var(--gsText);
+}
+.gsScreen :is(p, h2, h3, dl, dd) {
+  margin: 0;
+}
+.gsScreen :is(h1, h2, .gsCopy, dl, .gsChosen, small) {
+  overflow-wrap: anywhere;
+}
+.gsHead,
+.gsSteps,
+.gsActions,
+.gsId,
+.gsTools,
+.gsBase,
+.gsExtra summary,
+.gsProtocol label,
+.gsChosen > div > div,
+.gsBack {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.gsHead,
+.gsBase,
+.gsExtra summary,
+.gsProtocol label,
+.gsChosen > div > div {
+  justify-content: space-between;
+}
+.gsHead h1 {
+  margin-top: 0;
+}
+.gsHead p {
+  font-size: 13px;
+}
+.gsScreen .gsSteps {
+  border-bottom: 1px solid var(--edge);
+  gap: 24px;
+  margin: 12px 0 18px;
+}
+.gsSteps button,
+.gsScreen .gsBack,
+.gsScreen .gsRefine,
+.gsScreen .gsId a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 550;
+}
+.gsSteps button {
+  padding: 10px 0;
+  border-bottom: 2px solid transparent;
+}
+.gsSteps button[aria-pressed='true'] {
+  color: var(--lime);
+  border-color: currentColor;
+}
+.gsScreen a:hover,
+.gsScreen button:hover {
+  color: white;
+}
+.gsScreen .gsId a,
+.gsMethod a,
+.gsScreen .gsRefine {
+  color: var(--lime);
+}
+.gsWorkspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+.gsMaster,
+.gsInspector {
+  min-width: 0;
+  scroll-margin-top: 12px;
+}
+.gsMaster {
+  position: sticky;
+  top: 15px;
+}
+.gsScreen .hmPanel {
+  margin: 0;
+}
+.gsTools {
+  flex-wrap: nowrap;
+  margin-bottom: 12px;
+}
+.gsTools label {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+.gsTools label svg {
+  position: absolute;
+  left: 11px;
+  top: 12px;
+  pointer-events: none;
+}
+.gsTools input,
+.gsScreen select {
+  width: auto;
+  color: #e3eaf6;
+  min-width: 0;
+  max-width: 100%;
+  height: 39px;
+  background: #0d1017;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  font-size: 13px;
+  padding: 0 10px;
+}
+.gsTools input {
+  width: 100%;
+  padding-inline: 34px 11px;
+}
+.gsList {
+  overflow: auto;
+  max-height: clamp(340px, calc(100dvh - 337px), 740px);
+  background: #10141c;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  scroll-padding-top: 56px;
+  scrollbar-width: thin;
+}
+.gsColumns {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) repeat(2, minmax(67px, 21%));
+  gap: 10px;
+  padding: 10px 14px 10px 6px;
+}
+.gsScreen .gsListHead {
+  position: sticky;
+  top: 0;
+  padding-left: 40px;
+  background: #1a202b;
+  border-bottom: 1px solid var(--edge);
+  font-size: 12px;
+  color: #d4ddea;
+  font-weight: 600;
+  z-index: 1;
+}
+.gsColumns > span:not(:first-child) {
+  text-align: right;
+}
+.gsColumns b {
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 570;
+  overflow-wrap: anywhere;
+}
+.gsColumns small {
+  display: block;
+  color: var(--soft);
+  font-size: 12px;
+  line-height: 1.4;
+  margin-top: 2px;
+  font-weight: 400;
+}
+.gsListHead small {
+  font-size: 11px;
+}
+.gsItem {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: center;
+  min-height: 54px;
+  border-bottom: 1px solid #252b35;
+  border-left: 2px solid transparent;
+}
+.gsItem:last-child {
+  border-bottom: 0;
+}
+.gsItem input {
+  appearance: auto;
+  accent-color: var(--lime);
+  margin: 0 2px 0 12px;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+.gsItem button {
+  text-align: left;
+  color: inherit;
+  min-width: 0;
+  width: 100%;
+}
+.gsItem button:focus-visible {
+  outline-offset: -3px;
+}
+.gsItem:hover {
+  background: #1b212a;
+}
+.gsItem.current {
+  background: #1b241f;
+  border-left-color: var(--lime);
+}
+.gsItem.current button b,
+.gsScreen .gsGain,
+.gsScreen .gsActions [aria-pressed='true'] {
+  color: var(--lime);
+}
+.gsScore {
+  font: 500 12px var(--mono);
+  color: var(--soft);
+}
+.gsScore .gsBar {
+  display: block;
+  height: 4px;
+  background: #303846;
+  margin-top: 7px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.gsScore i {
+  display: block;
+  background: var(--lime);
+  height: 100%;
+  border-radius: 4px;
+}
+.gsScore:last-child i {
+  background: var(--lilac);
+}
+.gsMissing {
+  color: #808ca1;
+}
+.gsSmallPrint,
+.gsFoot,
+.gsMethod,
+.gsAnswers b {
+  font-size: 12px;
+}
+.gsSmallPrint,
+.gsScreen .gsFoot {
+  margin-top: 9px;
+}
+.gsScreen .gsBase {
+  font-size: 12px;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+.gsScreen .gsBack {
+  display: none;
+}
+.gsId {
+  margin-bottom: 7px;
+  gap: 8px;
+}
+.gsId span {
+  color: var(--lime);
+  font: 500 14px var(--mono);
+  overflow-wrap: anywhere;
+}
+.gsId small {
+  background: #222935;
+  color: #d4deed;
+  border-radius: 5px;
+  padding: 3px 7px;
+  font-size: 11px;
+}
+.gsId a:first-of-type {
+  margin-left: auto;
+}
+.gsId {
+  flex-wrap: wrap;
+}
+.gsMark.gsChange {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.gsTrial,
+.gsProtocol {
+  overflow-wrap: anywhere;
+}
+.gsScreen .gsDetail h2 {
+  font-size: 20px;
+  line-height: 1.3;
+}
+.gsScreen .gsCopy {
+  margin: 7px 0 13px;
+}
+.gsMetrics {
+  width: 100%;
+  border-collapse: collapse;
+  font: 500 13px var(--mono);
+  table-layout: fixed;
+  text-align: right;
+}
+.gsMetrics th {
+  color: #b6c1d5;
+  font:
+    500 12px/1.35 'Inter Variable',
+    sans-serif;
+}
+.gsMetrics th:first-child {
+  text-align: left;
+  width: 39%;
+  overflow-wrap: anywhere;
+}
+.gsMetrics td,
+.gsMetrics th {
+  border-bottom: 1px solid var(--edge);
+  padding: 6px 0;
+}
+.gsMetrics td {
+  color: #e1e8f4;
+}
+.gsMetrics th:not(:first-child) {
+  color: var(--lime);
+}
+.gsMetrics th:last-child {
+  color: var(--lilac);
+}
+.gsMetrics small {
+  display: block;
+  font: 400 11px var(--mono);
+  color: var(--soft);
+}
+.gsScreen .gsLoss {
+  color: #ffab95;
+}
+.gsExtra {
+  font-size: 12px;
+  margin: 6px 0 0;
+}
+.gsExtra summary,
+.gsMethod summary {
+  cursor: pointer;
+  padding: 7px 0;
+  font-weight: 550;
+  color: #d8dfeb;
+}
+.gsExtra[open] svg {
+  transform: rotate(180deg);
+}
+.gsAnswers {
+  padding: 12px 0 0;
+  border-top: 1px solid var(--edge);
+  margin-top: 6px;
+}
+.gsAnswers > div {
+  display: grid;
+  grid-template-columns: 49px 1fr;
+  gap: 6px;
+  align-items: baseline;
+  margin-bottom: 7px;
+}
+.gsAnswers > div > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(32px, 1fr));
+  gap: 4px;
+}
+.gsMark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 29px;
+  font: 500 11px var(--mono);
+  gap: 2px;
+  border-radius: 5px;
+}
+.gsMark small {
+  font-size: 10px;
+}
+.gsMark:hover {
+  outline: 1px solid currentColor;
+}
+.gsC {
+  background: #243422;
+  color: #c0fa85;
+}
+.gsW {
+  background: #392722;
+  color: #ffb397;
+}
+.gsI {
+  background: #29253d;
+  color: #d6b7ff;
+}
+.gsU {
+  background: #252d3b;
+  color: #b8c5dc;
+}
+.gsActions {
+  margin-top: 16px;
+  gap: 8px;
+}
+.gsScreen .gsActions .hmBtn {
+  font-size: 12px;
+}
+.gsScreen .gsRefine {
+  font-size: 12px;
+}
+.gsScreen .gsActions .bxPrimary:hover {
+  color: #10150b;
+}
+.gsScreen .gsNotice {
+  margin: 10px 0;
+  color: var(--lilac);
+  padding: 6px 11px;
+  border-left: 2px solid currentColor;
+}
+.gsScreen .gsMethod {
+  border-top: 1px solid var(--edge);
+  margin-top: 19px;
+  padding: 5px 0 0;
+}
+.gsScreen .gsMethod p {
+  max-width: 88ch;
+  margin: 5px 0 8px;
+}
+.gsScreen .gsProposal dt {
+  font-weight: 550;
+  color: #edf2fe;
+  margin-top: 10px;
+}
+.gsNoRows {
+  padding: 20px;
+}
+.gsNoRows p,
+.gsChosen p,
+.gsProtocol p,
+.gsChosen h2,
+.gsProtocol h2 {
+  margin-bottom: 14px;
+}
+.gsProtocol h3 {
+  margin: 20px 0 7px;
+  border-top: 1px solid var(--edge);
+  padding-top: 16px;
+}
+.gsProtocol > label {
+  margin-bottom: 10px;
+}
+.gsProtocol input {
+  cursor: pointer;
+}
+.gsChosen > div {
+  max-height: 52vh;
+  overflow: auto;
+  scrollbar-width: thin;
+  margin-bottom: 12px;
+}
+.gsChosen > div > div {
+  flex-wrap: nowrap;
+  border-bottom: 1px solid var(--edge);
+  padding: 8px 0;
+}
+.gsChosen > div b {
+  font: 500 13px var(--mono);
+  color: var(--lime);
+  display: block;
+}
+.gsScreen .gsChosen > div button {
+  padding: 7px;
+}
+.gsPhase {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.gsPhase > div {
+  display: grid;
+  gap: 3px;
+  background: #0c1016;
+  padding: 11px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+.gsPhase b {
+  color: var(--lime);
+}
+.gsPhase > div + div b {
+  color: var(--lilac);
+}
+.gsTrial {
+  margin-top: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--edge);
+}
+.gsTrial summary {
+  cursor: pointer;
+}
+@container (max-width:850px) {
+  .gsWorkspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .gsMaster {
+    position: static;
+  }
+  .gsList {
+    max-height: clamp(240px, 38vh, 392px);
+  }
+  .gsScreen .gsBack {
+    display: flex;
+    margin-bottom: 14px;
+    font-size: 12px;
+  }
+  .gsScreen .gsBase {
+    margin: 0 0 8px;
+  }
+}
+@container (max-width:500px) {
+  .gsScreen .gsSteps {
+    gap: 0;
+    justify-content: space-between;
+  }
+  .gsScreen .gsSteps button {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .gsScreen .gsSteps svg {
+    display: none;
+  }
+  .gsScreen .gsTools {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .gsTools label {
+    flex-basis: 100%;
+  }
+  .gsTools select {
+    width: 100%;
+  }
+  .gsColumns {
+    grid-template-columns: minmax(0, 1fr) 56px 56px;
+    gap: 6px;
+    padding-right: 8px;
+  }
+  .gsListHead small {
+    font-size: 10px;
+  }
+  .gsMetrics th:first-child {
+    width: 36%;
+  }
+  .gsMetrics td,
+  .gsMetrics th {
+    font-size: 11px;
+  }
+  .gsMetrics strong span {
+    display: block;
+  }
+  .gsMetrics small {
+    font-size: 10px;
+  }
+  .gsScreen .gsHead h1 {
+    font-size: 23px;
+  }
+  .gsScreen .gsHead p {
+    font-size: 12px;
+  }
+  .gsScreen .gsHead a {
+    font-size: 12px;
+    padding: 6px 9px;
+  }
+}
+.hmHome .gsScreen .gsSteps button[aria-pressed='true'],
+.hmHome .gsScreen .gsItem button[aria-pressed='true'] {
+  box-shadow: none;
+  background: none;
+}
+.gsDetail .gsActions {
+  margin: 12px 0;
+}
+.gsScreen .gsSteps button:focus-visible {
+  outline-offset: -1px;
+}
+.gsScreen .gsActions .hmBtn {
+  white-space: normal;
+}
+.gsScreen .gsFoot {
+  overflow-wrap: anywhere;
+}
+.gsScreen .gsPanelLabel {
+  font-size: 11px;
+  color: var(--soft);
+}
+.gsScreen .gsBase:only-child {
+  display: none;
+}
+.gsChosen small {
+  display: block;
+  color: var(--soft);
+}
+.gsScreen .gsCaution {
+  padding-left: 10px;
+  border-left: 2px solid var(--lilac);
+  color: #d1c5f7;
+}

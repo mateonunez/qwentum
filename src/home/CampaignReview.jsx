@@ -73,7 +73,7 @@ function emptyEvidence(campaign, seal) {
   }
 }
 
-export default function Campaign({ t }) {
+export default function Campaign({ t, guard }) {
   const [locked, set] = useState(null)
   const [measured, show] = useState(null)
   const [error, warn] = useState('')
@@ -91,14 +91,38 @@ export default function Campaign({ t }) {
     select('')
     try {
       if (!results) set(null)
+      if (file.size > 64 * 1024 * 1024) throw Error('64 MiB')
       const input = JSON.parse(await file.text())
       if (results) show(await scoreCampaign(locked.plan, input))
-      else set({ plan: input, seal: await sealCampaign(input) })
+      else {
+        const seal = await sealCampaign(input)
+        guard?.(input)
+        set({ plan: input, seal })
+      }
     } catch (err) {
+      const hints = guard && {
+        exposure: t(
+          'Usa gruppi nuovi e separati. Elenca E1–E96 e ogni esempio già visto.',
+          'Use fresh, disjoint panels. List E1–E96 and every previously exposed item.',
+        ),
+        coverage: t(
+          'Aumenta le domande in entrambi i gruppi per coprire tutta la selezione.',
+          'Include enough questions in both panels for the full selection.',
+        ),
+        budget: t(
+          'Usa 1.024 token per Breve e 4.096 per Esteso.',
+          'Use 1,024 tokens for Short and 4,096 for Long.',
+        ),
+        implementation: t(
+          'Verifica supporto del motore, meccanismo e controllo.',
+          'Check runtime support, mechanism and control.',
+        ),
+      }
       warn(
-        t('Controlla il file e i campi obbligatori.', 'Check file and required fields.') +
-          ' ' +
-          (err instanceof SyntaxError ? 'JSON' : err instanceof TypeError ? '' : err.message),
+        hints?.[err.message] ??
+          t('Controlla il file e i campi obbligatori.', 'Check file and required fields.') +
+            ' ' +
+            (err instanceof SyntaxError ? 'JSON' : err instanceof TypeError ? '' : err.message),
       )
     } finally {
       wait(false)

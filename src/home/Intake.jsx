@@ -404,6 +404,11 @@ function Details({ selected, items, navigate, t }) {
           <Download />
           {t('Esporta JSON', 'Export JSON')}
         </button>
+        {selected.kind === 'hypothesis' && (
+          <a className="hmBtn" href={'#home/gpqa/' + ref(selected) + t('/it','/en')}>
+            {t('Screening GPQA','GPQA screening')} <ArrowUpRight />
+          </a>
+        )}
         {!hasLater && (
           <button type="button" className="hmBtn" onClick={() => navigate(selected, selected.kind)}>
             <GitBranch />

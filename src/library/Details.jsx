@@ -92,6 +92,11 @@ export default function Details({ data, r, t, lang }) {
           <CopyAction key={url} text={url} t={t} icon={Link2}>
             {t('Copia link', 'Copy link')}
           </CopyAction>
+          {r.kind !== 'study' && (
+            <a className="ql-propose" href={'#home/gpqa/' + encodeURIComponent(r.id) + '/' + lang}>
+              {t('Screening GPQA','GPQA screening')} <ArrowUpRight />
+            </a>
+          )}
           {draft && (
             <a className="ql-propose" href={draft}>
               <FilePlus2 /> {t('Crea proposta locale', 'Draft a local proposal')}

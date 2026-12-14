@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react'
+import { lazy, Suspense, useState, useEffect, useMemo } from 'react'
 import {
   Activity,
   ArrowUpRight,
@@ -6,9 +6,9 @@ import {
   CalendarDays,
   BookOpen,
   LibraryBig,
-  ChevronRight,
   CircleCheck,
   FolderGit2,
+  Radar,
   Pause,
   Plus,
   ShieldCheck,
@@ -44,6 +44,8 @@ import {
 } from './benchWorkspace.js'
 import './home.css'
 import './bench.css'
+
+const Screening = lazy(() => import('./GpqaScreen.jsx'))
 
 function useRun(plan) {
   const [record, set] = useState(null)
@@ -263,6 +265,7 @@ function Board({ plan, plans, save, lang, section, blocked }) {
   const { t, fmt } = lang
   const [dialog, open] = useState(null)
   const [, page, seedId] = section.split('/')
+  const screening = page === 'gpqa'
   const fromLink = page === 'propose' || page === 'compare'
   const modal = fromLink ? (page === 'propose' ? 'intake' : 'plan') : dialog
   const [pin, pick] = useState(null)
@@ -337,33 +340,16 @@ function Board({ plan, plans, save, lang, section, blocked }) {
     <div className="hmHome bxHome">
       <aside className="hmRail" aria-label="Home">
         <strong>Home</strong>
-        <select
-          className="bxMobileScope"
-          value={scope || 'live'}
-          onChange={(event) => go(event.target.value)}
-          aria-label={t('Mostra benchmark', 'Show benchmark')}
-        >
-          <option value="live">{t('Piano e live', 'Plan and live')}</option>
-          {plan.lanes.map(({ suite }) => (
-            <option value={suite} key={suite}>
-              {transferNames[suite]}
-            </option>
-          ))}
-        </select>
-        <div className="hmMenu bxNavigation">
-          <a href={link('live')} aria-current={!scope ? 'page' : undefined} onClick={() => pick(null)}>
+        <div role="navigation" className="hmMenu bxNavigation" aria-label="Home">
+          <a href={link('live')} aria-current={!scope && !screening ? 'page' : undefined} onClick={() => pick(null)}>
             <Activity />
             {t('Piano e live', 'Plan and live')}
+            {live && screening && <i className="bxActiveDot" aria-label="Live" />}
           </a>
-          <button
-            className="hmBtn bxConfig"
-            onClick={() => open('plan')}
-            title={t('Configura piano', 'Configure plan')}
-            aria-label={t('Configura piano', 'Configure plan')}
-          >
-            <SlidersHorizontal />
-            <span>{t('Configura piano', 'Configure plan')}</span>
-          </button>
+          <a href={link('gpqa')} aria-current={screening ? 'page' : undefined}>
+            <Radar />
+            {t('Screening GPQA','GPQA screening')}
+          </a>
         </div>
         <div className="hmMenu bxLanes">
           <small>Benchmark</small>
@@ -413,16 +399,20 @@ function Board({ plan, plans, save, lang, section, blocked }) {
           </a>
           <button
             className="hmBtn"
-            onClick={() => open('intake')}
+            onClick={() => screening ? go('propose') : open('intake')}
             aria-label={t('Nuova proposta', 'New proposal')}
           >
             <Plus />
             <span>{t('Nuova proposta', 'New proposal')}</span>
-            <span className="bxShortLabel">{t('Proposta', 'Proposal')}</span>
           </button>
         </div>
       </aside>
       <div className="hmMain">
+        {screening ? (
+          <Suspense fallback={<p role="status">{t('Caricamento…','Loading…')}</p>}>
+            <Screening lang={lang} plan={plan} seed={seedId} />
+          </Suspense>
+        ) : <>
         <div className="bxTop">
           {plans.length > 1 ? (
             <select
@@ -437,10 +427,11 @@ function Board({ plan, plans, save, lang, section, blocked }) {
               ))}
             </select>
           ) : (
-            <button className="hmBtn" onClick={() => open('plan')}>
-              {plan.id} · r{plan.revision} <ChevronRight />
+            <button className="hmBtn" onClick={() => open('plan')} title={t('Configura piano','Configure plan')} aria-label={t('Configura piano','Configure plan')+' · '+plan.id+' · r'+plan.revision}>
+              <SlidersHorizontal /> {plan.id} · r{plan.revision}
             </button>
           )}
+          {plans.length>1&&<button className="hmBtn bxEditPlan" onClick={()=>open('plan')} aria-label={t('Configura piano','Configure plan')}><SlidersHorizontal /></button>}
           <span>
             {plan.mode === 'pilot' ? t('Pilota budget', 'Budget pilot') : t('Confronto', 'Comparison')} ·{' '}
             {plan.lanes.length} benchmark{t('', plan.lanes.length > 1 ? 's' : '')}
@@ -465,9 +456,9 @@ function Board({ plan, plans, save, lang, section, blocked }) {
                       : t('Verifica e avvia', 'Check and start')}
             </button>
           ) : (
-            <button className="hmBtn" onClick={() => open('plan')}>
-              <SlidersHorizontal />
-              {t('Configura', 'Configure')}
+            <button className="hmBtn" onClick={() => open('tests')}>
+              <CalendarDays />
+              {t('Vedi prove', 'View tests')}
             </button>
           )}
         </div>
@@ -593,7 +584,7 @@ function Board({ plan, plans, save, lang, section, blocked }) {
             )
           }
           follow={follow}
-          viewTests={tests}
+          viewTests={import.meta.env.DEV ? tests : undefined}
           reasoning={
             <Reasoning
               {...shared}
@@ -615,6 +606,7 @@ function Board({ plan, plans, save, lang, section, blocked }) {
             />
           }
         />
+        </>}
       </div>
       {modal === 'tests' ? (
         <Tests {...shared} close={close} />

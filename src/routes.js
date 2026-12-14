@@ -24,6 +24,7 @@ export function routeFor(hash) {
   let section = 'ultima/live'
   if (!path || path === 'home') return 'home/live' + language
   if (/^hypotheses\/research\/[a-z0-9-]+$/.test(path)) return path + language
+  if (/^home\/gpqa(?:\/[\w.+°-]+)?$/.test(path)) return path + language
   if (/^home\/compare\/[\w.+-]+$/.test(path)) return path + language
   if (/^home\/propose(?:\/[\w.+-]+)?$/.test(path)) return path + language
   if (/^home\/screen\/D\d{3,}$/.test(path)) return path + language
