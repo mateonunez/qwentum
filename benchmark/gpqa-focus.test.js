@@ -40,8 +40,14 @@ test('reduced Long preserves Short, ranks only completed versions and keeps part
   assert.deepEqual(common.arms.map(a=>a.name),spec.roster)
   const standings=ultimaStandings(plan.lanes.slice(0,2),[common,long],spec.roster)
   assert.equal(standings.count,11)
-  const temporal=temporalView(pub('gpqa-temporal-v1'),data,short,false,pub('gpqa-temporal-v2'),false,pub('gpqa-temporal-v3'),false)
-  assert.equal(temporal.batches.filter(Boolean).length,3)
+  // Sealed supplements cannot be attached to a simulated, unfinished Long lane.
+  const supplements = (parent) => temporalView(pub('gpqa-temporal-v1'),parent,short,false,
+    pub('gpqa-temporal-v2'),false,pub('gpqa-temporal-v3'),false)
+  assert.equal(supplements(data),null)
+  const sealed = withFocus(base,pub(spec.id))
+  assert.equal(sealed.stage,'selection')
+  const temporal = supplements(sealed)
+  assert.deepEqual(temporal.batches.map((batch) => batch.done), [62,93,93])
 })
 test('new active index follows the version name and decoder checks stay grouped',()=>{
   const [base,report]=fixture()
