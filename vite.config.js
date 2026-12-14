@@ -4,6 +4,7 @@ import { execFile } from 'node:child_process'
 import { readFile } from 'node:fs/promises'
 import { promisify } from 'node:util'
 import { join } from 'node:path'
+import { pilotReport, pilotTurns } from './server/pilotTurns.js'
 import { previewServer } from './server/reasoning.js'
 
 // Dev only. Public snapshots never contain GPQA text or the idle Mac's telemetry.
@@ -45,6 +46,13 @@ function localDashboard() {
             const file = join(root, '.bench-cache/unified-answers.json')
             res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
             return res.end(await readFile(file, 'utf8'))
+          }
+          if (req.url.startsWith('/original-turns/')) {
+            res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
+            return res.end(JSON.stringify(await pilotTurns(root, req.url)))
+          }
+          if (req.url === '/original-night') {
+            return res.end(JSON.stringify(await pilotReport(root)))
           }
           if (req.url === '/charge') {
             const file = join(root, '.bench-cache/ultima-charge.json')
