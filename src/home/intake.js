@@ -1,0 +1,131 @@
+// Local proposals are discussion packets. They carry neither run settings nor evidence.
+const prefix = 'qwentum.home.proposal.v1.'
+const local = /^P-local-[a-f0-9]{8}$/
+const related = /^(?:[PRHD]\d[\w.+-]{0,40}|P-local-[a-f0-9]{8}\.v[1-9]\d{0,5})$/
+const fields = [
+  'version',
+  'stage',
+  'kind',
+  'id',
+  'revision',
+  'parents',
+  'title',
+  'reference',
+  'mechanism',
+  'control',
+  'criterion',
+  'falsifier',
+  'source',
+]
+export const maxBytes = 32768
+export const ref = (item) => item.id + '.v' + item.revision
+
+function check(ok, code = 'invalid') {
+  if (!ok) throw Error(code)
+}
+
+function exact(obj, names) {
+  return (
+    obj &&
+    typeof obj === 'object' &&
+    !Array.isArray(obj) &&
+    Object.keys(obj).length === names.length &&
+    names.every((name) => Object.hasOwn(obj, name))
+  )
+}
+
+function text(value, limit) {
+  return (
+    typeof value === 'string' &&
+    value === value.trim() &&
+    value.length > 0 &&
+    value.length <= limit &&
+    !/[\x00-\x08\x0b-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/.test(value)
+  )
+}
+
+export function validateProposal(item) {
+  check(exact(item, fields) && item.version === 1 && item.stage === 'proposal')
+  check(['hypothesis', 'benchmark'].includes(item.kind))
+  check(typeof item.id === 'string' && local.test(item.id))
+  check(Number.isSafeInteger(item.revision) && item.revision >= 1 && item.revision <= 999999)
+  const { parents, title } = item
+  check(Array.isArray(parents) && parents.length <= 8 && new Set(parents).size === parents.length, 'parents')
+  const previous = item.id + '.v' + (item.revision - 1)
+  if (item.revision > 1) check(parents[0] === previous, 'parents')
+  for (const id of parents) {
+    check(
+      typeof id === 'string' && related.test(id) && (!id.startsWith(item.id + '.') || id === previous),
+      'parents',
+    )
+  }
+  check(
+    exact(title, ['en', 'it']) && [title.en, title.it].every((v) => text(v, 90) && !v.includes('\n')),
+    'title',
+  )
+  check(
+    typeof item.reference === 'string' && /^(?:Original|H\d[\w.+-]{0,40})$/.test(item.reference),
+    'reference',
+  )
+  for (const field of ['mechanism', 'control', 'criterion', 'falsifier'])
+    check(text(item[field], 1000), 'content')
+  check((item.kind === 'hypothesis' && item.source === '') || text(item.source, 500), 'source')
+  return item
+}
+
+export function proposal(kind, data, base) {
+  if (base) check(validateProposal(base).kind === kind, 'conflict')
+  const id =
+    base?.id ?? 'P-local-' + crypto.getRandomValues(new Uint32Array(1))[0].toString(16).padStart(8, '0')
+  const parents = data.parents
+    .trim()
+    .split(/[\s,]+/)
+    .filter(Boolean)
+  if (base) parents.unshift(ref(base))
+  return validateProposal({
+    version: 1,
+    stage: 'proposal',
+    kind,
+    id,
+    revision: (base?.revision ?? 0) + 1,
+    parents,
+    title: { en: data.en.trim(), it: data.it.trim() },
+    reference: data.reference.trim(),
+    mechanism: data.mechanism.trim(),
+    control: data.control.trim(),
+    criterion: data.criterion.trim(),
+    falsifier: data.falsifier.trim(),
+    source: data.source.trim(),
+  })
+}
+
+export function parseProposal(raw) {
+  check(typeof raw === 'string' && new TextEncoder().encode(raw).length <= maxBytes)
+  return validateProposal(JSON.parse(raw))
+}
+
+// A record per revision keeps bad imports or stale tabs from replacing the local library.
+export function readProposals(store = localStorage) {
+  const items = []
+  let invalid = 0
+  for (let i = 0; i < store.length; i++) {
+    const key = store.key(i)
+    if (!key?.startsWith(prefix)) continue
+    try {
+      const item = parseProposal(store.getItem(key))
+      check(key === prefix + ref(item))
+      items.push(item)
+    } catch {
+      invalid++
+    }
+  }
+  return { items, invalid }
+}
+
+export function addProposal(item, store = localStorage) {
+  const key = prefix + ref(validateProposal(item))
+  const { items } = readProposals(store)
+  check(store.getItem(key) === null, 'duplicate')
+  check(!items.some((row) => row.id === item.id && row.kind !== item.kind), 'conflict')
+  store.setItem(key, JSON.stringify(item))
+}

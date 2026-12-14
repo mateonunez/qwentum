@@ -1,0 +1,111 @@
+.hmHome .qi,
+.hmHome .qiForm,
+.hmHome .qi label,
+.hmHome .qiIdentity,
+.hmHome .qiItem span {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+}
+.hmHome .qi {
+  gap: 14px;
+  overflow-wrap: anywhere;
+  color: #eef2fa;
+}
+.hmHome .qiForm {
+  gap: 12px;
+}
+.hmHome .qiIntro,
+.hmHome .qiHint,
+.hmHome .qi label,
+.hmHome .qi dt,
+.hmHome .qi small {
+  color: var(--soft);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.hmHome .qiHint {
+  border: 1px dashed #353d4c;
+  border-radius: 10px;
+  text-align: center;
+  padding: 22px 14px;
+}
+.hmHome .qiBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+.hmHome .qiPair {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+}
+.hmHome .qiItem,
+.hmHome .qiPair > button {
+  justify-content: space-between;
+  text-align: left;
+  border-radius: 9px;
+  background: #10141d;
+  padding: 12px 14px;
+  border: 1px solid #303845;
+  color: #eef2fa;
+}
+.hmHome .qiPair > button {
+  justify-content: flex-start;
+  font-size: 13px;
+}
+.hmHome .qiPair > button svg,
+.hmHome .qiIdentity code {
+  color: var(--lime);
+}
+.hmHome .qiItem svg {
+  color: var(--soft);
+}
+.hmHome .qi button:not(:disabled):hover {
+  border-color: var(--lime);
+}
+.hmHome .qi label {
+  align-content: start;
+}
+.hmHome .qi label input,
+.hmHome .qiSearch,
+.hmHome .qi textarea {
+  background: #0c0f16;
+  border: 1px solid #313846;
+  border-radius: 8px;
+  padding: 8px 10px;
+  line-height: 1.45;
+  color: #eef2fa;
+  width: 100%;
+  min-width: 0;
+  font-size: 13px;
+  resize: vertical;
+}
+.hmHome .qiIdentity {
+  padding: 10px 0;
+}
+.hmHome .qiIdentity h3 {
+  font-size: 18px;
+  line-height: 1.3;
+}
+.hmHome .qi code {
+  font: 12px var(--mono);
+}
+.hmHome .qi dl {
+  margin: 0 0 10px;
+}
+.hmHome .qi dl div {
+  padding: 10px 0;
+  border-top: 1px solid var(--edge);
+}
+.hmHome .qi dd {
+  margin: 4px 0 0;
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+.hmHome .qi [role='alert'] {
+  line-height: 1.4;
+  color: #ffad9d;
+}
