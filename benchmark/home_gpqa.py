@@ -16,6 +16,7 @@ import time
 from pathlib import Path
 
 import bench_contract as contract
+import home_formula
 from bench_agent import apply_row, row_bytes
 from bench_row_material import _decode, _encode
 from bench_runner import LOCK, MIN_DISK, bind, save
@@ -23,12 +24,14 @@ from transfer import ROOT, check, sha, stamp
 from transfer_night import guard, power
 
 SCHEMA = "qwentum.gpqa.local.v1"
+FORMULA_SCHEMA = "qwentum.gpqa.local.v2"
 HERE = Path(__file__).parent
 BASE = ROOT / ".bench-cache/gpqa-home-v1"
 LANES = contract._read(HERE / "unified-plan.json")["lanes"][:2]
 REGISTRY = contract._read(HERE / "bench-v3.json")
 SOURCE = (
     "home_gpqa.py",
+    "home_formula.py",
     "bench_runner.py",
     "bench_agent.py",
     "bench_contract.py",
@@ -50,13 +53,27 @@ SOURCE = (
 def validate(plan):
     check(__debug__ and set(plan) == {"schema", "registry", "run", "goal", "entries", "digest"}, "schema")
     check(plan["digest"] == stamp({k: v for k, v in plan.items() if k != "digest"}), "digest")
-    check(plan["schema"] == SCHEMA and plan["registry"] == REGISTRY["registry"], "registry")
+    check(plan["registry"] == REGISTRY["registry"], "registry")
     check(re.fullmatch(r"[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}", plan["run"]), "run")
     check(plan["goal"] in ("quality", "speed", "exact"), "goal")
     check(type(plan["entries"]) is list and 1 <= len(plan["entries"]) <= 12, "count")
+    schema = FORMULA_SCHEMA if any("formula" in e for e in plan["entries"]) else SCHEMA
+    check(plan["schema"] == schema, "schema")
     registered = contract.registry(REGISTRY)["arms"]
     ids, recipes = set(), set()
     for entry in plan["entries"]:
+        if "formula" in entry:
+            check(set(entry) == {"id", "control", "reference", "formula", "revision"}, "entry")
+            name = entry["id"]
+            check(re.fullmatch(r"P-local-[a-f0-9]{8}\.v[1-9]\d{0,5}", name) and name not in ids, "candidate")
+            check(entry["control"] == "Shuffle-" + name and entry["reference"] == "Original", "control")
+            check(re.fullmatch("[a-f0-9]{64}", entry["revision"]), "revision")
+            home_formula.direction(entry["formula"])
+            key = stamp(entry["formula"])
+            check(key not in recipes, "duplicate")
+            ids.add(name)
+            recipes.add(key)
+            continue
         check(set(entry) == {"id", "control", "reference", "strength", "revision"}, "entry")
         name, control, ref = (entry[k] for k in ("id", "control", "reference"))
         strength, revision = entry["strength"], entry["revision"]
@@ -97,9 +114,23 @@ def material(plan, read=row_bytes):
     by_name = {e["id"]: e for e in plan["entries"]}
     original = read("Original", frozen)
     rows, elapsed = {}, {}
+    edits = {}
+    axes = None
+    for entry in plan["entries"]:
+        if "formula" not in entry:
+            continue
+        start = time.perf_counter()
+        if axes is None:
+            axes = home_formula.original_axes(original)
+        name, control = entry["id"], entry["control"]
+        edits[name], edits[control] = home_formula.build(entry["formula"], axes)
+        elapsed[name] = elapsed[control] = (time.perf_counter() - start) * 1000
     for name in arms(plan):
         start = time.perf_counter()
-        if name in frozen["arms"]:
+        if name in edits:
+            data = edits[name]
+            check(sha(data) not in frozen["arms"].values(), "duplicate")
+        elif name in frozen["arms"]:
             data = read(name, frozen)
         else:
             entry = by_name[name]
@@ -109,7 +140,7 @@ def material(plan, read=row_bytes):
             check(sha(data) not in frozen["arms"].values(), "duplicate")
         check(data not in rows.values(), "duplicate")
         rows[name] = data
-        elapsed[name] = (time.perf_counter() - start) * 1000
+        elapsed.setdefault(name, (time.perf_counter() - start) * 1000)
     return rows, elapsed
 
 
@@ -232,6 +263,8 @@ def inspect(plan):
                 if code
                 in {
                     "duplicate",
+                    "direction",
+                    "axes",
                     "engine",
                     "tokenizer",
                     "prompt",

@@ -1,10 +1,13 @@
 // A native development run is distinct from an imported campaign and from the transfer pilot.
+import { validateFormula, shuffleId } from './weightFormula.js'
 import { variants, currentRegistry } from './contracts.js'
 import { panels, lanes, goals } from './gpqa.js'
 import { evaluate } from '../../research/screen/evaluate.js'
 
 export const runLimit = 12
 export const runSchema = 'qwentum.gpqa.local.v1'
+const formulaSchema = 'qwentum.gpqa.local.v2'
+const schemaFor = (entries) => (entries.some((e) => e.formula) ? formulaSchema : runSchema)
 export const directions = variants.slice(1)
 export const newMix = (control, strength) => 'Mix-' + control + '-' + strength
 export const localRevision = (id) => /^(?:P-local-[a-f0-9]{8}\.v[1-9]\d{0,5}|D\d{3,40})$/.test(id)
@@ -61,6 +64,22 @@ export function checkEntries(entries) {
   const names = new Set(),
     recipes = new Set()
   for (const e of entries) {
+    if (e?.formula) {
+      requireValue(
+        exact(e, 'control formula id reference revision') &&
+          localRevision(e.id) &&
+          e.id.startsWith('P-local-') &&
+          !names.has(e.id),
+        'candidate',
+      )
+      requireValue(e.reference === 'Original' && e.control === shuffleId(e.id), 'control')
+      requireValue(typeof e.revision === 'string' && /^[a-f0-9]{64}$/.test(e.revision), 'revision')
+      const key = JSON.stringify(canonical(validateFormula(e.formula)))
+      requireValue(!recipes.has(key), 'duplicate')
+      names.add(e.id)
+      recipes.add(key)
+      continue
+    }
     requireValue(
       exact(e, 'control id reference revision strength') && typeof e.id === 'string' && !names.has(e.id),
       'candidate',
@@ -95,7 +114,7 @@ export async function nativePlan(entries, goal, run = crypto.randomUUID()) {
     'plan',
   )
   const payload = {
-    schema: runSchema,
+    schema: schemaFor(entries),
     registry: currentRegistry.registry,
     run,
     goal,
@@ -106,7 +125,8 @@ export async function nativePlan(entries, goal, run = crypto.randomUUID()) {
 export async function validateRun(input) {
   requireValue(
     exact(input, 'digest entries goal registry run schema') &&
-      input.schema === runSchema &&
+      Array.isArray(input.entries) &&
+      input.schema === schemaFor(input.entries) &&
       input.registry === currentRegistry.registry,
     'schema',
   )

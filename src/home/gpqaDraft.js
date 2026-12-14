@@ -1,3 +1,4 @@
+import { shuffleId } from './weightFormula.js'
 import { directions, identity, nativeKind, newMix, runLimit } from './gpqaRun.js'
 
 export function recipe(id, reference = 'Original') {
@@ -45,13 +46,21 @@ export function previewDraft(drafts, catalog) {
   for (const draft of drafts) {
     const { id, control, strength } = draft
     const row = catalog.find((r) => r.id === id)
-    const kind = id === null ? 'mix' : nativeKind(id)
+    const formula = row?.template?.version === 3 ? row.template.formula : null
+    const kind = formula ? 'formula' : id === null ? 'mix' : nativeKind(id)
     const reference = row?.template?.reference ?? draft.reference
     const code = id ?? newMix(control, strength)
     let issue
     if (kind === 'unsupported' || (kind === 'proposal' && !row?.template)) issue = 'unsupported'
     else if (!['Original', ...directions].includes(reference)) issue = 'reference'
-    else if (control === reference || !directions.includes(control) || control === code) issue = 'control'
+    else if (formula) {
+      const key = JSON.stringify([formula.tokens, formula.milliNorm])
+      if (seen.has(key)) issue = 'duplicate'
+      else {
+        seen.add(key)
+        entries.push({ id, reference, control: shuffleId(id), formula, revision: null })
+      }
+    } else if (control === reference || !directions.includes(control) || control === code) issue = 'control'
     else if (strength < 100 && seen.has(newMix(control, strength))) issue = 'duplicate'
     else {
       seen.add(newMix(control, strength))
@@ -71,7 +80,9 @@ export async function sealEntries({ valid, entries, forms }) {
   return Promise.all(
     entries.map(async (e, i) => ({
       ...e,
-      revision: forms[i].kind === 'proposal' ? await identity(forms[i].row.template) : null,
+      revision: ['proposal', 'formula'].includes(forms[i].kind)
+        ? await identity(forms[i].row.template)
+        : null,
     })),
   )
 }
