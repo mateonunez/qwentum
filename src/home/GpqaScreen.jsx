@@ -317,7 +317,7 @@ function Detail({ row, baseline, lang, included, chosen, toggle, back, review })
 function Workspace({ lang, records, seed, plan }) {
   const { t } = lang,
     language = t('it', 'en')
-  const [local] = useState(() => localCandidates())
+  const [local] = useState(() => localCandidates(undefined, seed?.startsWith('create-') ? seed.slice(7) : null))
   const [saved] = useState(() => readSelection())
   const [baseline, setBase] = useState(saved?.baseline ?? 'Original')
   const [goal, choose] = useState(saved?.goal ?? 'quality')

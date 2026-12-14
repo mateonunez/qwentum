@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { cohortKey, localCandidates, readSelection } from './gpqa.js'
 import {
   addProposal,
   catalogueHref,
@@ -12,6 +13,7 @@ import {
   proposal,
   readProposals,
   ref,
+  setScreeningHidden,
   validateProposal,
 } from './intake.js'
 
@@ -23,6 +25,7 @@ function storage() {
     },
     key: (i) => [...values.keys()][i],
     setItem: (key, value) => values.set(key, value),
+    removeItem: (key) => values.delete(key),
     getItem: (key) => values.get(key) ?? null,
   }
 }
@@ -55,6 +58,28 @@ test('A proposal has its own ID, traceable parents and a bilingual name across i
   assert.deepEqual(parseProposal(JSON.stringify(second)), second)
   assert.throws(() => validateProposal({ ...second, parents: [] }), /parents/)
   assert.throws(() => proposal('benchmark', { ...form, source: 'dataset' }, first), /conflict/)
+})
+
+test('Hiding one GPQA revision preserves the proposal, siblings and saved comparison', () => {
+  const store = storage()
+  const first = proposal('hypothesis', form)
+  const second = proposal('hypothesis', form, first)
+  const benchmark = proposal('benchmark', { ...form, source: 'Dataset' })
+  assert.throws(() => setScreeningHidden(first, true, store))
+  for (const item of [first, second, benchmark]) addProposal(item, store)
+  assert.throws(() => setScreeningHidden(benchmark, true, store))
+  const selection = { ids: [ref(first), 'H37', ref(second)], baseline: 'Original', goal: 'quality' }
+  store.setItem(cohortKey, JSON.stringify(selection))
+  const before = readProposals(store)
+  const candidates = localCandidates(store)
+  setScreeningHidden(first, true, store)
+  assert.deepEqual(localCandidates(store).items.map((r) => r.id), [ref(second)])
+  assert.deepEqual(readSelection(store).ids, ['H37', ref(second)])
+  assert.deepEqual(localCandidates(store, ref(first)), candidates)
+  assert.deepEqual(readProposals(store), before)
+  setScreeningHidden(first, false, store)
+  assert.deepEqual(localCandidates(store), candidates)
+  assert.deepEqual(readSelection(store), selection)
 })
 
 test('Benchmark proposals require provenance and cannot contain execution or promotion fields', () => {

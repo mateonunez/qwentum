@@ -1,5 +1,5 @@
 import index from './gpqaIndex.json' with { type: 'json' }
-import { readProposals, ref } from './intake.js'
+import { hiddenFromScreening, readProposals, ref } from './intake.js'
 import { screeningRecords } from '../lab/replay.js'
 import { registered } from './variants.js'
 import { policy } from '../../research/screen/evaluate.js'
@@ -68,7 +68,7 @@ export function archiveUrl(id, report, question, lang) {
   return '#home/' + report.board + '/' + question + '/' + code + '/' + lang
 }
 
-export function localCandidates(store) {
+export function localCandidates(store, editing) {
   try {
     const { items, invalid } = readProposals(store)
     const older = screeningRecords(store)
@@ -79,7 +79,7 @@ export function localCandidates(store) {
     return {
       invalid: invalid + older.invalid,
       items: items
-        .filter((i) => i.kind === 'hypothesis')
+        .filter((i) => i.kind === 'hypothesis' && (ref(i) === editing || !hiddenFromScreening(ref(i), store)))
         .map((i) => ({
           id: ref(i),
           title: i.title,
@@ -152,7 +152,7 @@ export function readSelection(store) {
       goals.includes(data.goal) &&
       ['Original', 'H16.3'].includes(data.baseline)
     )
-      return data
+      return { ...data, ids: list.filter((id) => !hiddenFromScreening(id, store)) }
   } catch {}
   return null
 }

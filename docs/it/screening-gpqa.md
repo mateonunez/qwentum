@@ -10,6 +10,8 @@
 4. **Verifica piano** controlla dati e risorse locali senza avviare il modello. Rivedi conteggi e pesi. **Conferma e avvia** autorizza solo quel piano fino al punto di arresto scelto. Se il piano cambia o la verifica scade, ripeti il controllo. Ricaricando la stessa scheda ritrovi le modifiche alla bozza. L’autorizzazione scade.
 5. [Live](http://127.0.0.1:5173/#home/gpqa/runs/it) si aggiorna ogni cinque secondi. Seleziona una domanda per consultare traccia locale, tempo attivo e token. **Pausa** richiede lo stop al controllo successivo. Per continuare scegli la stessa esecuzione in Live, verificala e premi **Conferma e riprendi**. Si riparte dalla prima risposta senza valutazione. Partire da Prepara crea una prova distinta.
 
+In **Proposte**, **Nascondi da GPQA** rimuove dallo screening di questo browser una singola revisione locale. **Mostra in GPQA** la ripristina. Entrambi i comandi conservano la proposta e i risultati registrati.
+
 ### Cosa cambia nel modello
 
 L’[editor di formule](http://127.0.0.1:5173/#home/gpqa/create/it) usa tre righe verificate della matrice di uscita di Compact, ognuna di 2.048 dimensioni. C chiude il ragionamento, O lo apre ed E termina il messaggio. Inserisci una direzione. Cambia solo C, in una copia privata.

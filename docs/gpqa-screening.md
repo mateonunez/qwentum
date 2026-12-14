@@ -10,6 +10,8 @@
 4. **Check plan** validates the local assets and resources without inference. Review the counts and weights. **Confirm and start** authorizes only this plan and stop point. A changed plan or expired check requires another check. Draft edits survive a refresh in the same tab. Launch tickets do not.
 5. [Live](http://127.0.0.1:5173/#home/gpqa/runs/en) refreshes every five seconds. Pick a question to inspect its local trace, active time and tokens. **Pause** requests a stop at the next check. To continue, select the same run in Live, check it again and choose **Confirm and resume**. Only ungraded work repeats. Starting from Prepare creates a separate run.
 
+In **Proposals**, **Hide from GPQA** removes one local revision from screening in this browser. **Show in GPQA** restores it. Both actions preserve the proposal and recorded results.
+
 ### What changes in the model
 
 The [formula editor](http://127.0.0.1:5173/#home/gpqa/create/en) uses three pinned 2,048-dimensional rows of the local Compact output matrix. C closes reasoning, O opens reasoning and E ends a message. The input is a direction. The only modified row is C on a private clone.

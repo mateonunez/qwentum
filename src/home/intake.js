@@ -3,6 +3,7 @@ import { validLab, labFromEditor } from '../lab/contract.js'
 
 // A saved proposal can describe an edit. It grants no permission to run it.
 const prefix = 'qwentum.home.proposal.v1.'
+const hiddenPrefix = 'qwentum.gpqa.hidden.v1.'
 const local = /^P-local-[a-f0-9]{8}$/
 const related = /^(?:[PRHD]\d[\w.+-]{0,40}|P-local-[a-f0-9]{8}\.v[1-9]\d{0,5})$/
 const baseline = /^(?:Original|H\d[\w.+-]{0,40})$/
@@ -140,6 +141,18 @@ export function addProposal(item, store = localStorage) {
   check(store.getItem(key) === null, 'duplicate')
   check(!items.some((row) => row.id === item.id && row.kind !== item.kind), 'conflict')
   store.setItem(key, JSON.stringify(item))
+}
+
+// Visibility is local to the picker. Keep the revision and its evidence immutable.
+export function hiddenFromScreening(id, store = localStorage) {
+  return id.startsWith('P-local-') && store.getItem(hiddenPrefix + id) === '1'
+}
+
+export function setScreeningHidden(item, hidden, store = localStorage) {
+  const id = ref(validateProposal(item))
+  check(item.kind === 'hypothesis' && typeof hidden === 'boolean' && store.getItem(prefix + id) !== null)
+  if (hidden) store.setItem(hiddenPrefix + id, '1')
+  else store.removeItem(hiddenPrefix + id)
 }
 
 // A catalogue entry can suggest editable text, never an identity, stage or plan setting.

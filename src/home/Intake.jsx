@@ -18,18 +18,22 @@ import {
   citationHref,
   draftKey,
   editorValues,
+  hiddenFromScreening,
   maxBytes,
   parseProposal,
   proposal,
   readDrafts,
   readProposals,
   ref,
+  setScreeningHidden,
 } from './intake.js'
 import './intake.css'
 
 function load() {
   try {
-    return readProposals()
+    const library = readProposals()
+    const hidden = new Set(library.items.map(ref).filter((id) => hiddenFromScreening(id)))
+    return { ...library, hidden }
   } catch {
     return { items: [], unavailable: true }
   }
@@ -385,7 +389,7 @@ function Editor({ kind, base, seed, onSave, t, error }) {
   )
 }
 
-function Details({ selected, items, navigate, t }) {
+function Details({ selected, items, navigate, t, hidden, toggleVisibility }) {
   const hasLater = items.some((item) => item.id === selected.id && item.revision > selected.revision)
   return (
     <>
@@ -404,10 +408,15 @@ function Details({ selected, items, navigate, t }) {
           <Download />
           {t('Esporta JSON', 'Export JSON')}
         </button>
-        {selected.kind === 'hypothesis' && (
+        {selected.kind === 'hypothesis' && !hidden && (
           <a className="hmBtn bxPrimary" href={'#home/gpqa/test-' + ref(selected) + t('/it','/en')}>
             {t('Prepara test GPQA','Prepare GPQA test')} <ArrowUpRight />
           </a>
+        )}
+        {selected.kind === 'hypothesis' && (
+          <button type="button" className="hmBtn" onClick={() => toggleVisibility(!hidden)}>
+            {hidden ? t('Mostra in GPQA', 'Show in GPQA') : t('Nascondi da GPQA', 'Hide from GPQA')}
+          </button>
         )}
         {!hasLater && selected.kind==='hypothesis' && <a className="hmBtn" href={'#home/gpqa/create-'+ref(selected)+t('/it','/en')}>
           {selected.formula?t('Nuova revisione','New revision'):t('Definisci formula GPQA','Define GPQA formula')} <ArrowUpRight/>
@@ -495,6 +504,15 @@ export default function Intake({ lang, seed, revision }) {
       setError('storage')
     }
   }
+  function toggleVisibility(hidden) {
+    try {
+      setScreeningHidden(selected, hidden)
+      setLibrary(load())
+      setError('')
+    } catch {
+      setError('storage')
+    }
+  }
   function save(factory, key) {
     try {
       const item = factory()
@@ -570,7 +588,11 @@ export default function Intake({ lang, seed, revision }) {
       {kind ? (
         <Editor kind={kind} base={selected} seed={origin} onSave={save} t={t} error={error} />
       ) : selected ? (
-        <Details selected={selected} items={items} navigate={navigate} t={t} />
+        <>
+          {error && <p role="alert">{message(error, t)}</p>}
+          <Details selected={selected} items={items} navigate={navigate} t={t}
+            hidden={library.hidden?.has(ref(selected))} toggleVisibility={toggleVisibility} />
+        </>
       ) : (
         <>
           <a className="hmBtn bxPrimary" href={'#home/gpqa/create'+t('/it','/en')}>
