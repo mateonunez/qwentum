@@ -1,5 +1,6 @@
+import { RankingSection } from './RunBoard'
 import { useState } from 'react'
-import { ChartNoAxesColumn, ChevronRight, Search } from 'lucide-react'
+import { ChevronRight, Search } from 'lucide-react'
 import { hint } from '../UltimaTips'
 import { leaderboard } from './model.js'
 
@@ -37,13 +38,11 @@ export default function Ranking({ lang: { t, fmt }, names, panel, short, long, p
   ]
   const visible = (i) => details || ![4, 5, 6, 12].includes(i)
   return (
-    <section className="hmPanel hmRanking" id="home-ranking">
-      <div className="hmLine">
-        <h2>
-          <ChartNoAxesColumn />
-          {t('Classifica', 'Ranking')}
-        </h2>
-        <div className="hmPills">
+    <RankingSection
+      t={t}
+      controls={
+        <>
+          {' '}
           {!supplement && (
             <>
               <button aria-pressed={!combined} onClick={() => combine(false)}>
@@ -57,8 +56,10 @@ export default function Ranking({ lang: { t, fmt }, names, panel, short, long, p
           <button aria-pressed={details} onClick={() => expand(!details)}>
             {t('Tutte le metriche', 'All metrics')}
           </button>
-        </div>
-      </div>
+        </>
+      }
+    >
+      {' '}
       <div className="hmLine hmRankTools">
         <span>
           {rows.filter(Boolean).length}/{rows.length} {t('in classifica', 'ranked')} · {count}/{n}{' '}
@@ -189,6 +190,6 @@ export default function Ranking({ lang: { t, fmt }, names, panel, short, long, p
           )}
         </p>
       </details>
-    </section>
+    </RankingSection>
   )
 }

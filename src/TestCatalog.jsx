@@ -224,15 +224,17 @@ function TransferCatalog({ lang, lane }) {
   )
 }
 
-export function TransferBrowser({ group, lang, pilot = false }) {
+export function TransferBrowser({ group, lang, pilot = false, selectedId, onSelect }) {
   const { t, fmt } = lang
   const tasks = pilot ? pilotTasks[group] : transfer.panels[group].tasks
   const [query, search] = useState('')
-  const [selected, select] = useTabPreference(
+  const [saved, save] = useTabPreference(
     (pilot ? 'pilot.task.' : 'transfer.task.') + group,
     tasks[0].id,
     (id) => tasks.some((task) => task.id === id),
   )
+  const selected = selectedId ?? saved
+  const select = onSelect ?? save
   const visible = tasks.filter((task) =>
     [task.id, task.title].join(' ').toLowerCase().includes(query.trim().toLowerCase()),
   )

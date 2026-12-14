@@ -98,7 +98,7 @@ export default function UltimaTips() {
     function toggle(e) {
       if (tip.contains(e.target)) return
       const target = e.target.closest?.('[data-u-tip]')
-      if (!target || (target === anchor && pinned)) return close()
+      if (!target || target.hasAttribute('data-u-preview') || (target === anchor && pinned)) return close()
       open(target, true)
     }
     function press(e) {

@@ -97,10 +97,10 @@ test('idle intervals appear in elapsed time but cannot move a rank', () => {
 import { routeFor } from '../src/routes.js'
 import { currentSample, duration } from '../src/unifiedView.js'
 
-test('Ultima is home and the original lab and archive keep their own routes', () => {
+test('Home is the default and Ultima, lab and archive retain their original routes', () => {
   for (const suffix of ['/it', '/en']) {
+    assert.equal(routeFor(suffix), 'home/live' + suffix)
     for (const path of [
-      '',
       '#benchmark',
       '#benchmark/results',
       '#benchmark/experiments',
@@ -136,7 +136,7 @@ test('Ultima is home and the original lab and archive keep their own routes', ()
   }
   assert.equal(routeFor('#lab'), 'lab/en')
   assert.equal(routeFor('#archivio'), 'archivio/en')
-  assert.equal(routeFor(''), 'ultima/live/en')
+  assert.equal(routeFor(''), 'home/live/en')
   assert.equal(routeFor('#ultima/live'), 'ultima/live/en')
   assert.equal(routeFor('#ultima/tests'), 'ultima/tests/en')
   assert.equal(routeFor('#benchmark'), 'ultima/live/en')

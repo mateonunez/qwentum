@@ -38,14 +38,15 @@ function useMac(active) {
   return sample
 }
 
-export default function ResourceStrip({ lang, data, activity }) {
+export default function ResourceStrip({ lang, data, activity, pilot }) {
   const { t, fmt } = lang
   const info = (key, label) => hint(t, key, label, false)
-  const profile = data?.profile ?? limits
-  const active = ['calibrating', 'running'].includes(data?.status)
-  const local = useMac(!data || active)
-  const run = data?.resources
-  const duty = run?.targetDuty ?? data?.pacingChange?.to ?? profile.duty
+  const trial = pilot?.current
+  const profile = pilot ? { ...limits, context: trial ? 6144 + trial.cap : null } : (data?.profile ?? limits)
+  const active = !pilot && ['calibrating', 'running'].includes(data?.status)
+  const local = useMac((!data && !pilot) || active)
+  const run = pilot ? { workSeconds: trial?.active, tokens: trial?.generated } : data?.resources
+  const duty = pilot ? 1 : (run?.targetDuty ?? data?.pacingChange?.to ?? profile.duty)
   const system = currentSample(active ? run : local, Date.now(), profile.sampleSeconds)
   const pressure = {
     normal: t('normale', 'normal'),
@@ -57,7 +58,13 @@ export default function ResourceStrip({ lang, data, activity }) {
   const power = system?.charging ? t('In carica', 'Charging') : t('Batteria', 'Battery')
   const BatteryIcon = system?.charging ? BatteryCharging : Battery
   const time = system ? new Date(system.sampledAt).toLocaleTimeString(t('it-IT', 'en-GB')) : '—'
-  const rate = active && system ? run?.tokensPerSecond : null
+  const rate = pilot
+    ? trial?.active > 0
+      ? trial.generated / trial.active
+      : null
+    : active && system
+      ? run?.tokensPerSecond
+      : null
   return (
     <details
       className="uStrip"
@@ -91,11 +98,13 @@ export default function ResourceStrip({ lang, data, activity }) {
           </span>
         </span>
         <span className="uEngine">
-          <span {...info('duty', t('Attivo', 'Duty'))}>
-            {t('Attivo', 'Duty')}{' '}
-            <b>{run?.observedDuty != null && active && system ? percent(run.observedDuty * 100) : '—'}</b> /{' '}
-            {percent(duty * 100)}
-          </span>
+          {!pilot && (
+            <span {...info('duty', t('Attivo', 'Duty'))}>
+              {t('Attivo', 'Duty')}{' '}
+              <b>{run?.observedDuty != null && active && system ? percent(run.observedDuty * 100) : '—'}</b> /{' '}
+              {percent(duty * 100)}
+            </span>
+          )}
           <span {...info('rate', 'tok/s')}>
             <b>{rate == null ? '—' : fmt(rate, 1)}</b> tok/s
           </span>
@@ -130,7 +139,7 @@ export default function ResourceStrip({ lang, data, activity }) {
         <div>
           <strong>
             Qwen4 · {profile.workers} {t('processo', 'worker')} · {t('contesto', 'context')}{' '}
-            {fmt(profile.context)}
+            {profile.context ? fmt(profile.context) : '—'}
           </strong>
           <p>
             {duty === 1
@@ -149,16 +158,28 @@ export default function ResourceStrip({ lang, data, activity }) {
             {t('Sessione motore', 'Engine session')} · {run?.tokens == null ? '—' : fmt(run.tokens)} token
             {t('', 's')}
           </strong>
-          <p>
-            {t(
-              'Velocità media sulle richieste, incluse calibrazione e pause. La classifica esclude pause e monitoraggio.',
-              'Mean request throughput includes calibration and rest. Rankings exclude rest and monitoring.',
-            )}
-          </p>
-          <p>
-            {t('Lavoro', 'Work')} {duration(run?.workSeconds)} · {t('Pausa', 'Rest')}{' '}
-            {duration(run?.pauseSeconds)} · {t('Monitoraggio', 'Monitoring')} {duration(run?.monitorSeconds)}
-          </p>
+          {pilot ? (
+            <p>
+              {t(
+                'Velocità e tempo del modello includono la lettura del contesto. Strumenti e verifica sono misurati separatamente.',
+                'Model speed and time include prefill. Tools and verification are measured separately.',
+              )}
+            </p>
+          ) : (
+            <>
+              <p>
+                {t(
+                  'Velocità media sulle richieste, incluse calibrazione e pause. La classifica esclude pause e monitoraggio.',
+                  'Mean request throughput includes calibration and rest. Rankings exclude rest and monitoring.',
+                )}
+              </p>
+              <p>
+                {t('Lavoro', 'Work')} {duration(run?.workSeconds)} · {t('Pausa', 'Rest')}{' '}
+                {duration(run?.pauseSeconds)} · {t('Monitoraggio', 'Monitoring')}{' '}
+                {duration(run?.monitorSeconds)}
+              </p>
+            </>
+          )}
         </div>
       </div>
     </details>

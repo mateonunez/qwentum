@@ -76,7 +76,7 @@ function usePreview(enabled) {
   return feed
 }
 
-function Dial({ frame, lang }) {
+export function Dial({ frame, lang, label }) {
   const { t, fmt } = lang
   const ratio = frame ? frame.count / frame.budget : 0
   return (
@@ -85,7 +85,7 @@ function Dial({ frame, lang }) {
       role="img"
       aria-label={
         frame
-          ? t('Token di ragionamento', 'Reasoning tokens') + ' ' + frame.count + ' / ' + frame.budget
+          ? (label ?? t('Token di ragionamento', 'Reasoning tokens')) + ' ' + frame.count + ' / ' + frame.budget
           : t('In attesa', 'Waiting')
       }
     >

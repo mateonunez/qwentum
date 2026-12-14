@@ -19,9 +19,32 @@ const Theory = lazy(() => import('./Ultima'))
 const Home = lazy(() => import('./home/Home'))
 const Hypotheses = lazy(() => import('./LabGallery'))
 const Diagnostics = lazy(() => import('./UltimaDiagnostics.jsx'))
-const BudgetPilot = lazy(() => import('./BudgetPilot.jsx'))
 
+function HomePage({ section, lang, ...props }) {
+  const { t } = lang
+  return (
+    <div lang={t('it', 'en')}>
+      <UltimaTips key={section} />
+      <Suspense fallback={<p role="status">{t('Caricamento…', 'Loading…')}</p>}>
+        <Home section={section} lang={lang} {...props} />
+      </Suspense>
+    </div>
+  )
+}
+
+// Only load the GPQA reports when opening a GPQA or screening view.
 export default function UltimaHome({ section, english }) {
+  const [area, page, lane] = section.split('/')
+  const legacyPilot = area === 'ultima' && page === 'pilot'
+  if (legacyPilot || (area === 'home' && ['live', 'terminal', 'deepswe', 'nl2repo'].includes(page))) {
+    const lang = locale(english)
+    return <HomePage section={legacyPilot ? 'home/' + (lane || 'live') : section}
+      lang={lang} transfer resources={<ResourceStrip lang={lang} />} />
+  }
+  return <GpqaHome section={section} english={english} />
+}
+
+function GpqaHome({ section, english }) {
   const [, page, lane] = section.split('/')
   const lang = locale(english)
   const { t } = lang
@@ -101,18 +124,12 @@ export default function UltimaHome({ section, english }) {
     <ResourceStrip
       lang={lang}
       data={postLong || (extra?.status === 'running' ? extra : data)}
-      activity={page === 'pilot' ? 'GPQA' : undefined}
     />
   )
   const to = (id) => '#ultima/' + id + t('/it', '/en')
   if (section.startsWith('home/')) return (
-    <div lang={t('it', 'en')}>
-      <UltimaTips key={section} />
-      <Suspense fallback={<p role="status">{t('Caricamento…', 'Loading…')}</p>}>
-        <Home section={section} lang={lang} data={data} short={shortPanel} temporal={temporal}
-          resources={resources} failed={failed || extensionError} />
-      </Suspense>
-    </div>
+    <HomePage section={section} lang={lang} data={data} short={shortPanel} temporal={temporal}
+      resources={resources} failed={failed || extensionError} />
   )
   return (
     <div lang={t('it', 'en')}>
@@ -132,9 +149,7 @@ export default function UltimaHome({ section, english }) {
         ))}
       </div>
       <Suspense fallback={<p role="status">{t('Caricamento…', 'Loading…')}</p>}>
-        {page === 'pilot' ? (
-          <BudgetPilot group={lane} lang={lang} resources={resources} />
-        ) : page === 'diagnostics' ? (
+        {page === 'diagnostics' ? (
           <Diagnostics lang={lang} data={failed ? null : data} resources={resources} />
         ) : page === 'theory' ? (
           <Theory english={english} resources={resources} />

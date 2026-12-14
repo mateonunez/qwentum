@@ -8,6 +8,7 @@ function reportGroups(t) {
       title: t('Confronti e piloti', 'Comparisons and pilots'),
       Icon: ChartColumn,
       entries: [
+        ['ultima', 'Ultima · GPQA', t('Breve, Esteso, supplementi e strumenti', 'Short, Long, supplements and tools')],
         [
           'pilot',
           t('H10 · Pilota', 'H10 · Pilot'),
@@ -148,7 +149,7 @@ export default function ArchiveIndex({ english, children }) {
                   {title}
                 </h2>
                 {entries.map(([id, name, description]) => (
-                  <a key={id} href={'#archivio/' + id + t('/it', '/en')}>
+                  <a key={id} href={(id === 'ultima' ? '#ultima/live' : '#archivio/' + id) + t('/it', '/en')}>
                     <span>
                       {name}
                       <small>{description}</small>

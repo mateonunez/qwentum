@@ -3,25 +3,8 @@ import { ArrowUpRight, BookOpen, Check, Copy, Grid2X2, History, Maximize2, Searc
 import catalog from '../../benchmark/unified-catalog.json'
 import { Prompt } from '../TestCatalog'
 import { hint } from '../UltimaTips'
-import { localRead } from '../unifiedView.js'
+import useLocal from './useLocal'
 import { grade, marks, letter, rate, liveArm, active, countRows } from './model.js'
-
-function useLocal(path, revision) {
-  const [record, set] = useState(null)
-  useEffect(() => {
-    if (!path || !import.meta.env.DEV) return
-    const req = new AbortController()
-    localRead(path, req.signal)
-      .then((data) => {
-        if (!req.signal.aborted) set({ path, data })
-      })
-      .catch(() => {
-        if (!req.signal.aborted) set({ path, error: true })
-      })
-    return () => req.abort()
-  }, [path, revision])
-  return record?.path === path ? record : null
-}
 
 function useAnswerKey(panel, q) {
   const answers = useLocal('answer-key')?.data

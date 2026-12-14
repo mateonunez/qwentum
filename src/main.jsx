@@ -7,7 +7,6 @@ import {
   Bookmark,
   Box,
   Braces,
-  ChartColumn,
   Check,
   ChevronDown,
   Cpu,
@@ -425,15 +424,11 @@ function App() {
               <BookOpen />
               {t('Ipotesi', 'Hypotheses')}
             </a>
-            <a href={to('ultima/live')} aria-current={ultima ? 'page' : undefined}>
-              <ChartColumn />
-              Ultima
-            </a>
             <a href={to('lab')} aria-current={isLab ? 'page' : undefined}>
               <FlaskConical />
               {t('Laboratorio', 'Lab')}
             </a>
-            <a href={to('archivio')} aria-current={!home && !ultima && !isLab && !library ? 'page' : undefined}>
+            <a href={to('archivio')} aria-current={!home && !isLab && !library ? 'page' : undefined}>
               <Archive />
               {t('Archivio', 'Archive')}
             </a>

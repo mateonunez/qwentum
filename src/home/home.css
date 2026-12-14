@@ -312,7 +312,7 @@
 .hmReadTabs button:hover {
   background: #242934;
 }
-.hmHome button[aria-pressed='true']:not(.hmCells button):not(.qlTools button) {
+.hmHome button[aria-pressed='true']:not(.hmCells button):not(.qlTools button):not(.bpGrid button, .bpLegend button, .bpTrace button) {
   background: #bdf98212;
   color: var(--lime);
   box-shadow: inset 0 0 0 1px #bdf98252;
@@ -395,7 +395,7 @@
 .hmMatrix .hmScroll {
   height: 378px;
 }
-.hmHome table {
+.hmHome table:not(:where(.uBudgetPilot *)) {
   border-collapse: separate;
   border-spacing: 0;
   font: 12px var(--mono);
@@ -403,12 +403,12 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.hmHome th {
+.hmHome th:not(:where(.uBudgetPilot *)) {
   font-weight: 500;
   background: var(--panel);
   color: var(--soft);
 }
-.hmHome thead th {
+.hmHome thead th:not(:where(.uBudgetPilot *)) {
   position: sticky;
   top: 0;
   z-index: 2;
@@ -1171,4 +1171,19 @@
 }
 .hmHome .hmMethod:hover {
   color: var(--lime);
+}
+.hmNoReport {
+  height: 5px;
+  margin: 10px 0;
+  background: #242a35;
+  border-radius: 6px;
+}
+.hmHome #home-reasoning,
+.hmHome #home-plan {
+  scroll-margin-top: 54px;
+}
+.hmHeading > div:first-child,
+.hmProgress {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
