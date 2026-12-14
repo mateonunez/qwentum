@@ -1,3 +1,4 @@
+import { benchDashboard } from './server/benchDashboard.js'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { execFile } from 'node:child_process'
@@ -13,6 +14,7 @@ function localDashboard() {
     name: 'qwentum-local-dashboard',
     configureServer(server) {
       const { root } = server.config
+      const bench = benchDashboard(root)
       const preview = previewServer(root, server.httpServer)
       let sample,
         expires = 0
@@ -33,7 +35,7 @@ function localDashboard() {
         res.setHeader('Cache-Control', 'private, no-store')
         res.setHeader('Content-Type', 'application/json')
         if (
-          req.method !== 'GET' ||
+          (req.method !== 'GET' && !(req.method === 'POST' && req.url.startsWith('/bench/'))) ||
           !['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress) ||
           !/^(?:127\.0\.0\.1|localhost|\[::1\])(?::\d+)?$/.test(req.headers.host ?? '') ||
           req.headers['sec-fetch-site'] !== 'same-origin' ||
@@ -41,6 +43,7 @@ function localDashboard() {
         )
           return res.writeHead(403).end()
         try {
+          if (req.url.startsWith('/bench/')) return await bench(req, res)
           if (req.url === '/reasoning' || req.url.startsWith('/history/')) return await preview(req, res)
           if (req.url === '/answer-key') {
             const file = join(root, '.bench-cache/unified-answers.json')
