@@ -7,8 +7,16 @@ import { Readable } from 'node:stream'
 import { EventEmitter } from 'node:events'
 import { nativePlan, runJobs } from '../src/home/gpqaRun.js'
 import { benchDashboard } from './benchDashboard.js'
-import { checkedGPQA, gpqaHistory, gpqaTrace } from './gpqaReport.js'
+import { checkedEdits, checkedGPQA, gpqaHistory, gpqaTrace } from './gpqaReport.js'
 import { defaultPlan, seal } from '../src/home/contracts.js'
+
+test('Formula preview exposes bounded Q8 aggregates for exactly the candidate and its control', () => {
+  const plan = { entries: [{ id: 'p', control: 's', formula: {} }] }
+  const p = { changed: 1651, norm: 0.12015 }
+  assert.deepEqual(checkedEdits(plan, { p: { ...p, raw: 'private' }, s: p, other: p }), { p, s: p })
+  for (const s of [undefined, { ...p, changed: 2049 }, { ...p, norm: Infinity }, { ...p, norm: 0 }])
+    assert.throws(() => checkedEdits(plan, { p, s }))
+})
 
 const plan = await nativePlan(
   [{ id: 'H29', reference: 'Original', control: 'H37', strength: 100, revision: null }],

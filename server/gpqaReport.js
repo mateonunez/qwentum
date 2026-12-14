@@ -23,6 +23,19 @@ const base = (root) => join(root, '.bench-cache', 'gpqa-home-v1')
 const count = (v) => Number.isSafeInteger(v) && v >= 0
 const matches = (actual, job) => actual && job && Object.keys(job).every((k) => actual[k] === job[k])
 
+export function checkedEdits(plan, measurements) {
+  return Object.fromEntries(
+    plan.entries
+      .filter((e) => e.formula)
+      .flatMap((e) => [e.id, e.control])
+      .map((id) => {
+        const { norm, changed } = measurements[id]
+        check(Number.isFinite(norm) && norm > 0 && count(changed) && changed > 0 && changed <= 2048)
+        return [id, { norm, changed }]
+      }),
+  )
+}
+
 export function checkedHashes(plan, hashes) {
   const entries = runArms(plan.entries).map((arm) => [arm, hashes[arm]])
   check(

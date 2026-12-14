@@ -34,8 +34,16 @@ function blocker(reason, t) {
         'Another test is running. Check again when it finishes.',
       ),
       duplicate: t(
-        'Due versioni hanno gli stessi pesi Q8. Cambia intensità.',
-        'Two versions have identical Q8 weights. Change the strength.',
+        'Una riga Q8 coincide con un’altra o con un metodo registrato. Cambia formula o intensità.',
+        'A Q8 row matches another entry or a registered edit. Change the formula or strength.',
+      ),
+      direction: t(
+        'La formula produce una direzione nulla o indistinguibile. Modifica la formula.',
+        'Direction is zero or indistinguishable. Edit the formula.',
+      ),
+      axes: t(
+        'Le righe del modello non corrispondono a Qwen4 Compact.',
+        'The model rows do not match Qwen4 Compact.',
       ),
       storage: t('Libera spazio sul disco.', 'Free up disk space.'),
       power: t(
@@ -202,7 +210,9 @@ export default function Launch({ lang: { t, fmt }, entries, build, done = 0, res
       )}
       {!import.meta.env.DEV ? (
         <>
-          <strong>{remaining} {t('generazioni', 'generations')}</strong>
+          <strong>
+            {remaining} {t('generazioni', 'generations')}
+          </strong>
           <LocalOnly t={t} />
         </>
       ) : (
@@ -228,6 +238,14 @@ export default function Launch({ lang: { t, fmt }, entries, build, done = 0, res
                   'Confirming starts Qwen4 Compact on this Mac.',
                 )}
               </p>
+              {Object.entries(review.diagnostics ?? {}).map(([id, v]) => (
+                <p key={id}>
+                  <code>{id}</code>
+                  <br />
+                  {t('Norma Q8', 'Q8 norm')} {fmt(v.norm, 5)} · {fmt(v.changed)}/2048{' '}
+                  {t('pesi modificati', 'changed weights')}
+                </p>
+              ))}
               <details>
                 <summary>{t('Piano e pesi verificati', 'Verified plan and weights')}</summary>
                 {Object.entries({ ID: review.plan.digest, ...review.hashes }).map(([key, v]) => (

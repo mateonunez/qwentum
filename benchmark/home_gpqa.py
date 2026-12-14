@@ -246,6 +246,8 @@ def inspect(plan):
         prepared = prepare(plan)
         saved = restore(BASE / plan["digest"], plan, prepared)
         result.update(protocol=prepared["protocol"], hashes=prepared["hashes"], completed=len(saved))
+        if plan["schema"] == FORMULA_SCHEMA:
+            result["diagnostics"] = home_formula.diagnostics(plan, prepared["rows"])
         with LOCK.open() as lock:
             fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
             reason, _ = safety(False)

@@ -130,6 +130,10 @@ class HomeGPQA(TestCase):
         shuffled = np.random.default_rng(74112).permutation(delta)
         self.assertEqual(rows[spec["control"]], g._encode(axes["C"] + shuffled))
         self.assertEqual(len(set(rows.values())), 3)
+        info = g.home_formula.diagnostics(test, rows)
+        self.assertEqual(set(info), {name, spec["control"]})
+        self.assertEqual(info[name]["changed"], int(np.count_nonzero(g._decode(rows[name]) - axes["C"])))
+        self.assertAlmostEqual(info[name]["norm"], 0.12, delta=0.005)
         self.assertEqual(len(g.jobs(test)), 93)
         self.assertEqual(g.jobs(test)[33]["arm"], name)
 

@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { randomBytes } from 'node:crypto'
 import { execFile, spawn } from 'node:child_process'
 import { promisify } from 'node:util'
-import { checkedHashes, gpqaHistory, gpqaSnapshot, gpqaTrace } from './gpqaReport.js'
+import { checkedEdits, checkedHashes, gpqaHistory, gpqaSnapshot, gpqaTrace } from './gpqaReport.js'
 import { runJobs, validateRun } from '../src/home/gpqaRun.js'
 import { jobs, validate } from '../src/home/contracts.js'
 
@@ -307,7 +307,11 @@ export function benchDashboard(root, services = { inspect, start }) {
         if (gpqa && result.ready === true) {
           const expected = runJobs(plan).filter((j) => until === 'long' || j.lane === 'short').length
           check(count(result.completed) && result.completed < expected)
-          proof = { hashes: checkedHashes(plan, result.hashes), completed: result.completed }
+          proof = {
+            hashes: checkedHashes(plan, result.hashes),
+            completed: result.completed,
+            diagnostics: checkedEdits(plan, result.diagnostics),
+          }
         }
         const ready =
           result.ready === true && sha.test(result.protocol) && !result.holds.length && !worker && !launching

@@ -95,3 +95,16 @@ def build(formula, axes):
         results.append(row)
     check(results[0] != results[1], "duplicate")
     return results
+
+
+def diagnostics(plan, rows):
+    """Report only aggregate decoded changes. No model values leave the worker."""
+    report = {}
+    for entry in plan["entries"]:
+        if "formula" not in entry:
+            continue
+        base = _decode(rows["Original"])
+        for arm in (entry["id"], entry["control"]):
+            delta = _decode(rows[arm]) - base
+            report[arm] = {"norm": float(np.linalg.norm(delta)), "changed": int(np.count_nonzero(delta))}
+    return report
