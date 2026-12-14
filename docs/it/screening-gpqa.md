@@ -2,6 +2,22 @@
 
 [English](../gpqa-screening.md) · [Apri Screening GPQA](http://127.0.0.1:5173/#home/gpqa/it) · [Prepara una prova](benchmark.md)
 
+## Avviare un confronto locale dalla Home
+
+1. Apri [Nuova variante](http://127.0.0.1:5173/#home/gpqa/new/it). Per esempio, scegli H37 al 75% rispetto a Originale. Per ripetere un metodo registrato al 100%, aprilo in **Confronta** e scegli **Prova su GPQA**. Per più metodi spunta le righe e apri **Prepara**.
+2. Per dare un nome all’idea, salva un’ipotesi in [Nuova proposta](http://127.0.0.1:5173/#home/propose/it), scegli **Prepara test GPQA** e indica una direzione. Il piano conserva l’impronta della revisione e il riferimento dichiarato. Usa questa strada solo se la formula sotto realizza la modifica proposta. Un nuovo decoder, una nuova direzione dei pesi o un verificatore come H33.1 richiedono un’implementazione dedicata.
+3. Scegli obiettivo e punto di arresto. **Breve → Esteso** usa tutte le 31 domande. **Solo Breve** si ferma dopo 11. I controlli comuni girano una volta per gruppo. Nell’esempio servono 33 generazioni su Breve e 60 su Esteso per Originale, H37 e Mix-H37-75. Ogni esecuzione genera nuove risposte senza copiare esiti dall’archivio.
+4. **Verifica piano** controlla dati e risorse locali senza avviare il modello. Rivedi conteggi e pesi. **Conferma e avvia** autorizza solo quel piano fino al punto di arresto scelto. Se il piano cambia o la verifica scade, ripeti il controllo. Ricaricando la stessa scheda ritrovi le modifiche alla bozza. L’autorizzazione scade.
+5. [Live](http://127.0.0.1:5173/#home/gpqa/runs/it) si aggiorna ogni cinque secondi. Seleziona una domanda per consultare traccia locale, tempo attivo e token. **Pausa** richiede lo stop al controllo successivo. Per continuare scegli la stessa esecuzione in Live, verificala e premi **Conferma e riprendi**. Si riparte dalla prima risposta senza valutazione. Partire da Prepara crea una prova distinta.
+
+### Cosa cambia nel modello
+
+Il motore locale accetta fino a 12 candidate tra le dieci modifiche statiche registrate e le loro varianti a intensità ridotta. Per queste ultime decodifica la riga originale di chiusura C e la riga registrata D, poi codifica una volta `Q8(C + s/100 × (D − C))` con s intero da 1 a 99. Il controllo usa D al 100%. Il riferimento del confronto può differire da C. Due righe identiche dopo la quantizzazione bloccano l’avvio. Il motore applica ogni riga a una copia privata. Il testo della proposta resta descrittivo.
+
+Servono il servizio di sviluppo (`npm run dev`), l’ambiente macOS/APFS predisposto, Qwen4 Compact, le versioni previste di Strata e del tokenizer, GPQA in inglese e il registro privato Q8. La versione pubblica permette di vedere il piano. Il [motore](../../benchmark/home_gpqa.py) condivide il blocco dei benchmark, usa un solo processo di inferenza con attività obiettivo del 50% e richiede alimentazione, almeno il 70% di carica all’avvio e 12 GiB liberi. Si ferma se manca la corrente, la carica scende al 10% o meno, la pressione sulla memoria diventa critica o lo spazio non basta. Piani, risultati e tracce in `.bench-cache` restano privati.
+
+Live confronta solo le domande valutate per candidata, riferimento e controllo. Le percentuali positive sui costi indicano risparmio. Il tempo attivo comprende elaborazione del prompt e lettura dei punteggi per token. Il tempo totale comprende le pause. Gli esiti restano esplorativi anche dopo entrambi i gruppi. Conferma indipendente e trasferimento richiedono decisioni separate.
+
 ## Leggere un confronto
 
 Apri [H37](http://127.0.0.1:5173/#home/gpqa/H37/it). Breve usa 11 domande con un massimo di 1.024 token. Esteso usa 20 domande diverse a 4.096 token. Per stimare l’effetto del budget servono le stesse domande a entrambe le soglie. La differenza fra queste due percentuali comprende anche la difficoltà delle domande.
@@ -25,9 +41,11 @@ Lo storico include controlli e supplementi completi. Breve copre 67 versioni ed 
 
 I compiti e i punteggi dello studio restano separati. Qwentum controlla i vincoli dei file. L’operatore verifica a parte accesso effettivo, numero di chiamate e provenienza delle misure.
 
-## Dalla proposta al file di screening
+## Misure esterne facoltative
 
-1. Salva **Nuova proposta** oppure scegli un metodo dal catalogo. Cerca per codice o nome, anche fra le ipotesi senza misure. Spunta le candidate. **Selezione** conserva in questo browser ordine, riferimento e obiettivo. Puoi cercare anche le vecchie revisioni D insieme alle P-local. Le proposte locali mantengono il proprio riferimento e la revisione. Le proiezioni del Lab restano stime.
+Apri **Prepara → Avanzate** per la selezione salvata e lo scambio di file con altre implementazioni.
+
+1. Salva **Nuova proposta** oppure scegli un metodo dal catalogo. Cerca per codice o nome, anche fra le ipotesi senza misure. Spunta le candidate. La selezione salvata conserva in questo browser ordine, riferimento e obiettivo. Puoi cercare anche le vecchie revisioni D insieme alle P-local. Le proposte locali mantengono il proprio riferimento e la revisione. Le proiezioni del Lab restano stime.
 2. Scegli **Correggere errori**, **Ridurre tempo e token** o **Stessa sequenza, più veloce**. Scarica **Modello screening**. Prima delle misure native, fissa separatamente implementazione, controllo, ambiente e budget. Questa vista non invia dati e non avvia inferenze.
 3. Completa il file `qwentum.gpqa.discovery.v1` con le misure locali private. Puoi importare prima Breve completo e lasciare Esteso vuoto. Per aggiungere Esteso importa il file combinato con la stessa selezione. Ogni importazione sostituisce la vista di sessione. Conserva il file originale in privato.
 
@@ -46,6 +64,6 @@ Esporta **Bozza di conferma**. Per le candidate importate con entrambi i gruppi 
 
 In **Conferma** apri l’intera [campagna v2](../../src/home/campaign.js) prima delle prove. Mantieni in un’unica famiglia fino a 300 ipotesi dichiarate, incluse le varianti esplorate. Conserva l’impronta del piano. Scarica il modello dei risultati e importa per ciascun gruppo misure e replica distinta. Per ogni ipotesi conta il test appaiato meno favorevole fra riferimento e controllo, sui due budget e sulle repliche. La correzione di Holm copre tutta la famiglia. Con 300 ipotesi, anche nel caso migliore servono almeno 13 confronti favorevoli senza perdite per il primo rifiuto dell’ipotesi nulla. È una soglia teorica. La potenza effettiva dipende dall’effetto atteso. Undici domande non bastano.
 
-**Aggiungi alla bozza** apre un piano separato solo per i metodi registrati. Discussione, selezione e revisione lasciano ferma la coda. Per i metodi **Solo GPQA** come H33.1 serve un verificatore adatto al compito finale. Valuta separatamente le risposte aperte.
+**Aggiungi al trasferimento** apre un piano separato solo per i metodi registrati. Discussione, selezione e revisione lasciano ferma la coda. Per i metodi **Solo GPQA** come H33.1 serve un verificatore adatto al compito finale. Valuta separatamente le risposte aperte.
 
 Per la manutenzione, `node scripts/gpqa-screen.mjs` ricostruisce l’indice pubblico dai report completi dopo un aggiornamento autorizzato delle evidenze. `node --test src/home/gpqa.test.js` controlla indice e importazioni. Conserva intatta l’edizione citabile del catalogo.

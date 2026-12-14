@@ -2,6 +2,22 @@
 
 [Italiano](it/screening-gpqa.md) · [Open GPQA screening](http://127.0.0.1:5173/#home/gpqa/en) · [Plan a trial](benchmarks.md)
 
+## Run a local comparison in Home
+
+1. Open [New variant](http://127.0.0.1:5173/#home/gpqa/new/en). For example, choose H37 at 75% against Original. To repeat a registered method at full strength, open it in **Compare** and choose **Test on GPQA**. For several methods, tick the rows and open **Prepare**.
+2. For a named idea, save a hypothesis in [New proposal](http://127.0.0.1:5173/#home/propose/en), choose **Prepare GPQA test**, then select a direction. The plan binds the revision digest and keeps its declared baseline. Use this path only if the formula below implements the proposed change. A new decoder, a new weight direction or a verifier such as H33.1 needs a dedicated implementation.
+3. Choose the goal and stop point. **Short → Long** uses all 31 questions. **Short only** stops after 11. Shared controls run once per panel. The H37 example needs 33 Short and 60 Long generations for Original, H37 and Mix-H37-75. This is a new run, with no grades copied from the archive.
+4. **Check plan** validates the local assets and resources without inference. Review the counts and weights. **Confirm and start** authorizes only this plan and stop point. A changed plan or expired check requires another check. Draft edits survive a refresh in the same tab. Launch tickets do not.
+5. [Live](http://127.0.0.1:5173/#home/gpqa/runs/en) refreshes every five seconds. Pick a question to inspect its local trace, active time and tokens. **Pause** requests a stop at the next check. To continue, select the same run in Live, check it again and choose **Confirm and resume**. Only ungraded work repeats. Starting from Prepare creates a separate run.
+
+### What changes in the model
+
+The local worker accepts up to 12 candidates from the ten registered static edits and their reduced-strength variants. For the latter, it decodes the original closing row C and registered row D, then encodes `Q8(C + s/100 × (D − C))` once at an integer strength from 1 to 99. The control uses the full edit D. The comparison baseline can differ from C. Identical encoded rows block launch. The worker applies each row to a private clone. Proposal text never executes.
+
+Local execution needs the development service (`npm run dev`), the prepared macOS/APFS environment, Qwen4 Compact, pinned Strata, tokenizer, English GPQA assets and the private Q8 registry. The public build can preview the plan. The [worker](../benchmark/home_gpqa.py) shares the benchmark lock, runs one worker at 50% target duty and requires AC power, at least 70% charge at launch and 12 GiB free. Unplugging, 10% charge or less, unsafe memory pressure or insufficient space stops work. Plans, reports and traces under `.bench-cache` are private.
+
+Live compares only questions graded for the candidate, reference and control. Positive cost percentages indicate savings. Active time includes prompt processing and stepwise readout. Elapsed time includes pacing. Outcomes are exploratory even after both panels finish. Independent validation and transfer require separate decisions.
+
 ## Read one comparison
 
 Open [H37](http://127.0.0.1:5173/#home/gpqa/H37/en). The 11 Short questions have a 1,024-token cap. Long uses 20 different questions at 4,096. Never subtract the two percentages to estimate a budget effect. A budget experiment needs the same questions at both caps.
@@ -25,9 +41,11 @@ The historical screen includes controls and completed supplements. Short covers 
 
 The paper's tasks and scores are separate. Qwentum enforces file constraints locally. Runtime access, actual forward counts and measurement provenance need independent checks by the operator.
 
-## From a proposal to a screening file
+## Optional external measurements
 
-1. Save **New proposal** or pick a catalog method. Search a code or name across the catalog, including unmeasured entries. Select candidates with the checkboxes. **Selection** keeps the order, reference and objective on this browser. Earlier D revisions remain searchable alongside P-local revisions. A local proposal retains its own reference and revision. Lab projections are assumptions only.
+Open **Prepare → Advanced** for the saved selection and file workflow. This separate interface exchanges measurements with other implementations.
+
+1. Save **New proposal** or pick a catalog method. Search a code or name across the catalog, including unmeasured entries. Select candidates with the checkboxes. The saved selection keeps the order, reference and objective on this browser. Earlier D revisions remain searchable alongside P-local revisions. A local proposal retains its own reference and revision. Lab projections are assumptions only.
 2. Choose **Correct errors**, **Save time and tokens** or **Same sequence, faster**. Download **Screening template**. Freeze the intended implementation, ablation, environment and budgets externally before collecting native observations. No upload or inference starts in this view.
 3. Fill in the exported `qwentum.gpqa.discovery.v1` file using private local measurements. Import complete Short panels first. Long can stay blank. To add Long, import the combined file for the same selection. Each import replaces the session view. Keep the original file privately.
 
@@ -46,6 +64,6 @@ Export **Validation draft**. Complete pairs of imported panels carry their file 
 
 In **Validate**, open the entire [v2 campaign](../src/home/campaign.js) before testing. Keep one family of at most 300 declared claims, including searched variants. Retain the seal. Download the evidence template and import both measurements and a distinct repeat for each panel. The least favorable paired test against reference and control across both budgets and repeats determines the claim p-value. Holm adjustment covers the whole family. At 300 claims the smallest possible first rejection requires at least 13 favorable signs with no losses. This is a theoretical floor. Power depends on the expected effect. An 11-question panel cannot meet it.
 
-**Add to draft** opens a separate plan editor only for registered methods. A discussion, selection or review never starts a job. **GPQA only** methods such as H33.1 need a task-specific verifier before transfer. Review open-ended tasks separately.
+**Add to transfer** opens a separate plan editor only for registered methods. A discussion, selection or review never starts a job. **GPQA only** methods such as H33.1 need a task-specific verifier before transfer. Review open-ended tasks separately.
 
 For maintainers, `node scripts/gpqa-screen.mjs` rebuilds the compact public index from complete reports after an authorized evidence update. `node --test src/home/gpqa.test.js` checks the projection and import boundaries. Keep the cited catalog edition intact.

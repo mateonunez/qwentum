@@ -6,7 +6,7 @@
 | --- | --- |
 | Riprodurre il grafico di un’ipotesi | [Laboratorio](http://127.0.0.1:5173/#lab/it) · [Leggere un grafico e salvare una revisione](it/ipotesi.md#contratto-del-lab) |
 | Preparare un confronto senza avviare un modello | [Piano e live](http://127.0.0.1:5173/#home/live/it) · [Scegliere le ipotesi](it/benchmark.md) |
-| Valutare un’ipotesi nuova o già misurata | [Screening GPQA](it/screening-gpqa.md) · [Confronta H37](http://127.0.0.1:5173/#home/gpqa/H37/it) |
+| Valutare un’ipotesi nuova o già misurata | [Screening GPQA](it/screening-gpqa.md) · [Nuova variante](http://127.0.0.1:5173/#home/gpqa/new/it) · [Live](http://127.0.0.1:5173/#home/gpqa/runs/it) · [Confronta H37](http://127.0.0.1:5173/#home/gpqa/H37/it) |
 | Passare da uno studio a una proposta | [Ricerca e fonti](http://127.0.0.1:5173/#hypotheses/research/it) · [Esempio](it/benchmark.md#da-uno-studio-a-una-proposta) |
 | Preparare una prova locale e interpretare la classifica | [Home e piani di confronto](it/benchmark.md) · [Contratti](../benchmark/CONTRACTS.md) |
 | Esplorare il progetto senza installare il modello | [Ambiente locale](it/ambiente.md) |

@@ -14,6 +14,8 @@
 
 ### Benchmark plans
 
+- Prepare, check, launch, pause and resume [local GPQA runs](docs/gpqa-screening.md) in Home. Compare registered Q8 edits or a reduced-strength variant against a baseline and control. Local results and traces stay separate from the public edition.
+
 - [Home](docs/benchmarks.md) prepares budget pilots and comparisons across Terminal-Bench, DeepSWE and NL2Repo tasks. A separate local action releases a run.
 - Choose up to ten static edits alongside Original in [v3](benchmark/CONTRACTS.md). Existing v2 plans retain their registry and digest. Compare prior GPQA results separately from new trials.
 - Trace a paper to a catalog entry and draft a revision with a prediction, control and falsifier. Proposals require review before registration.
