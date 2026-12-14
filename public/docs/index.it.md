@@ -203,7 +203,7 @@ Edizione GPQA 2026-12-13T21:41:07.078Z. I conteggi indicano il numero di schede.
 | [R107](cards/study/R107.it.md) | Ragionamento parallelo silenzioso | In attesa | Aperto |
 | [R108](cards/study/R108.it.md) | Quando anticipare la risposta? | Archiviare | Negativo |
 
-## Proposte · 103
+## Proposte · 111
 
 | ID | Nome | Tema | Stato |
 | --- | --- | --- | --- |
@@ -310,3 +310,11 @@ Edizione GPQA 2026-12-13T21:41:07.078Z. I conteggi indicano il numero di schede.
 | [P101](cards/proposal/P101.it.md) | Il valore dei prossimi quattro token | Programmare il futuro nei pesi | Solo offline |
 | [P102](cards/proposal/P102.it.md) | Due punti per anticipare la chiusura | Programmare il futuro nei pesi | Solo offline |
 | [P103](cards/proposal/P103.it.md) | Proteggere il percorso fino alla chiusura | Programmare il futuro nei pesi | Solo offline |
+| [P104](cards/proposal/P104.it.md) | Distillare il rivale storico | Programmare il futuro nei pesi | Solo offline |
+| [P105](cards/proposal/P105.it.md) | La storia in un solo stato | Programmare il futuro nei pesi | Solo offline |
+| [P106](cards/proposal/P106.it.md) | La quarta alternativa | Programmare il futuro nei pesi | Solo offline |
+| [P107](cards/proposal/P107.it.md) | Il complemento dai soli pesi | Programmare il futuro nei pesi | Solo offline |
+| [P108](cards/proposal/P108.it.md) | Distillare il margine più debole | Programmare il futuro nei pesi | Solo offline |
+| [P109](cards/proposal/P109.it.md) | Stabilità a parità di sicurezza | Programmare il futuro nei pesi | Solo offline |
+| [P110](cards/proposal/P110.it.md) | Direzione verso il rivale | Programmare il futuro nei pesi | Solo offline |
+| [P111](cards/proposal/P111.it.md) | Memoria nello spazio nullo | Programmare il futuro nei pesi | Solo offline |

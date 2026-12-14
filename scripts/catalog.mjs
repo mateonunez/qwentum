@@ -246,8 +246,8 @@ export function records({ scores }) {
       rule: p.formula,
       source:
         p.kind === 'future'
-          ? existsSync(futurePath)
-            ? futurePath
+          ? existsSync(p.path ?? futurePath)
+            ? p.path ?? futurePath
             : 'research/screen/future-weights-v1.json'
           : retired
             ? 'research/screen/future-evidence.md'

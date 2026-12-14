@@ -529,7 +529,8 @@
                 "goal": {
                   "enum": [
                     "exact",
-                    "speed"
+                    "speed",
+                    "quality"
                   ]
                 },
                 "family": {

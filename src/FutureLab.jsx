@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { ArrowLeft, ArrowUpRight, FlaskConical, RotateCcw } from 'lucide-react'
+import StabilityLab from './StabilityLab.jsx'
+import RivalLab from './RivalLab.jsx'
 import experiment from '../research/screen/future-weights-v1.json'
 import refit from '../research/screen/future-refit-v2.json'
 import { futureTrials, futureLink } from '../research/screen/futureProposals.js'
@@ -8,7 +10,7 @@ import './future-lab.css'
 
 const { P101: priceData, P102: mix, P103: guard } = experiment
 const colors = ['var(--lime)', 'var(--violet)', '#ffc17d']
-const order = ['P102', 'P103', 'P101']
+const order = ['P102', 'P103', 'P101', 'P104', 'P105', 'P106', 'P107', 'P108', 'P109', 'P110', 'P111']
 
 function Plane({ t, caption, labels, ticks, xTitle, children, onPick }) {
   const x = (fraction) => 72 + fraction * 624
@@ -482,17 +484,33 @@ function Costs({ t, fmt }) {
   )
 }
 
-const planes = { P101: Costs, P102: Crossing, P103: Protection }
+const planes = {
+  P101: Costs,
+  P102: Crossing,
+  P103: Protection,
+  P109: StabilityLab,
+  P110: StabilityLab,
+  P111: StabilityLab,
+}
 export default function FutureLab({ id, t, lang }) {
   const [revision, reset] = useState(0)
   const proposal = futureTrials.find((p) => p.id === id)
-  const View = planes[id]
+  const View = planes[id] ?? RivalLab
+  const rivals = View === RivalLab
   const fmt = (v, d) =>
     v.toLocaleString(lang === 'it' ? 'it-IT' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d })
   const names = [
     t('La soglia', 'The threshold'),
     t('Le protezioni', 'The constraints'),
     t('Il costo', 'The cost'),
+    t('Rivale', 'Rival'),
+    t('Stato', 'State'),
+    t('Quarta', 'Fourth'),
+    t('Righe', 'Rows'),
+    t('Margine', 'Margin'),
+    t('Stabilità', 'Stability'),
+    t('Direzione', 'Direction'),
+    t('Residuo', 'Residual'),
   ]
   return (
     <div className="fw">
@@ -502,16 +520,30 @@ export default function FutureLab({ id, t, lang }) {
           {t('Pesi BF16', 'BF16 weights')}
         </a>
         <span>
-          <FlaskConical /> Qwen4 Compact · {t('Replay di sviluppo', 'Development replay')} · 6{' '}
-          {t('tracce', 'traces')}
+          <FlaskConical /> Qwen4 Compact ·{' '}
+          {View === StabilityLab
+            ? t('Stabilità · replay offline', 'Stability · offline replay')
+            : rivals
+              ? t('Analisi offline · H33.1', 'Offline analysis · H33.1')
+              : t('Replay di sviluppo · 6 tracce', 'Development replay · 6 traces')}
         </span>
       </div>
       <h1>Future-Weight Programming</h1>
       <p>
-        {t(
-          'Possiamo usare ciò che accadrà fra qualche token per costruire un peso che agisca già ora?',
-          'Can we use what happens a few tokens later to build a weight that acts now?',
-        )}
+        {View === StabilityLab
+          ? t(
+              'Possiamo distinguere una risposta corretta da una risposta sicura ma errata?',
+              'Can we distinguish a correct answer from a confident mistake?',
+            )
+          : rivals
+            ? t(
+                'Possiamo ritrovare il rivale di H33.1 e decidere se sceglierlo senza nuove richieste?',
+                'Can we recover the H33.1 rival and decide whether to switch without new requests?',
+              )
+            : t(
+                'Possiamo usare ciò che accadrà fra qualche token per costruire un peso che agisca già ora?',
+                'Can we use what happens a few tokens later to build a weight that acts now?',
+              )}
       </p>
       <div className="fwLine fwTabs">
         <div className="fwPills">
@@ -528,7 +560,7 @@ export default function FutureLab({ id, t, lang }) {
         </button>
       </div>
       <div className="fwPlanes">
-        <View key={id + revision} t={t} fmt={fmt} />
+        <View key={id + revision} t={t} fmt={fmt} id={id} lang={lang} />
       </div>
       <section className="fwPanel fwDecision">
         <div className="fwLine">

@@ -214,10 +214,17 @@ export function Evidence({ r, data, t, lang }) {
           <p>{s.finding[lang]}</p>
           <p>{s.reopen[lang]}</p>
           <p className="ql-note">
-            {t(
-              'Sei tracce già osservate. Nessuna prova nativa.',
-              'Six previously seen traces. No native trial.',
-            )}
+            {s.family === 'answer-stability-v1'
+              ? t('Domande già viste. Nessuna nuova inferenza.', 'Previously seen questions. No new inference.')
+              : s.family === 'historical-rival-v1'
+              ? t(
+                  'Sei gruppi di sviluppo e due gruppi GPQA già osservati. Nessun nuovo test nativo.',
+                  'Six development groups and two GPQA panels already inspected. No new native trial.',
+                )
+              : t(
+                  'Sei tracce già osservate. Nessuna prova nativa.',
+                  'Six previously seen traces. No native trial.',
+                )}
           </p>
           <a href={'#lab/future/' + r.id + '/' + lang}>{t('Esplora in Lab', 'Explore in Lab')} ↗</a>
           <a href={r.inspiration} target="_blank" rel="noopener noreferrer">

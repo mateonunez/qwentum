@@ -1,0 +1,614 @@
+{
+  "family": "answer-stability-v1",
+  "split": "development",
+  "archive": "056a095d221969669d4ccd26eb699a41762b65b4ba1bd183166c351f72b8eb3d",
+  "sources": {
+    "benchmark/gpqa-scores.json": "c91836a8ff3badadc730e0c99cf06b1a736121afef7fe43df280fc7601b1c8b4",
+    "benchmark/margin-scores.json": "a74699caec0f536ad7136721191d7dee8771cea66db09b1b5727ce9ab830177d",
+    "benchmark/margin-detail.json": "2adea55d47c2c00a3f4a172282f059abc3d41ce8bfd98e5e5c1869093708d4f7",
+    "benchmark/h33-plan-v1.json": "3dbb72bdfdd44e18fcc715ccf1b37459a3eba7341595bec7de5608f91c5b426e",
+    "public/trajectories.json": "105de122826dbf0615551bc8716dfba0f3e7a7ca4758f26a11152cfea13f7e19",
+    "public/high.json": "d2e3f8a873506dd3efbb2c28ae200e00c789bb7f571c5f2937d10001b5fab3f7",
+    "public/efficiency.json": "a9abdb45aa0d960e80934aaa572438941195efd0cfa9851856c53cf0692e8a06",
+    "research/screen/historical-rival-v1.json": "fcc9be2562a0cdbbb9aecc2d35bdeaef7817410db5a9db6b820ce532ba9edc30",
+    "research/screen/historical_rival.py": "5634ef4d56c720f385c190be68484be6844370ea363e866c581dc2a9a55dbcf5",
+    "research/screen/sky.py": "82f575e2649eb870cd9c737f9fda47effe93f1b2be66072fc691be6c2e9c548d",
+    "research/screen/ceilings.py": "2b04c076d9371dd1a4e762943dd6326e0c18618adab4743a4a1146c417b72117",
+    "research/screen/stability.py": "a032e342a47f7f076188db7424693b6f6e1375ea45ae6f7129b309a601e05d5a",
+    "public/dimension-gpqa-final-v1.json": "17678b5c633909aa4a33e43339538927b3cce784b5f4e949a389527eefddaed5",
+    "public/dimension-gpqa-focus-v1.json": "bddb67a3ee8266f5ea5fe48dabd8bf241dfd7b6fb76de1d053fc94e1739686ac"
+  },
+  "head": "12f00b8314458c63a57e328bf26e7d6e935e1ca1b1ecfd726de701461a66fc96",
+  "exposed": [
+    "Diamond 1\u2013198",
+    "Main 1\u2013250",
+    "H36 Short and Long",
+    "dev-1 to dev-6"
+  ],
+  "extraReplayRequests": 0,
+  "nativeMs": null,
+  "nativeFixes": null,
+  "off": {
+    "diamond": {
+      "n": 198,
+      "correct": 85,
+      "changed": 1,
+      "differentBoundary": 1,
+      "all": {
+        "pairs": 9605,
+        "confidence": 6549,
+        "gap": 6452,
+        "radius": 6441,
+        "entropy": 4594,
+        "stability": 5120,
+        "boundary": 5062,
+        "other": 4905
+      },
+      "matched": {
+        "sameWinner": {
+          "pairs": 42,
+          "confidence": 22,
+          "gap": 18,
+          "radius": 17,
+          "entropy": 20,
+          "stability": 24,
+          "boundary": 25,
+          "other": 22,
+          "band": [
+            0.4221,
+            0.7088
+          ]
+        },
+        "samePair": {
+          "pairs": 34,
+          "confidence": 23,
+          "gap": 20,
+          "radius": 20,
+          "entropy": 21,
+          "stability": 14,
+          "boundary": 18,
+          "other": 14,
+          "band": [
+            0.2637,
+            0.5778
+          ]
+        },
+        "onePoint": {
+          "pairs": 35,
+          "confidence": 19,
+          "gap": 12,
+          "radius": 11,
+          "entropy": 14,
+          "stability": 20,
+          "boundary": 21,
+          "other": 18,
+          "band": [
+            0.4086,
+            0.7202
+          ]
+        },
+        "fivePoints": {
+          "pairs": 51,
+          "confidence": 27,
+          "gap": 23,
+          "radius": 22,
+          "entropy": 25,
+          "stability": 31,
+          "boundary": 29,
+          "other": 29,
+          "band": [
+            0.4708,
+            0.7297
+          ]
+        },
+        "anyWinner": {
+          "pairs": 61,
+          "confidence": 38,
+          "gap": 25,
+          "radius": 25,
+          "entropy": 23,
+          "stability": 34,
+          "boundary": 37,
+          "other": 34,
+          "band": [
+            0.433,
+            0.6749
+          ]
+        },
+        "gapMatch": {
+          "pairs": 28,
+          "confidence": 17,
+          "gap": 18,
+          "radius": 16,
+          "entropy": 12,
+          "stability": 17,
+          "boundary": 17,
+          "other": 15,
+          "band": [
+            0.4241,
+            0.7643
+          ]
+        }
+      }
+    },
+    "main": {
+      "n": 250,
+      "correct": 95,
+      "changed": 1,
+      "differentBoundary": 7,
+      "all": {
+        "pairs": 14725,
+        "confidence": 8445,
+        "gap": 8328,
+        "radius": 8322,
+        "entropy": 6463,
+        "stability": 7447,
+        "boundary": 6828.5,
+        "other": 7986
+      },
+      "matched": {
+        "sameWinner": {
+          "pairs": 64,
+          "confidence": 37,
+          "gap": 35,
+          "radius": 34,
+          "entropy": 32,
+          "stability": 37,
+          "boundary": 30,
+          "other": 37,
+          "band": [
+            0.4561,
+            0.6913
+          ]
+        },
+        "samePair": {
+          "pairs": 43,
+          "confidence": 21,
+          "gap": 18,
+          "radius": 18,
+          "entropy": 20,
+          "stability": 21,
+          "boundary": 21,
+          "other": 22,
+          "band": [
+            0.3462,
+            0.6325
+          ]
+        },
+        "onePoint": {
+          "pairs": 49,
+          "confidence": 30,
+          "gap": 28,
+          "radius": 27,
+          "entropy": 26,
+          "stability": 29,
+          "boundary": 23,
+          "other": 30,
+          "band": [
+            0.4525,
+            0.7178
+          ]
+        },
+        "fivePoints": {
+          "pairs": 81,
+          "confidence": 45,
+          "gap": 43,
+          "radius": 42,
+          "entropy": 41,
+          "stability": 47,
+          "boundary": 41,
+          "other": 46,
+          "band": [
+            0.4715,
+            0.6817
+          ]
+        },
+        "anyWinner": {
+          "pairs": 88,
+          "confidence": 41,
+          "gap": 42,
+          "radius": 40,
+          "entropy": 41,
+          "stability": 49,
+          "boundary": 41,
+          "other": 48,
+          "band": [
+            0.4528,
+            0.6561
+          ]
+        },
+        "gapMatch": {
+          "pairs": 36,
+          "confidence": 17,
+          "gap": 10,
+          "radius": 15,
+          "entropy": 19,
+          "stability": 20,
+          "boundary": 18,
+          "other": 19,
+          "band": [
+            0.3958,
+            0.7046
+          ]
+        },
+        "without157": {
+          "pairs": 64,
+          "confidence": 36,
+          "gap": 34,
+          "radius": 33,
+          "entropy": 32,
+          "stability": 36,
+          "boundary": 30,
+          "other": 36,
+          "band": [
+            0.4409,
+            0.6771
+          ]
+        }
+      }
+    }
+  },
+  "high": {
+    "short": {
+      "n": 11,
+      "ids": [
+        "E27",
+        "E28",
+        "E30",
+        "E36",
+        "E41",
+        "E54",
+        "E62",
+        "E66",
+        "E81",
+        "E90",
+        "E92"
+      ],
+      "available": 8,
+      "correct": 6,
+      "all": {
+        "pairs": 12,
+        "cosine": 5,
+        "noRepeat": 5.0,
+        "stability": 4,
+        "shorter": 10.5
+      }
+    },
+    "long": {
+      "n": 20,
+      "ids": [
+        "E32",
+        "E33",
+        "E39",
+        "E44",
+        "E47",
+        "E49",
+        "E52",
+        "E57",
+        "E64",
+        "E68",
+        "E70",
+        "E74",
+        "E79",
+        "E80",
+        "E82",
+        "E88",
+        "E89",
+        "E91",
+        "E94",
+        "E95"
+      ],
+      "available": 17,
+      "correct": 4,
+      "all": {
+        "pairs": 52,
+        "cosine": 21,
+        "noRepeat": 35.0,
+        "stability": 24,
+        "shorter": 38
+      }
+    }
+  },
+  "grid": [
+    64,
+    128,
+    256,
+    512
+  ],
+  "groups": [
+    {
+      "id": "dev-1",
+      "n": 4,
+      "correct": 2,
+      "all": {
+        "pairs": 4,
+        "direction": 4,
+        "stability": 0,
+        "recent": 3,
+        "gap": 0
+      },
+      "direct": {
+        "nextLeader": 0,
+        "recentLeader": 0,
+        "candidate": 2,
+        "recentCandidate": 4,
+        "nativeCandidate": 2,
+        "top2": 2
+      },
+      "residual": {
+        "scores": {
+          "matches": 0,
+          "allExclusions": 1,
+          "mse": 3.72862
+        },
+        "prior": {
+          "matches": 0,
+          "allExclusions": 1,
+          "mse": 2.407411
+        },
+        "null": {
+          "matches": 1,
+          "allExclusions": 2,
+          "mse": 4.075112
+        },
+        "shift": {
+          "matches": 1,
+          "allExclusions": 2,
+          "mse": 3.508118
+        },
+        "controlHistogram": [
+          39,
+          5,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "dev-2",
+      "n": 4,
+      "correct": 4,
+      "all": {
+        "pairs": 0,
+        "direction": 0,
+        "stability": 0,
+        "recent": 0,
+        "gap": 0
+      },
+      "direct": {
+        "nextLeader": 0,
+        "recentLeader": 0,
+        "candidate": 1,
+        "recentCandidate": 0,
+        "nativeCandidate": 0,
+        "top2": 3
+      },
+      "residual": {
+        "scores": {
+          "matches": 3,
+          "allExclusions": 3,
+          "mse": 4.873627
+        },
+        "prior": {
+          "matches": 2,
+          "allExclusions": 2,
+          "mse": 3.492073
+        },
+        "null": {
+          "matches": 3,
+          "allExclusions": 3,
+          "mse": 4.462783
+        },
+        "shift": {
+          "matches": 2,
+          "allExclusions": 2,
+          "mse": 6.705158
+        },
+        "controlHistogram": [
+          0,
+          0,
+          3,
+          38,
+          3
+        ]
+      }
+    },
+    {
+      "id": "dev-3",
+      "n": 4,
+      "correct": 4,
+      "all": {
+        "pairs": 0,
+        "direction": 0,
+        "stability": 0,
+        "recent": 0,
+        "gap": 0
+      },
+      "direct": {
+        "nextLeader": 4,
+        "recentLeader": 4,
+        "candidate": 1,
+        "recentCandidate": 1,
+        "nativeCandidate": 4,
+        "top2": 4
+      },
+      "residual": {
+        "scores": {
+          "matches": 0,
+          "allExclusions": 1,
+          "mse": 11.256854
+        },
+        "prior": {
+          "matches": 0,
+          "allExclusions": 1,
+          "mse": 11.014047
+        },
+        "null": {
+          "matches": 0,
+          "allExclusions": 1,
+          "mse": 11.56002
+        },
+        "shift": {
+          "matches": 0,
+          "allExclusions": 1,
+          "mse": 11.348363
+        },
+        "controlHistogram": [
+          31,
+          13,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "dev-4",
+      "n": 4,
+      "correct": 2,
+      "all": {
+        "pairs": 4,
+        "direction": 2,
+        "stability": 4,
+        "recent": 1,
+        "gap": 3
+      },
+      "direct": {
+        "nextLeader": 1,
+        "recentLeader": 1,
+        "candidate": 2,
+        "recentCandidate": 2,
+        "nativeCandidate": 3,
+        "top2": 3
+      },
+      "residual": {
+        "scores": {
+          "matches": 2,
+          "allExclusions": 5,
+          "mse": 0.637277
+        },
+        "prior": {
+          "matches": 2,
+          "allExclusions": 6,
+          "mse": 0.544992
+        },
+        "null": {
+          "matches": 2,
+          "allExclusions": 7,
+          "mse": 0.537326
+        },
+        "shift": {
+          "matches": 2,
+          "allExclusions": 5,
+          "mse": 0.765925
+        },
+        "controlHistogram": [
+          0,
+          0,
+          44,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "dev-5",
+      "n": 4,
+      "correct": 1,
+      "all": {
+        "pairs": 3,
+        "direction": 2,
+        "stability": 2,
+        "recent": 1,
+        "gap": 3
+      },
+      "direct": {
+        "nextLeader": 1,
+        "recentLeader": 3,
+        "candidate": 1,
+        "recentCandidate": 3,
+        "nativeCandidate": 1,
+        "top2": 4
+      },
+      "residual": {
+        "scores": {
+          "matches": 4,
+          "allExclusions": 8,
+          "mse": 10.207168
+        },
+        "prior": {
+          "matches": 4,
+          "allExclusions": 8,
+          "mse": 10.443817
+        },
+        "null": {
+          "matches": 4,
+          "allExclusions": 6,
+          "mse": 10.54153
+        },
+        "shift": {
+          "matches": 2,
+          "allExclusions": 4,
+          "mse": 10.476762
+        },
+        "controlHistogram": [
+          0,
+          0,
+          4,
+          38,
+          2
+        ]
+      }
+    },
+    {
+      "id": "dev-6",
+      "n": 4,
+      "correct": 0,
+      "all": {
+        "pairs": 0,
+        "direction": 0,
+        "stability": 0,
+        "recent": 0,
+        "gap": 0
+      },
+      "direct": {
+        "nextLeader": 0,
+        "recentLeader": 0,
+        "candidate": 1,
+        "recentCandidate": 0,
+        "nativeCandidate": 0,
+        "top2": 1
+      },
+      "residual": {
+        "scores": {
+          "matches": 3,
+          "allExclusions": 9,
+          "mse": 2.468354
+        },
+        "prior": {
+          "matches": 3,
+          "allExclusions": 13,
+          "mse": 1.362913
+        },
+        "null": {
+          "matches": 3,
+          "allExclusions": 9,
+          "mse": 2.596832
+        },
+        "shift": {
+          "matches": 3,
+          "allExclusions": 11,
+          "mse": 2.488638
+        },
+        "controlHistogram": [
+          0,
+          0,
+          1,
+          43,
+          0
+        ]
+      }
+    }
+  ]
+}

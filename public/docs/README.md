@@ -203,7 +203,7 @@ GPQA snapshot 2026-12-13T21:41:07.078Z. Counts refer to entries. Only complete p
 | [R107](cards/study/R107.md) | Silent parallel reasoning | pending | open |
 | [R108](cards/study/R108.md) | When to answer early | retire | negative |
 
-## Proposals · 103
+## Proposals · 111
 
 | ID | Name | Topic | Status |
 | --- | --- | --- | --- |
@@ -310,3 +310,11 @@ GPQA snapshot 2026-12-13T21:41:07.078Z. Counts refer to entries. Only complete p
 | [P101](cards/proposal/P101.md) | The value of the next four tokens | Future-Weight Programming | offline |
 | [P102](cards/proposal/P102.md) | Two anchors for earlier stopping | Future-Weight Programming | offline |
 | [P103](cards/proposal/P103.md) | Protecting the path to the stop | Future-Weight Programming | offline |
+| [P104](cards/proposal/P104.md) | Historical Rival Distillation | Future-Weight Programming | offline |
+| [P105](cards/proposal/P105.md) | History from one state | Future-Weight Programming | offline |
+| [P106](cards/proposal/P106.md) | The fourth option | Future-Weight Programming | offline |
+| [P107](cards/proposal/P107.md) | Complement from raw rows | Future-Weight Programming | offline |
+| [P108](cards/proposal/P108.md) | Distill the weaker margin | Future-Weight Programming | offline |
+| [P109](cards/proposal/P109.md) | Stability at matched confidence | Future-Weight Programming | offline |
+| [P110](cards/proposal/P110.md) | Motion toward the rival | Future-Weight Programming | offline |
+| [P111](cards/proposal/P111.md) | Memory in the null space | Future-Weight Programming | offline |

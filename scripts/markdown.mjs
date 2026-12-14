@@ -152,7 +152,10 @@ export function markdown(lang) {
           ' · ' +
           s.parents.map(code).join(' + ') +
           ' · ' +
-          t(s.goal, { exact: 'Sequenza identica', speed: 'Velocità' }[s.goal] ?? s.goal) +
+          t(
+            s.goal,
+            { exact: 'Sequenza identica', speed: 'Velocità', quality: 'Correttezza' }[s.goal] ?? s.goal,
+          ) +
           ' · ' +
           t(s.verdict, { drop: 'Scartata', hold: 'In sospeso' }[s.verdict] ?? s.verdict),
         '',
@@ -168,12 +171,22 @@ export function markdown(lang) {
         '',
         text(s.reopen),
         '',
-        t(
-          'All six development groups are exposed. No native timing or independent validation.',
-          'Tutti e sei i gruppi di sviluppo sono già stati osservati. Mancano tempi reali e validazione indipendente.',
-        ),
+        s.family === 'answer-stability-v1'
+          ? t(
+              'Exploratory analysis of previously seen questions. No new native timing or grades.',
+              'Analisi esplorativa su domande già viste. Nessun nuovo tempo o punteggio nativo.',
+            )
+          : s.family === 'historical-rival-v1'
+            ? t(
+                'Six development groups and both historical GPQA panels are exposed. No new grades or native timing.',
+                'I sei gruppi di sviluppo e i due gruppi GPQA storici sono già stati osservati. Mancano nuove risposte e tempi reali.',
+              )
+            : t(
+                'All six development groups are exposed. No native timing or independent validation.',
+                'Tutti e sei i gruppi di sviluppo sono già stati osservati. Mancano tempi reali e validazione indipendente.',
+              ),
         '',
-        link(t('Replay evidence', 'Dati del replay'), '../../../../research/screen/future-weights-v1.json') +
+        link(t('Replay evidence', 'Dati del replay'), '../../../../research/screen/' + s.family + '.json') +
           (r.id === 'P103'
             ? ' · ' +
               link(

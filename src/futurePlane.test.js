@@ -77,3 +77,80 @@ test('Charging for unsuccessful checks reverses the relative advantage', () => {
   assert.equal(savings(p.row, 1, tokens).toFixed(2), '4.36')
   assert.equal(savings(p.text, 1, tokens).toFixed(2), '5.37')
 })
+
+test('Historical rivals stay in development and separate fitting, proxy recovery and grading', async () => {
+  const { default: report } = await import('../research/screen/historical-rival-v1.json', {
+    with: { type: 'json' },
+  })
+  const trials = futureTrials.filter((p) => p.family === report.family)
+  assert.deepEqual(
+    trials.map((p) => p.id),
+    ['P104', 'P105', 'P106', 'P107', 'P108'],
+  )
+  for (const p of trials) {
+    assert.equal(p.revision, p.id + '.v1')
+    assert.equal(p.goal, 'quality')
+    assert.equal(p.target, 'gpqa')
+    assert.equal(p.implementation, report.sources['research/screen/historical_rival.py'])
+    assert.equal(p.fit.length, report.fit.includes(p.id) ? 6 : 0)
+  }
+  assert.deepEqual(
+    trials.filter((p) => p.verdict === 'hold').map((p) => p.id),
+    ['P106', 'P108'],
+  )
+  assert.deepEqual(
+    ['P104', 'P105', 'P106', 'P107'].map((key) => report.development.filter((r) => r.matches[key]).length),
+    [2, 1, 4, 1],
+  )
+  assert.deepEqual(
+    Object.values(report.diagnostic).map(({ comparisons }) => {
+      const discarded = comparisons.filter((r) => !r.top2)
+      return [comparisons.length, discarded.length, discarded.filter((r) => r.P106).length]
+    }),
+    [
+      [10, 3, 0],
+      [16, 6, 4],
+    ],
+  )
+  assert.equal(report.studentGrades, null)
+  assert.equal(report.nativeTimeMs, null)
+})
+
+test('Stability cards separate matched questions from repeated checkpoints', async () => {
+  const { default: r } = await import('../research/screen/answer-stability-v1.json', { with: { type: 'json' } })
+  const trials = futureTrials.filter((p) => p.family === r.family)
+  assert.deepEqual(
+    trials.map((p) => [p.id, p.verdict, p.fit.length]),
+    [
+      ['P109', 'drop', 0],
+      ['P110', 'drop', 0],
+      ['P111', 'hold', 6],
+    ],
+  )
+  for (const p of trials) assert.equal(p.implementation, r.sources['research/screen/stability.py'])
+  for (const [k, hits, n] of [
+    ['sameWinner', 61, 106],
+    ['samePair', 35, 77],
+  ]) {
+    const panels = Object.values(r.off).map((p) => p.matched[k])
+    assert.equal(
+      panels.reduce((s, p) => s + p.stability, 0),
+      hits,
+    )
+    assert.equal(
+      panels.reduce((s, p) => s + p.pairs, 0),
+      n,
+    )
+    assert.ok(panels.every((p) => p.band[0] < 0.5 && p.band[1] > 0.5))
+  }
+  assert.equal(
+    r.groups.reduce((s, g) => s + g.n, 0),
+    24,
+  )
+  assert.equal(
+    r.groups.reduce((s, g) => s + g.all.pairs, 0),
+    11,
+  )
+  assert.equal(r.nativeFixes, null)
+  assert.equal(routeFor('#lab/future/P112/it'), 'ultima/live/it')
+})

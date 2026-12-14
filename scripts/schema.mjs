@@ -83,7 +83,7 @@ export default {
             category: { const: 'future' },
             revision: string,
             parents: { type: 'array', items: string },
-            goal: values('exact', 'speed'),
+            goal: values('exact', 'speed', 'quality'),
             family: string,
             reference: string,
             split: { const: 'development' },

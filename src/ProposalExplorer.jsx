@@ -76,7 +76,7 @@ export default function ProposalExplorer({ t, refine }) {
     <section className="panel hsIdeas">
       <div className="hsLine">
         <h2>
-          {t('Ipotesi sul prossimo token', 'Next-token proposals')} · {shown.length} / {proposals.length}
+          {t('Proposte di ricerca', 'Research proposals')} · {shown.length} / {proposals.length}
         </h2>
         <button className="outline" onClick={() => reset('')}>
           {t('Tutte le idee', 'All ideas')}

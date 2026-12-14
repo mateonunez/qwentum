@@ -53,7 +53,27 @@
   font-size: 16px;
 }
 .fwTabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 7px;
   margin: 24px 0 16px;
+}
+.fwTabs .fwPills {
+  display: contents;
+}
+.fwTabs a,
+.fwTabs button {
+  justify-content: center;
+  text-align: center;
+}
+.fwTabs .fwPills a {
+  padding: 8px 3px;
+}
+@media (max-width: 1030px) {
+  .fwTabs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 .fwPills {
   gap: 7px;
@@ -240,9 +260,11 @@
   }
 }
 @media (max-width: 620px) {
-  .fwTabs .fwPills {
-    flex-wrap: nowrap;
-    width: 100%;
+  .fwTabs button {
+    flex-direction: column;
+    font-size: 12px;
+    padding: 2px;
+    gap: 2px;
   }
   .fwPills a {
     flex: 1;
@@ -303,4 +325,75 @@
   .fwPair b {
     font-size: 21px;
   }
+}
+.hrPick {
+  margin-top: 16px;
+}
+.hrPick button {
+  padding: 6px 10px;
+}
+.hrGrid .hrActive th {
+  color: var(--lime);
+}
+.hrBars {
+  display: grid;
+  gap: 20px;
+  margin: 22px 0;
+}
+.hrBars b {
+  font: 16px var(--mono);
+}
+.hrBars .fwLine + div {
+  height: 12px;
+  background: #232938;
+  margin-top: 5px;
+  border-radius: 6px;
+}
+.hrBars i {
+  display: block;
+  background: #a59bdc;
+  border-radius: inherit;
+  height: 100%;
+}
+.hrBars > div:last-child i {
+  background: var(--lime);
+}
+.fw .hrNote {
+  font-size: 13px;
+  color: var(--muted);
+}
+.hrMargin {
+  display: block;
+  height: auto;
+  width: 100%;
+  margin: 22px 0 8px;
+  font: 18px var(--mono);
+  fill: #d7dce5;
+}
+@media (max-width: 620px) {
+  .fw .hrPick button {
+    flex: 0 1 auto;
+    padding: 6px 9px;
+  }
+  .hrMargin {
+    font-size: 23px;
+  }
+  .hrGrid th:last-child {
+    width: 32px;
+  }
+  .hrGrid.fwMatrix th:first-child {
+    width: 48px;
+  }
+}
+.stScale {
+  position: relative;
+}
+.stScale::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  bottom: -4px;
+  border-left: 2px solid #fff;
+  box-shadow: -1px 0 #111;
 }
