@@ -312,7 +312,7 @@ class Session:
         except MemoryError:
             state = "pressure"
         except BaseException:
-            self.current = None
+            self.current, self.generated = None, 0
             self.publish("error")
             raise
         self.current, self.generated = None, 0

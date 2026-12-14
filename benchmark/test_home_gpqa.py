@@ -114,6 +114,19 @@ class HomeGPQA(TestCase):
         with self.assertRaises(ValueError):
             self.session()
 
+    def test_error_discards_partial_progress_but_retains_grades(self):
+        def fail(session, pending):
+            self.fill(session, pending[:1])
+            session.current = pending[1]
+            session.generated = 22
+            raise RuntimeError("interrupted")
+
+        with self.assertRaises(RuntimeError):
+            self.session().execute(fail)
+        report = g.contract._read(self.folder / "live.json")
+        self.assertEqual((report["state"], report["current"], report["generated"]), ("error", None, 0))
+        self.assertEqual(len(self.session().rows), 1)
+
     def test_pause_resume_and_damage(self):
         def pause(session, pending):
             self.fill(session, pending[:1])
