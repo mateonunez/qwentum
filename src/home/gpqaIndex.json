@@ -1,0 +1,1065 @@
+{
+  "panels": {
+    "short": {
+      "n": 11,
+      "budget": 1024,
+      "order": "d2817ef488596eb006119155e917ad36756a4b5bd710b9cfcdac377ad77829d6",
+      "ids": [
+        "E27",
+        "E28",
+        "E30",
+        "E36",
+        "E41",
+        "E54",
+        "E62",
+        "E66",
+        "E81",
+        "E90",
+        "E92"
+      ]
+    },
+    "long": {
+      "n": 20,
+      "budget": 4096,
+      "order": "23179f3ec96484bebf013bec02dd1c20943644c345554028c8ffdb17bd436e5a",
+      "ids": [
+        "E32",
+        "E33",
+        "E39",
+        "E44",
+        "E47",
+        "E49",
+        "E52",
+        "E57",
+        "E64",
+        "E68",
+        "E70",
+        "E74",
+        "E79",
+        "E80",
+        "E82",
+        "E88",
+        "E89",
+        "E91",
+        "E94",
+        "E95"
+      ]
+    }
+  },
+  "records": {
+    "Original": {
+      "short": {
+        "board": "short",
+        "digest": "ba09d1a27b428f8368683727936880f74fcb02e3253ec8819dc01b6163faab3d",
+        "emitted": 6173,
+        "activeMs": 147039,
+        "reasoning": 6141,
+        "outcomes": "CWUCUUCWCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "7e6b6441254cf4af06143374862927f43c13ac9725e0f6c06853393aafb1a1e9",
+        "emitted": 79070,
+        "activeMs": 1736414,
+        "reasoning": 79065,
+        "outcomes": "UUUUUUUUUUUUUUUUUUUW"
+      }
+    },
+    "H1": {
+      "short": {
+        "board": "short",
+        "digest": "f5d1702901fe74f84834ca485203b8239a8a5c0e2cca16318dbcfaeef6a879af",
+        "emitted": 5345,
+        "activeMs": 132728,
+        "reasoning": 5313,
+        "outcomes": "CWUCUUCWCWC"
+      }
+    },
+    "H2": {
+      "short": {
+        "board": "short",
+        "digest": "bb89f6bf66dc2613827ee469a864eb4f4809fdb3cdab033b251c3469877d60fa",
+        "emitted": 5208,
+        "activeMs": 128968,
+        "reasoning": 5176,
+        "outcomes": "CWUCUUCWCWC"
+      }
+    },
+    "H10": {
+      "short": {
+        "board": "short",
+        "digest": "cece993309a7f720aede94ce89f4e3d95917743800bea049278fabf7f0635ec0",
+        "emitted": 5345,
+        "activeMs": 130352,
+        "reasoning": 5313,
+        "outcomes": "CWUCUUCWCWC"
+      }
+    },
+    "Timer": {
+      "short": {
+        "board": "short",
+        "digest": "5864d1964103633225874f5f0184fd8ba8359a810d1701e4ff0908d725406743",
+        "emitted": 5327,
+        "activeMs": 130469,
+        "reasoning": 5295,
+        "outcomes": "CWUCUUCWCWC"
+      }
+    },
+    "H3": {
+      "short": {
+        "board": "short",
+        "digest": "8efb49be83375a936d5dfed56c428036d543b1e1d38c560e3ff8f73a1de2192a",
+        "emitted": 5222,
+        "activeMs": 127861,
+        "reasoning": 5190,
+        "outcomes": "CWUCUUCWCWC"
+      }
+    },
+    "Min": {
+      "short": {
+        "board": "short",
+        "digest": "b09e3012fc370dcf81d7f0b8fa6d8056078bb3debfd4f16a5ae905433cfa9770",
+        "emitted": 5760,
+        "activeMs": 139432,
+        "reasoning": 5728,
+        "outcomes": "CWUCUUCWCWC"
+      }
+    },
+    "347°": {
+      "short": {
+        "board": "short",
+        "digest": "ad6937a9a3f903107e708395aaf527984c1c2f386a9f6efa5c1bff9987135710",
+        "emitted": 6488,
+        "activeMs": 153332,
+        "reasoning": 6459,
+        "outcomes": "CWUCUUCWCUC"
+      }
+    },
+    "Selective": {
+      "short": {
+        "board": "short",
+        "digest": "b1d559221311ee9da168485b9fe7b17936491638c26115d15d935a8e262dbbf7",
+        "emitted": 5945,
+        "activeMs": 141038,
+        "reasoning": 5913,
+        "outcomes": "CWUCUUCWCWC"
+      }
+    },
+    "H4-A": {
+      "short": {
+        "board": "short",
+        "digest": "6efd5285813f3b77037af412757a144fbc026e3d5dd24d441bfa253196489a1d",
+        "emitted": 6173,
+        "activeMs": 146473,
+        "reasoning": 6141,
+        "outcomes": "CWUCUUCWCWC"
+      }
+    },
+    "H4-B": {
+      "short": {
+        "board": "short",
+        "digest": "514730f3a91b9aaa30b2703740d2a57147c224a517d2e57620d9639431a58390",
+        "emitted": 6173,
+        "activeMs": 145057,
+        "reasoning": 6141,
+        "outcomes": "CWUCUUCWCWC"
+      }
+    },
+    "H4-C": {
+      "short": {
+        "board": "short",
+        "digest": "fe6fe8a28162829c3f39e0483fc311245eabd8fb41bca4c15f73755352475675",
+        "emitted": 6173,
+        "activeMs": 148974,
+        "reasoning": 6141,
+        "outcomes": "CWUCUUCWCWC"
+      }
+    },
+    "H4-D": {
+      "short": {
+        "board": "short",
+        "digest": "d11d595c08290d91d2138e2917c45bd4faa3431d5dfd0180796a1f9a15dada53",
+        "emitted": 6173,
+        "activeMs": 148287,
+        "reasoning": 6141,
+        "outcomes": "CWUCUUCWCWC"
+      }
+    },
+    "H5-3D": {
+      "short": {
+        "board": "short",
+        "digest": "84c8ee7364d3d89796360754bd2bd02550d79122d759575f6a8659eb716545ab",
+        "emitted": 5945,
+        "activeMs": 142981,
+        "reasoning": 5913,
+        "outcomes": "CWUCUUCWCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "cbb9ed83c4fb454f82c6e0656584fc1da204c8a48fd67a37af233669b231983d",
+        "emitted": 72725,
+        "activeMs": 1565030,
+        "reasoning": 72712,
+        "outcomes": "UUUUWUUUUWUUUUUUUUUW"
+      }
+    },
+    "H5-315": {
+      "short": {
+        "board": "short",
+        "digest": "afa9b620a68a799d710415cd3b9e62e0088833ed8a961b8842cf21b81bbb4357",
+        "emitted": 5945,
+        "activeMs": 142838,
+        "reasoning": 5913,
+        "outcomes": "CWUCUUCWCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "0190dcf0cbff22cf7a6d364fb043be295b302bba5258c6b0cd34408779ce754a",
+        "emitted": 72725,
+        "activeMs": 1627109,
+        "reasoning": 72712,
+        "outcomes": "UUUUWUUUUWUUUUUUUUUW"
+      }
+    },
+    "H5-Mirror": {
+      "short": {
+        "board": "short",
+        "digest": "dcfb057322fedfa8c998335b17b3457b86b77a35e287ff7730e27c9115cf2bce",
+        "emitted": 5760,
+        "activeMs": 138311,
+        "reasoning": 5728,
+        "outcomes": "CWUCUUCWCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "52c5b995df9289071e0fb73a05a66175d49ed7b642a270a3c5c5f273bb203015",
+        "emitted": 76014,
+        "activeMs": 1822514,
+        "reasoning": 76006,
+        "outcomes": "UUUUWUUUUUUUUUUUUUUW"
+      }
+    },
+    "H5.3-A": {
+      "short": {
+        "board": "short",
+        "digest": "80770d5dd58df76301f8c52d8e4bbf3c2b23053df9431ed8c87f59a3a5cf8e51",
+        "emitted": 5839,
+        "activeMs": 141773,
+        "reasoning": 5807,
+        "outcomes": "CWUCUUCWCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "6162b41f769f63c2608859fa4008417fc3581f7a3e42136970065a5f9452d3c1",
+        "emitted": 56541,
+        "activeMs": 1467042,
+        "reasoning": 56445,
+        "outcomes": "WUUUWWUUWUUWIUUUUUWW"
+      }
+    },
+    "H5.3-B": {
+      "short": {
+        "board": "short",
+        "digest": "17bc90e8d7c074b88968fddf4b98cfc245b201c9973cf94da0b8a2f6095614db",
+        "emitted": 6030,
+        "activeMs": 144169,
+        "reasoning": 5998,
+        "outcomes": "CWUCUUCWCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "538609bce8466adf1eb0cb84d19e7e7ae9f7a858f95bd980d0b7b8a17707558c",
+        "emitted": 73152,
+        "activeMs": 1905374,
+        "reasoning": 73139,
+        "outcomes": "UUUUUUUUWWUUUUUUUUUW"
+      }
+    },
+    "H5.3-C": {
+      "short": {
+        "board": "short",
+        "digest": "df29bb48e5d19777285702c132d05a6ce4c573bea61049cc40d8a785c9360ff1",
+        "emitted": 5760,
+        "activeMs": 137905,
+        "reasoning": 5728,
+        "outcomes": "CWUCUUCWCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "55c7646895c7f1805087b9cae795ee95efee394e8328ab17cb515bf871fb53e1",
+        "emitted": 76014,
+        "activeMs": 1965749,
+        "reasoning": 76006,
+        "outcomes": "UUUUWUUUUUUUUUUUUUUW"
+      }
+    },
+    "H6-A": {
+      "short": {
+        "board": "short",
+        "digest": "e8f474b0bd00b2b2db416d1e9249efac966882ccc53185764eb3c325aa6a5a89",
+        "emitted": 6173,
+        "activeMs": 146764,
+        "reasoning": 6141,
+        "outcomes": "CWUCUUCWCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "1f90e4c02d2567e789680ccc605b68d949c64b5866174f550d91361919d62855",
+        "emitted": 79070,
+        "activeMs": 2036232,
+        "reasoning": 79065,
+        "outcomes": "UUUUUUUUUUUUUUUUUUUW"
+      }
+    },
+    "H6-B": {
+      "short": {
+        "board": "short",
+        "digest": "f490f2a0dc628c0427585bad769f217ba98af2442b5530df9c00bd28a33fe75b",
+        "emitted": 6173,
+        "activeMs": 147740,
+        "reasoning": 6141,
+        "outcomes": "CWUCUUCWCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "4a3bd7d88ffa215e8743223eac0ea4bcead45e0887622041a8a5b17f9223215d",
+        "emitted": 79070,
+        "activeMs": 2026739,
+        "reasoning": 79065,
+        "outcomes": "UUUUUUUUUUUUUUUUUUUW"
+      }
+    },
+    "H7.1": {
+      "short": {
+        "board": "short",
+        "digest": "ba81859be827d2f2f092276360cb2e7b53b53d73c08197ed4aefd5665eef0b0e",
+        "emitted": 5760,
+        "activeMs": 142723,
+        "reasoning": 5728,
+        "outcomes": "CWUCUUCWCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "691e786f77628a4b16da790b58ed72285ae582a64a46b5be6f325f212c3d8d13",
+        "emitted": 45110,
+        "activeMs": 1173550,
+        "reasoning": 44998,
+        "outcomes": "WUCCWWUUWWUWIUUUCUWW"
+      }
+    },
+    "H7-3D": {
+      "short": {
+        "board": "short",
+        "digest": "333e7ecfdf90a3d5a88cf991147a2f2cd7e79825576ed6ab9d73507555533c2f",
+        "emitted": 5532,
+        "activeMs": 140050,
+        "reasoning": 5497,
+        "outcomes": "CWCCUUCWCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "08921cc1822e5e29811258d447ac96cfd342705f77495f25099663bcd24c6e11",
+        "emitted": 18802,
+        "activeMs": 520058,
+        "reasoning": 18547,
+        "outcomes": "WUCCWCIIIIWWWWWCCIWW"
+      }
+    },
+    "H7.2-D66": {
+      "short": {
+        "board": "short",
+        "digest": "9cbccda24520b413836d688821145ef9b99b4953c633afe4e50f15918a6558c7",
+        "emitted": 6031,
+        "activeMs": 145804,
+        "reasoning": 5999,
+        "outcomes": "CWUCUUCWCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "ae9f85449657a66b7010fd923bdcfc10bc8dda5fd990f798c2a8e76457b23fe3",
+        "emitted": 76493,
+        "activeMs": 1919358,
+        "reasoning": 76485,
+        "outcomes": "UUUUWUUUUUUUUUUUUUUW"
+      }
+    },
+    "H7.2": {
+      "short": {
+        "board": "short",
+        "digest": "4aeabc04fa6d20aa81d7de2a44a7ae7c36b719ba1a638159804253c1c841ae50",
+        "emitted": 387,
+        "activeMs": 29185,
+        "reasoning": 318,
+        "outcomes": "IWWWCIIIWIW"
+      },
+      "long": {
+        "board": "long",
+        "digest": "5e0c885235c380603ae84b9e7d3722ea440f55e753af1f764c9cb6e6b54f04df",
+        "emitted": 1093,
+        "activeMs": 61764,
+        "reasoning": 890,
+        "outcomes": "ICCIIWWIWWIIIWIWCIWW"
+      }
+    },
+    "H8": {
+      "short": {
+        "board": "short",
+        "digest": "4d2ba86e392cf3d9145be2cf793d3dbf8fb71352933d510d460025f303b28b0d",
+        "emitted": 6807,
+        "activeMs": 165658,
+        "reasoning": 6778,
+        "outcomes": "CWUCUUCUCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "138652a8d8ef1bc9f496458e1b0501b190c7bb14aa5e6ba2370adabe75230b6b",
+        "emitted": 79070,
+        "activeMs": 1958572,
+        "reasoning": 79065,
+        "outcomes": "UUUUUUUUUUUUUUUUUUUW"
+      }
+    },
+    "H9": {
+      "short": {
+        "board": "short",
+        "digest": "b32aa51531b4b0941940fa6d9a96574120e313b953f796fcd40bd9964c91f569",
+        "emitted": 6173,
+        "activeMs": 151143,
+        "reasoning": 6141,
+        "outcomes": "CWUCUUCWCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "ff07a35601fda43e60020e4080fc0e188e55adfb5886f473ec2ffbfc3c91ff33",
+        "emitted": 79070,
+        "activeMs": 1758421,
+        "reasoning": 79065,
+        "outcomes": "UUUUUUUUUUUUUUUUUUUW"
+      }
+    },
+    "H11": {
+      "short": {
+        "board": "short",
+        "digest": "acb6adf2c94482e3b31b6660b1085649adc04c5408e1b62c49fefeef0b326c7b",
+        "emitted": 6173,
+        "activeMs": 148868,
+        "reasoning": 6141,
+        "outcomes": "CWUCUUCWCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "8d2c03e84e7e2f0f528c53ef020cfd12c417546c31ebd966dca1b2c612157884",
+        "emitted": 79070,
+        "activeMs": 1744423,
+        "reasoning": 79065,
+        "outcomes": "UUUUUUUUUUUUUUUUUUUW"
+      }
+    },
+    "H12": {
+      "short": {
+        "board": "short",
+        "digest": "85ca2285942649c0701989dbafcf330a7429ad0d0e50ab5a3fd8a88528033ee6",
+        "emitted": 6173,
+        "activeMs": 151331,
+        "reasoning": 6141,
+        "outcomes": "CWUCUUCWCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "214d3353c42d43390a146b3ce91d94e0fc486b8aaba3827ee65d891626e8ce9a",
+        "emitted": 79070,
+        "activeMs": 1749207,
+        "reasoning": 79065,
+        "outcomes": "UUUUUUUUUUUUUUUUUUUW"
+      }
+    },
+    "H12-S": {
+      "short": {
+        "board": "short",
+        "digest": "e0fb593af7e9d77a4bb7435506a9d56030f897e0fce3ba7caeeb912f313a7719",
+        "emitted": 6143,
+        "activeMs": 151836,
+        "reasoning": 6111,
+        "outcomes": "CWUCUUCWCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "31e49c44a066e5829408e498905755f2108b5ff9f3efd5fd661e04083edf004e",
+        "emitted": 79070,
+        "activeMs": 1743598,
+        "reasoning": 79065,
+        "outcomes": "UUUUUUUUUUUUUUUUUUUW"
+      }
+    },
+    "H12-R": {
+      "short": {
+        "board": "short",
+        "digest": "0bed7d6c0724599a737095a7a41226a814edb5ea0a5b4cd32ef9944d48ae2cb0",
+        "emitted": 6173,
+        "activeMs": 151268,
+        "reasoning": 6141,
+        "outcomes": "CWUCUUCWCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "d218cc7a6ab4412c8f17c7cb198fec13a03efd0949e73fc59bd246df187f19da",
+        "emitted": 79070,
+        "activeMs": 1834727,
+        "reasoning": 79065,
+        "outcomes": "UUUUUUUUUUUUUUUUUUUW"
+      }
+    },
+    "H7.3": {
+      "short": {
+        "board": "short",
+        "digest": "f8bdaf23155696aa48216bd964a15d352242eddfb287b5d9fbaea195fbc83a88",
+        "emitted": 4750,
+        "activeMs": 123411,
+        "reasoning": 4713,
+        "outcomes": "CWCCUUCWCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "3caf4ec54f935242cfbffc3d321f80e2eca936ae588fae068c4ef816d87a91a3",
+        "emitted": 20685,
+        "activeMs": 491064,
+        "reasoning": 20173,
+        "outcomes": "WUCCWIWUWWWWWWCIWICW"
+      }
+    },
+    "H16": {
+      "short": {
+        "board": "short",
+        "digest": "57af2f22b13a0c0ecb4ec96359467222664d7d95832791fc6e3e81e797293f2b",
+        "emitted": 3789,
+        "activeMs": 103147,
+        "reasoning": 3686,
+        "outcomes": "CWCCCICWCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "fd424b51125f972b886372a284d2947a55b19566a560a64dcb12dc930bcbf54d",
+        "emitted": 15127,
+        "activeMs": 374721,
+        "reasoning": 14845,
+        "outcomes": "WUCCWWIWWWWWWWWWCICW"
+      }
+    },
+    "H17": {
+      "short": {
+        "board": "short",
+        "digest": "cf1188a060ab392f04c973ef13d4f3aa5f352a07cfc9298adc0e16f56c4f4f5b",
+        "emitted": 6173,
+        "activeMs": 149847,
+        "reasoning": 6141,
+        "outcomes": "CWUCUUCWCWC"
+      }
+    },
+    "H18+": {
+      "short": {
+        "board": "short",
+        "digest": "cb5ae851eb1e9fc8c6c9474682729fa75ad2ecf07dc1513b1124bae986b69c52",
+        "emitted": 6173,
+        "activeMs": 153193,
+        "reasoning": 6141,
+        "outcomes": "CWUCUUCWCWC"
+      }
+    },
+    "H18-": {
+      "short": {
+        "board": "short",
+        "digest": "1cd72115af32cf1e6d0d2f4d91599b2cb18e5cf91eec76add4678a67baed4d18",
+        "emitted": 6173,
+        "activeMs": 152722,
+        "reasoning": 6141,
+        "outcomes": "CWUCUUCWCWC"
+      }
+    },
+    "H18-R": {
+      "short": {
+        "board": "short",
+        "digest": "c1dae3fa53f625bfad43346c68bde067ec86bfc1839370355545a38d1a8d62bb",
+        "emitted": 6173,
+        "activeMs": 151185,
+        "reasoning": 6141,
+        "outcomes": "CWUCUUCWCWC"
+      }
+    },
+    "H19": {
+      "short": {
+        "board": "short",
+        "digest": "fa0ecdafdd16c80d4d1da2c50f85a05d4fb58bc67ad9371f30b82bd6ab93037f",
+        "emitted": 6173,
+        "activeMs": 151417,
+        "reasoning": 6141,
+        "outcomes": "CWUCUUCWCWC"
+      }
+    },
+    "H23": {
+      "short": {
+        "board": "short",
+        "digest": "2e6b1edba11932d82ec5392005250c8f0221339fc1cb9a549357f30f8ff4de41",
+        "emitted": 5458,
+        "activeMs": 136570,
+        "reasoning": 5426,
+        "outcomes": "CWCCUUCUCWC"
+      }
+    },
+    "H24-A": {
+      "short": {
+        "board": "short",
+        "digest": "990f02101350c657aa4ff58512493d98e01f8fd8ef435dd1102694c8a39dcec9",
+        "emitted": 4305,
+        "activeMs": 109599,
+        "reasoning": 4268,
+        "outcomes": "CWCCUUCWCWC"
+      }
+    },
+    "H24-B": {
+      "short": {
+        "board": "short",
+        "digest": "5339628884eff38133c64d9927dead2276643e40cef17aff67582de638cb3082",
+        "emitted": 5458,
+        "activeMs": 133811,
+        "reasoning": 5426,
+        "outcomes": "CWCCUUCUCWC"
+      }
+    },
+    "H24-C": {
+      "short": {
+        "board": "short",
+        "digest": "5948a4c4937424b083a3b3e534e2cafe8c459a6d103378b6c2072fee8ccfebc6",
+        "emitted": 4305,
+        "activeMs": 111566,
+        "reasoning": 4268,
+        "outcomes": "CWCCUUCWCWC"
+      }
+    },
+    "H16.3": {
+      "short": {
+        "board": "short",
+        "digest": "ca0c1099e6e3da3ddd6cc3fdf00424222f9c050a3d910d4a05fce7fd297ec0d5",
+        "emitted": 3317,
+        "activeMs": 93851,
+        "reasoning": 3200,
+        "outcomes": "CWCCCICWCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "f0782b1244189256cd136c4b89d70ec3ca471cfa815ef9abe3eeef0abc529380",
+        "emitted": 10760,
+        "activeMs": 275944,
+        "reasoning": 10575,
+        "outcomes": "WICCWCWWWWWWWWWWCICW"
+      }
+    },
+    "H16.1": {
+      "short": {
+        "board": "short",
+        "digest": "be125dab87b664a09d4aaabf9e5db370c3668dac96fcb3040ca25e5a639e8e5b",
+        "emitted": 3880,
+        "activeMs": 105041,
+        "reasoning": 3837,
+        "outcomes": "CWCCCWCWCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "3ac9ac2f2efb83d020866597be0e39ce1a3f23756e612fecc2f53cda9617aa3f",
+        "emitted": 17396,
+        "activeMs": 419229,
+        "reasoning": 17072,
+        "outcomes": "WUCWWWIWWWWWWWWWCIWW"
+      }
+    },
+    "H16.2": {
+      "short": {
+        "board": "short",
+        "digest": "767455430bd4d016c86447c793d614a50b7552c7cd350d6d0028a9f471721ac4",
+        "emitted": 3789,
+        "activeMs": 100956,
+        "reasoning": 3686,
+        "outcomes": "CWCCCICWCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "24ae0956ad586065ccda7052ef8d228e65a618a37c7eb3eb94c4ffd22c37b758",
+        "emitted": 14010,
+        "activeMs": 349472,
+        "reasoning": 13933,
+        "outcomes": "WUCCWWWWWWWWWWWWCCCW"
+      }
+    },
+    "H25.3-E": {
+      "short": {
+        "board": "short",
+        "digest": "74604df99721d392decfa63cef8835b0476e5e8de3a4a06c2f97de390d8ba2f4",
+        "emitted": 3472,
+        "activeMs": 95086,
+        "reasoning": 3367,
+        "outcomes": "CWCCCICWCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "8cf436fd6445f44c3e96e0939eb8e4bab3215695916dd8077dbf72da602a5d29",
+        "emitted": 13109,
+        "activeMs": 324253,
+        "reasoning": 12775,
+        "outcomes": "WUCCWWIWWIWWWWWWCIWW"
+      }
+    },
+    "H25.3-L": {
+      "short": {
+        "board": "short",
+        "digest": "414cc567218ac9a5b2191d0668af986cf10dff1a25ba159a7e32f9f989b41a67",
+        "emitted": 4507,
+        "activeMs": 118184,
+        "reasoning": 4407,
+        "outcomes": "CWCCCICWCWU"
+      }
+    },
+    "H29": {
+      "short": {
+        "board": "short",
+        "digest": "5f0f8a518d04d5c6a20cbebce5d0271c4d6a0754bc1debe0da1180f3a2bf82a2",
+        "emitted": 3305,
+        "activeMs": 89913,
+        "reasoning": 3202,
+        "outcomes": "CWCCCICWCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "d5a464902490d3a67f77f3ffedf869582dfbde52ed36384b53c608ac88de8adb",
+        "emitted": 11147,
+        "activeMs": 281382,
+        "reasoning": 10798,
+        "outcomes": "WICCWCIWWWWWWWWWCICW"
+      }
+    },
+    "H31": {
+      "short": {
+        "board": "short",
+        "digest": "e31ff972312ab83d7d9e52a2b76512dd6046dd76fd1f76d53cd9db4942294d82",
+        "emitted": 4055,
+        "activeMs": 106684,
+        "reasoning": 4010,
+        "outcomes": "CWCCCWCWCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "9dc8f3e3635c9ab2a765f0974a7b5fe48c1a2c541bfd1e7b4d150d28f110d314",
+        "emitted": 14482,
+        "activeMs": 346104,
+        "reasoning": 13992,
+        "outcomes": "WUCCWIIWWIWWWWWWCCWW"
+      }
+    },
+    "H31.1": {
+      "short": {
+        "board": "short",
+        "digest": "43c6697801f92087d61624e5ceef335f60504af43daabda758e1a5f67bcf0ace",
+        "emitted": 4055,
+        "activeMs": 111208,
+        "reasoning": 4010,
+        "outcomes": "CWCCCWCWCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "4ad238859ee90b4675178a712598b80230491987854e9006794ca43fcdeb0ad8",
+        "emitted": 15500,
+        "activeMs": 361969,
+        "reasoning": 15050,
+        "outcomes": "WUCCWIWWWIWWWWWWCCWW"
+      }
+    },
+    "H33.1": {
+      "short": {
+        "board": "short",
+        "digest": "5a9d7021e9f196ce3994ad4f24f79c1547d8abe24566fd6463b4d0a63d9912a7",
+        "emitted": 3377,
+        "activeMs": 275780,
+        "reasoning": 3200,
+        "outcomes": "CWCCCICWCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "49a5893a5d569a97437f629fa0ababf824791279b2477b4af7be416c7dd15daf",
+        "emitted": 10885,
+        "activeMs": 727228,
+        "reasoning": 10575,
+        "outcomes": "CICCWCWWWWWWWWWWCICW"
+      }
+    },
+    "H33.3": {
+      "short": {
+        "board": "short",
+        "digest": "aa2674a022b568cb5efd08f3260dc92ca989feaf3ff0e7ff598bdffa758915fc",
+        "emitted": 3371,
+        "activeMs": 253328,
+        "reasoning": 3200,
+        "outcomes": "CWCCCICWCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "d1ff7e40312e5fdc399ee73f6c69aec0983efd2b81519c0cc36d1dbc48cb6889",
+        "emitted": 10869,
+        "activeMs": 672056,
+        "reasoning": 10575,
+        "outcomes": "WICCWCWWWWWWWWWWCICW"
+      }
+    },
+    "H33.4": {
+      "short": {
+        "board": "short",
+        "digest": "c99e4cd536f8258ea66644e14721ce0ef4ed8e46732f2224f99db7724c2baee6",
+        "emitted": 3337,
+        "activeMs": 166224,
+        "reasoning": 3200,
+        "outcomes": "CWWCCICWCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "d4adb5bd888b4b5da7b03b7abb8a29b0bea390995a9df3a60572321c76d712dc",
+        "emitted": 10796,
+        "activeMs": 445689,
+        "reasoning": 10575,
+        "outcomes": "WICCWCWWWWWWWWWWCICW"
+      }
+    },
+    "H33-Top2": {
+      "short": {
+        "board": "short",
+        "digest": "84c537a11e4210d19a390724ce0bca14459a154dd66ba8936382ff59865e4475",
+        "emitted": 3347,
+        "activeMs": 202924,
+        "reasoning": 3200,
+        "outcomes": "CWCCCICWCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "30217035632db039a4f30fbff1988f386716cfa90374bc013f53bdd5221cb43d",
+        "emitted": 10810,
+        "activeMs": 506238,
+        "reasoning": 10575,
+        "outcomes": "WICCWCWWWWWWWWWWCICW"
+      }
+    },
+    "H33-Review": {
+      "short": {
+        "board": "short",
+        "digest": "1dfe827c9a44d35d5a4ad2308145adab4914d298a0f85506e4787c1ecd6b3f27",
+        "emitted": 3396,
+        "activeMs": 129563,
+        "reasoning": 3247,
+        "outcomes": "CWCCCICWCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "78f2f500f8b389d2fee31296aad2878646d241ea8727c03da09ee57c712ed9df",
+        "emitted": 11259,
+        "activeMs": 366659,
+        "reasoning": 10722,
+        "outcomes": "WICCWCWWWWWWWWWWCICW"
+      }
+    },
+    "H34.1": {
+      "short": {
+        "board": "short",
+        "digest": "b10bfe77ea6ec211d7a71be415509493f26f15a4fcf6f7a3f47733247d125eb3",
+        "emitted": 3357,
+        "activeMs": 166840,
+        "reasoning": 3200,
+        "outcomes": "WWWWCICWWWW"
+      }
+    },
+    "H34-Control": {
+      "short": {
+        "board": "short",
+        "digest": "399eee8684554613f0d97eb34c17eac077d2251ff01de047bc990d7a3952c3ca",
+        "emitted": 3357,
+        "activeMs": 161871,
+        "reasoning": 3200,
+        "outcomes": "WWWWCICWWWW"
+      }
+    },
+    "H36": {
+      "short": {
+        "board": "short",
+        "digest": "8e28464b5baf4d23ec927e6067fb0b2ec93d11e1b76f7e7f5592f6d8aad38274",
+        "emitted": 3330,
+        "activeMs": 127316,
+        "reasoning": 3200,
+        "outcomes": "CWCCCICWCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "1e8cc91254a2d81951da6fd93dd10c512d235113a7a4c3ba5599b3a0e89e2418",
+        "emitted": 10789,
+        "activeMs": 370727,
+        "reasoning": 10575,
+        "outcomes": "WICCWCWWWWWWWWWWCICW"
+      }
+    },
+    "H37": {
+      "short": {
+        "board": "short",
+        "digest": "fdb632977d94fab9a1f94a5a991d75763f7ea678172577fa8eb2be9c52e1147a",
+        "emitted": 3686,
+        "activeMs": 100692,
+        "reasoning": 3581,
+        "outcomes": "CWCCCICWCWC"
+      },
+      "long": {
+        "board": "long",
+        "digest": "5bf3633782e6c766b48d533aa9fb4e54368f77ded036ca22cab734e22ffec106",
+        "emitted": 13379,
+        "activeMs": 334566,
+        "reasoning": 13049,
+        "outcomes": "WUCCWWIWWIWWWWCWCCCW"
+      }
+    },
+    "H16.4": {
+      "short": {
+        "board": "v1-short",
+        "digest": "744775bdcbbc58ec44bc9d7e4d63afc0b73ee15f1ce96b4a84697bb009f9640d",
+        "emitted": 3815,
+        "activeMs": 102052,
+        "reasoning": 3712,
+        "outcomes": "CWCCCICWCWC"
+      },
+      "long": {
+        "board": "v1-long",
+        "digest": "c2960af18bea5e4c591ba237d43c8f78c96ee2c5684c7204c4818ab439347988",
+        "emitted": 13895,
+        "activeMs": 338305,
+        "reasoning": 13498,
+        "outcomes": "WICWWWIWWWWWWWWWCIWW"
+      }
+    },
+    "H16.5": {
+      "short": {
+        "board": "v1-short",
+        "digest": "467fcd67bd8f31fad2ec5228a31482e1509000f4d142a16bfea45f6eaa6d524c",
+        "emitted": 3859,
+        "activeMs": 101836,
+        "reasoning": 3816,
+        "outcomes": "CWCCCWCWCWC"
+      },
+      "long": {
+        "board": "v1-long",
+        "digest": "48b31f0343e401e57418168d2a835126a73c0644f9ef3cc508bb792217779ebd",
+        "emitted": 14267,
+        "activeMs": 342775,
+        "reasoning": 13870,
+        "outcomes": "WICWWWIWWWWWWWWWCIWW"
+      }
+    },
+    "H31.2": {
+      "short": {
+        "board": "v2-short",
+        "digest": "f8be5b916c37f2a40c31b678d6c7d6468d7ce83cbd8dff367aae3640d03ae452",
+        "emitted": 3961,
+        "activeMs": 107065,
+        "reasoning": 3844,
+        "outcomes": "CWCCCICWCWC"
+      },
+      "long": {
+        "board": "v2-long",
+        "digest": "78278d7c28ffe95f9c5f9618ae844b09ba1669eeac127ccf74f267895d71f64f",
+        "emitted": 14819,
+        "activeMs": 373404,
+        "reasoning": 14369,
+        "outcomes": "WUCCWIWWWIWWWWWWCCWW"
+      }
+    },
+    "H31.3": {
+      "short": {
+        "board": "v2-short",
+        "digest": "7459a0c3da13d4dfdc2706ae969a1e073fc4f09df298ef170eb2134fac8895fc",
+        "emitted": 4002,
+        "activeMs": 108242,
+        "reasoning": 3883,
+        "outcomes": "CWCCCICWCWC"
+      },
+      "long": {
+        "board": "v2-long",
+        "digest": "499bcb5a82e0e16087792b93207deb77f0043128c1ddf0ce5c8b80f0bda3cb79",
+        "emitted": 15064,
+        "activeMs": 370776,
+        "reasoning": 14614,
+        "outcomes": "WUCCWIWWWIWWWWWWCCWW"
+      }
+    },
+    "H31.4": {
+      "short": {
+        "board": "v2-short",
+        "digest": "1c1e0261cb3f03bd95ea619468c86d2da132a15f272c59fd6136746a1fb7563e",
+        "emitted": 3233,
+        "activeMs": 90917,
+        "reasoning": 3192,
+        "outcomes": "WWCCCWCWCWC"
+      },
+      "long": {
+        "board": "v2-long",
+        "digest": "d5413e1239d8e4b1a847460513711e01b55cfa2ecb3a5cd1cf647f3e68e36a39",
+        "emitted": 9273,
+        "activeMs": 238559,
+        "reasoning": 9009,
+        "outcomes": "WICCWWWWWWWWWWIWCCWW"
+      }
+    },
+    "H38-C": {
+      "short": {
+        "board": "v3-short",
+        "digest": "062df8af4585e702e0bef6ebcbcffb6a8f8953b6780f6e13e10b65709d9ef622",
+        "emitted": 4055,
+        "activeMs": 103624,
+        "reasoning": 4010,
+        "outcomes": "CWCCCWCWCWC"
+      },
+      "long": {
+        "board": "v3-long",
+        "digest": "57a9bf81fe5a428cfe8bac83e68783f561ecaddb3d3ec4f68eab9d2325f3aeaf",
+        "emitted": 15069,
+        "activeMs": 358176,
+        "reasoning": 14617,
+        "outcomes": "WUCCWIWWWIWWWWWWCCWW"
+      }
+    },
+    "H38.1": {
+      "short": {
+        "board": "v3-short",
+        "digest": "bd4cf62cf20d321c3919917c63a127ba25370681385859ae3bb685e06b9ec6e0",
+        "emitted": 4055,
+        "activeMs": 103329,
+        "reasoning": 4010,
+        "outcomes": "CWCCCWCWCWC"
+      },
+      "long": {
+        "board": "v3-long",
+        "digest": "88710283068397561d21fe347034f0f4d6260289c59cc102516b3755c5a15242",
+        "emitted": 15124,
+        "activeMs": 365047,
+        "reasoning": 14629,
+        "outcomes": "WUCCWIIWWIWWWWWWCCWW"
+      }
+    },
+    "H38.2": {
+      "short": {
+        "board": "v3-short",
+        "digest": "031559b20d565c0c5d9befcba359657b705b1d804d2c9cd007bfc89ecec92bb5",
+        "emitted": 4055,
+        "activeMs": 103312,
+        "reasoning": 4010,
+        "outcomes": "CWCCCWCWCWC"
+      },
+      "long": {
+        "board": "v3-long",
+        "digest": "d9c20fc63bc36ebe5c88f29ac763e8f1efe69778e8d445f70f3ace28182171c6",
+        "emitted": 14926,
+        "activeMs": 356404,
+        "reasoning": 14474,
+        "outcomes": "WUCCWIWWWIWWWWWWCCWW"
+      }
+    }
+  }
+}
