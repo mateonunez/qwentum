@@ -1,0 +1,314 @@
+{
+  "id": "transfer-nights-v1",
+  "pilot": "ff658fe588070224e93741089af0eb2eeea9ee695f84fe437cb115fe78091ff3",
+  "status": "review-only",
+  "autoStart": false,
+  "arms": {
+    "Original": "5adcb7dacb71f65ee75034a8df2201548c30b93cb935ad70a4c8b6e2908179c6",
+    "H37": "c0a37e3d1a23a5778e149865054a4e55feb0969385e7476f672e605fbaba3e81",
+    "H16.3": "b4404832798eb7723128c9fd125fdc653794b3ac5a1dd95fd052c2c63b1db046"
+  },
+  "matrix": "e83980a74a09303c867b2dd78d369898ee3fea67d1f07f2de3e71b8f1cf583a8",
+  "rotation": [
+    "Original",
+    "H37",
+    "H16.3"
+  ],
+  "requires": [
+    "complete-suite-pilot",
+    "budget-review",
+    "verified-environment",
+    "operator-release"
+  ],
+  "schedule": [
+    {
+      "id": "deepswe-01",
+      "suite": "deepswe",
+      "stage": "screen",
+      "tasks": [
+        "mashumaro-flattened-dataclass-fields",
+        "gql-incremental-graphql-delivery",
+        "langchain-request-coalescing",
+        "koota-entity-snapshot-rollback",
+        "returns-validated-error-accumulation",
+        "pwntools-tube-multiplexing"
+      ]
+    },
+    {
+      "id": "deepswe-02",
+      "suite": "deepswe",
+      "stage": "replication",
+      "tasks": [
+        "adaptix-name-mapping-aliases",
+        "textual-richlog-follow-state",
+        "aiomonitor-task-snapshots-diff",
+        "httpx-streaming-json-iteration",
+        "mnamer-daemon-watch-lifecycle",
+        "kombu-single-active-consumer-priority"
+      ]
+    },
+    {
+      "id": "deepswe-03",
+      "suite": "deepswe",
+      "stage": "replication",
+      "tasks": [
+        "cattrs-partial-structuring-recovery",
+        "python-statemachine-state-data-scoping",
+        "httpx-multipart-response-parsing",
+        "sqlite-utils-safe-import-checkpoints",
+        "dateutil-rfc5545-timezone-interop",
+        "kombu-virtual-queue-dead-lettering"
+      ]
+    },
+    {
+      "id": "deepswe-04",
+      "suite": "deepswe",
+      "stage": "replication",
+      "tasks": [
+        "bandit-interprocedural-taint-checks",
+        "textual-kitty-key-phases",
+        "vulture-persistent-analysis-cache",
+        "psd-tools-blend-range-api",
+        "skrub-duration-encoding"
+      ]
+    },
+    {
+      "id": "deepswe-05",
+      "suite": "deepswe",
+      "stage": "replication",
+      "tasks": [
+        "igel-persist-feature-schema",
+        "bandit-incremental-cache-control",
+        "narwhals-rolling-window-suite",
+        "mobly-grouped-test-barriers",
+        "fastapi-deprecation-response-headers"
+      ]
+    },
+    {
+      "id": "nl2repo-01",
+      "suite": "nl2repo",
+      "stage": "screen",
+      "tasks": [
+        "records",
+        "pythonprojecttemplate",
+        "pyautogui",
+        "paillier",
+        "emoji",
+        "mootdx"
+      ]
+    },
+    {
+      "id": "nl2repo-02",
+      "suite": "nl2repo",
+      "stage": "replication",
+      "tasks": [
+        "jsonlines",
+        "python-dotenv",
+        "typing_extensions",
+        "box",
+        "wifiphisher",
+        "sortedcontainers"
+      ]
+    },
+    {
+      "id": "nl2repo-03",
+      "suite": "nl2repo",
+      "stage": "replication",
+      "tasks": [
+        "markupsafe",
+        "graphneuralnetwork",
+        "cherry",
+        "sklearn",
+        "uiautomator",
+        "jinja"
+      ]
+    },
+    {
+      "id": "nl2repo-04",
+      "suite": "nl2repo",
+      "stage": "replication",
+      "tasks": [
+        "pandarallel",
+        "parse",
+        "markdownify",
+        "flasky",
+        "pypinyin",
+        "dictdatabase"
+      ]
+    },
+    {
+      "id": "nl2repo-05",
+      "suite": "nl2repo",
+      "stage": "replication",
+      "tasks": [
+        "google-images-download",
+        "pss",
+        "frontmatter",
+        "pylama",
+        "tqdm",
+        "wsgidav"
+      ]
+    },
+    {
+      "id": "nl2repo-06",
+      "suite": "nl2repo",
+      "stage": "replication",
+      "tasks": [
+        "requests-html",
+        "python-patterns",
+        "unidecode",
+        "tenacity",
+        "pyjwt",
+        "python-pytest-cases"
+      ]
+    },
+    {
+      "id": "nl2repo-07",
+      "suite": "nl2repo",
+      "stage": "replication",
+      "tasks": [
+        "justext",
+        "unittest-parametrize",
+        "docopt-ng",
+        "voluptuous",
+        "ftfy",
+        "rich-click"
+      ]
+    },
+    {
+      "id": "nl2repo-08",
+      "suite": "nl2repo",
+      "stage": "replication",
+      "tasks": [
+        "pytorch-grad-cam",
+        "verifiers",
+        "six",
+        "flask-restful",
+        "sqlparse",
+        "deepdiff"
+      ]
+    },
+    {
+      "id": "nl2repo-09",
+      "suite": "nl2repo",
+      "stage": "replication",
+      "tasks": [
+        "trimming",
+        "autorccar",
+        "plac",
+        "binaryalert",
+        "synthetic",
+        "deslib"
+      ]
+    },
+    {
+      "id": "nl2repo-10",
+      "suite": "nl2repo",
+      "stage": "replication",
+      "tasks": [
+        "icecream",
+        "coverage_shield",
+        "aiofiles",
+        "arguably",
+        "pyquery",
+        "boto"
+      ]
+    },
+    {
+      "id": "nl2repo-11",
+      "suite": "nl2repo",
+      "stage": "replication",
+      "tasks": [
+        "python-slugify",
+        "decouple",
+        "python-pathspec",
+        "fastapi-users",
+        "cachier",
+        "boltons"
+      ]
+    },
+    {
+      "id": "nl2repo-12",
+      "suite": "nl2repo",
+      "stage": "replication",
+      "tasks": [
+        "bleach",
+        "dbutils",
+        "pathlib2",
+        "python-jose",
+        "gitingest",
+        "stable-baselines3"
+      ]
+    },
+    {
+      "id": "nl2repo-13",
+      "suite": "nl2repo",
+      "stage": "replication",
+      "tasks": [
+        "pytz",
+        "pysondb-v2",
+        "tinydb",
+        "pytest-cov",
+        "databases",
+        "ydata-profiling"
+      ]
+    },
+    {
+      "id": "nl2repo-14",
+      "suite": "nl2repo",
+      "stage": "replication",
+      "tasks": [
+        "arxiv-mcp-server",
+        "stamina",
+        "mechanicalsoup",
+        "tablib",
+        "autopep8"
+      ]
+    },
+    {
+      "id": "nl2repo-15",
+      "suite": "nl2repo",
+      "stage": "replication",
+      "tasks": [
+        "schedule-master",
+        "pyperclip",
+        "funcy",
+        "cerberus",
+        "pdfplumber-stable"
+      ]
+    },
+    {
+      "id": "nl2repo-16",
+      "suite": "nl2repo",
+      "stage": "replication",
+      "tasks": [
+        "ipytest",
+        "xlrd",
+        "freezegun",
+        "autojump",
+        "tsfresh"
+      ]
+    },
+    {
+      "id": "nl2repo-17",
+      "suite": "nl2repo",
+      "stage": "replication",
+      "tasks": [
+        "schema",
+        "fuzzywuzzy",
+        "math-verify",
+        "asteval",
+        "structlog"
+      ]
+    },
+    {
+      "id": "terminal-01",
+      "suite": "terminal",
+      "stage": "exploratory",
+      "tasks": [
+        "coq-block-bound",
+        "takens-embedding-lean"
+      ]
+    }
+  ]
+}

@@ -1,10 +1,10 @@
 # Ultima · Transfer v1
 
-The [catalog](transfer-v1.json) stages task inputs only. GPQA stays sealed. The legacy eight-question exercises are historical. The GPQA runner still stops at selection. No transfer variants have been admitted.
+The [catalog](transfer-v1.json) stages task inputs only. GPQA stays sealed. The legacy eight-question exercises are historical. The GPQA runner still stops at selection. Original is the only pilot participant. [Subsequent nights](TRANSFER-NIGHTS.md) have a separate, held comparison plan.
 
 ## Original budget pilot
 
-The [review manifest](transfer-pilot-v1.json) is separate from the comparison roster and the GPQA scheduler. View the [English](http://127.0.0.1:5173/#ultima/pilot/en) or [Italian](http://127.0.0.1:5173/#ultima/pilot/it) plan. There is no launch action. Verify the local prompts, tokenizer and Original configuration against the frozen catalogs and print the ordered trials offline.
+The [review manifest](transfer-pilot-v1.json) is separate from the comparison roster and the GPQA scheduler. View the [English](http://127.0.0.1:5173/#ultima/pilot/en) or [Italian](http://127.0.0.1:5173/#ultima/pilot/it) plan. The page is read-only. An explicitly started local worker supplies a separate live report. Verify the local prompts, tokenizer and Original configuration against the frozen catalogs and print the ordered trials offline.
 
 ```sh
 uv run --offline --no-project --python 3.12 python -B benchmark/transfer_pilot.py --list
@@ -40,7 +40,7 @@ uv run --offline --no-project --python 3.12 python -B benchmark/transfer_sandbox
 
 Harbor 0.25.0 and datacurve-pier 0.3.1 have separate local environments and package lists. Their task parsers read the two proofs and six maintenance tasks. NL2Repo checks inspect the six project descriptors and their declared tests as data. The offline check compares previously retrieved Linux amd64 metadata with the frozen digests. The OpenHands 0.56 and runtime references on GHCR are candidates pending compatibility checks. Recheck image identities at pull time.
 
-The fixture uses pinned vfkit, an Alpine arm64 guest, QEMU user emulation and Python 3.12 amd64. One unprivileged work process emits a fixed tiny Python file. Separate clean guests grade that file and a deliberately broken copy. Each has one CPU, 512 MiB, loopback only, no host shares and no persistent disk. Only the built-in synthetic file is accepted. This smoke test does not execute official images, validate the model bridge or establish fitness for grading arbitrary submissions. Those checks and the Lean capacity check remain open.
+The fixture uses pinned vfkit, an Alpine arm64 guest, QEMU user emulation and Python 3.12 amd64. One unprivileged work process emits a fixed tiny Python file. Separate clean guests grade that file and a deliberately broken copy. Each has one CPU, 512 MiB, loopback only, no host shares and no persistent disk. Only the built-in synthetic file is accepted. This smoke test does not execute official images, validate the model bridge or establish fitness for grading arbitrary submissions. See the [local pilot](TRANSFER-NIGHTS.md) for subsequent verification and remaining limits.
 
 ## Provenance and scoring
 
@@ -58,7 +58,7 @@ Keep all three scoreboards separate. Freeze the comparison roster only after rev
 
 1. Validate isolated generation and verification with a disposable unscored fixture. Keep verifier tests, reference solutions and keys out of model context. Do not mount the checkout, home directory or host credentials into the agent workspace. Do not execute tasks on the host.
 2. Check Harbor for the proof tasks and Pier newer than 0.3.0 for DeepSWE. Preserve per-task limits and collection hooks. DeepSWE needs an isolated source checkout. Its runner must never operate on this project's Git history. Check Linux amd64 image support and the authors' OpenHands integration separately for NL2Repo.
-3. Validate a local agent interface to the modified Compact model. The current GPQA loop produces letter choices and cannot substitute for a tool-using harness. No tool budget, model bridge or container execution has been approved here.
+3. Validate a local agent interface to the modified Compact model. The current GPQA loop produces letter choices and cannot substitute for a tool-using harness. The local Original-only pilot uses a separate bridge and does not authorize comparison runs.
 4. Input counts use the local High compatibility template, before agent instructions, files, tools and history. All 34 DeepSWE statements fit 6,144 tokens with 4,096 reserved for output. No NL2Repo specification fits that window. Require explicit paged reading and cost accounting. Never silently truncate. The Lean task declares 16 GiB RAM and 50 GiB storage, requiring a separate capacity check alongside Compact.
 
 ## Local verification
