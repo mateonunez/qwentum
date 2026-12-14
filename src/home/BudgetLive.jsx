@@ -9,7 +9,6 @@ import {
   focusSlot,
   compareBudgets,
   matches,
-  nextSlot,
   slots,
   suites,
   summarize,
@@ -200,56 +199,20 @@ function Usage({ data, fmt }) {
   )
 }
 
-export function LiveStatus({ feed, lang, pinned }) {
-  const { t, fmt } = lang
-  const active = feed?.current
-  const next = nextSlot(feed)
+export function ArchiveStatus({ feed, lang: { t } }) {
+  if (!feed) return null
   const copy = labels(t)
-  const message = {
-    preparing: t('Preparazione isolata di Coq', 'Preparing Coq in isolation'),
-    pressure: t('Ripresa manuale dopo il controllo della memoria.', 'Manual resume after a memory check.'),
-    watchdog: t(
-      'Controlla la durata del processo prima di riprendere.',
-      'Review worker duration before resuming.',
-    ),
-    power: t(
-      'Ripresa automatica con alimentazione e carica al 70%.',
-      'Resumes automatically on AC at 70% charge.',
-    ),
-    checking: t('Controllo dei prerequisiti', 'Checking prerequisites'),
-    stale: t(
-      'Dati salvati. Stato del processo non disponibile.',
-      'Saved results. Worker status unavailable.',
-    ),
-    complete: t('Pilot completato', 'Pilot complete'),
-    review: t('Verifica le prove sospese.', 'Review held attempts.'),
-  }[feed?.state]
-  const held = [...new Set(feed?.holds.map((h) => copy[h.reason] ?? h.reason))]
+  const held = [...new Set(feed.holds.map((h) => copy[h.reason] ?? h.reason))]
   return (
     <div className="bpSchedule">
-      {active && pinned && (
-        <b>
-          <Activity /> {t('Live ora', 'Live now')} · {active.id} · {fmt(active.cap)} tok
-        </b>
+      {held.length > 0 && (
+        <span>
+          {t('Sospese', 'On hold')} {feed.holds.length} · {held.join(' · ')}
+        </span>
       )}
-      {message && <span>{message}</span>}
-      {(next || held.length > 0) && (
-        <div className="bpQueue">
-          {next && (
-            <span>
-              {t('Prossima', 'Next')} · <b>{next.id}</b> · {fmt(next.cap)} tok
-            </span>
-          )}
-          {held.length > 0 && (
-            <span>
-              {t('Sospese', 'On hold')} {feed.holds.length} · {held.join(' · ')}
-            </span>
-          )}
-        </div>
-      )}
-      {Number.isFinite(feed?.updated) && (
+      {Number.isFinite(feed.updated) && (
         <time dateTime={new Date(feed.updated).toISOString()}>
-          {t('Dati delle', 'Updated')} {new Date(feed.updated).toLocaleTimeString(t('it-IT', 'en-GB'))}
+          {t('Ultimo dato', 'Last update')} {new Date(feed.updated).toLocaleString(t('it-IT', 'en-GB'))}
         </time>
       )}
     </div>

@@ -1,4 +1,4 @@
-import { cloneElement, useState } from 'react'
+import { useState } from 'react'
 import { ArrowUpRight, ListChecks, FlaskConical } from 'lucide-react'
 import catalog from '../benchmark/transfer-v1.json'
 import { isolation, preflight } from '../benchmark/transfer-environment-v1.json'
@@ -7,14 +7,14 @@ import { TransferBrowser } from './TestCatalog'
 import RunBoard, { jump } from './home/RunBoard'
 import PilotReasoning from './home/PilotReasoning'
 import { PilotBadge, NextNights } from './home/NightPanel'
-import { Overview, TaskMatrix, BudgetRanking, LiveStatus, labels } from './home/BudgetLive'
+import { Overview, TaskMatrix, BudgetRanking, ArchiveStatus, labels } from './home/BudgetLive'
 import { focusSlot, matches, slots } from './home/budgetResults'
 import useTabPreference from './useTabPreference'
 import './budget-pilot.css'
 
 const ceiling = pilotCaps.reduce((sum, cap) => sum + cap * pilotSize, 0)
 
-export default function BudgetPilot({ group: route = 'live', lang, resources, feed, names }) {
+export default function BudgetPilot({ group: route = 'live', lang, feed, names }) {
   const [pinned, pin] = useTabPreference(
     'pilot.live',
     null,
@@ -28,7 +28,7 @@ export default function BudgetPilot({ group: route = 'live', lang, resources, fe
     pin(null)
     toggle(true)
     if (route !== 'live') {
-      window.location.hash = '#home/live' + t('/it', '/en')
+      window.location.hash = '#ultima/pilot' + t('/it', '/en')
     }
   }
   const { t, fmt } = lang
@@ -66,12 +66,11 @@ export default function BudgetPilot({ group: route = 'live', lang, resources, fe
         lang={lang}
         title={transferNames[group]}
         status={<PilotBadge feed={feed} t={t} />}
-        live={feed?.state === 'running'}
         subtitle={
           <>
             {t('Originale', 'Original')} · {t('Pilot dei budget', 'Budget pilot')} · {pilotSize}{' '}
             {t('prove', 'tasks')} × {pilotCaps.length} {t('budget', 'budgets')} ·{' '}
-            {t('Aggiornamento ogni 5 s', 'Updates every 5 s')}
+            {t('Archivio', 'Archive')}
           </>
         }
         count={feed?.rows.length}
@@ -84,7 +83,6 @@ export default function BudgetPilot({ group: route = 'live', lang, resources, fe
             </strong>
           </>
         }
-        resources={resources && cloneElement(resources, { pilot: feed ?? {} })}
         viewTests={viewTests}
         viewReasoning={viewReasoning}
         reasoning={
@@ -99,7 +97,7 @@ export default function BudgetPilot({ group: route = 'live', lang, resources, fe
               pinned={isPinned}
               labels={labels(t)}
             />
-            <LiveStatus feed={feed} lang={lang} pinned={isPinned} />
+            <ArchiveStatus feed={feed} lang={lang} />
           </>
         }
         questions={
@@ -130,7 +128,7 @@ export default function BudgetPilot({ group: route = 'live', lang, resources, fe
                 )}
               </p>
               <details className="pilotMethod">
-                <summary>{t('Come sceglieremo il budget', 'How we will choose the budget')}</summary>
+                <summary>{t('Criteri del pilota', 'Pilot budget criteria')}</summary>
                 <p>
                   {t(
                     'Per ogni suite cerchiamo il budget minimo che mantiene tutte le prove risolte e il miglior punteggio. Escludiamo le soglie in cui almeno metà dei tentativi esaurisce i token o il tempo.',
@@ -228,7 +226,10 @@ export default function BudgetPilot({ group: route = 'live', lang, resources, fe
                 )}
               </p>
             </section>
-            <NextNights names={names} group={group} lang={lang} feed={feed} />
+            <details className="hmFoot">
+              <summary>{t('Piano storico archiviato', 'Archived schedule')}</summary>
+              <NextNights names={names} group={group} lang={lang} feed={feed} />
+            </details>
           </div>
         }
       />

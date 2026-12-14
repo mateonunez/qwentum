@@ -36,9 +36,9 @@ function HomePage({ section, lang, ...props }) {
 export default function UltimaHome({ section, english }) {
   const [area, page, lane] = section.split('/')
   const legacyPilot = area === 'ultima' && page === 'pilot'
-  if (legacyPilot || (area === 'home' && ['live', 'terminal', 'deepswe', 'nl2repo'].includes(page))) {
+  if (legacyPilot) {
     const lang = locale(english)
-    return <HomePage section={legacyPilot ? 'home/' + (lane || 'live') : section}
+    return <HomePage section={'home/' + (lane || 'live')}
       lang={lang} transfer resources={<ResourceStrip lang={lang} />} />
   }
   return <GpqaHome section={section} english={english} />

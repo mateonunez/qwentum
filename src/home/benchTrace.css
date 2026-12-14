@@ -1,0 +1,126 @@
+.bxTraceBody {
+  min-width: 0;
+  container-type: inline-size;
+}
+.bxTraceBudget {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--soft);
+}
+.bxTraceBudget b,
+.bxTraceMeta b {
+  color: #eff3ff;
+  font: 500 12px var(--mono);
+}
+.bxTraceNav,
+.bxTraceSwitch,
+.bxTraceNav button,
+.bxTraceLocal,
+.bxTraceMeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.bxTraceNav,
+.bxTraceMeta {
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--soft);
+}
+.bxTraceSwitch {
+  flex: 0 1 330px;
+  gap: 4px;
+}
+.hmHome .bxTraceSwitch select {
+  min-width: 0;
+  flex: 1;
+  text-overflow: ellipsis;
+  color: #e4e9f4;
+}
+.bxTraceNav button {
+  border-radius: 8px;
+  padding: 0 8px;
+  height: 34px;
+  justify-content: center;
+  border: 1px solid #303845;
+  color: var(--soft);
+  background: #131823;
+  white-space: nowrap;
+}
+.bxTraceSwitch button {
+  width: 34px;
+  flex-shrink: 0;
+}
+.bxTraceSwitch button:disabled {
+  opacity: 0.45;
+}
+.bxTraceNav button:not(:disabled):hover {
+  color: white;
+  background: #202733;
+}
+.bxTraceNav button.bxTraceAlert,
+.bxTraceFlag {
+  color: #ffd392;
+}
+.bxTraceNav button.bxTraceAlert {
+  background: #ffc3810b;
+  border-color: #ffc38130;
+}
+.bxTraceNav button.bxTraceAlert:disabled {
+  cursor: default;
+  opacity: 1;
+}
+.bxTraceNav button.bxTraceFollow {
+  color: var(--lime);
+}
+.bxTraceNav svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+.bxTraceLocal {
+  margin-left: auto;
+  font-size: 11px;
+}
+.bxTraceMeta {
+  gap: 5px 14px;
+  margin-top: 10px;
+  line-height: 1.55;
+}
+.bxTraceMeta strong,
+.bxTraceBody .bxStats strong {
+  color: var(--lilac);
+  font-weight: 550;
+}
+.bxTraceBody .bxStats {
+  border-top: 1px solid var(--edge);
+  padding-top: 10px;
+}
+.bxTraceBody pre {
+  overflow-anchor: none;
+}
+@container (max-width:385px) {
+  .bxTraceSwitch {
+    flex-basis: 100%;
+  }
+  .bxTraceNav button {
+    height: 38px;
+  }
+  .hmHome .bxTraceSwitch select {
+    height: 38px;
+  }
+}
+@media (max-width: 630px) {
+  .bxTraceBudget {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .bxTraceBody pre {
+    max-height: 225px;
+  }
+}

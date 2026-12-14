@@ -25,7 +25,6 @@ import {
 import { defaults, exportMatrix, loadWeights, measure, names, source, tensor, sha } from './physics'
 import Scene from './Scene'
 import { Params, Results, Guide } from './LabPanels'
-import UltimaHome from './UltimaHome'
 import ArchiveIndex from './ArchiveIndex'
 import { routeFor } from './routes'
 import './benchmark.css'
@@ -34,7 +33,10 @@ import '@fontsource-variable/inter'
 import '@fontsource/ibm-plex-mono/400.css'
 import './style.css'
 
+const BenchHome = React.lazy(() => import('./home/BenchHome.jsx'))
+const UltimaHome = React.lazy(() => import('./UltimaHome.jsx'))
 const ArchivedReport = React.lazy(() => import('./Benchmark'))
+const Reader = React.lazy(() => import('./science/Reader.jsx'))
 const HypothesisLibrary = React.lazy(() => import('./library/Library.jsx'))
 const FutureLab = React.lazy(() => import('./FutureLab.jsx'))
 import './library/navigation.css'
@@ -322,6 +324,7 @@ function App() {
   const english = section.endsWith('/en')
   const path = section.replace(/\/(en|it)$/, '')
   const home = path.startsWith('home/')
+  const activeHome = /^home\/(live|terminal|deepswe|nl2repo|compare\/[\w.+-]+|propose(?:\/[\w.+-]+)?)$/.test(path)
   const ultima = path.startsWith('ultima/')
   const library = path.split('/')[0] === 'hypotheses'
   const t = (it, en) => (english ? en : it)
@@ -330,9 +333,9 @@ function App() {
   useEffect(() => {
     document.title =
       'Qwentum · ' +
-      (isLab ? (english ? 'Lab' : 'Laboratorio') : home ? 'Home' : library ? t('Ipotesi', 'Hypotheses') : ultima ? 'Ultima' : english ? 'Archive' : 'Archivio')
+      (isLab ? (english ? 'Lab' : 'Laboratorio') : activeHome ? 'Home' : library ? t('Ipotesi', 'Hypotheses') : ultima ? 'Ultima' : english ? 'Archive' : 'Archivio')
     document.documentElement.lang = english ? 'en' : 'it'
-  }, [english, home, library, ultima, isLab])
+  }, [english, activeHome, library, ultima, isLab])
   useEffect(() => {
     if (!weightLab || data) return
     let stale = false
@@ -416,7 +419,7 @@ function App() {
             Qwentum
           </a>
           <nav>
-            <a className="homeLink" href={to('home/live')} aria-current={home ? 'page' : undefined}>
+            <a className="homeLink" href={to('home/live')} aria-current={activeHome ? 'page' : undefined}>
               <House />
               Home
             </a>
@@ -428,7 +431,7 @@ function App() {
               <FlaskConical />
               {t('Laboratorio', 'Lab')}
             </a>
-            <a href={to('archivio')} aria-current={!home && !isLab && !library ? 'page' : undefined}>
+            <a href={to('archivio')} aria-current={!activeHome && !isLab && !library ? 'page' : undefined}>
               <Archive />
               {t('Archivio', 'Archive')}
             </a>
@@ -525,10 +528,16 @@ function App() {
           </>
         ) : library ? (
           <React.Suspense fallback={<p role="status">{t('Caricamento…', 'Loading…')}</p>}>
-            <HypothesisLibrary id={path.split('/')[1]} lang={english ? 'en' : 'it'} />
+            {path.split('/')[1] === 'research' ? (
+              <Reader id={path.split('/')[2]} lang={english ? 'en' : 'it'} />
+            ) : (
+              <HypothesisLibrary id={path.split('/')[1]} lang={english ? 'en' : 'it'} />
+            )}
           </React.Suspense>
         ) : home || ultima ? (
-          <UltimaHome section={path} english={english} />
+          <React.Suspense fallback={<p role="status">{t('Caricamento…', 'Loading…')}</p>}>
+            {activeHome ? <BenchHome section={path} english={english} /> : <UltimaHome section={path} english={english} />}
+          </React.Suspense>
         ) : path.startsWith('archivio/') ? (
           <React.Suspense fallback={<p role="status">{t('Caricamento…', 'Loading…')}</p>}>
             <ArchivedReport

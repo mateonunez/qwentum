@@ -5,10 +5,20 @@ import { duration } from '../unifiedView.js'
 import { tasks } from './budgetResults.js'
 import { runMatrix, runStandings } from './runResults.js'
 import { jump, RankingSection } from './RunBoard'
+import { pairedScores, taskReferences } from './pairedScores.js'
+import { arm } from './benchWorkspace.js'
 import './runResults.css'
+import './pairedScores.css'
 
 const number = (fmt, v, d = 0) => (Number.isFinite(v) ? fmt(v, d) : '—')
 const percent = (fmt, v) => (Number.isFinite(v) ? fmt(v * 100, 1) + '%' : '—')
+function signed(fmt, v, digits = 0, unit = '') {
+  if (!Number.isFinite(v)) return '—'
+  const value = Number(v.toFixed(digits))
+  if (value === 0 && Math.abs(v) > 1e-10) return (v > 0 ? '+' : '−') + '<' + fmt(10 ** -digits, digits) + unit
+  return (value > 0 ? '+' : '') + fmt(value === 0 ? 0 : value, digits) + unit
+}
+const points = (fmt, v) => (Number.isFinite(v) ? signed(fmt, v * 100, 1, ' pp') : '—')
 const rate = (r) => (r?.active > 0 && Number.isFinite(r.generated) ? r.generated / r.active : null)
 const title = (suite, id) => tasks.find((q) => q.suite === suite && id === q.id)?.label ?? id
 const tip = (label, help) => ({ 'data-u-tip': label, 'aria-description': help })
@@ -63,8 +73,33 @@ function fields(t) {
     score: [
       t('Punteggio', 'Score'),
       t(
-        'Media dei punteggi. Ogni progetto pesa uguale, anche se ha più test.',
-        'Mean reward. Projects have equal weight regardless of test count.',
+        'Media a parità di peso per progetto. Lo scarto è in punti percentuali (pp).',
+        'Mean reward with equal weight per project. The difference is in percentage points (pp).',
+      ),
+    ],
+    sensitivity: [
+      t('Δ senza una prova', 'Leave-one-out Δ'),
+      t(
+        'Minimo e massimo scarto in punti percentuali togliendo a turno una domanda da entrambe le versioni. Richiede almeno due domande comuni.',
+        'Lowest and highest score differences in percentage points when omitting one shared task at a time from both rows. Requires two or more shared tasks.',
+      ),
+    ],
+    corrections: [
+      t('Correzioni', 'Fixes'),
+      t('Da consegna errata con zero punti a punteggio pieno.', 'A submitted zero became a full score.'),
+    ],
+    recovered: [
+      t('Recuperi', 'Recoveries'),
+      t(
+        'Da zero punti per limite o azione non valida a punteggio pieno.',
+        'Zero at cutoff or invalid action became a full score.',
+      ),
+    ],
+    completed: [
+      t('Da parziali', 'From partial'),
+      t(
+        'Da punteggio parziale a punteggio pieno, anche al limite.',
+        'Partial credit became a full score, including at a cutoff.',
       ),
     ],
     solved: [
@@ -187,7 +222,44 @@ function SuitePicker({ lang: { t }, plan, jobs, selected, onPick }) {
   )
 }
 
-function Selection({ cell, states, lang: { t, fmt }, names, onPick }) {
+function TaskReference({ pair, states, lang: { t, fmt }, onPick }) {
+  const { ref, score, tokens, active, sameBudget } = pair
+  const label = sameBudget
+    ? arm(ref.job.variant, t)
+    : fmt(ref.job.cap) + t(' token', ' tokens') + (pair.adjacent ? t(' · Livello precedente', ' · Next lower cap') : '')
+  return (
+    <div className="rrReference">
+      <button
+        type="button"
+        onClick={() => onPick(ref.job)}
+        aria-label={t('Apri riferimento', 'Open reference') + ' · ' + label + ' · ' + ref.job.id}
+      >
+        <strong>vs {label}</strong>
+        <span>
+          {outcome(ref, states, t)} {ref.graded && percent(fmt, ref.row.reward)}
+        </span>
+        <ChevronRight />
+      </button>
+      {score !== null ? (
+        <div>
+          <span>
+            {t('Punteggio', 'Score')} <b>{points(fmt, score)}</b>
+          </span>
+          <span>
+            {t('Token', 'Tokens')} <b>{signed(fmt, tokens)}</b>
+          </span>
+          <span>
+            {t('Attivo', 'Active')} <b>{signed(fmt, active, 1, ' s')}</b>
+          </span>
+        </div>
+      ) : (
+        <span>{t('Confronto dopo entrambe le valutazioni.', 'Comparison after both grades arrive.')}</span>
+      )}
+    </div>
+  )
+}
+
+function Selection({ cell, states, lang: { t, fmt }, names, onPick, plan, references }) {
   const { job, row, state, graded } = cell
   const labels = fields(t)
   const { id, variant, cap } = job
@@ -211,13 +283,13 @@ function Selection({ cell, states, lang: { t, fmt }, names, onPick }) {
               jump('home-reasoning')
             }}
           >
-            {t('Ragionamento', 'Reasoning')}
+            {plan.capture === false ? t('Turni', 'Turns') : t('Ragionamento', 'Reasoning')}
             <ArrowUpRight />
           </button>
         )}
       </div>
       <div className="rrIdentity">
-        {[variant, names?.[variant], fmt(cap) + t(' token', ' tokens')].filter(Boolean).join(' · ')}
+        {[arm(variant, t), names?.[variant], fmt(cap) + t(' token', ' tokens')].filter(Boolean).join(' · ')}
       </div>
       <div className="rrOutcome">
         <b className={states[state][1]}>{outcome(cell, states, t)}</b>
@@ -238,23 +310,43 @@ function Selection({ cell, states, lang: { t, fmt }, names, onPick }) {
           </div>
         ))}
       </dl>
+      {references.map((pair) => (
+        <TaskReference
+          key={pair.ref.job.index}
+          pair={pair}
+          states={states}
+          lang={{ t, fmt }}
+          onPick={onPick}
+        />
+      ))}
     </div>
   )
+}
+
+// Keep keyboard navigation and live follow within the scroller, without moving
+// the whole page when a new task starts.
+function useSelection(index, count) {
+  const active = useRef(null)
+  useLayoutEffect(() => {
+    const item = active.current
+    if (!item) return
+    const list = item.closest('.hmScroll')
+    const view = list.getBoundingClientRect()
+    const header = list.querySelector('thead th')?.getBoundingClientRect()
+    const top = header?.bottom ?? view.top
+    const bounds = item.getBoundingClientRect()
+    if (bounds.bottom > view.bottom) list.scrollTop += bounds.bottom - view.bottom
+    else if (bounds.top < top) list.scrollTop -= top - bounds.top
+    if (bounds.right > view.right) list.scrollLeft += bounds.right - view.right
+    else if (header && bounds.left < header.right) list.scrollLeft -= header.right - bounds.left
+  }, [index, count])
+  return active
 }
 
 // A baseline pilot has only one cell per task. Keep the task and budget in
 // view instead of making the reader switch between several one-cell grids.
 function PilotList({ matrix: { cells, current }, states, lang: { t, fmt }, onPick }) {
-  const active = useRef(null)
-  useLayoutEffect(() => {
-    const item = active.current
-    if (!item) return
-    const list = item.parentElement
-    const view = list.getBoundingClientRect()
-    const bounds = item.getBoundingClientRect()
-    if (bounds.bottom > view.bottom) list.scrollTop += bounds.bottom - view.bottom
-    if (bounds.top < view.top) list.scrollTop -= view.top - bounds.top
-  }, [current.job.index])
+  const active = useSelection(current.job.index, cells.length)
   return (
     <div className="hmScroll rrList">
       {cells.map((cell) => {
@@ -286,22 +378,9 @@ function PilotList({ matrix: { cells, current }, states, lang: { t, fmt }, onPic
   )
 }
 
-// Keep keyboard navigation and live follow within the scroller, without moving
-// the whole page when a new task starts.
 function Matrix({ matrix: { lane, groups, current }, states, lang: { t, fmt }, onPick, names }) {
   const frame = useRef(null)
-  const selected = useRef(null)
-  useLayoutEffect(() => {
-    const cell = selected.current
-    if (!cell) return
-    const box = frame.current.getBoundingClientRect()
-    const pos = cell.getBoundingClientRect()
-    const first = frame.current.querySelector('thead th').getBoundingClientRect()
-    if (pos.bottom > box.bottom) frame.current.scrollTop += pos.bottom - box.bottom + 4
-    else if (pos.top < first.bottom) frame.current.scrollTop -= first.bottom - pos.top + 4
-    if (pos.right > box.right) frame.current.scrollLeft += pos.right - box.right + 4
-    else if (pos.left < first.right) frame.current.scrollLeft -= first.right - pos.left + 4
-  }, [current.job.index, groups.length])
+  const selected = useSelection(current.job.index, groups.length)
   function move(event, i, j) {
     const target = {
       ArrowRight: [i, j + 1],
@@ -342,12 +421,12 @@ function Matrix({ matrix: { lane, groups, current }, states, lang: { t, fmt }, o
         <tbody>
           {groups.map(({ key, variant, cap, byId }, i) => {
             const selectedRow = byId.get(current.job.id) === current
-            const caption = [variant, names?.[variant], fmt(cap)].filter(Boolean).join(' · ')
+            const caption = [arm(variant, t), names?.[variant], fmt(cap)].filter(Boolean).join(' · ')
             return (
               <tr key={key} className={selectedRow ? 'on' : ''}>
                 <th scope="row">
                   <span {...tip(variant, caption)}>
-                    {solo && multiple ? fmt(cap) : variant}
+                    {solo && multiple ? fmt(cap) : arm(variant, t)}
                     {multiple && !solo && <small>{fmt(cap)}</small>}
                   </span>
                 </th>
@@ -404,15 +483,18 @@ export function RunQuestions(props) {
     onFollow,
     following,
   } = props
-  const [query, search] = useState('')
+  const [filter, setFilter] = useState({ query: '' })
   const matrix = runMatrix(props)
   if (!matrix?.current) return null
   const { groups, current, overview, cells } = matrix
   const states = grades(t)
   const used = new Set(cells.flatMap((c) => (c.graded ? [c.state, c.row.end] : [c.state])))
-  const visible = groups.filter((g) =>
-    [g.variant, names?.[g.variant], g.cap].join(' ').toLowerCase().includes(query.trim().toLowerCase()),
-  )
+  const matches = (g) =>
+    [g.variant, names?.[g.variant], g.cap].join(' ').toLowerCase().includes(filter.query.trim().toLowerCase())
+  // An external pick (ranking or plan) must reveal its row even after a search.
+  const query = filter.index === current.job.index || matches(current.job) ? filter.query : ''
+  const search = (query) => setFilter({ query, index: current.job.index })
+  const visible = query ? groups.filter(matches) : groups
   return (
     <section className="hmPanel hmQuestions rrQuestions" id="home-questions">
       <div className="hmLine">
@@ -479,15 +561,23 @@ export function RunQuestions(props) {
             </div>
           </div>
         )}
-        <Selection {...props} states={states} cell={current} />
+        <Selection {...props} states={states} cell={current} references={taskReferences(matrix)} />
       </div>
     </section>
   )
 }
 
-function value(r, key, fmt, base) {
+function value(r, key, fmt, base, pair) {
   if (key === 'graded') return r.graded
-  if (key === 'score') return <b>{percent(fmt, r.score)}</b>
+  if (key === 'score')
+    return (
+      <>
+        <b>{percent(fmt, r.score)}</b>
+        {pair && <small>{points(fmt, pair.delta)}</small>}
+      </>
+    )
+  if (key === 'sensitivity') return pair?.range ? pair.range.map((v) => points(fmt, v)).join(' … ') : '—'
+  if (['corrections', 'completed', 'recovered'].includes(key)) return number(fmt, pair?.[key])
   if (key === 'solved') return r.count ? r.solved + '/' + r.count : '—'
   if (key === 'gains' || key === 'losses') return r.baseline ? '—' : number(fmt, r[key])
   if (key === 'rate') return number(fmt, rate(r), 1)
@@ -527,14 +617,19 @@ export function RunRanking(props) {
   } = matrix
   const many = plan.variants.length > 1
   const byBudget = lane.caps.length > 1 && (budget || !many)
-  const { rows, shared } = runStandings(matrix, byBudget)
+  const standings = runStandings(matrix, byBudget)
+  const { rows, shared } = standings
+  const evidence = pairedScores(standings, lane.ids)
+  const leader = shared > 1 && rows[1]?.rank !== 1 ? rows[0] : null
   const fieldsByKey = fields(t)
   const paired = !overview && rows.length > 1
   const cols = [
     'graded',
     'score',
+    ...(paired && details ? ['sensitivity'] : []),
     'solved',
     ...(paired ? ['gains', 'losses'] : []),
+    ...(paired && details ? ['corrections', 'recovered', 'completed'] : []),
     ...(paired || details ? ['failed', 'invalid'] : []),
     'cutoffs',
     ...(details ? ['limit', 'timeout', 'prefill', 'turns'] : []),
@@ -547,13 +642,36 @@ export function RunRanking(props) {
   ]
   const change = byBudget ? 'variant' : 'cap'
   const choices = byBudget ? plan.variants : lane.caps
-  const describe = (g) => (overview ? transferNames[g.suite] : byBudget ? fmt(g.cap) : g.variant)
+  const describe = (g) => (overview ? transferNames[g.suite] : byBudget ? fmt(g.cap) : arm(g.variant, t))
   const baseline = rows.find((r) => r.baseline)
   const graded = rows.some((r) => r.graded)
+  function metric(r, key) {
+    const pair = evidence.get(r.group.key)
+    const changes = pair?.changes[key]
+    if (!changes?.length) return value(r, key, fmt, shared ? baseline : null, pair)
+    const next = changes[(changes.indexOf(job.id) + 1) % changes.length]
+    const focus = r.group.byId.get(next).job
+    const action = t('Apri domanda', 'Open question') + ' · ' + next
+    return (
+      <button
+        className="rrChange"
+        type="button"
+        onClick={() => {
+          onPick(focus)
+          jump('home-questions')
+        }}
+        aria-label={fieldsByKey[key][0] + ' ' + changes.length + ' · ' + action}
+        {...tip(action, changes.join(' · '))}
+      >
+        {number(fmt, changes.length)}
+        <ChevronRight />
+      </button>
+    )
+  }
   const metrics = details ? t('Meno colonne', 'Fewer columns') : t('Tutte le metriche', 'All metrics')
   const controls = overview ? (
     <span className="rrSuite">
-      {job.variant} · {names?.[job.variant]}
+      {arm(job.variant, t)} · {names?.[job.variant]}
     </span>
   ) : (
     <>
@@ -588,7 +706,9 @@ export function RunRanking(props) {
           ))}
         </select>
       ) : (
-        <span className="rrSuite">{byBudget ? job.variant : fmt(job.cap) + t(' token', ' tokens')}</span>
+        <span className="rrSuite">
+          {byBudget ? arm(job.variant, t) : fmt(job.cap) + t(' token', ' tokens')}
+        </span>
       )}
     </>
   )
@@ -598,13 +718,20 @@ export function RunRanking(props) {
         <span>
           {overview ? (
             t(
-              'Solo riferimento. Ogni benchmark ha un punteggio indipendente.',
-              'Baseline only. Each benchmark is scored separately.',
+              'Pilota del budget. Punteggi separati per benchmark, senza graduatoria.',
+              'Budget pilot. Each benchmark is scored separately, without ranks.',
             )
           ) : shared ? (
             <>
               {shared}/{lane.ids.length} {t('domande comuni', 'shared questions')} · vs{' '}
               {describe(baseline.group)}
+              <span className="rrScope">
+                {shared === 1
+                  ? t('Una sola prova. Risultato esplorativo.', 'One task. Exploratory result.')
+                  : shared < lane.ids.length
+                    ? t('Classifica parziale', 'Partial ranking')
+                    : t('Confronto descrittivo', 'Descriptive comparison')}
+              </span>
             </>
           ) : !graded ? (
             t('In attesa delle prime valutazioni', 'Awaiting first grades')
@@ -621,6 +748,14 @@ export function RunRanking(props) {
           {metrics}
         </button>
       </div>
+      {paired && details && shared > 0 && (
+        <p className="rrSensitivity">
+          {t(
+            'Δ in punti percentuali rispetto al riferimento. Con almeno due prove comuni, l’intervallo mostra quanto varia lo scarto escludendo una prova alla volta. È un controllo di sensibilità.',
+            'Δ shows the difference in percentage points vs the reference. From two shared tasks, the range shows sensitivity to omitting each task in turn. It is not a confidence interval.',
+          )}
+        </p>
+      )}
       <div className="hmScroll rrRanking">
         <table
           aria-label={
@@ -642,7 +777,7 @@ export function RunRanking(props) {
               const { group: g } = r
               const selected = (g.byId.get(job.id) ?? g.byId.values().next().value).job
               return (
-                <tr key={g.key} className={r.rank === 1 ? 'winner' : r.baseline ? 'base' : ''}>
+                <tr key={g.key} className={r === leader ? 'winner' : r.baseline ? 'base' : ''}>
                   <th scope="row">
                     <button
                       onClick={() => {
@@ -673,7 +808,7 @@ export function RunRanking(props) {
                         key === 'losses' && r.losses ? 'hmBad' : key === 'gains' && r.gains ? 'hmGood' : ''
                       }
                     >
-                      {value(r, key, fmt, shared ? baseline : null)}
+                      {metric(r, key)}
                       {key === 'graded' && '/' + g.byId.size}
                     </td>
                   ))}
@@ -690,6 +825,12 @@ export function RunRanking(props) {
             {t(
               'Valutate mostra tutti gli esiti verificati. La classifica usa solo le domande verificate per ogni riga. Conta prima il punteggio medio, poi le soluzioni complete, le perdite, le prove non valide o interrotte e infine l’efficienza.',
               'Graded counts all verified attempts. Ranking uses only questions graded in every row. Mean score comes first, then full solutions, fewer losses, fewer invalid or cutoff attempts and finally efficiency.',
+            )}
+          </p>
+          <p>
+            {t(
+              'Seleziona un guadagno o una perdita per aprire la domanda. Ripeti per passare alla successiva. Le nuove soluzioni includono correzioni, recuperi e passaggi dal punteggio parziale a quello pieno.',
+              'Select a gain or loss to open the task. Select it again to cycle through the matching tasks. New full scores include fixes, recoveries and upgrades from partial credit.',
             )}
           </p>
           <p>

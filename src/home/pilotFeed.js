@@ -37,39 +37,22 @@ export function checkedPilot(report, now = Date.now()) {
   return report.state === 'running' ? report : { ...report, current: null }
 }
 
-export function usePilotFeed(enabled = true) {
-  const [feed, setFeed] = useState(null)
+// The retired pilot is opened only through Archive. Discard its interrupted
+// pointer in memory and leave the private snapshot untouched.
+export function useArchivedPilot(enabled) {
+  const [feed, set] = useState(null)
   useEffect(() => {
     if (!enabled || !import.meta.env.DEV) return
     const controller = new AbortController()
-    let timer
-    let reading = false
-    const saved = (old) => old && { ...old, state: 'stale', current: null }
-    function resume() {
-      if (!document.hidden && !reading) {
-        clearTimeout(timer)
-        refresh()
-      }
-    }
-    async function refresh() {
-      reading = true
-      try {
-        const next = await localRead('original-night', controller.signal)
-        if (!controller.signal.aborted) setFeed(checkedPilot(next) ?? saved)
-      } catch {
-        if (!controller.signal.aborted) setFeed(saved)
-      } finally {
-        reading = false
-        if (!controller.signal.aborted) timer = setTimeout(refresh, document.hidden ? 30000 : 5000)
-      }
-    }
-    refresh()
-    document.addEventListener('visibilitychange', resume)
-    return () => {
-      document.removeEventListener('visibilitychange', resume)
-      controller.abort()
-      clearTimeout(timer)
-    }
+    localRead('original-night', controller.signal)
+      .then((report) => {
+        const checked = checkedPilot(report)
+        if (!controller.signal.aborted && checked) set({ ...checked, state: 'stale', current: null })
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) set(null)
+      })
+    return () => controller.abort()
   }, [enabled])
   return feed
 }

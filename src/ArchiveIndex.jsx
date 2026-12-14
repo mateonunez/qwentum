@@ -5,10 +5,58 @@ import './archive-index.css'
 function reportGroups(t) {
   return [
     {
+      title: t('Ultima · Campagne precedenti', 'Ultima · Past campaigns'),
+      Icon: ChartColumn,
+      entries: [
+        [
+          'ultima/pilot',
+          t('Pilota Originale · Interrotto', 'Original pilot · Stopped'),
+          'Terminal-Bench 4.1 · DeepSWE 1.1 · NL2Repo · 4–16K',
+        ],
+        [
+          'home/short',
+          t('GPQA · Breve', 'GPQA · Short'),
+          t('Risposte, ragionamento e classifica', 'Answers, reasoning and ranking'),
+        ],
+        [
+          'home/long',
+          t('GPQA · Esteso', 'GPQA · Long'),
+          t('Risposte, ragionamento e classifica', 'Answers, reasoning and ranking'),
+        ],
+        ['home/screen', 'Screening', t('Criteri di ammissione', 'Admission criteria')],
+        [
+          'home/review',
+          t('Selezione', 'Qualification'),
+          t('Confronto storico GPQA', 'Historical GPQA comparison'),
+        ],
+      ],
+    },
+    {
+      title: t('GPQA · Supplementi', 'GPQA · Supplements'),
+      Icon: FlaskConical,
+      entries: [
+        ...[
+          ['v1', 'H16.4 / H16.5'],
+          ['v2', 'H31.2–H31.4'],
+          ['v3', 'H38'],
+        ].flatMap(([v, group]) =>
+          ['short', 'long'].map((lane) => [
+            'home/' + v + '-' + lane,
+            group + ' · ' + (lane === 'short' ? t('Breve', 'Short') : t('Esteso', 'Long')),
+            t('Supplemento GPQA', 'GPQA supplement') + ' ' + v,
+          ]),
+        ),
+      ],
+    },
+    {
       title: t('Confronti e piloti', 'Comparisons and pilots'),
       Icon: ChartColumn,
       entries: [
-        ['ultima', 'Ultima · GPQA', t('Breve, Esteso, supplementi e strumenti', 'Short, Long, supplements and tools')],
+        [
+          'ultima',
+          'Ultima · GPQA',
+          t('Breve, Esteso, supplementi e strumenti', 'Short, Long, supplements and tools'),
+        ],
         [
           'pilot',
           t('H10 · Pilota', 'H10 · Pilot'),
@@ -137,8 +185,8 @@ export default function ArchiveIndex({ english, children }) {
         <>
           <p className="archiveNote">
             {t(
-              'I risultati precedenti sono esclusi dalla classifica di Ultima.',
-              'Earlier results are excluded from the Ultima ranking.',
+              'Ogni campagna mantiene i propri risultati, separati dal piano in Home.',
+              'Each campaign keeps its own results, separate from the plan in Home.',
             )}
           </p>
           <div className="archiveGroups">
@@ -149,7 +197,13 @@ export default function ArchiveIndex({ english, children }) {
                   {title}
                 </h2>
                 {entries.map(([id, name, description]) => (
-                  <a key={id} href={(id === 'ultima' ? '#ultima/live' : '#archivio/' + id) + t('/it', '/en')}>
+                  <a
+                    key={id}
+                    href={
+                      (id === 'ultima' ? '#ultima/live' : id.includes('/') ? '#' + id : '#archivio/' + id) +
+                      t('/it', '/en')
+                    }
+                  >
                     <span>
                       {name}
                       <small>{description}</small>

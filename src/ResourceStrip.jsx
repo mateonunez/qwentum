@@ -42,7 +42,7 @@ export default function ResourceStrip({ lang, data, activity, pilot }) {
   const { t, fmt } = lang
   const info = (key, label) => hint(t, key, label, false)
   const trial = pilot?.current
-  const profile = pilot ? { ...limits, context: trial ? 6144 + trial.cap : null } : (data?.profile ?? limits)
+  const profile = pilot ? { ...limits, context: pilot.context ?? (trial ? 6144 + trial.cap : null) } : (data?.profile ?? limits)
   const active = !pilot && ['calibrating', 'running'].includes(data?.status)
   const local = useMac((!data && !pilot) || active)
   const run = pilot ? { workSeconds: trial?.active, tokens: trial?.generated } : data?.resources

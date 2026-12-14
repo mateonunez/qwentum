@@ -1,0 +1,75 @@
+.hmHome .rrReference {
+  border-top: 1px solid var(--edge);
+  margin-top: 12px;
+  padding-top: 8px;
+  color: var(--soft);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.hmHome .rrReference button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  justify-content: flex-start;
+  width: 100%;
+  gap: 6px;
+  padding: 4px 0;
+  color: inherit;
+  white-space: normal;
+}
+.hmHome .rrReference button strong {
+  color: var(--lilac);
+  margin-right: auto;
+  font-weight: 550;
+}
+.hmHome .rrReference button svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+.hmHome .rrReference button:hover strong {
+  text-decoration: underline;
+}
+.hmHome .rrReference > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.hmHome .rrReference b {
+  color: #ebeff7;
+  font: 500 12px var(--mono);
+  white-space: nowrap;
+}
+.hmHome .rrRankTools .rrScope {
+  display: inline-block;
+  margin-left: 10px;
+  color: var(--lilac);
+}
+.hmHome .hmRanking .rrSensitivity {
+  font-size: 12px;
+  color: var(--soft);
+  margin: 0 0 12px;
+  line-height: 1.55;
+}
+@container (max-width:620px) {
+  .hmHome .rrRankTools .rrScope {
+    display: block;
+    margin: 4px 0 0;
+  }
+}
+.hmHome .rrRanking td .rrChange {
+  color: inherit;
+  font: inherit;
+  gap: 2px;
+  min-height: 28px;
+  min-width: 32px;
+  justify-content: flex-end;
+  border-radius: 5px;
+}
+.hmHome .rrRanking td .rrChange:hover {
+  background: #ffffff0b;
+}
+.hmHome .rrRanking td .rrChange svg {
+  width: 13px;
+  height: 13px;
+}

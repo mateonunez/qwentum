@@ -16,7 +16,7 @@ import Questions, { Verification } from './Questions'
 import Ranking from './Ranking'
 import ReasoningLive from '../ReasoningLive'
 import useTabPreference from '../useTabPreference'
-import { usePilotFeed } from './pilotFeed'
+import { useArchivedPilot } from './pilotFeed'
 import RunBoard, { jump } from './RunBoard'
 import { pilotTasks, pilotCaps } from '../transfer.js'
 import './home.css'
@@ -33,7 +33,11 @@ function Menu({ list, current, running, link, t, fmt, pilot, transfer }) {
   ]
   const transferMenu = (
     <div className="hmMenu">
-      <small>{transfer ? 'Benchmark' : t('Prove finali', 'Final tasks')}</small>
+      <small>{t('Pilota precedente', 'Prior pilot')}</small>
+      <a href={link()} aria-current={current === 'live' ? 'page' : undefined}>
+        <Activity />
+        {t('Riepilogo', 'Overview')}
+      </a>
       {transfers.map(([id, Icon, label, note]) => (
         <a key={id} href={link(id)} className="hmRailItem" aria-current={current === id ? 'page' : undefined}>
           <Icon />
@@ -54,12 +58,12 @@ function Menu({ list, current, running, link, t, fmt, pilot, transfer }) {
     </div>
   )
   return (
-    <aside className="hmRail" aria-label="Home">
-      <strong>Home</strong>
+    <aside className="hmRail" aria-label={t('Archivio', 'Archive')}>
+      <strong>{t('Archivio', 'Archive')}</strong>
       <div className="hmMenu">
-        <a href={link()} aria-current={current === 'live' ? 'page' : undefined}>
+        <a href={'#archivio' + t('/it', '/en')}>
           <Activity />
-          {t('Piano e live', 'Plan and live')}
+          {t('Tutti i risultati', 'All results')}
         </a>
         <a href={link('screen')} aria-current={current === 'screen' ? 'page' : undefined}>
           <Radar />
@@ -311,8 +315,10 @@ function Board({ entry, short, long, lang, names, link, pinned, onAir, resources
 export default function Home({ section, lang, data, short, temporal, resources, failed, transfer = false }) {
   const { t, fmt } = lang
   const [, page = 'live', question, name] = section.split('/')
-  const pilot = usePilotFeed(transfer)
-  const link = (p = 'live') => '#home/' + p + t('/it', '/en')
+  const pilot = useArchivedPilot(transfer)
+  const link = (p = 'live') =>
+    (p === 'live' ? '#ultima/pilot' : (Object.hasOwn(pilotTasks, p) ? '#ultima/pilot/' : '#home/') + p) +
+    t('/it', '/en')
   const names = useMemo(() => labels(t), [t(0, 1)])
   if (!transfer && (!data || !short))
     return (
@@ -340,6 +346,14 @@ export default function Home({ section, lang, data, short, temporal, resources, 
         transfer={transfer}
       />
       <div className="hmMain">
+        {transfer && (
+          <p className="hmEmpty">
+            {t(
+              'Archivio · Pilota interrotto. I risultati a 4–16K restano esclusi dalle classifiche attuali.',
+              'Archive · Stopped pilot. The 4–16K results stay outside current rankings.',
+            )}
+          </p>
+        )}
         {!transfer && (failed || !temporal || temporal.batches.some((x) => !x)) && (
           <p role="alert">
             {t(
@@ -361,7 +375,7 @@ export default function Home({ section, lang, data, short, temporal, resources, 
         )}
         <Suspense fallback={<p role="status">{t('Caricamento…', 'Loading…')}</p>}>
           {transfer ? (
-            <Budget key={page} group={page} lang={lang} resources={resources} names={names} feed={pilot} />
+            <Budget key={page} group={page} lang={lang} names={names} feed={pilot} />
           ) : ['screen', 'review'].includes(page) ? (
             <Pipeline
               key={page}

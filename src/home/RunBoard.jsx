@@ -21,6 +21,7 @@ export default function RunBoard({
   count,
   total,
   caption,
+  participants,
   resources,
   follow,
   tests,
@@ -61,6 +62,7 @@ export default function RunBoard({
           <div>{caption}</div>
         </div>
       </div>
+      {participants}
       {resources}
       <div className="hmToolbar">
         {follow && (

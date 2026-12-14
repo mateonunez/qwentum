@@ -1,0 +1,60 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readTrace, nextFlag } from './benchTrace.js'
+
+const plan = { digest: 'plan', capture: true }
+const row = { index: 3, tag: 'attempt', generated: 40, reasoning: 35, cap: 40, turns: 4 }
+const feed = { digest: plan.digest, protocol: 'protocol', state: 'complete' }
+const data = {
+  index: row.index,
+  tag: row.tag,
+  digest: plan.digest,
+  protocol: feed.protocol,
+  turns: [
+    { action: 'limit', emitted: 15, reasoning: 15, text: 'first' },
+    { action: 'run', emitted: 10, reasoning: 6, text: 'second' },
+    { action: 'invalid', emitted: 6, reasoning: 5, text: 'third', omitted: 1, clipped: true },
+    { action: 'limit', emitted: 9, reasoning: 9, text: 'fourth' },
+  ],
+}
+const read = (overrides = {}) => readTrace({ plan, row, feed, trace: { data }, ...overrides })
+
+test('trace review steps through each flagged turn once and distinguishes per-turn and trial limits', () => {
+  const { items, flags, state } = read()
+  assert.equal(state, 'ready')
+  assert.deepEqual(flags, [0, 2, 3])
+  assert.equal(items[0].atBudget, false)
+  assert.equal(items[3].atBudget, true)
+  assert.equal(nextFlag(flags, 1), 2)
+  assert.equal(nextFlag(flags, 3), 0)
+  assert.equal(nextFlag([], 0), undefined)
+  const turns = data.turns.map((turn) => ({ ...turn, action: 'run' }))
+  assert.deepEqual(read({ trace: { data: { ...data, turns } } }).flags, [2])
+})
+
+test('no text without capture or from other plans, attempts, trials and protocols', () => {
+  assert.ok(read({ plan: { ...plan, capture: false } }).items.every((turn) => turn.text === undefined))
+  assert.equal(read().items[0].text, 'first')
+  for (const patch of [{ tag: 'previous' }, { index: 0 }, { protocol: 'different' }, { digest: 'other' }]) {
+    const trace = { data: { ...data, ...patch } }
+    assert.equal(read({ trace }).state, 'unavailable')
+    assert.deepEqual(read({ trace, feed: { ...feed, state: 'running', current: row } }).items, [])
+  }
+})
+
+test('live snapshots can be out of step, final rows require exact totals', () => {
+  for (const patch of [{ turns: 5 }, { generated: 38 }, { reasoning: 32 }]) {
+    const current = { ...row, ...patch }
+    const live = { ...feed, current, state: 'running' }
+    const syncing = read({ row: current, feed: live })
+    assert.equal(syncing.state, 'syncing')
+    assert.equal(syncing.items.length, 4)
+    for (const blocked of [feed, { ...live, state: 'stale' }, { ...live, current: { index: 4 } }]) {
+      assert.deepEqual(read({ row: current, feed: blocked }).items, [])
+    }
+    assert.equal(read({ row: { ...current, phase: 'verifying' }, feed: live }).state, 'unavailable')
+  }
+  assert.equal(read({ trace: { error: true } }).state, 'unavailable')
+  assert.equal(read({ trace: null }).state, 'loading')
+  assert.equal(read({ row: { turns: 0 } }).state, 'waiting')
+})
