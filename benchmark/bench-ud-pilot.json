@@ -1,0 +1,25 @@
+{
+  "version": 4,
+  "id": "unsloth-01",
+  "revision": 1,
+  "mode": "pilot",
+  "variants": [
+    "Original"
+  ],
+  "capture": true,
+  "context": 6144,
+  "turnCap": 8192,
+  "lanes": [
+    {
+      "suite": "terminal",
+      "ids": [
+        "coq-block-bound"
+      ],
+      "caps": [
+        65536
+      ]
+    }
+  ],
+  "registry": "cdf78e0fa660225a74490c2bd95dbe1a4b78928081186ce6c757fc1e77ae7a5c",
+  "digest": "b47fba25aa7a2b2cbef75d929c40c24e3549bceb66ada8747b2cee18fcc4d9a1"
+}

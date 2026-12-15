@@ -1,0 +1,63 @@
+{
+  "version": 4,
+  "id": "ud-gpqa-01",
+  "revision": 1,
+  "mode": "pilot",
+  "variants": [
+    "Original"
+  ],
+  "capture": true,
+  "context": 6144,
+  "turnCap": 4096,
+  "lanes": [
+    {
+      "suite": "gpqa-short",
+      "ids": [
+        "E27",
+        "E28",
+        "E30",
+        "E36",
+        "E41",
+        "E54",
+        "E62",
+        "E66",
+        "E81",
+        "E90",
+        "E92"
+      ],
+      "caps": [
+        1024
+      ]
+    },
+    {
+      "suite": "gpqa-long",
+      "ids": [
+        "E32",
+        "E33",
+        "E39",
+        "E44",
+        "E47",
+        "E49",
+        "E52",
+        "E57",
+        "E64",
+        "E68",
+        "E70",
+        "E74",
+        "E79",
+        "E80",
+        "E82",
+        "E88",
+        "E89",
+        "E91",
+        "E94",
+        "E95"
+      ],
+      "caps": [
+        4096
+      ]
+    }
+  ],
+  "registry": "cdf78e0fa660225a74490c2bd95dbe1a4b78928081186ce6c757fc1e77ae7a5c",
+  "digest": "564dfd8f63d38d9d79752a1952d57f706fcbe64e0f8958607b700fb452b8f7d2"
+}

@@ -1,0 +1,44 @@
+{
+  "id": "ud-iq3-xxs-v1",
+  "model": "Qwen4-35B-A3B UD-IQ3_XXS",
+  "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+  "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+  "shards": [
+    {
+      "file": "Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+      "bytes": 17214963808,
+      "sha256": "baf836c679dd4613b4a91948a70e9aa7ca7ce4f5195083f9e46b60b6c0cd9f30"
+    },
+    {
+      "file": "Qwen4-35B-A3B-UD-IQ3_XXS-00002-of-00002.gguf",
+      "bytes": 11520258240,
+      "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+    }
+  ],
+  "tokenizer": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e",
+  "tokenizerRevision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+  "pilot": "ff658fe588070224e93741089af0eb2eeea9ee695f84fe437cb115fe78091ff3",
+  "runtime": "llama.cpp b13267 \u00b7 Metal",
+  "release": "b13267",
+  "archive": "8823f4d9c70b8e69e51c86d361a7050bfa9a2b04d5ea2565f43e1757c8833a47",
+  "headers": {
+    "llama.h": "95139e4abb8300c3d2b13b37499a834bf8cf1a3bb00a53b93f133ab48632c8a4",
+    "ggml.h": "2c37ae7e63c6b1db28891fea892d5001d24c27b9bc13dfad8b487f3909b2ba35",
+    "ggml-cpu.h": "316279e004cdeb8e6ef78599acb602bf79a8abdf897fed9fd1914808c1518c6e",
+    "ggml-backend.h": "de38cfb226d5dd48df29deb882d178d3e49b6bfbf52a68e62a990c97e5603fde",
+    "ggml-alloc.h": "d114067f9099c4a0e2bbc0625c676d4894d9cf0ea27168ee072c7de0e71bb51d",
+    "ggml-opt.h": "3586de1bc8a934b5c72339e2b6937b0641e8f149b512231e666f67de0736eea2",
+    "gguf.h": "108cb431b4e2c04e1ff1f1f21a8588a019da7d1f24ceca610d0d1ff0e24769fa"
+  },
+  "window": 16384,
+  "inputLimit": 6144,
+  "turnLimit": 8192,
+  "seed": 74112,
+  "decoding": "temperature 1 \u00b7 top-k 20 \u00b7 top-p 0.95 \u00b7 seed 74112 + zero-based turn",
+  "rotation": [
+    "Original"
+  ],
+  "arms": {
+    "Original": "7aa9e06e6ec73d3c5e1a63fa143bb01e44fc794e08c3e7d4020c91ebf22a3c3c"
+  }
+}

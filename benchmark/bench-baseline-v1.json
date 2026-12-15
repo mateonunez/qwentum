@@ -1,0 +1,21 @@
+{
+  "id": "baseline",
+  "ids": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "sourceDigest": "6f8cefc1e2667d0f19382dfb05c986bf051fe67726a64dd15878f34dafc038d2",
+  "tasks": "cd2b2b6b5dfa963cc41414d3a13630af64ee596a215872dc537e66739a3e2db5",
+  "scoring": "Strict single A\u2013D after one close and natural stop",
+  "cap": 1024
+}

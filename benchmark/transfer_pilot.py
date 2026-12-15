@@ -116,11 +116,11 @@ def verify_inputs(plan, catalog, cache):
             check(preview == {"plan": prompts["digest"], "prompt": text}, f"Preview drift in {task}")
 
 
-def prepare():
+def prepare(tokenizer=TOKENIZER):
     catalog = json.loads(PLAN.read_bytes())
     weights = json.loads(PLAN.with_name("unified-weights.json").read_bytes())
     ref = json.loads(PLAN.with_name("confirmation-plan.json").read_bytes())
-    check(sha(TOKENIZER.read_bytes()) == catalog["tokenizer"] == ref["tokenizer"], "Tokenizer drift")
+    check(sha(tokenizer.read_bytes()) == catalog["tokenizer"] == ref["tokenizer"], "Tokenizer drift")
     baseline = {"name": "Original", **ref["configs"][0]}
     check(weights["configs"][0] == baseline, "Original differs from GPQA")
     plan = design(catalog, baseline)

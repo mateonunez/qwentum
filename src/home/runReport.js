@@ -5,7 +5,7 @@ import original from '../../benchmark/transfer-nights-v1.json' with { type: 'jso
 import extended from '../../benchmark/bench-registry-v1.json' with { type: 'json' }
 
 // Keep worker safety settings observable. Tests check these against bench_runner.py.
-export const deadlines = Object.freeze({ terminal: 30500, deepswe: 13000, nl2repo: 13000 })
+export const deadlines = Object.freeze({ 'gpqa-short': 600, 'gpqa-long': 1800, baseline: 600, terminal: 30500, deepswe: 13000, nl2repo: 13000 })
 export const cutoffs = ['limit', 'turns', 'prefill', 'timeout']
 const sum = (list, field) =>
   list.length && list.every((r) => Number.isFinite(r[field])) ? list.reduce((v, r) => v + r[field], 0) : null

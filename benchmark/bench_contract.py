@@ -1,4 +1,4 @@
-"""Validate public v2 and v3 benchmark plans and deterministically enumerate trials.
+"""Validate public v2, v3 and v4 benchmark plans and deterministically enumerate trials.
 
 This module reads public JSON only. A matching digest binds the plan's contents.
 It gives no permission to run a trial or change an existing revision.
@@ -50,9 +50,21 @@ def default_plan():
 def registry(plan):
     """Resolve only a project-owned registry and recheck its pins at each trust boundary."""
     version = plan["version"]
-    _require(type(version) is int and version in (2, 3), "Unsupported contract version")
+    _require(type(version) is int and version in (2, 3, 4), "Unsupported contract version")
     nights = _read(_HERE / "transfer-nights-v1.json")
     _require(_digest(nights) == _SPEC["registry"], "Variant registry changed")
+    if version == 4:
+        frozen = _read(_HERE / "bench-ud-v1.json")
+        pilot = _read(_HERE / "bench-ud-pilot.json")
+        _require(
+            _digest(frozen) == plan["registry"] == pilot["registry"]
+            and frozen["id"] == "ud-iq3-xxs-v1"
+            and frozen["pilot"] == nights["pilot"]
+            and frozen["tokenizer"] == _CATALOG["tokenizer"]
+            and frozen["rotation"] == list(frozen["arms"]) == ["Original"],
+            "Unsloth registry changed",
+        )
+        return frozen
     if version == 2:
         _require(plan["registry"] == _SPEC["registry"], "Unknown registry")
         return nights
@@ -123,8 +135,38 @@ def _shape(plan):
     _require(type(plan["id"]) is str and re.fullmatch(r"[a-z][a-z0-9-]{0,47}", plan["id"]), "Invalid plan ID")
     _require(type(plan["revision"]) is int and 1 <= plan["revision"] <= 999999, "Invalid revision")
     _require(type(plan["capture"]) is bool, "Invalid capture setting")
+    if plan["version"] == 4 and type(plan["lanes"]) is list and any(
+        type(lane) is dict and lane.get("suite") in ("gpqa-short", "gpqa-long") for lane in plan["lanes"]
+    ):
+        presets = {
+            1: "564dfd8f63d38d9d79752a1952d57f706fcbe64e0f8958607b700fb452b8f7d2",
+            2: "83ade11b41e1e10e69c8ac2b6e58d64b0fd5a379d802a3e8ac088af2a4b95688",
+        }
+        _require(
+            _digest({k: v for k, v in plan.items() if k != "digest"}) == presets.get(plan["revision"]),
+            "Invalid Metal GPQA protocol",
+        )
+        return
+    if plan["version"] == 4 and type(plan["lanes"]) is list and any(
+        type(lane) is dict and lane.get("suite") == "baseline" for lane in plan["lanes"]
+    ):
+        spec = _read(_HERE / "bench-baseline-v1.json")
+        _require(
+            _digest(spec) == "b6f642edf06aedc308bd9d3128f6d2e6cd039cbd8907113a8de9afd8bbb89617"
+            and plan["mode"] == "pilot" and plan["variants"] == ["Original"]
+            and type(plan["turnCap"]) is int and plan["turnCap"] == spec["cap"]
+            and type(plan["context"]) is int and plan["context"] == frozen["inputLimit"]
+            and _digest(plan["lanes"]) == _digest([dict(suite="baseline", ids=spec["ids"], caps=[spec["cap"]])]),
+            "Invalid baseline protocol",
+        )
+        return
     for field, options in (("context", "contexts"), ("turnCap", "turnCaps")):
         _require(type(plan[field]) is int and plan[field] in _SPEC[options], "Invalid context or turn cap")
+    if plan["version"] == 4:
+        _require(
+            plan["context"] <= frozen["inputLimit"] and plan["turnCap"] <= frozen["turnLimit"],
+            "Metal context or turn cap exceeded",
+        )
     variants = plan["variants"]
     _selection(variants, frozen["rotation"], "Unknown or duplicate version")
     _require(variants[0] == "Original", "Original must be first")

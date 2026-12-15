@@ -62,8 +62,8 @@ def identity(pilot):
     )
 
 
-def preflight():
-    pilot = prepare()
+def preflight(tokenizer=None):
+    pilot = prepare() if tokenizer is None else prepare(tokenizer)
     check(read(PILOT) == pilot and stamp(pilot) == ENV["plan"], "Pilot mismatch")
     for batch in ("focus-v1", "temporal-v1", "temporal-v2", "temporal-v3"):
         report = ROOT / "public" / f"dimension-gpqa-{batch}.json"

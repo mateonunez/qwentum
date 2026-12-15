@@ -57,7 +57,7 @@ SOURCES = (
     "charge_runner.py",
     "macos_metrics.py",
 )
-MAX_SECONDS = {"terminal": 30500, "deepswe": 13000, "nl2repo": 13000}
+MAX_SECONDS = {"gpqa-short": 600, "gpqa-long": 1800, "baseline": 600, "terminal": 30500, "deepswe": 13000, "nl2repo": 13000}
 MIN_DISK = 12 * 1024**3
 
 
@@ -81,21 +81,67 @@ def environment():
     return receipt
 
 
+NO_TOOLS = ("baseline", "gpqa-short", "gpqa-long")
+
+
+def is_baseline(plan):
+    return plan.get("version") == 4 and plan["lanes"][0]["suite"] in NO_TOOLS
+
+
+def original_bank(plan):
+    if plan["lanes"][0]["suite"] == "baseline":
+        import bench_baseline
+
+        return bench_baseline.bank(read(PLAN.with_name("bench-baseline-v1.json")))
+    import bench_metal
+    import metal_gpqa
+    from tokenizers import Tokenizer
+
+    tok = Tokenizer.from_file(str(bench_metal.HOME / "tokenizer.json"))
+    return metal_gpqa.bank(tok, plan)
+
+
+def images_for(suite, name):
+    return [] if suite in NO_TOOLS else list(resolve(suite, name))
+
+
 def identity(plan):
     """Read approved identities and file metadata. Do not initialize a model or read weights."""
     import numpy
     import tokenizers
-    from run import DIR, ENGINE, GGUF, PLE
 
     from transfer_environment import TOOLS
 
-    preflight()
     check(__debug__ and sys.platform == "darwin", "Requires macOS with assertions")
-    check(
-        all((MATERIALS.parent / pkg / "bin/python").is_file() for pkg, *_ in TOOLS.values()),
-        "Missing offline parser",
-    )
+    if not is_baseline(plan):
+        check(
+            all((MATERIALS.parent / pkg / "bin/python").is_file() for pkg, *_ in TOOLS.values()),
+            "Missing offline parser",
+        )
     frozen = contract.registry(plan)
+    if plan["version"] == 4:
+        import bench_metal
+
+        sources = (*SOURCES, "bench_metal.py", "metal_decode.cpp", "bench-ud-v1.json", "bench-ud-pilot.json")
+        if is_baseline(plan):
+            sources = tuple(n for n in sources if n != "run.py") + (
+                "bench_baseline.py", "bench-baseline-v1.json", "english.txt",
+            )
+            if plan["lanes"][0]["suite"].startswith("gpqa-"):
+                sources += ("metal_gpqa.py", "bench-ud-gpqa.json", "bench-ud-gpqa-fit.json", "unified-plan.json")
+                check((CACHE / "gpqa.zip").is_file(), "Missing private GPQA dataset")
+        else:
+            preflight(bench_metal.HOME / "tokenizer.json")
+        source = {name: sha(PLAN.with_name(name).read_bytes()) for name in sources}
+        return stamp({
+            "plan": plan["digest"], "source": source, "environment": "no-tools" if is_baseline(plan) else environment(),
+            "assets": bench_metal.identity(frozen), "python": sys.version,
+            "numpy": numpy.__version__, "tokenizers": tokenizers.__version__,
+        })
+
+    from run import DIR, ENGINE, GGUF, PLE
+
+    preflight()
     for arm in plan["variants"]:
         row_file(arm, frozen)
     binary = sha(ENGINE.read_bytes())
@@ -129,20 +175,36 @@ def identity(plan):
     )
 
 
-def verify_materials(folder, plan):
-    """Only after release, check the exact frozen material tree and the registered Q8 rows."""
+class PreparationStopped(Exception):
+    """The supervisor has already published the hold or pause reason."""
+
+
+def verify_materials(folder, plan, heartbeat=None):
+    """Only after release, check the exact frozen material tree and the registered model material."""
     import transfer_environment
 
     def inventory(root):
         return {str(p.relative_to(root)): sha(p.read_bytes()) for p in root.rglob("*") if p.is_file()}
 
-    pilot = preflight()
+    if plan["version"] == 4:
+        import bench_metal
+
+        if is_baseline(plan):
+            original_bank(plan)
+            bench_metal.verify_weights(contract.registry(plan), heartbeat)
+            return
+        pilot = preflight(bench_metal.HOME / "tokenizer.json")
+    else:
+        pilot = preflight()
     with tempfile.TemporaryDirectory(dir=folder) as tmp:
         observed = transfer_environment.validate(
             pilot, read(PLAN), read(MATERIALS.parent / "registry-cache.json"), Path(tmp)
         )
         check(observed == ENV and inventory(Path(tmp)) == inventory(MATERIALS), "Sandbox materials drift")
     frozen = contract.registry(plan)
+    if plan["version"] == 4:
+        bench_metal.verify_weights(frozen, heartbeat)
+        return
     for arm in plan["variants"]:
         row_bytes(arm, frozen)
 
@@ -181,7 +243,7 @@ def inspect_plan(plan, image_ids=None):
         suite = lane["suite"]
         for name in lane["ids"]:
             try:
-                images = list(resolve(suite, name))
+                images = images_for(suite, name)
                 binding = folder / f"images-{suite}-{name}.json"
                 if binding.exists():
                     check(read(binding) == images, "Image drift")
@@ -216,7 +278,20 @@ def validate_result(data, job, protocol):
     check(data["end"] in ("submitted", "invalid", "limit", "turns", "prefill"), "Unknown termination")
     check(0 <= data["reward"] <= 1 and data["wall"] >= data["active"] > 0, "Invalid result")
     check(data["seal"] == stamp({k: v for k, v in data.items() if k != "seal"}), "Result drift")
-    return dict(**job, tag=data["tag"], **{k: data[k] for k in SAFE if k in data})
+    row = dict(**job, tag=data["tag"], **{k: data[k] for k in SAFE if k in data})
+    if job["suite"] in NO_TOOLS:
+        check(type(data["repeatTokens"]) is int and 0 <= data["repeatTokens"] <= data["reasoning"],
+              "Invalid repeat measure")
+        check(data["end"] in ("submitted", "invalid", "limit") and data["reward"] in (0, 1)
+              and (not data["reward"] or data["end"] == "submitted"), "Invalid baseline grade")
+        row["repeatTokens"] = data["repeatTokens"]
+        if job["suite"].startswith("gpqa-"):
+            outcome = {"submitted": "correct" if data["reward"] else "wrong",
+                       "limit": "unfinished", "invalid": "invalid"}[data["end"]]
+            check(data["gpqaStatus"] == outcome and type(data["naturalEnd"]) is bool, "GPQA status drift")
+            check(data["naturalEnd"] or data["generated"] == job["cap"], "Truncated GPQA response")
+            row.update(gpqaStatus=outcome, naturalEnd=data["naturalEnd"])
+    return row
 
 
 def worker(folder, plan, protocol, job, tag, images):
@@ -228,7 +303,7 @@ def worker(folder, plan, protocol, job, tag, images):
             image_ids[binding] = read(binding)
     check(
         protocol_hash(identity(plan), image_ids) == protocol
-        and image_ids[folder / f"images-{suite}-{name}.json"] == images == list(resolve(suite, name)),
+        and image_ids[folder / f"images-{suite}-{name}.json"] == images == images_for(suite, name),
         "Worker inputs changed",
     )
     path = folder / str(job["index"])
@@ -253,12 +328,31 @@ def worker(folder, plan, protocol, job, tag, images):
             },
         )
 
+    if is_baseline(plan):
+        import bench_baseline
+        import bench_metal
+
+        start = time.monotonic()
+        publish("starting")
+        question = original_bank(plan)[name]
+        with bench_metal.engine(path, job["variant"], plan) as session:
+            metrics = bench_baseline.run(session, question, plan, capture, publish)
+        check(stamp(read(trace)["turns"]) == metrics["turnsHash"], "Baseline trace drift")
+        row = dict(job=job, protocol=protocol, tag=tag, wall=time.monotonic() - start, **metrics)
+        row["seal"] = stamp(row)
+        validate_result(row, job, protocol)
+        save(path / "result.json", row)
+        return
     if not checkpoint.exists():
         start = time.monotonic()
         publish("starting")
         with guest(tag, suite, images[0]) as run:
             cwd, text = setup(run, suite, name)
-            with engine(path, job["variant"], plan) as session:
+            if plan["version"] == 4:
+                from bench_metal import engine as open_session
+            else:
+                open_session = engine
+            with open_session(path, job["variant"], plan) as session:
                 metrics = solve(
                     session, text, job["cap"], lambda cmd: shell(run, cwd, cmd), publish, capture, plan
                 )
@@ -365,7 +459,7 @@ class Run:
                 if reason != "power":
                     return False
                 active = False
-            elif awaiting_build():
+            elif not is_baseline(self.plan) and awaiting_build():
                 self.publish("preparing")
             else:
                 return True
@@ -373,7 +467,7 @@ class Run:
 
     def attempt(self, job, lock):
         suite, name, index = job["suite"], job["id"], job["index"]
-        images = list(resolve(suite, name))
+        images = images_for(suite, name)
         check(read(self.folder / f"images-{suite}-{name}.json") == images, "Image drift")
         reason = self.guard(True)
         if reason:
@@ -424,7 +518,8 @@ class Run:
                     pass
         finally:
             stop(proc)
-            cleanup(tag)
+            if suite not in NO_TOOLS:
+                cleanup(tag)
         graded = self.reload(job)
         if reason:
             # Partial attempts never enter the ranking. Preserve their cost separately.
@@ -453,8 +548,18 @@ class Run:
             return
         if not self.await_ready(False):
             return
+
+        # Large GGUFs can take longer than the dashboard freshness window to hash.
+        def heartbeat():
+            if not self.await_ready(False):
+                raise PreparationStopped
+            self.publish("preparing")
+
         self.publish("preparing")
-        verify_materials(self.folder, self.plan)
+        try:
+            verify_materials(self.folder, self.plan, heartbeat)
+        except PreparationStopped:
+            return
         ready = False
         for job in self.jobs:
             while not self.done(job):
@@ -462,6 +567,11 @@ class Run:
                     return
                 reason = self.attempt(job, lock)
                 ready = True
+                if (not reason and job["suite"].startswith("gpqa-")
+                        and any(r["index"] == job["index"] and r["repeatTokens"] >= 256 for r in self.rows)):
+                    # Preserve the full grade. Review sustained repetition before launching another trial.
+                    self.publish("review")
+                    return
                 if reason == "power":
                     self.publish("power")
                     ready = False

@@ -1,0 +1,36 @@
+{
+  "version": 4,
+  "id": "original-12",
+  "revision": 1,
+  "mode": "pilot",
+  "variants": [
+    "Original"
+  ],
+  "capture": true,
+  "context": 6144,
+  "turnCap": 1024,
+  "lanes": [
+    {
+      "suite": "baseline",
+      "ids": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "caps": [
+        1024
+      ]
+    }
+  ],
+  "registry": "cdf78e0fa660225a74490c2bd95dbe1a4b78928081186ce6c757fc1e77ae7a5c",
+  "digest": "b833a88d8490297c8498bbc3c6066c92c65e5badac99a2effc3743bcedda3927"
+}
