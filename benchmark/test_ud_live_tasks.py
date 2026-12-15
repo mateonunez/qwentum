@@ -22,12 +22,17 @@ class LivePilotTests(unittest.TestCase):
 
     def test_guest_blocked_before_launch_on_critical_or_unreadable_pressure(self):
         for pressure in (4, None):
+            # The real module loads CoreFoundation on import. Stub the sensor
+            # before safety() imports it so the same guard runs on Linux.
+            sensor = Mock(spec=["_read"])
+            sensor._read.return_value = pressure
             with self.subTest(pressure=pressure), patch("ud_live_tasks.time.time", return_value=200), \
                     patch("bench_runner.power", return_value=(True, 100)), \
-                    patch("macos_metrics._read", return_value=pressure), \
+                    patch.dict("sys.modules", macos_metrics=sensor), \
                     patch("transfer_sandbox_live.subprocess.run") as launch:
                 with self.assertRaises(live.c.runner.PreparationStopped):
                     live.sandbox.boot(self.run_state.folder, 0, self.run_state.heartbeat)
+                sensor._read.assert_called_once()
                 self.run_state.publish.assert_called_with("pressure")
                 launch.assert_not_called()
 
