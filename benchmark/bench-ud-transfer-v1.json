@@ -1,0 +1,91 @@
+{
+  "id": "ud-transfer-01",
+  "revision": 1,
+  "autoStart": false,
+  "release": "review-only",
+  "source": "f16aaefa568323fc47ff1f28de0cbd053cb80b321354d98f85bdc2118314fdb4",
+  "registry": "cdf78e0fa660225a74490c2bd95dbe1a4b78928081186ce6c757fc1e77ae7a5c",
+  "pilot": "ff658fe588070224e93741089af0eb2eeea9ee695f84fe437cb115fe78091ff3",
+  "profile": {
+    "context": 16384,
+    "inputLimit": 6144,
+    "turnCap": 8192,
+    "gpuLayers": 31,
+    "microbatch": 128
+  },
+  "pilotLanes": [
+    {
+      "suite": "terminal",
+      "ids": [
+        "coq-block-bound"
+      ],
+      "caps": [
+        65536
+      ]
+    },
+    {
+      "suite": "deepswe",
+      "ids": [
+        "fastapi-implicit-head-options"
+      ],
+      "caps": [
+        65536
+      ]
+    },
+    {
+      "suite": "nl2repo",
+      "ids": [
+        "retrying"
+      ],
+      "caps": [
+        131072
+      ]
+    }
+  ],
+  "reserve": {
+    "terminal": [],
+    "deepswe": [
+      "numba-stencil-boundary-modes",
+      "tomlkit-toml-table-converters",
+      "bandit-structured-nosec-directives",
+      "sqlfmt-create-table-ddl-formatting",
+      "ipython-session-bundle-replay"
+    ],
+    "nl2repo": [
+      "python-fsutil",
+      "pytestify",
+      "humanize",
+      "cookiecutter",
+      "more-Itertools"
+    ]
+  },
+  "held": [
+    "takens-embedding-lean"
+  ],
+  "reference": "Original",
+  "candidates": [
+    "H1",
+    "H2",
+    "H3"
+  ],
+  "gates": {
+    "graded": [
+      11,
+      20
+    ],
+    "lost": 0,
+    "newWrong": 0,
+    "newInvalid": 0,
+    "longLoops": 0,
+    "reasoningSavings": 0.15,
+    "tokenSavings": 0.15,
+    "activeSavings": 0.1
+  },
+  "requires": [
+    "complete-paired-gpqa",
+    "tools-context-memory-check",
+    "fresh-isolation-check",
+    "operator-approval"
+  ],
+  "digest": "48a98abf305876582ca31f647bbf81f77bbeba1c0bb3996b81ece494a222556f"
+}
