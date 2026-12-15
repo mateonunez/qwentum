@@ -32,6 +32,35 @@ export function addLink(stage, ids, lang) {
   return '#home/' + stagePaths[stage] + '/add/' + members(ids).join(',') + '/' + lang
 }
 
+// Read the decision as saved, even when a later round has changed eligibility.
+// The first two panels predate explicit picks. Their Long selection stores exceptions.
+export function rosterBreakdown(plan) {
+  const { variants, selection, lanes } = plan
+  const eligible = plan.qualified ?? plan.winners ?? []
+  const short = lanes[0].suite === 'gpqa-short'
+  const picked = plan.picked ?? members(selection ? [...eligible, ...selection.include]
+    .filter(id => variants.includes(id) && !selection.exclude.includes(id)) : variants)
+  const qualified = picked.filter(id => eligible.includes(id))
+  const manual = short ? [] : picked.filter(id => !eligible.includes(id))
+  const controls = variants.filter(id => id !== 'Original' && !picked.includes(id))
+  const trials = lanes.reduce((sum,lane) => sum + lane.ids.length * lane.caps.length, 0) * variants.length
+  return { picked, qualified, manual, controls, trials, short }
+}
+
+export function rosterGroups({ picked, qualified, manual, controls, short }, t) {
+  return [
+    [t('Riferimento','Reference'), [t('Originale','Original')]],
+    [t('Candidate','Candidates'), short ? picked : []],
+    [t('Qualificate','Qualified'), qualified],
+    [t('Manuali','Manual picks'), manual],
+    [t('Controlli','Controls'), controls],
+  ].filter(([,ids]) => ids.length)
+}
+
+export function newPicks(picked, existing) {
+  return members(picked).filter(id => !existing.includes(id))
+}
+
 export function stageRoster(stage, picked) {
   if (!Object.hasOwn(stagePaths,stage) || !Array.isArray(picked) ||
     JSON.stringify(members(picked)) !== JSON.stringify(picked)) throw Error('Invalid roster')
@@ -116,12 +145,13 @@ export function overviewBoard(source) {
   const short = currentGroup(board,'short')
   const long = currentGroup(board,'long')
   const official = currentGroup(board,'official')
-  const candidates = long.plan?.version === 11 ? long.plan.qualified : long.plan?.winners ?? board.winners
   return {
-    ...board, short:short.report, long:long.report, winners:candidates,
+    ...board, short:short.report, long:long.report,
     frozen:long.plan?.version === 11 ? long.plan : board.frozen,
     variants:long.plan?.variants ?? board.variants,
-    draft:long.plan?.version === 11 ? {include:long.plan.picked} : board.draft,
+    breakdown:rosterBreakdown(long.plan ?? {
+      variants:board.variants, winners:board.winners, selection:board.draft, lanes:[longLane],
+    }),
     totalShort:short.plan.lanes[0].ids.length * short.plan.variants.length,
     officialPlan:official.plan,
   }

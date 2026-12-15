@@ -294,12 +294,13 @@ function StageBoard({ board, stage, ...props }) {
 function Board({ plan, plans, save, lang, section, blocked, queue, roster }) {
   const { t, fmt } = lang
   const [dialog, open] = useState(null)
-  const [, page, seedId] = section.split('/')
+  const [, page, seedId, subview] = section.split('/')
   const screening = page === 'gpqa'
   const fromLink = page === 'propose' || page === 'compare'
   const modal = fromLink ? (page === 'propose' ? 'intake' : 'plan') : dialog
   const [pin, pick] = useState(null)
-  const [panel, showPanel] = useState(roster && seedId === 'add' ? 'plan' : roster && ['analysis','questions','ranking','plan'].includes(seedId) ? seedId : null)
+  const view = seedId === 'add' ? 'plan' : subview ?? seedId
+  const [panel, showPanel] = useState(roster && ['analysis','questions','ranking','plan'].includes(view) ? view : null)
   const official = roster?.stage === 'official'
   const preview = !plan.digest || plan.planningOnly
   const [suite, filterSuite] = useState(null)

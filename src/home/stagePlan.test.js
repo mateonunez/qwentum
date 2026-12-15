@@ -1,12 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { archivedWorkspace, routeFor } from '../routes.js'
-import { choices, currentPanel, selectionBoard, shortPlan } from './cohort.js'
+import { choices, currentPanel, emptyDraft, longDraft, selectionBoard, shortPlan } from './cohort.js'
 import { jobs, seal, validate } from './contracts.js'
 import { decisionBoard } from './decisionBoard.js'
 import { resultSummary } from './runReport.js'
 import { additions, admitted, addLink, currentEvidence, currentGroup, eligible, members,
-  overviewBoard, requiredParent, stageDraft, stagePaths, stageRoster, stageRows } from './stagePlan.js'
+  newPicks, overviewBoard, requiredParent, rosterBreakdown, rosterGroups, stageDraft, stagePaths, stageRoster, stageRows } from './stagePlan.js'
 
 const evidence = 'a'.repeat(64)
 const picked = ['P119','H16.1','H39']
@@ -25,7 +25,7 @@ test('Only reviewed catalogue revisions seed a roster. Links contain IDs, never 
   for (const [stage,slug] of Object.entries(stagePaths)) {
     const link = addLink(stage,picked,'it')
     assert.equal(routeFor(link),'home/' + slug + '/add/P119,H16.1,H39/it')
-    for (const part of ['r1','r9999','plan','questions','ranking','analysis']) {
+    for (const part of ['r1','r9999','plan','questions','ranking','analysis','r1/analysis','r2/questions','r2/plan','r3/ranking']) {
       const url = 'home/' + slug + '/' + part
       assert.equal(routeFor('#' + url + '/en'), url + '/en')
       assert.equal(archivedWorkspace(url),false)
@@ -100,4 +100,36 @@ test('The latest complete paired result is ingested once. No other arm inherits 
   assert.equal(currentPanel(overviewBoard({...source,long:{state:'running'}})),'long')
   assert.equal(currentPanel(overviewBoard({...source,groups:[]})),'long')
   assert.equal(overviewBoard({...source,groups:[]}).totalShort,shortPlan.variants.length*11)
+})
+
+test('The review uses the frozen decision and counts each required control exactly once', () => {
+  const en = (_,text) => text
+  const panel = longDraft(['P119','H37'],{...emptyDraft,include:['H16.1','H39'], exclude:['H37']},evidence)
+  const legacy = rosterBreakdown(panel)
+  assert.deepEqual(legacy.picked,picked)
+  assert.deepEqual(legacy,rosterBreakdown(draft('long')))
+  assert.deepEqual(rosterGroups(legacy,en),[
+    ['Reference',['Original']], ['Qualified',['P119']], ['Manual picks',['H16.1','H39']],
+    ['Controls',['H37','H37-M']],
+  ])
+  const board = {...selectionBoard({}), readyLong:panel, winners:['H16.1']}
+  assert.deepEqual(overviewBoard(board).breakdown,legacy)
+  for (const plan of [panel,shortPlan,draft('short'),draft('long'),draft('official')]) {
+    const summary = rosterBreakdown(plan)
+    const listed = rosterGroups(summary,en).flatMap(([,ids]) => ids)
+    assert.deepEqual(listed.sort(),[...plan.variants].sort())
+    assert.equal(summary.trials,jobs(plan).length)
+  }
+  assert.deepEqual(rosterBreakdown(shortPlan).manual,[])
+  assert.deepEqual(rosterBreakdown(draft('official')).controls,[])
+})
+
+test('Forwarding adds only absent candidates and never nominates implicit controls', () => {
+  const next = draft('long')
+  assert.deepEqual(newPicks(['P119','H37'],next.variants),[])
+  assert.deepEqual(newPicks(['H29','P119','H16.2'],next.variants),['H16.2','H29'])
+  const promoted = newPicks(rosterBreakdown(next).picked,['P119'])
+  assert.deepEqual(promoted,['H16.1','H39'])
+  assert.equal(addLink('official',promoted,'en'),'#home/official/add/H16.1,H39/en')
+  assert.equal(addLink('long',newPicks(picked,next.variants),'it'),null)
 })

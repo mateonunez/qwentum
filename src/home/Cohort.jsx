@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, Check, FlaskConical, Layers, SlidersHorizonta
 import { futureLink } from '../../research/screen/futureProposals.js'
 import { arm } from './benchWorkspace.js'
 import { choices, priorWork, shortDecision, shortPlan } from './cohort.js'
-import { addLink, currentGroup, requiredParent, requiresAdapter } from './stagePlan.js'
+import { addLink, currentGroup, newPicks, requiredParent, requiresAdapter, rosterBreakdown, stagePaths } from './stagePlan.js'
 import './cohort.css'
 
 const go = (t, path) => '#home/' + path + t('/it','/en')
@@ -67,7 +67,7 @@ function PairedDetail({ row, t }) {
   const label = verdict(row,t)
   return <details className="crChanges">
     <summary data-result={decision}>{label}</summary>
-    {decision === 'failed' && <b>{t('Sotto soglia · Nuovi errori per domanda', 'Below threshold · New errors by question')}</b>}
+    <b>{t('Risolti','Fixes')} {result.fixed} · {t('Recuperi','Recoveries')} {result.recovered}</b>
     {result.changes.map(({ id,before,after }) =>
       <div key={id}><code>{id}</code> {status[before]} → {status[after]}</div>)}
   </details>
@@ -77,22 +77,45 @@ function score(result) {
   return result ? result.ok + '/' + result.pairs : '—'
 }
 
+function RosterNotice({ roster, missing, t }) {
+  const { board, stage, conflict, state, edit } = roster
+  if (conflict || state === 'error') return <p role="alert">{t('La selezione è cambiata o il salvataggio non è riuscito. Annulla e riprova.',
+    'The selection changed or could not be saved. Cancel and retry.')}</p>
+  let message
+  if (!board.valid) message = t('Servono le ricevute locali per modificare la selezione.', 'Local receipts are required to edit this roster.')
+  else if (state === 'saved') message = t('Salvato sul Mac. Nessuna prova avviata.','Saved on this Mac. No trials launched.')
+  else if (edit?.incoming) message = t('In bozza · ', 'In this draft · ') + edit.incoming.join(', ') +
+    t('. Verifica la lista e salva.', '. Review the list and save.')
+  else if (edit && missing) message = t('Seleziona almeno una variante.', 'Select at least one candidate.')
+  else if (edit) message = t('Modifiche da salvare. I risultati precedenti restano invariati.','Unsaved changes. Earlier results are preserved.')
+  else if (stage === 'short') message = t('Seleziona le versioni per un nuovo giro. I punteggi riportano le prove precedenti.', 'Choose versions for a new round. Scores reflect prior trials.')
+  else if (stage === 'official') message = t('Il pilot parte da Originale. Le candidature richiedono una verifica separata.', 'The pilot starts with Original. Nominations need a separate check.')
+  return message ? <p className="crNote" role="status">{message}</p> : null
+}
+
 export function Selection({ roster, lang: { t, fmt } }) {
-  const { board, stage, plan, candidates, edit, enabled, working, state, conflict, save, update, toggle, cancel, slot } = roster
+  const { board, stage, plan, candidates, edit, enabled, working, save, update, toggle, cancel, slot } = roster
   const [filter, setFilter] = useState('all')
   const selected = plan.variants
   const official = stage === 'official'
   const first = stage === 'short'
-  const atSave = plan.qualified ?? plan.winners ?? candidates
-  const manual = first ? [] : roster.picked.filter(id => !atSave.includes(id))
+  const { qualified, manual, controls } = rosterBreakdown(plan)
   const next = first ? 'long' : 'official'
-  const forwarded = !official && enabled && addLink(next, roster.picked, t('it','en'))
-  const latestLong = currentGroup(board, 'long').plan
-  const registeredLong = latestLong?.variants ?? board.variants
+  const registeredLong = currentGroup(board, 'long').plan?.variants ?? board.variants
+  const destination = first ? registeredLong :
+    currentGroup(board,'official').plan?.variants ?? board.nomination?.candidates ?? []
+  const added = newPicks(roster.picked, destination)
+  const forwarded = !official && enabled && roster.picked.length > 0 &&
+    (addLink(next, added, t('it','en')) ?? go(t,stagePaths[next] + '/plan'))
   const missing = !official && selected.length < 2
   const heading = official ? t('Ufficiali','Official') : first ? t('Breve','Short') : t('Esteso','Long')
-  const rows = board.byId.filter(r => filter === 'all' || filter === 'picked' && selected.includes(r.id) ||
-    filter === 'new' && r.group === 'current' || filter === shortDecision(r.result))
+  const rows = board.byId.filter(r => {
+    if (filter === 'all') return true
+    if (filter === 'picked') return selected.includes(r.id)
+    if (filter === 'manual') return manual.includes(r.id)
+    if (official) return filter === 'passed' ? r.review : !r.review
+    return filter === shortDecision(r.result)
+  })
   // Keep the original display order during editing so a toggle never moves its own row.
   rows.sort((a,b) => Number(roster.initial.includes(b.id)) - Number(roster.initial.includes(a.id)))
   const names = cohortNames(t)
@@ -103,26 +126,35 @@ export function Selection({ roster, lang: { t, fmt } }) {
   return <section className="crPane crRoster">
     <div className="crHead">
       <h2><Layers />{t('Versioni','Versions')}</h2>
-      <span className="crCount" aria-live="polite">{board.valid
-        ? selected.length + (selected.length === 1 ? t(' inclusa',' selected') : t(' incluse',' selected'))
-        : board.loading ? t('Caricamento…','Loading…') : t('Anteprima','Preview')}</span>
+      <div className="crTally" role="status">
+        {board.valid && !first && selected.length > 1 && <>
+          <span>{t('Riferimento','Reference')} <b>1</b></span>
+          {!!qualified.length && <span>{t('Qualificate','Qualified')} <b>{qualified.length}</b></span>}
+          {!!manual.length && <span>{t('Manuali','Manual')} <b>{manual.length}</b></span>}
+          {!!controls.length && <span>{t('Controlli','Controls')} <b>{controls.length}</b></span>}
+        </>}
+        <span className="crCount">{board.valid
+          ? selected.length + (selected.length === 1 ? t(' inclusa',' selected') : t(' incluse',' selected'))
+          : board.loading ? t('Caricamento…','Loading…') : t('Anteprima','Preview')}</span>
+      </div>
     </div>
     {board.valid && <div className="crReference">
       <b>{arm('Original',t)}</b>
       {consistent && <span>{t('Breve','Short')} <b>{score(board.baseline)}</b></span>}
       {!official && <span>{t('Esteso precedente','Prior Long')} <b>{score(board.reference.priorLong)}</b></span>}
-      <span>{t('Riferimento fisso','Fixed reference')}</span>
+      {(first || selected.length === 1) && <span>{t('Riferimento fisso','Fixed reference')}</span>}
+      {controls.length > 0 && <span>{t('Controlli automatici','Automatic controls')} <b>{controls.join(', ')}</b></span>}
     </div>}
     <details className="crRules">
-      <summary>{t('Criteri di selezione e tempi precedenti','Selection criteria and past timings')}</summary>
+      <summary>{t('Come leggere i risultati','How to read the results')}</summary>
       {official ? <p>{t('Originale misura il budget. Per candidare una variante servono entrambi i gruppi, la revisione dei costi e una conferma. Puoi proporre eccezioni.',
         'Original measures the budget. Nominate variants after both panels, cost review and confirmation. You can propose exceptions.')}</p> :
       <p>{t('Per qualificarsi serve almeno una risposta corretta in più di Originale sullo stesso Breve, conservando tutte le sue corrette e senza nuove errate, invalide o ripetizioni lunghe. Puoi includere eccezioni.',
         'To qualify, a version must beat its matched Short reference by at least one correct answer, retain all correct answers and add no wrong, invalid or looping answers. You can include exceptions.')}</p>}
       {board.valid && !consistent && <p>{t('Originale per gruppo','Original by group')} · {t('Breve precedente ','Prior Short ')}{score(board.reference.selection)} · Future {score(board.reference.future)} · {t('Nuovo Breve ','New Short ')}{score(board.baseline)}</p>}
-      <p>{t('Apri un esito per vedere le domande cambiate. Risolti indica gli errori corretti. Recuperi conta le risposte incomplete o invalide diventate corrette.',
-        'Expand a decision to see changed questions. Fixes correct a wrong answer. Recoveries resolve an unfinished or invalid answer.')}</p>
-      {board.valid && seconds != null && <p>{t('Esteso precedente','Prior Long')} · {selected.length - unknown.length}/{selected.length} {t('versioni','versions')} · {
+      {!official && <p>{t('Apri un esito per vedere le domande cambiate. Risolti indica gli errori corretti. Recuperi conta le risposte incomplete o invalide diventate corrette.',
+        'Expand a decision to see changed questions. Fixes correct a wrong answer. Recoveries resolve an unfinished or invalid answer.')}</p>}
+      {board.valid && !official && seconds != null && <p>{t('Esteso precedente','Prior Long')} · {selected.length - unknown.length}/{selected.length} {t('versioni','versions')} · {
         Math.floor(durationMinutes / 60)} h {durationMinutes % 60} min{unknown.length ?
         ' · ' + t('Tempo da misurare per ','No timing yet for ') + unknown.join(', ') : ''}</p>}
     </details>
@@ -130,38 +162,34 @@ export function Selection({ roster, lang: { t, fmt } }) {
       <label><SlidersHorizontal /> <select aria-label={t('Filtra versioni','Filter versions')} value={filter} onChange={e => setFilter(e.target.value)}>
         <option value="all">{t('Tutte le versioni','All versions')}</option>
         <option value="picked">{t('Incluse','Selected')}</option>
-        <option value="new">{t('Nuovo Breve','New Short')}</option>
-        <option value="passed">{t('Breve superato','Passed Short')}</option>
-        <option value="failed">{t('Sotto soglia','Below threshold')}</option>
-        <option value="held">{t('Da rivedere','On hold')}</option>
-        <option value="pending">{t('Da completare','Incomplete')}</option>
+        {!first && <option value="manual">{t('Scelte manuali','Manual picks')}</option>}
+        {official ? <>
+          <option value="passed">{t('Soglie raggiunte','Targets met')}</option>
+          <option value="pending">{t('Da verificare','Needs review')}</option>
+        </> : <>
+          <option value="passed">{t('Breve superato','Passed Short')}</option>
+          <option value="failed">{t('Sotto soglia','Below threshold')}</option>
+          <option value="held">{t('Da rivedere','On hold')}</option>
+          <option value="pending">{t('Da completare','Incomplete')}</option>
+        </>}
       </select></label>
-      <button className="hmBtn" disabled={!enabled || !first && !candidates.length} onClick={() => update(candidates)}>
-        {first ? t('Azzera varianti','Clear variants') : t('Solo qualificate','Qualified only')}
-      </button>
+      {board.valid && (candidates.length > 0 || roster.picked.length > 0) &&
+      <button className="hmBtn" disabled={!enabled || roster.picked.join() === candidates.join()}
+        onClick={() => { setFilter('all'); update(candidates) }}>
+        {!candidates.length ? t('Azzera varianti','Clear variants') : t('Usa solo qualificate','Use qualified only')}
+      </button>}
       {edit ? <>
         <button className="hmBtn" disabled={working} onClick={cancel}>{t('Annulla','Cancel')}</button>
         <button className="hmBtn bxPrimary" onClick={save} disabled={!enabled || missing}>
           <Check />{working ? t('Salvataggio…','Saving…') : slot ? t('Salva selezione','Save selection') : t('Salva nuovo giro','Save new round')}</button>
-      </> : !slot && <button className="hmBtn" disabled={!enabled} onClick={() => update(roster.picked,true)}>
+      </> : board.valid && !slot && <button className="hmBtn" disabled={!enabled} onClick={() => update(roster.picked,true)}>
         {t('Nuovo giro','New round')}</button>}
     </div>
-    {(conflict || state === 'error') ? <p role="alert">{t('La selezione è cambiata o il salvataggio non è riuscito. Annulla e riprova.',
-      'The selection changed or could not be saved. Cancel and retry.')}</p> :
-      <p className="crNote" role="status">{state === 'saved' ? t('Salvato sul Mac. Nessuna prova avviata.','Saved on this Mac. No trials launched.')
-        : edit?.incoming ? t('In bozza · ', 'In this draft · ') + edit.incoming.join(', ') +
-          t('. Verifica la lista e salva.', '. Review the list and save.')
-        : edit && missing ? t('Seleziona almeno una variante.', 'Select at least one candidate.')
-        : edit ? t('Modifiche da salvare. I risultati precedenti restano invariati.','Unsaved changes. Earlier results are preserved.')
-        : !board.valid ? t('Servono le ricevute locali per modificare la selezione.', 'Local receipts are required to edit this roster.')
-        : first ? t('Seleziona le versioni per un nuovo giro. I punteggi riportano le prove precedenti.', 'Choose versions for a new round. Scores reflect prior trials.')
-        : official ? t('+ indica una candidatura manuale. La prima prova resta su Originale.', '+ marks a manual nomination. The first pilot stays with Original.')
-        : t('+ indica una scelta manuale. I controlli necessari sono inclusi automaticamente.',
-        '+ marks a manual pick. Required controls are included automatically.')}</p>}
+    <RosterNotice {...{roster,missing,t}} />
     <div className="crScroll" tabIndex={0} role="region" aria-label={t('Confronto delle versioni','Version comparison')}>
       <table className="crTable"><thead><tr>
         <th>{t('Includi','Include')}</th><th>{t('Versione','Version')}</th><th>{t('Breve','Short')}</th>
-        <th>{t('Risolti','Fixes')}</th><th>{t('Recuperi','Recoveries')}</th><th>{t('Token Breve','Short tokens')}</th>
+        <th>{t('Token Breve','Short tokens')}</th>
         <th>{official ? t('Esteso','Long') : t('Esteso prec.','Prior Long')}</th><th>{official ? t('Revisione','Review') : t('Esito Breve','Short decision')}</th>
       </tr></thead><tbody>
       {rows.map(r => {
@@ -172,10 +200,10 @@ export function Selection({ roster, lang: { t, fmt } }) {
         return <tr key={id} data-picked={picked}>
           <td><input type="checkbox" checked={picked} disabled={!enabled || dependency}
             aria-label={t('Includi in ','Include in ') + heading + ' ' + id} onChange={e => toggle(id,e.target.checked)} /></td>
-          <th scope="row"><a href={link}>{id}{manual.includes(id) && <sup title={t('Scelta manuale','Manual pick')}>+</sup>} <ArrowUpRight /></a><small>{names[id]}</small></th>
+          <th scope="row"><a href={link}>{id} <ArrowUpRight /></a>
+            {manual.includes(id) && <span className="crManual">{t('Manuale','Manual')}</span>}
+            <small>{names[id]}</small></th>
           <td data-title={t('Breve','Short')}><b>{score(s)}</b>{r.shortRevision ? <small>r{r.shortRevision}</small> : s && !s.complete && <small>{t('Parziale','Partial')}</small>}</td>
-          <td data-title={t('Risolti','Fixes')}>{s?.fixed ?? '—'}</td>
-          <td data-title={t('Recuperi','Recoveries')}>{s?.recovered ?? '—'}</td>
           <td data-title={t('Token','Tokens')}>{s?.tokens != null ? fmt(s.tokens) : '—'}</td>
           <td data-title={official ? t('Esteso','Long') : t('Est. prec.','Prior Long')}>{score(official ? r.measured : r.history)}
             {official && (r.longRevision ? <small>r{r.longRevision}</small> : registeredLong.includes(id) && !r.measured && <small>{t('Nel piano','Planned')}</small>)}</td>
@@ -189,10 +217,13 @@ export function Selection({ roster, lang: { t, fmt } }) {
     </tbody></table>
     {!rows.length && <p>{t('Nessuna versione con questo filtro','No versions match this filter')}</p>}</div>
     {forwarded && <div className="crBump">
-      <small>{edit ? t('Porta le scelte alla fase successiva senza salvare le modifiche a questo giro.',
-        'Carry these picks forward without saving changes to this round.') :
-        t('Apri una bozza con le varianti selezionate. Mantieni le scelte già presenti.', 'Open a draft with the selected variants and keep existing picks.')}</small>
-      <a className="hmBtn" href={forwarded}>{first ? t('Aggiungi a Esteso','Add to Long') : t('Proponi per gli ufficiali','Nominate for official benchmarks')} <ArrowRight /></a>
+      <small>{!added.length ? t('Le versioni selezionate sono già presenti nella fase successiva.', 'These versions are already in the next stage.') :
+        <>{t('Da aggiungere','To add')} · <b>{added.join(', ')}</b><br />
+          {edit ? t('La bozza successiva non salva le modifiche a questo giro.', 'Opening the next draft leaves this round unchanged.') :
+            t('Le altre scelte restano invariate.', 'Existing picks are preserved.')}</>}</small>
+      <a className="hmBtn" href={forwarded}>{!added.length
+        ? first ? t('Vedi Esteso','View Long') : t('Vedi ufficiali','View official plan')
+        : first ? t('Aggiungi a Esteso','Add to Long') : t('Proponi per gli ufficiali','Nominate for official benchmarks')} <ArrowRight /></a>
     </div>}
   </section>
 }

@@ -10,7 +10,7 @@ import {
   Pause,
   AlertTriangle,
 } from 'lucide-react'
-import { stageRows } from './stagePlan.js'
+import { rosterBreakdown, rosterGroups, stageRows } from './stagePlan.js'
 import { caps, contexts, turnCaps, jobs, heldTask, seal, validate, contractError } from './contracts.js'
 import { arm, shortCap, suiteKind, planDraft, updateSuite, participants } from './benchWorkspace.js'
 import VariantPicker from './VariantPicker.jsx'
@@ -428,6 +428,82 @@ async function action(path, data) {
   return r.json()
 }
 
+function GroupReview({ plan, names, t, fmt }) {
+  const panel = plan.lanes[0]
+  const cap = panel.caps[0]
+  const timeout = deadlines[panel.suite]
+  const breakdown = rosterBreakdown(plan)
+  return <>
+    <div className="crReviewTitle">
+      <h3>{suiteLabel(panel.suite,t)} · r{plan.revision}</h3>
+      <span className="crCount">{fmt(breakdown.trials)} {t('prove','trials')}</span>
+    </div>
+    <p>{plan.variants.length} {t('versioni','versions')} × {panel.ids.length} {t('domande','questions')} · {fmt(cap)} {t('token a risposta','tokens per answer')}</p>
+    <dl className="crReviewList">
+      {rosterGroups(breakdown,t).map(([label,ids]) =>
+        <div key={label}><dt>{label}</dt><dd>{ids.join(' · ')}</dd></div>)}
+    </dl>
+    <details className="crRules crReviewDetails">
+      <summary>{t('Varianti e dettagli tecnici','Variants and technical details')}</summary>
+      <p>{metal.model} · {metal.runtime} · {metal.decoding}</p>
+      <dl className="crReviewList">
+        {plan.variants.map(id => <div key={id}><dt>{id}</dt><dd>{names[id] ?? arm(id,t)}</dd></div>)}
+      </dl>
+      <p>{t('Contesto','Context')} {fmt(plan.context)} · {fmt(breakdown.trials * cap)} {t('token generati al massimo','generated tokens maximum')}</p>
+      <p>{t('Per raggiungere il limite in ','Reaching the cap within ')}{fmt(timeout)} s
+        {t(' servono almeno ',' requires at least ')}{fmt(minRate(cap,timeout),1)} tok/s
+        {t(' inclusa la preparazione.',' including setup.')}</p>
+      <p className="bxHash">{plan.id} · SHA-256 · {plan.digest}</p>
+    </details>
+  </>
+}
+
+function RunReview({ plan, names, t, fmt }) {
+  const list = jobs(plan)
+  return <>
+    <h3>
+      {plan.id} · r{plan.revision} ·{' '}
+      {plan.version === 9 ? 'P119 · ' + names.P119 : plan.mode === 'pilot'
+        ? t('Solo Originale', 'Original only')
+        : t('Confronto con Originale', 'Comparison with Original')}
+    </h3>
+    {plan.version >= 4 && <p>{metal.model} · {metal.runtime} · {metal.decoding}</p>}
+    {plan.version !== 9 && participants(plan).included.map((id) => (
+      <p key={id}>
+        <b>{id}</b> · {names[id]} · {eligibility(id, t)}
+      </p>
+    ))}
+    {plan.lanes.map((l) => (
+      <div key={l.suite} className="hmLine bxSummary">
+        <strong>{suiteLabel(l.suite, t)}</strong>
+        <span>
+          {l.ids.length} × {l.caps.map((n) => fmt(n)).join(' / ')} tok
+        </span>
+        <small>
+          {t(
+            'Raggiungere il tetto più alto richiede almeno',
+            'Reaching the highest cap requires at least',
+          )}{' '}
+          {fmt(minRate(Math.max(...l.caps), deadlines[l.suite]), 1)} tok/s ·{' '}
+          {t('tempo massimo', 'timeout')} {fmt(deadlines[l.suite])} s
+        </small>
+      </div>
+    ))}
+    <p>
+      {list.length} {t('prove', 'trials')} · {fmt(list.reduce((n, j) => n + j.cap, 0))}{' '}
+      {t('token generati al massimo', 'generated tokens maximum')} · {t('Per turno', 'Per turn')}{' '}
+      {fmt(plan.context)} in / {fmt(plan.turnCap)} out
+    </p>
+    <p>
+      {t(
+        'La velocità minima include anche preparazione, strumenti e verifica. Il limite di tempo può fermare la prova prima dei token.',
+        'Minimum throughput includes setup, tools and grading. The time limit can stop a trial before its token cap.',
+      )}
+    </p>
+    <p className="bxHash">SHA-256 · {plan.digest}</p>
+  </>
+}
+
 export function Review({ lang: { t, fmt }, plan, feed, pause, close, refresh, names }) {
   const [busy, set] = useState(false)
   const [checked, report] = useState(null)
@@ -446,7 +522,6 @@ export function Review({ lang: { t, fmt }, plan, feed, pause, close, refresh, na
   const grouped = plan.version === 10 || plan.version === 11
   const [until, deadline] = useState('')
   const end = Math.floor(new Date(until).getTime() / 1000)
-  const list = jobs(plan)
   async function send() {
     set(true)
     warn('')
@@ -489,46 +564,7 @@ export function Review({ lang: { t, fmt }, plan, feed, pause, close, refresh, na
       close={close}
     >
       <div className="bxBody">
-        <h3>
-          {plan.id} · r{plan.revision} ·{' '}
-          {plan.version === 9 ? 'P119 · ' + names.P119 : plan.mode === 'pilot'
-            ? t('Solo Originale', 'Original only')
-            : t('Confronto con Originale', 'Comparison with Original')}
-        </h3>
-        {plan.version >= 4 && <p>{metal.model} · {metal.runtime} · {metal.decoding}</p>}
-        {plan.version !== 9 && participants(plan).included.map((id) => (
-          <p key={id}>
-            <b>{id}</b> · {names[id]}{!grouped && ' · ' + eligibility(id, t)}
-          </p>
-        ))}
-        {plan.lanes.map((l) => (
-          <div key={l.suite} className="hmLine bxSummary">
-            <strong>{suiteLabel(l.suite, t)}</strong>
-            <span>
-              {l.ids.length} × {l.caps.map((n) => fmt(n)).join(' / ')} tok
-            </span>
-            <small>
-              {t(
-                'Raggiungere il tetto più alto richiede almeno',
-                'Reaching the highest cap requires at least',
-              )}{' '}
-              {fmt(minRate(Math.max(...l.caps), deadlines[l.suite]), 1)} tok/s ·{' '}
-              {t('tempo massimo', 'timeout')} {fmt(deadlines[l.suite])} s
-            </small>
-          </div>
-        ))}
-        <p>
-          {list.length} {t('prove', 'trials')} · {fmt(list.reduce((n, j) => n + j.cap, 0))}{' '}
-          {t('token generati al massimo', 'generated tokens maximum')} · {t('Per turno', 'Per turn')}{' '}
-          {fmt(plan.context)} {grouped ? t('contesto','context') : 'in'} / {fmt(plan.turnCap)} out
-        </p>
-        <p>
-          {t(
-            'La velocità minima include anche preparazione, strumenti e verifica. Il limite di tempo può fermare la prova prima dei token.',
-            'Minimum throughput includes setup, tools and grading. The time limit can stop a trial before its token cap.',
-          )}
-        </p>
-        <p className="bxHash">SHA-256 · {plan.digest}</p>
+        {grouped ? <GroupReview {...{plan,names,t,fmt}} /> : <RunReview {...{plan,names,t,fmt}} />}
         {pause ? (
           <p>
             {t(
@@ -538,25 +574,22 @@ export function Review({ lang: { t, fmt }, plan, feed, pause, close, refresh, na
           </p>
         ) : (
           <>
-            <p>
-              {t(
-                'Verifica locale del piano e dei prerequisiti. L’avvio richiede alimentazione, batteria almeno al 70% e il blocco esclusivo.',
-                'Check the plan and local prerequisites. Starting requires AC power, at least 70% battery and the exclusive lock.',
-              )}
-            </p>
-            <p>
-              {plan.capture
-                ? t('Il testo del ragionamento resta sul Mac.', 'Reasoning text stays on this Mac.')
-                : t(
-                    'Solo conteggi, senza testo del ragionamento.',
-                    'Counts only. Reasoning text is disabled.',
-                  )}
-            </p>
-            {grouped && <label className="crDeadline">
-              {t('Pausa entro · ora locale','Pause by · local time')}
-              <input type="datetime-local" value={until} required disabled={busy || ready}
-                onChange={event => deadline(event.target.value)} />
-            </label>}
+            {grouped && <div className="crDeadline">
+              <label>
+                {t('Pausa entro · ora locale','Pause by · local time')}
+                <input type="datetime-local" value={until} required disabled={busy || ready}
+                  aria-describedby="gpqaCutoff" aria-invalid={!!until && !(end > Date.now()/1000)}
+                  onChange={event => { deadline(event.target.value); report(null); warn('') }} />
+              </label>
+              <small id="gpqaCutoff">{until && !(end > Date.now()/1000)
+                ? t('Scegli un orario futuro.', 'Choose a future time.')
+                : t('L’avvio è manuale. A quest’ora il giro si ferma se è ancora in corso.',
+                  'Start manually. At this time the round pauses if still running.')}</small>
+            </div>}
+            <p>{t('L’avvio richiede alimentazione, batteria almeno al 70% e il blocco esclusivo.',
+              'Starting requires AC power, at least 70% battery and the exclusive lock.')} {plan.capture
+                ? t('Il ragionamento resta sul Mac.', 'Reasoning stays on this Mac.')
+                : t('Si salvano solo i conteggi.', 'Only counts are saved.')}</p>
             {checked && (
               <div role="status" className="bxCheck">
                 <h3>

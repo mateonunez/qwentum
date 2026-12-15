@@ -23,7 +23,7 @@ export function archivedWorkspace(path) {
 
 export function isBenchHome(path) {
   if (/^home\/(ud-round-short|ud-round-long|official)\/add\/[HP]\d+(?:\.\d+)?(?:,[HP]\d+(?:\.\d+)?){0,11}$/.test(path)) return true
-  if (/^home\/(ud-round-short|ud-round-long|official)\/(r[1-9]\d{0,3}|analysis|plan|ranking|questions)$/.test(path)) return true
+  if (/^home\/(ud-round-short|ud-round-long|official)\/(?:r[1-9]\d{0,3}(?:\/(?:analysis|plan|ranking|questions))?|analysis|plan|ranking|questions)$/.test(path)) return true
   return /^home\/(gpqa(?:\/[\w.+°-]+)?|live|official|baseline|ud-gpqa|plans|ud-(?:round|study|all|future)(?:-short|-long)?|ud-tasks(?:-terminal|-deepswe|-nl2repo|-128)?|gpqa-short|gpqa-long|terminal|deepswe|nl2repo|compare\/[\w.+-]+|(?:decisions|propose)(?:\/[\w.+-]+)?)$/.test(path)
 }
 

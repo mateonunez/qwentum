@@ -2,9 +2,9 @@ import { Activity, ArrowRight, Check, ChevronRight, Clock3, Layers, Trophy } fro
 import ResourceStrip from '../ResourceStrip.jsx'
 import target from '../../benchmark/ud-official-128-v1.json' with { type: 'json' }
 import { runStatus, arm, shortCap } from './benchWorkspace.js'
-import { currentPanel, longLane, panelSizes, selectionSummary, shortPlan } from './cohort.js'
+import { currentPanel, longLane, panelSizes, shortPlan } from './cohort.js'
 import { WorkspaceNav } from './BenchNavigation.jsx'
-import { overviewBoard } from './stagePlan.js'
+import { overviewBoard, rosterGroups } from './stagePlan.js'
 import { useCohort } from './useCohort.js'
 import { useRun } from './useRun.js'
 
@@ -25,16 +25,11 @@ function Step({ icon: Icon, href, name, state, detail, action, current, complete
 }
 
 function Sequence({ board, lang: { t, fmt } }) {
-  const { short, long, variants, winners, draft, valid, review, nomination } = board
+  const { short, long, variants, breakdown, valid, review, nomination } = board
   const href = path => '#home/' + path + t('/it','/en')
   const panel = currentPanel(board)
   const stage = panel === 'long' && long?.state === 'complete' ? 'official' : panel
-  const { qualified, manual, controls, trials } = selectionSummary(variants,winners,draft)
-  const stages = [
-    [t('Qualificate','Qualified'),qualified],
-    [t('Manuali','Manual picks'),manual],
-    [t('Controlli','Controls'),controls],
-  ]
+  const { trials } = breakdown
   function status(report, fallback) {
     if (board.error) return runStatus('unavailable',t)
     if (board.loading) return t('Caricamento…','Loading…')
@@ -64,8 +59,7 @@ function Sequence({ board, lang: { t, fmt } }) {
         t(' domande · ',' questions · ') + fmt(trials) + t(' prove',' trials') : detail(long,longLane,trials)}
       action={!long && valid ? t('Rivedi selezione','Review roster') : action(long)}>
       {stage === 'long' && valid && <span className="wsGroup">
-        <span><small>{t('Riferimento','Reference')}</small><strong>{arm('Original',t)}</strong></span>
-        {stages.map(([label,ids]) => ids.length > 0 && <span key={label}>
+        {rosterGroups(breakdown,t).map(([label,ids]) => <span key={label}>
           <small>{label}</small><strong>{ids.join(' · ')}</strong>
         </span>)}
       </span>}

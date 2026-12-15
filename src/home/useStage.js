@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { shortPlan } from './cohort.js'
-import { asSelection, currentEvidence, currentGroup, eligible, members, revisionChoices, stageDraft, stagePaths, stageSource } from './stagePlan.js'
+import { asSelection, currentEvidence, currentGroup, eligible, members, newPicks, revisionChoices, rosterBreakdown, stageDraft, stagePaths, stageSource } from './stagePlan.js'
 
 export function useStage(original, stage, requested, incoming, t) {
   const [state, report] = useState('')
@@ -13,14 +13,15 @@ export function useStage(original, stage, requested, incoming, t) {
   const base = saved ?? (stage === 'short' ? shortPlan : stage === 'long' ? board.frozen : null)
   // The original Long slot is editable until release. Later rounds get their own immutable packet.
   const slot = stage === 'long' && !base && !groups.length && !board.repeats?.length
-  const previous = stage === 'short' ? shortPlan.variants.slice(1) : stage === 'long'
-    ? members(board.variants) : board.nomination?.candidates ?? []
-  const initial = base?.picked ?? (base ? members(base.variants) :
-    slot ? members([...board.winners.filter(id => !board.draft.exclude.includes(id)), ...board.draft.include]) : previous)
+  const initial = base ? rosterBreakdown(base).picked : slot
+    ? members([...board.winners.filter(id => !board.draft.exclude.includes(id)), ...board.draft.include])
+    : stage === 'long' ? members(board.variants) : board.nomination?.candidates ?? []
   const candidates = eligible(stage,board)
   const key = board.revisionKey ?? stageSource(stage)
-  const [edit, change] = useState(() => board.valid && incoming.length
-    ? { key, picked:members([...initial,...incoming]), incoming } : null)
+  const [edit, change] = useState(() => {
+    const added = newPicks(incoming, base?.variants ?? (slot ? board.variants : initial))
+    return board.valid && added.length ? { key, picked:members([...initial,...added]), incoming:added } : null
+  })
   const picked = edit?.picked ?? initial
   const conflict = edit && edit.key !== key
   const working = state === 'saving'

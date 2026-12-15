@@ -17,14 +17,6 @@ export function currentPanel(board) {
   return board.frozen || board.long || (board.valid && board.short?.state === 'complete') ? 'long' : 'short'
 }
 
-export function selectionSummary(variants, winners, draft) {
-  const picks = variants.filter(id => id !== 'Original')
-  const manual = picks.filter(id => draft.include.includes(id) && !winners.includes(id))
-  const qualified = picks.filter(id => winners.includes(id))
-  const controls = picks.filter(id => !manual.includes(id) && !qualified.includes(id))
-  return { manual, qualified, controls, trials: variants.length * panelSizes.long }
-}
-
 export const choices = round.longOrder.filter(id => id !== 'Original' && !id.endsWith('-M'))
 export const emptyDraft = { round: round.digest, include: [], exclude: [] }
 
