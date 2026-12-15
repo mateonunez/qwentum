@@ -7,24 +7,41 @@ import { WorkspaceNav } from './BenchNavigation.jsx'
 import { overviewBoard, rosterGroups } from './stagePlan.js'
 import { useCohort } from './useCohort.js'
 import { useRun } from './useRun.js'
+import { slotLabel, WindowRange } from './RunSchedule.jsx'
+import { stageWindows, windowLink } from './scheduleOverview.js'
+import './scheduleOverview.css'
 
 const active = feed => ['running','preparing','checking','power'].includes(feed?.state)
 
-function Step({ icon: Icon, href, name, state, detail, action, current, complete, children }) {
+function Step({ icon: Icon, href, name, state, detail, action, current, complete, children, windows, t }) {
+  const { slot, others, revision } = windows
+  const manage = item => item.state === 'starting' ? t('Apri','Open')
+    : ['scheduled','reserved'].includes(item.state) ? t('Gestisci','Manage') : t('Rivedi','Review')
   return <li data-current={current}>
-    <a href={href} aria-current={current ? 'step' : undefined}>
+    <a href={slot ? windowLink(slot,t) : href} aria-current={current ? 'step' : undefined}>
       <span className="crStepIcon">{complete ? <Check /> : <Icon />}</span>
       <span className="wsStepMain">
-        <span className="wsStepLabel"><b>{name}</b><small>{state}</small></span>
+        <span className="wsStepLabel"><b>{name}</b>
+          <small data-window={slot?.state}>
+            {(slot || others.length > 0) && 'r' + revision + ' · '}
+            {slot ? slotLabel(slot,slot.stage === 'official',t) : state}
+          </small>
+        </span>
+        {slot && <WindowRange {...{slot,t}} />}
         <span className="wsStepDetail">{detail}</span>
       </span>
-      <span className="wsStepAction">{action}{current ? <ArrowRight /> : <ChevronRight />}</span>
+      <span className="wsStepAction">{slot ? manage(slot) : action}{current ? <ArrowRight /> : <ChevronRight />}</span>
       {children}
     </a>
+    {others.map(item => <a className="wsWindowLink" key={item.id} href={windowLink(item,t)}>
+      <small data-window={item.state}>{name} r{item.revision} · {slotLabel(item,item.stage === 'official',t)}</small>
+      <WindowRange slot={item} t={t} />
+      <span className="wsStepAction">{manage(item)} <ChevronRight /></span>
+    </a>)}
   </li>
 }
 
-function Sequence({ board, lang: { t, fmt } }) {
+function Sequence({ board, source, lang: { t, fmt } }) {
   const { short, long, variants, breakdown, valid, review, nomination } = board
   const href = path => '#home/' + path + t('/it','/en')
   const panel = currentPanel(board)
@@ -35,6 +52,7 @@ function Sequence({ board, lang: { t, fmt } }) {
     if (board.loading) return t('Caricamento…','Loading…')
     if (report) return runStatus(report.state,t)
     if (board.preview || !valid) return t('Anteprima','Preview')
+    if (board.scheduleError) return t('Orari non disponibili','Schedule unavailable')
     return fallback
   }
   function detail(report, lane, total) {
@@ -48,10 +66,10 @@ function Sequence({ board, lang: { t, fmt } }) {
     : report?.done ? t('Risultati','Results') : t('Apri','Open')
   const complete = long?.state === 'complete'
   return <ol className="wsSequence" aria-label={t('Fasi del confronto','Comparison stages')}>
-    <Step icon={Clock3} name={t('GPQA Breve','GPQA Short')} href={href('ud-round-short')}
+    <Step t={t} windows={stageWindows(source,'short')} icon={Clock3} name={t('GPQA Breve','GPQA Short')} href={href('ud-round-short')}
       state={status(short,t('Pianificato','Planned'))} current={stage === 'short'} complete={short?.state === 'complete'}
       detail={detail(short,shortPlan.lanes[0],board.totalShort)} action={action(short)} />
-    <Step icon={Layers} name={t('GPQA Esteso','GPQA Long')} href={href('ud-round-long')}
+    <Step t={t} windows={stageWindows(source,'long')} icon={Layers} name={t('GPQA Esteso','GPQA Long')} href={href('ud-round-long')}
       state={status(long,board.frozen && !board.frozen.stage ? t('Selezione chiusa','Roster locked')
         : stage === 'short' ? t('In selezione','Selecting') : t('In attesa del via','Awaiting approval'))}
       current={stage === 'long'} complete={complete}
@@ -64,7 +82,7 @@ function Sequence({ board, lang: { t, fmt } }) {
         </span>)}
       </span>}
     </Step>
-    <Step icon={Trophy} name={t('Benchmark ufficiali','Official benchmarks')} href={href('official')}
+    <Step t={t} windows={stageWindows(source,'official')} icon={Trophy} name={t('Benchmark ufficiali','Official benchmarks')} href={href('official')}
       current={stage === 'official'} state={complete ? t('Da confermare','Review needed') : t('Dopo Esteso','After Long')}
       detail={board.officialPlan ? t('Versioni nel piano ','Versions in plan ') + board.officialPlan.variants.length + t(' · Contesto ',' · Context ') + shortCap(target.modelContext)
         : complete && review.length ? (nomination?.candidates.length ?? 0) + '/' + review.length + t(' candidature salvate',' nominations saved')
@@ -75,7 +93,8 @@ function Sequence({ board, lang: { t, fmt } }) {
 
 export default function BenchOverview({ lang, saved, blocked }) {
   const { t } = lang
-  const board = overviewBoard(useCohort(true,true))
+  const source = useCohort(true,true)
+  const board = overviewBoard(source)
   const local = useRun(saved)
   const elsewhere = active(board.previous) ? board.previous : active(local.feed) ? { ...local.feed, page:'plans' } : null
   const running = [board.long,board.short,elsewhere].find(active)
@@ -91,12 +110,13 @@ export default function BenchOverview({ lang, saved, blocked }) {
         : !board.loading && !board.valid && <p className="hmEmpty">{t('Anteprima. La selezione richiede i risultati locali verificati.',
           'Preview. Selection requires verified local results.')}</p>}
       {board.previous?.state === 'unavailable' && <p role="alert">{t('Attività precedenti non verificabili.','Past activity unavailable.')}</p>}
+      {board.scheduleError && <p role="alert">{t('Orari non disponibili. Riprovo tra 5 s.', 'Schedule unavailable. Retrying in 5 s.')}</p>}
       {elsewhere && <a className="wsActive" href={'#home/' + elsewhere.page + t('/it','/en')}>
         <Activity /><b>{t('Altra prova attiva','Another trial is active')}</b>
         <span>{elsewhere.current ? elsewhere.current.variant + ' · ' + elsewhere.current.id : runStatus(elsewhere.state,t)}</span>
         <strong>{t('Segui live','Follow live')} <ArrowRight /></strong>
       </a>}
-      <Sequence {...{board,lang}} />
+      <Sequence {...{board,source,lang}} />
       {import.meta.env.DEV && running && <ResourceStrip lang={lang} pilot={{ current: running.current }} />}
     </div>
   </div>

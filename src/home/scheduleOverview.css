@@ -1,0 +1,22 @@
+.wsSequence .qsWindow { font-size:14px; gap:4px 8px; overflow-wrap:anywhere; }
+.wsSequence .qsWindow time:first-child { font-weight:600; }
+.wsSequence .qsWindow small { overflow-wrap:anywhere; }
+.wsSequence [data-window] { font-size:13px; font-weight:550; color:var(--soft); }
+.wsSequence [data-window="scheduled"] { color:var(--lime); }
+.wsSequence a :is([data-window="inactive"],[data-window="failed"],[data-window="missed"]) {
+  color:var(--plot-amber);
+}
+.wsSequence .wsWindowLink {
+  border-top:1px solid var(--edge);
+  border-radius:0;
+  padding-block:14px;
+}
+.wsSequence li:has(.wsWindowLink) a:not(:last-child) { border-bottom-left-radius:0; border-bottom-right-radius:0; }
+.wsSequence li:first-child .wsWindowLink { border-radius:0; }
+.wsSequence .wsWindowLink .wsStepAction { color:var(--lime); }
+@container (max-width:680px) {
+  .wsSequence .qsWindow { font-size:13px; }
+  .wsSequence .wsWindowLink { grid-template-columns:minmax(0,1fr) auto; gap:6px; }
+  .wsSequence .wsWindowLink .qsWindow { grid-column:1; }
+  .wsSequence .wsWindowLink .wsStepAction { grid-row:1/3; grid-column:2; }
+}

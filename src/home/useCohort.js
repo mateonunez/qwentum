@@ -76,5 +76,24 @@ export function useCohort(enabled = true, overview = false) {
     reload(i => i + 1)
     if (!result.ok || !validDraft((await result.json()).draft)) throw Error('Selection conflict')
   }
-  return { ...(record ?? preview), refresh:() => reload(i => i + 1), saveGroup, loading: !record && import.meta.env.DEV, save }
+  async function schedule(input) {
+    try {
+      const response = await fetch('/__ultima/bench/schedule', {
+        method:'POST', headers:{ 'Content-Type':'application/json', 'X-Qwentum':'dashboard' },
+        body:JSON.stringify(input),
+      })
+      const result = await response.json()
+      if (!response.ok) return result.error || 'unavailable'
+      const slot = result.schedule
+      if (input.action === 'cancel' ? !result.cancelled :
+        slot?.digest !== input.digest || slot.start !== input.start || slot.deadline !== input.deadline)
+        return 'unavailable'
+      setRecord(prev => prev && ({ ...prev, schedules:[
+        ...(prev.schedules ?? []).filter(s => s.digest !== input.digest), ...(slot ? [slot] : []),
+      ] }))
+      return null
+    } catch { return 'unavailable' }
+    finally { reload(i => i + 1) }
+  }
+  return { ...(record ?? preview), refresh:() => reload(i => i + 1), saveGroup, loading: !record && import.meta.env.DEV, save, schedule }
 }

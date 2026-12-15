@@ -428,7 +428,7 @@ async function action(path, data) {
   return r.json()
 }
 
-function GroupReview({ plan, names, t, fmt }) {
+export function GroupReview({ plan, names, t, fmt }) {
   const panel = plan.lanes[0]
   const cap = panel.caps[0]
   const timeout = deadlines[panel.suite]

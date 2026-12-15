@@ -13,6 +13,7 @@ import {
 import ResourceStrip from '../ResourceStrip'
 import Reasoning from './BenchReasoning.jsx'
 import { useRun } from './useRun.js'
+import RunSchedule, { WindowRange, slotLabel } from './RunSchedule.jsx'
 import { BatchAnalysis, BatchLinks, cohortNames, Selection } from './Cohort.jsx'
 import { currentPanel, shortPlan } from './cohort.js'
 import { archivedWorkspace } from '../routes.js'
@@ -385,10 +386,13 @@ function Board({ plan, plans, save, lang, section, blocked, queue, roster }) {
     else go('plans')
   }
   const live = ['running', 'power', 'preparing', 'checking'].includes(feed?.state)
-  const releasable = grouped && !preview && roster.board.valid && !roster.edit &&
+  const schedulable = grouped && !preview && roster.board.valid && !roster.edit &&
     (plan.version === 11 || roster.stage === 'long') &&
     (roster.stage !== 'long' || roster.board.short?.state === 'complete') &&
     (!feed || ['paused','pressure','storage','watchdog'].includes(feed.state))
+  const schedule = roster?.schedule
+  const releasable = schedulable && !roster.board.scheduleError && !roster.timing.busy &&
+    (!schedule || schedule.state === 'failed')
   const title = official ? t('Benchmark ufficiali','Official benchmarks')
     : grouped ? (roster.stage === 'short' ? t('GPQA Breve','GPQA Short') : t('GPQA Esteso','GPQA Long')) : added ? t('Future · Screening GPQA','Future · GPQA screening')
     : future ? t('Future · Dopo la prima chiusura','Future · After the first close')
@@ -478,8 +482,12 @@ function Board({ plan, plans, save, lang, section, blocked, queue, roster }) {
               {[1,...roster.groups.map(g => g.plan.revision)].map(n =>
                 <option key={n} value={n}>{t('Giro ','Round ') + n}</option>)}
             </select>}
-            {activePanel !== 'plan' && <button className="hmBtn" onClick={() => visit('plan')}>
-              <SlidersHorizontal />{roster.edit ? t('Modifiche da salvare','Unsaved changes') : t('Scegli versioni','Choose versions')}
+            {activePanel !== 'plan' && <button className="hmBtn" onClick={() => {
+              if (!roster.edit && roster.enabled && feed?.state === 'complete') roster.update(roster.picked,true)
+              visit('plan')
+            }}>
+              <SlidersHorizontal />{roster.edit ? t('Modifiche da salvare','Unsaved changes') :
+                roster.enabled && feed?.state === 'complete' ? t('Nuovo giro','New round') : t('Scegli versioni','Choose versions')}
             </button>}
           </> : gpqa ? <ScreenSelector t={t} run={gpqaHome} scope={scope} go={go} /> :
             tasks ? <TaskSelector t={t} followup={followup} go={go} /> :
@@ -650,7 +658,8 @@ function Board({ plan, plans, save, lang, section, blocked, queue, roster }) {
             : t('Confronto esplorativo · stesse prove e stessi budget', 'Exploratory comparison · matched tasks and budgets')
           }
           status={
-            roster?.edit ? t('Bozza','Draft') : official ? t('Da validare','Unverified')
+            roster?.edit ? t('Bozza','Draft') : schedule && !live && !error && !feed ? slotLabel(schedule,official,t) :
+            official ? t('Da validare','Unverified')
               : grouped && !roster.board.valid && !error ? t('Anteprima','Preview') :
             grouped && status === 'planned' && import.meta.env.DEV && roster.board.valid ? t('In attesa del via','Awaiting approval') :
             scope && laneStatus === 'partial'
@@ -680,6 +689,16 @@ function Board({ plan, plans, save, lang, section, blocked, queue, roster }) {
           }
           participants={
             <>
+              {roster?.board.scheduleError && <p role="alert">{t('Programmazione non disponibile. Riprovo tra 5 s.',
+                'Schedule unavailable. Retrying in 5 s.')}</p>}
+              {import.meta.env.DEV && roster?.board.valid && !roster.board.scheduleError && !roster.edit &&
+                !live && feed?.state !== 'complete' && (official || schedulable || schedule) &&
+                <RunSchedule key={roster.schedulePlan.digest ?? 'draft'} plan={roster.schedulePlan}
+                  stage={roster.stage} schedule={schedule} schedules={roster.board.schedules} t={t} fmt={fmt}
+                  disabled={!roster.schedulePlan.digest || blocked || error || (!official && (!schedulable || !loaded || pending))}
+                  busy={roster.working} error={roster.timing.error} onChange={roster.reschedule} />}
+              {live && schedule?.state === 'running' && <div className="qsStrip"><CalendarDays aria-hidden="true" />
+                <strong>{t('Finestra attiva','Active window')}</strong><WindowRange slot={schedule} t={t} /></div>}
               <Workline
                 focused={focused}
                 supplements={supplements}
@@ -838,7 +857,7 @@ export default function BenchHome({ section, english }) {
     <Decisions lang={lang} selected={section.split('/')[2]} />
   </Suspense>
   if (stage) return <>
-    <UltimaTips key={section} />
+    <UltimaTips key={'tips-' + section} />
     {board.loading ? <p role="status">{lang.t('Caricamento…','Loading…')}</p>
       : <StageBoard key={section} {...{stage,board,section,queue,lang,save}} plans={repo.plans} blocked={blocked || problem} />}
   </>

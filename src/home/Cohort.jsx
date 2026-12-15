@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import replay from '../../benchmark/ud-replay-v1.json' with { type: 'json' }
-import { ArrowRight, ArrowUpRight, Check, FlaskConical, Layers, SlidersHorizontal } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Check, FlaskConical, Layers, LockKeyhole, Search, X } from 'lucide-react'
 import { futureLink } from '../../research/screen/futureProposals.js'
 import { arm } from './benchWorkspace.js'
 import { choices, priorWork, shortDecision, shortPlan } from './cohort.js'
+import { matchesVersion, proposalFor, rosterChanges } from './rosterFilter.js'
 import { addLink, currentGroup, newPicks, requiredParent, requiresAdapter, rosterBreakdown, stagePaths } from './stagePlan.js'
 import './cohort.css'
 
@@ -77,17 +78,53 @@ function score(result) {
   return result ? result.ok + '/' + result.pairs : '—'
 }
 
+function Lineup({ roster, controls, names, t, searchBox }) {
+  const { stage, plan, enabled, toggle } = roster
+  const official = stage === 'official'
+  return <div className="crLineup" role="group" aria-label={t('Versioni incluse','Selected versions')}>
+    {plan.variants.map(id => {
+      const fixed = id === 'Original' || controls.includes(id) || (!official && requiredParent(id,plan.variants))
+      const label = arm(id,t)
+      const info = label + ' · ' + names[id]
+      if (fixed || !enabled) {
+        const detail = fixed && id !== 'Original' ? info + ' · ' + t('Controllo necessario','Required control') : info
+        return <span key={id} title={detail} data-control={controls.includes(id)}>
+          {fixed && <LockKeyhole aria-hidden="true" />} {label}
+        </span>
+      }
+      const remove = t('Rimuovi ','Remove ') + info
+      return <button key={id} type="button" aria-label={remove} title={remove} onClick={e => {
+        toggle(id,false)
+        if (e.detail === 0) searchBox.current?.focus()
+      }}>
+        {label} <X aria-hidden="true" />
+      </button>
+    })}
+  </div>
+}
+
 function RosterNotice({ roster, missing, t }) {
-  const { board, stage, conflict, state, edit } = roster
+  const { board, stage, conflict, state, edit, schedule, plan } = roster
   if (conflict || state === 'error') return <p role="alert">{t('La selezione è cambiata o il salvataggio non è riuscito. Annulla e riprova.',
     'The selection changed or could not be saved. Cancel and retry.')}</p>
   let message
   if (!board.valid) message = t('Servono le ricevute locali per modificare la selezione.', 'Local receipts are required to edit this roster.')
   else if (state === 'saved') message = t('Salvato sul Mac. Nessuna prova avviata.','Saved on this Mac. No trials launched.')
-  else if (edit?.incoming) message = t('In bozza · ', 'In this draft · ') + edit.incoming.join(', ') +
-    t('. Verifica la lista e salva.', '. Review the list and save.')
-  else if (edit && missing) message = t('Seleziona almeno una variante.', 'Select at least one candidate.')
-  else if (edit) message = t('Modifiche da salvare. I risultati precedenti restano invariati.','Unsaved changes. Earlier results are preserved.')
+  else if (edit) {
+    const { added, removed } = rosterChanges(stage,roster.initial,plan.variants)
+    return <p className="crNote crDelta" role="status">
+      <b>{t('Bozza','Draft')} r{plan.revision}</b>
+      {!!added.length && <span>{t('Aggiunte','Added')} <b>{added.join(', ')}</b></span>}
+      {!!removed.length && <span>{t('Rimosse','Removed')} <b>{removed.join(', ')}</b></span>}
+      {!added.length && !removed.length && <span>{t('Stesse versioni','Same versions')}</span>}
+      {missing ? t('Seleziona almeno una variante.', 'Select at least one candidate.') :
+        schedule ? t('La programmazione esistente resta invariata.', 'The existing schedule stays unchanged.') :
+          stage === 'official' ? t('Il salvataggio propone le versioni per la revisione.', 'Saving nominates these versions for review.') :
+          t('Salva per rivedere il piano. L’avvio è separato.', 'Save to review this plan. Launch is separate.')}
+    </p>
+  }
+  else if (schedule) message = t('Le modifiche creano una bozza separata. Il giro programmato resta invariato.',
+    'Edits create a separate draft. The scheduled round stays unchanged.')
   else if (stage === 'short') message = t('Seleziona le versioni per un nuovo giro. I punteggi riportano le prove precedenti.', 'Choose versions for a new round. Scores reflect prior trials.')
   else if (stage === 'official') message = t('Il pilot parte da Originale. Le candidature richiedono una verifica separata.', 'The pilot starts with Original. Nominations need a separate check.')
   return message ? <p className="crNote" role="status">{message}</p> : null
@@ -96,6 +133,12 @@ function RosterNotice({ roster, missing, t }) {
 export function Selection({ roster, lang: { t, fmt } }) {
   const { board, stage, plan, candidates, edit, enabled, working, save, update, toggle, cancel, slot } = roster
   const [filter, setFilter] = useState('all')
+  const [query, search] = useState('')
+  const searchBox = useRef(null)
+  function resetFilters() {
+    search('')
+    setFilter('all')
+  }
   const selected = plan.variants
   const official = stage === 'official'
   const first = stage === 'short'
@@ -109,7 +152,9 @@ export function Selection({ roster, lang: { t, fmt } }) {
     (addLink(next, added, t('it','en')) ?? go(t,stagePaths[next] + '/plan'))
   const missing = !official && selected.length < 2
   const heading = official ? t('Ufficiali','Official') : first ? t('Breve','Short') : t('Esteso','Long')
+  const names = cohortNames(t)
   const rows = board.byId.filter(r => {
+    if (!matchesVersion(r.id,names[r.id],query,stage)) return false
     if (filter === 'all') return true
     if (filter === 'picked') return selected.includes(r.id)
     if (filter === 'manual') return manual.includes(r.id)
@@ -118,14 +163,13 @@ export function Selection({ roster, lang: { t, fmt } }) {
   })
   // Keep the original display order during editing so a toggle never moves its own row.
   rows.sort((a,b) => Number(roster.initial.includes(b.id)) - Number(roster.initial.includes(a.id)))
-  const names = cohortNames(t)
   const { unknown, seconds } = priorWork(board, selected)
   const references = [board.reference.selection,board.reference.future,board.baseline]
   const consistent = references.every(r => r?.pairs === shortPlan.lanes[0].ids.length && r.ok === references[0]?.ok)
   const durationMinutes = Math.round(seconds / 60)
   return <section className="crPane crRoster">
     <div className="crHead">
-      <h2><Layers />{t('Versioni','Versions')}</h2>
+      <h2><Layers />{official ? t('Versioni proposte','Nominated versions') : t('Versioni','Versions')}</h2>
       <div className="crTally" role="status">
         {board.valid && !first && selected.length > 1 && <>
           <span>{t('Riferimento','Reference')} <b>1</b></span>
@@ -138,15 +182,16 @@ export function Selection({ roster, lang: { t, fmt } }) {
           : board.loading ? t('Caricamento…','Loading…') : t('Anteprima','Preview')}</span>
       </div>
     </div>
-    {board.valid && <div className="crReference">
-      <b>{arm('Original',t)}</b>
-      {consistent && <span>{t('Breve','Short')} <b>{score(board.baseline)}</b></span>}
-      {!official && <span>{t('Esteso precedente','Prior Long')} <b>{score(board.reference.priorLong)}</b></span>}
-      {(first || selected.length === 1) && <span>{t('Riferimento fisso','Fixed reference')}</span>}
-      {controls.length > 0 && <span>{t('Controlli automatici','Automatic controls')} <b>{controls.join(', ')}</b></span>}
-    </div>}
+    {board.valid && <Lineup {...{roster,controls,names,t,searchBox}} />}
     <details className="crRules">
       <summary>{t('Come leggere i risultati','How to read the results')}</summary>
+      {board.valid && <div className="crReference">
+        <b>{arm('Original',t)}</b>
+        <span>{t('Riferimento fisso','Fixed reference')}</span>
+        {consistent && <span>{t('Breve','Short')} <b>{score(board.baseline)}</b></span>}
+        {!official && <span>{t('Esteso precedente','Prior Long')} <b>{score(board.reference.priorLong)}</b></span>}
+        {controls.length > 0 && <span>{t('Controlli automatici','Automatic controls')} <b>{controls.join(', ')}</b></span>}
+      </div>}
       {official ? <p>{t('Originale misura il budget. Per candidare una variante servono entrambi i gruppi, la revisione dei costi e una conferma. Puoi proporre eccezioni.',
         'Original measures the budget. Nominate variants after both panels, cost review and confirmation. You can propose exceptions.')}</p> :
       <p>{t('Per qualificarsi serve almeno una risposta corretta in più di Originale sullo stesso Breve, conservando tutte le sue corrette e senza nuove errate, invalide o ripetizioni lunghe. Puoi includere eccezioni.',
@@ -159,7 +204,13 @@ export function Selection({ roster, lang: { t, fmt } }) {
         ' · ' + t('Tempo da misurare per ','No timing yet for ') + unknown.join(', ') : ''}</p>}
     </details>
     <div className="crActions">
-      <label><SlidersHorizontal /> <select aria-label={t('Filtra versioni','Filter versions')} value={filter} onChange={e => setFilter(e.target.value)}>
+      <label className="crSearch">
+        <Search aria-hidden="true" />
+        <input type="search" ref={searchBox} aria-label={t('Cerca versioni','Search versions')}
+          placeholder={t('Codice, nome o proposta','ID, name or proposal')}
+          value={query} onChange={e => search(e.target.value)} />
+      </label>
+      <select aria-label={t('Filtra versioni','Filter versions')} value={filter} onChange={e => setFilter(e.target.value)}>
         <option value="all">{t('Tutte le versioni','All versions')}</option>
         <option value="picked">{t('Incluse','Selected')}</option>
         {!first && <option value="manual">{t('Scelte manuali','Manual picks')}</option>}
@@ -172,17 +223,17 @@ export function Selection({ roster, lang: { t, fmt } }) {
           <option value="held">{t('Da rivedere','On hold')}</option>
           <option value="pending">{t('Da completare','Incomplete')}</option>
         </>}
-      </select></label>
+      </select>
       {board.valid && (candidates.length > 0 || roster.picked.length > 0) &&
       <button className="hmBtn" disabled={!enabled || roster.picked.join() === candidates.join()}
-        onClick={() => { setFilter('all'); update(candidates) }}>
+        onClick={() => { resetFilters(); update(candidates) }}>
         {!candidates.length ? t('Azzera varianti','Clear variants') : t('Usa solo qualificate','Use qualified only')}
       </button>}
-      {edit ? <>
+      {edit ? <div className="crSave">
         <button className="hmBtn" disabled={working} onClick={cancel}>{t('Annulla','Cancel')}</button>
         <button className="hmBtn bxPrimary" onClick={save} disabled={!enabled || missing}>
           <Check />{working ? t('Salvataggio…','Saving…') : slot ? t('Salva selezione','Save selection') : t('Salva nuovo giro','Save new round')}</button>
-      </> : board.valid && !slot && <button className="hmBtn" disabled={!enabled} onClick={() => update(roster.picked,true)}>
+      </div> : board.valid && !slot && <button className="hmBtn" disabled={!enabled} onClick={() => update(roster.picked,true)}>
         {t('Nuovo giro','New round')}</button>}
     </div>
     <RosterNotice {...{roster,missing,t}} />
@@ -196,13 +247,14 @@ export function Selection({ roster, lang: { t, fmt } }) {
         const { id, result: s } = r
         const picked = selected.includes(id)
         const dependency = !official && requiredParent(id,selected)
-        const link = id === 'P119' ? futureLink(id,t('it','en')) : id.startsWith('H39') ? futureLink('P112',t('it','en')) : '#hypotheses/' + id + t('/it','/en')
+        const proposal = proposalFor(id)
+        const link = proposal ? futureLink(proposal.id,t('it','en')) : '#hypotheses/' + id + t('/it','/en')
         return <tr key={id} data-picked={picked}>
           <td><input type="checkbox" checked={picked} disabled={!enabled || dependency}
             aria-label={t('Includi in ','Include in ') + heading + ' ' + id} onChange={e => toggle(id,e.target.checked)} /></td>
           <th scope="row"><a href={link}>{id} <ArrowUpRight /></a>
             {manual.includes(id) && <span className="crManual">{t('Manuale','Manual')}</span>}
-            <small>{names[id]}</small></th>
+            <small>{names[id]}{proposal && ' · ' + proposal.revision}</small></th>
           <td data-title={t('Breve','Short')}><b>{score(s)}</b>{r.shortRevision ? <small>r{r.shortRevision}</small> : s && !s.complete && <small>{t('Parziale','Partial')}</small>}</td>
           <td data-title={t('Token','Tokens')}>{s?.tokens != null ? fmt(s.tokens) : '—'}</td>
           <td data-title={official ? t('Esteso','Long') : t('Est. prec.','Prior Long')}>{score(official ? r.measured : r.history)}
@@ -215,7 +267,8 @@ export function Selection({ roster, lang: { t, fmt } }) {
         </tr>
       })}
     </tbody></table>
-    {!rows.length && <p>{t('Nessuna versione con questo filtro','No versions match this filter')}</p>}</div>
+    {!rows.length && <p role="status">{t('Nessuna versione con questo filtro.','No versions match this filter.')}
+      {' '}<button type="button" className="hmBtn" onClick={() => { resetFilters(); searchBox.current?.focus() }}>{t('Mostra tutte','Show all')}</button></p>}</div>
     {forwarded && <div className="crBump">
       <small>{!added.length ? t('Le versioni selezionate sono già presenti nella fase successiva.', 'These versions are already in the next stage.') :
         <>{t('Da aggiungere','To add')} · <b>{added.join(', ')}</b><br />
