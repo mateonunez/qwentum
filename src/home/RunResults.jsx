@@ -23,7 +23,7 @@ const rate = (r) => (r?.active > 0 && Number.isFinite(r.generated) ? r.generated
 const title = (suite, id) => tasks.find((q) => q.suite === suite && id === q.id)?.label ?? id
 const tip = (label, help) => ({ 'data-u-tip': label, 'aria-description': help })
 
-function grades(t) {
+function grades(t, missingResults) {
   return {
     solved: ['✓', 'g0', t('Risolta', 'Solved')],
     partial: ['◐', 'rrPartial', t('Parziale', 'Partial')],
@@ -36,7 +36,7 @@ function grades(t) {
     unverified: ['?', 'g3', t('Da verificare', 'Unverified')],
     running: ['●', 'playing', t('In corso', 'Running')],
     held: ['Ⅱ', 'g3', t('Sospesa', 'On hold')],
-    pending: ['·', 'g4', t('In attesa', 'Pending')],
+    pending: [missingResults ? '—' : '·', 'g4', missingResults ?? t('In attesa', 'Pending')],
   }
 }
 
@@ -192,7 +192,10 @@ function fields(t) {
 
 function Metric({ field }) {
   return (
-    <span tabIndex={0} {...tip(...field)}>
+    <span tabIndex={0} {...tip(...field)} onFocus={event => {
+      if (event.target.matches(':focus-visible'))
+        event.target.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    }}>
       {field[0]}
     </span>
   )
@@ -451,7 +454,6 @@ function Matrix({ matrix: { lane, groups, current }, states, lang: { t, fmt }, o
                     <td key={id}>
                       <button
                         {...tip(heading, detail)}
-                        data-u-preview=""
                         ref={pressed ? selected : null}
                         tabIndex={pressed || (!visible && i === 0 && j === 0) ? 0 : -1}
                         aria-pressed={pressed}
@@ -489,7 +491,7 @@ export function RunQuestions(props) {
   const matrix = runMatrix(props)
   if (!matrix?.current) return null
   const { groups, current, overview, cells } = matrix
-  const states = grades(t)
+  const states = grades(t, props.missingResults)
   const used = new Set(cells.flatMap((c) => (c.graded ? [c.state, c.row.end] : [c.state])))
   const matches = (g) =>
     [g.variant, names?.[g.variant], g.cap].join(' ').toLowerCase().includes(filter.query.trim().toLowerCase())
@@ -519,7 +521,7 @@ export function RunQuestions(props) {
           ) : null}
           {overview ? (
             <span className="rrSuite">
-              {cells.filter((c) => c.graded).length}/{cells.length} {t('valutate', 'graded')}
+              {props.missingResults ? '—' : cells.filter((c) => c.graded).length}/{cells.length} {t('valutate', 'graded')}
             </span>
           ) : (
             <SuitePicker {...props} selected={current.job} />
@@ -625,7 +627,8 @@ export function RunRanking(props) {
   const leader = shared > 1 && rows[1]?.rank !== 1 ? rows[0] : null
   const fieldsByKey = fields(t)
   const paired = !overview && rows.length > 1
-  const cols = [
+  const graded = rows.some((r) => r.graded)
+  const cols = !graded && !details ? ['graded'] : [
     'graded',
     'score',
     ...(paired && details ? ['sensitivity'] : []),
@@ -646,8 +649,8 @@ export function RunRanking(props) {
   const choices = byBudget ? plan.variants : lane.caps
   const describe = (g) => (overview ? suiteLabel(g.suite, t) : byBudget ? fmt(g.cap) : arm(g.variant, t))
   const baseline = rows.find((r) => r.baseline)
-  const graded = rows.some((r) => r.graded)
   function metric(r, key) {
+    if (props.missingResults && !r.graded) return '—'
     const pair = evidence.get(r.group.key)
     const changes = pair?.changes[key]
     if (!changes?.length) return value(r, key, fmt, shared ? baseline : null, pair)
@@ -719,7 +722,7 @@ export function RunRanking(props) {
     <RankingSection t={t} controls={controls} pilot={overview && !!props.visit}>
       <div className="hmLine hmRankTools rrRankTools">
         <span>
-          {overview ? (
+          {props.missingResults ?? (overview ? (
             t(
               'Pilota del budget. Punteggi separati per benchmark, senza graduatoria.',
               'Budget pilot. Each benchmark is scored separately, without ranks.',
@@ -745,7 +748,7 @@ export function RunRanking(props) {
             )
           ) : (
             t('Una sola versione. Nessun confronto.', 'One version. No comparison.')
-          )}
+          ))}
         </span>
         <button className="hmBtn" aria-pressed={details} onClick={() => expand(!details)}>
           {metrics}
@@ -759,7 +762,7 @@ export function RunRanking(props) {
           )}
         </p>
       )}
-      <div className="hmScroll rrRanking">
+      <div className="hmScroll rrRanking" data-compact={!graded && !details}>
         <table
           aria-label={
             (overview ? job.variant : suiteLabel(lane.suite, t)) + ' · ' + t('Classifica', 'Ranking')

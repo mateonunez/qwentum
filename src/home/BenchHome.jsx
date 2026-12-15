@@ -357,6 +357,10 @@ function Board({ plan, plans, save, lang, section, blocked, queue }) {
     })
   } : null
   const tests = () => open('tests')
+  const missingResults = feed ? null : checking ? t('Caricamento…', 'Loading…')
+    : error ? runStatus('unavailable', t)
+    : focused && !import.meta.env.DEV ? t('Anteprima · senza dati locali', 'Preview · no local results')
+    : null
   const shared = {
     lang,
     plan,
@@ -623,8 +627,8 @@ function Board({ plan, plans, save, lang, section, blocked, queue }) {
               tests={tests}
             />
           }
-          questions={<RunQuestions {...shared} />}
-          ranking={<RunRanking {...shared} />}
+          questions={<RunQuestions {...shared} missingResults={missingResults} />}
+          ranking={<RunRanking {...shared} missingResults={missingResults} />}
           analysis={<>
             {gpqa && <OriginalHealth cells={progress.cells.filter(c => c.job.variant === 'Original')} t={t} fmt={fmt} />}
             {study && scope && !future && <p className="hmEmpty">{t('La selezione tiene conto di entrambi i gruppi.', 'Selection considers both panels.')}</p>}

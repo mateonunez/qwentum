@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import {
   Activity, ArrowUpRight, ChevronDown, FlaskConical, GitPullRequest, LayoutDashboard,
   LibraryBig, Menu, Plus, Radar, SlidersHorizontal, Trophy, X,
@@ -23,6 +23,7 @@ export function TaskSelector({ t, followup, go }) {
 }
 
 export function WorkspaceNav({ t, section, gpqaWorker }) {
+  const trigger = useRef(null)
   const [expanded, setExpanded] = useState(false)
   const href = path => '#home/' + path + t('/it', '/en')
   const destinations = [
@@ -32,16 +33,28 @@ export function WorkspaceNav({ t, section, gpqaWorker }) {
     ['official', Trophy, t('Benchmark ufficiali', 'Official benchmarks'), t('Ufficiali', 'Official')],
   ]
   return (
-    <aside className="hmRail wsRail" aria-label="Home">
+    <aside className="hmRail wsRail" aria-label="Home"
+      onKeyDown={event => {
+        if (expanded && event.key === 'Escape') {
+          setExpanded(false)
+          trigger.current.focus()
+        }
+      }}>
+      <button type="button" className="wsSkip" onClick={event => {
+        const content = event.currentTarget.closest('.wsHome').querySelector('.hmMain')
+        content.tabIndex = -1
+        content.focus()
+        content.scrollIntoView({ block: 'start' })
+      }}>{t('Vai al contenuto', 'Skip to content')}</button>
       <nav className="wsMainNav" aria-label={t('Aree di lavoro', 'Workspaces')}>
         <small>{t('Spazio di lavoro', 'Workspace')}</small>
         {destinations.map(([key, Icon, label, short]) =>
-          <a key={key} href={href(sections[key])} aria-label={label}
+          <a key={key} href={href(sections[key])} aria-label={label} onClick={() => setExpanded(false)}
             aria-current={section === key ? 'page' : undefined}>
             <Icon /><span>{label}</span><b>{short ?? label}</b>
           </a>
         )}
-        <button type="button" className="wsExpand" aria-expanded={expanded}
+        <button type="button" ref={trigger} className="wsExpand" aria-expanded={expanded}
           aria-controls="ws-tools" onClick={() => setExpanded(!expanded)}
           aria-label={t('Strumenti', 'Tools')}>{expanded ? <X /> : <Menu />}</button>
       </nav>

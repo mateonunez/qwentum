@@ -32,7 +32,7 @@
   cursor:pointer;
 }
 .wsHome .bxTop select:hover { border-color:#647085; }
-.wsSlash { color:#5c6779; margin:0 3px; }
+.wsSlash { color:var(--muted); margin:0 3px; }
 .wsFocused .hmKicker { letter-spacing:.035em; }
 .wsFocused .hmKicker[data-state="complete"] span { background:#bdf98213; color:var(--lime); }
 .wsFocused .hmKicker[data-state="paused"] span { background:#ffc26515; color:#ffd18d; }
@@ -202,7 +202,7 @@
 .wsOverview .wsWelcome,.wsMore,.wsCard footer { justify-content:space-between; flex-wrap:wrap; }
 .wsOverview .wsWelcome { margin:4px 0 24px; }
 .wsWelcome p, .wsCard p { color:var(--soft); line-height:1.55; }
-.wsWelcome p span { padding:0 6px; color:#65728a; }
+.wsWelcome p span { padding:0 6px; color:var(--muted); }
 .wsOverview .wsWelcome h1 { margin:0 0 7px; }
 .wsActive {
   padding:13px 15px;
@@ -303,4 +303,39 @@
   .wsCard { padding:14px; }
   .wsRow { column-gap:7px; }
   .wsRow small {font-size:11px;}
+}
+
+.wsRail .wsSkip:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.wsRail .wsSkip:focus {
+  min-height: 40px;
+  padding-inline: 8px;
+  margin: 6px;
+  color: var(--lime);
+}
+.wsHome .hmMain:focus-visible { outline-offset: -2px; }
+.wsRail nav :focus-visible, .wsViews button:focus-visible { outline-offset: -2px; }
+@media (max-width: 1000px) {
+  .wsHome .wsRail { padding-block: 4px; }
+  .wsRail nav.wsMainNav :is(a, .wsExpand) { min-height: 44px; }
+  .wsRail .wsExpand { min-width: 42px; }
+}
+@container (max-width: 520px) {
+  .wsLanes[data-gpqa=true] .wsFullName { display: none; }
+  .wsLanes[data-gpqa=true] .wsShortName { display: grid; }
+  .wsLanes[data-gpqa=true] button:not(:first-child) {
+    display: grid;
+    gap: 3px;
+    align-content: start;
+    justify-content: center;
+    text-align: center;
+    padding-inline: 2px;
+  }
+  .wsLanes[data-gpqa=true] span[data-state] { text-align: center; }
+  .wsViews button { min-height: 40px; }
 }

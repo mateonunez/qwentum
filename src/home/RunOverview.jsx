@@ -53,7 +53,7 @@ export function Workline({ lang: { t, fmt }, plan, jobs, feed, scope, go, unavai
     const gpqa = plan.lanes[0].suite.startsWith('gpqa-')
     return (
       <div className="wsPanels">
-        {plan.lanes.length > 1 && <div className="wsLanes" role="group" aria-label={t('Filtra per gruppo', 'Filter by panel')}>
+        {plan.lanes.length > 1 && <div className="wsLanes" data-gpqa={gpqa} role="group" aria-label={t('Filtra per gruppo', 'Filter by panel')}>
           <button type="button" aria-pressed={!scope} onClick={() => go('live')}>
             <b>{t('Tutto','All')}</b>
           </button>
@@ -72,7 +72,7 @@ export function Workline({ lang: { t, fmt }, plan, jobs, feed, scope, go, unavai
               </span>
               <span className="wsShortName">
                 <b>{({terminal: 'Coq', deepswe: 'DeepSWE'})[suite] ?? label}</b>
-                <small>{gpqa ? fmt(ids.length) + ' · ' : ''}{caps.map(shortCap).join(' / ')} tok</small>
+                <small>{gpqa ? fmt(ids.length) + t(' dom. · ', ' Q · ') : ''}{caps.map(shortCap).join(' / ')} tok</small>
               </span>
               <span data-state={state}>
                 <em>{count}</em>

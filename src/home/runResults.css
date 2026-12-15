@@ -237,3 +237,25 @@
     white-space: normal;
   }
 }
+
+.hmHome .rrRanking {
+  scroll-padding: 42px 6px 6px 210px;
+}
+.hmHome .rrRanking[data-compact=true] th button em {
+  max-width: none;
+  white-space: normal;
+}
+.hmHome .rrRanking thead [data-u-tip] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  text-decoration: underline dotted var(--muted);
+  text-underline-offset: 4px;
+}
+.hmHome :is(.rrGrid,.rrRanking) [data-u-tip]:focus-visible { outline-offset: -2px; }
+.hmHome :is(.rrGrid,.rrRanking) tbody th:first-child { box-shadow: inset -1px 0 var(--edge); }
+@container (max-width: 640px) {
+  .hmHome .rrRanking { scroll-padding-left: 135px; }
+  .hmHome .rrGrid th:first-child { min-width: 86px; }
+  .hmHome .rrGrid:has(th:nth-child(6)) td button { min-width: 38px; }
+}

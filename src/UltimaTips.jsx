@@ -46,9 +46,12 @@ export default function UltimaTips() {
       tip.querySelector('span').textContent = anchor.getAttribute('aria-description')
       const note = tip.querySelector('small')
       note.hidden = !pinned
-      if (pinned)
-        note.textContent =
-          anchor.closest('[lang]')?.lang === 'it' ? 'Fissato · Esc per chiudere' : 'Pinned · Esc to close'
+      if (pinned) {
+        const it = anchor.closest('[lang]')?.lang === 'it'
+        note.textContent = matchMedia('(pointer: coarse)').matches
+          ? (it ? 'Fissato · Tocca fuori per chiudere' : 'Pinned · Tap outside to close')
+          : (it ? 'Fissato · Esc per chiudere' : 'Pinned · Esc to close')
+      }
       place()
     }
     function place() {
@@ -102,7 +105,8 @@ export default function UltimaTips() {
       open(target, true)
     }
     function press(e) {
-      if (e.key === 'Escape' || e.key === 'Tab') close()
+      if (e.key === 'Escape' || e.key === 'Tab' || (pinned && e.target === anchor &&
+        ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(e.key))) close()
       if (
         (e.key === 'Enter' || e.key === ' ') &&
         e.target.matches?.('[data-u-tip][tabindex]:not(button):not(a)')
