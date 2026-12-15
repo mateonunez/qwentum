@@ -1,9 +1,12 @@
 import { proposals, decision, ceiling, verificationCost } from '../../research/screen/proposals.js'
 import { catalogueHref, citationHref, ref } from './intake.js'
 import plan from '../../benchmark/bench-ud-future-v1.json' with { type: 'json' }
+import transport from '../../research/screen/transport-result.json' with { type: 'json' }
+import atlas from '../../research/screen/sky-result.json' with { type: 'json' }
+import divergence from '../../benchmark/bench-ud-divergence-v1.json' with { type: 'json' }
 
 export const reviewStates = (t) => ({
-  screen: t('Nel piano GPQA', 'In GPQA plan'),
+  screen: t('GPQA · Breve', 'GPQA · Short'),
   pending: t('Da valutare', 'Needs review'),
   develop: t('Sviluppo', 'Development'),
   isolate: t('Isolata', 'Isolated'),
@@ -14,8 +17,39 @@ export const reviewStates = (t) => ({
 
 const clean = (value) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim()
 
+// The Compact follow-up supersedes the initial cost triage only for these revisions.
+// Keep replay coverage separate from a graded GPQA answer and from native speed.
+function compactDecision(id, t) {
+  if (id === 'P086') {
+    const { robust, midpoint, decisions } = transport.total
+    return {
+      state: 'reject',
+      finding: t('Replay Compact · Il minimax ha incluso il token successivo in ', 'Compact replay · Minimax included the next token in ') +
+        robust + '/' + decisions + t(' casi, contro ', ' cases, against ') + midpoint + '/' + decisions +
+        t(' per il controllo al punto medio.', ' for the midpoint control.'),
+      next: t('Riapri con una regola diversa che superi il controllo a parità di proposte.',
+        'Reopen with a revised rule that beats the control at equal offer count.'),
+    }
+  }
+  if (id === 'P028') {
+    const { covered, eligible } = atlas.primary.total
+    return {
+      state: 'reject',
+      finding: t('Replay Compact · La cella scelta includeva il token successivo in ', 'Compact replay · The selected cell contained the next token in ') +
+        covered + '/' + eligible + t(' posizioni idonee.', ' eligible positions.'),
+      next: t('Rivaluta se cambia la copertura della tabella o il costo di verifica.',
+        'Reconsider if table coverage or verification cost changes.'),
+    }
+  }
+  if (id === 'P085') return {
+    next: t('Confronta prima la copertura sul prefisso con il controllo al centro, a parità di proposte. Serve un replay prima di una prova nativa.',
+      'Compare prefix coverage against the center control with the same offer count. Replay is needed before a native trial.'),
+  }
+}
+
 function fromCatalog(p, t) {
   const planned = p.id === plan.family
+  const routed = p.revision === divergence.proposal && p.id === divergence.variants[0]
   const filter = decision(p.kind)
   const bound = ceiling(p.kind)
   const limit =
@@ -44,10 +78,11 @@ function fromCatalog(p, t) {
   return {
     id: p.id,
     revision: p.revision ?? p.id,
+    diagnostic: p.id === 'P106' ? 'P106.v2' : undefined,
     title: t(...p.title),
     origin: 'catalog',
     goal: p.goal,
-    state: planned
+    state: planned || routed
       ? 'screen'
       : p.verdict === 'drop'
         ? 'reject'
@@ -64,7 +99,10 @@ function fromCatalog(p, t) {
     formula: p.formula,
     reference: p.reference,
     parents: p.parents,
-    finding: planned
+    finding: routed
+      ? t('Breve verifica la scelta fra Originale e H16.3 alla prima divergenza e la sequenza fino alla fine.',
+          'Short checks the choice between Original and H16.3 at first divergence and the full sequence through termination.')
+      : planned
       ? t(
           'H39 e H39.1 confrontano il ripristino con la modifica permanente e il blocco della seconda chiusura.',
           'H39 and H39.1 compare restoration against a permanent edit and masking a second close.',
@@ -72,10 +110,13 @@ function fromCatalog(p, t) {
       : p.finding
         ? t(...p.finding)
         : (limit ?? reason[filter]),
-    next: planned
+    next: routed
+      ? t('Controlla Esteso, poi confronta H16.2 e una regola a parità di tempo su domande nuove.',
+          'Check Long, then compare against H16.2 and a timing-matched rule on fresh questions.')
+      : planned
       ? t(
-          'Verifica entrambi i gruppi e separa formato e correttezza.',
-          'Review both panels and separate format from correctness.',
+          'Rivedi le risposte cambiate su Breve e distingui il formato dalla correttezza.',
+          'Review changed Short answers and separate format from correctness.',
         )
       : p.reopen
         ? t(...p.reopen)
@@ -85,9 +126,10 @@ function fromCatalog(p, t) {
               'Reopen if verification cost or reachable candidates change.',
             )
           : reason[filter],
+    ...compactDecision(p.revision ?? p.id, t),
     link: catalogueHref(p.id, t('it', 'en')),
     lab: p.kind === 'future',
-    terms: [...p.title, ...(planned ? Object.keys(plan.candidates) : [])],
+    terms: [...p.title, ...(planned ? Object.keys(plan.candidates) : routed ? divergence.comparators : [])],
   }
 }
 
@@ -151,7 +193,7 @@ export function decisionBoard(t, agents = [], local = []) {
     citation: citationHref(item.source),
     index: clean(
       [
-        item.revision,
+        item.revision, item.diagnostic,
         ...item.terms,
         item.reference,
         ...(item.parents ?? []),
@@ -166,7 +208,7 @@ export function visibleIdeas(items, query, filter) {
   const parts = clean(query).split(/\s+/)
   const selected = items.filter(
     (p) =>
-      (!filter || p.state === filter || p.origin === filter) && parts.every((word) => p.index.includes(word)),
+      (!filter || (filter === 'future' && p.lab) || p.state === filter || p.origin === filter) && parts.every((word) => p.index.includes(word)),
   )
   const match = selected.find((p) => clean(p.id) === clean(query) || clean(p.revision) === clean(query))
   return match ? [match, ...selected.filter((p) => p !== match)] : selected

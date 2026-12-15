@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { runCells, runMatrix, runStandings } from './runResults.js'
+import { questionNeighbors, runCells, runMatrix, runStandings } from './runResults.js'
 
 const plan = {
   variants: ['Original', 'H16.3'],
@@ -32,6 +32,27 @@ function row(i, reward, end = 'submitted', cost = 1) {
 }
 const table = (rows, byBudget = false, selected = jobs[1]) =>
   runStandings(runMatrix({ plan, jobs, selected, feed: { rows } }), byBudget)
+
+test('reader arrows follow adjacent questions in the selected version, budget and suite', () => {
+  const adjacent = (selected) => questionNeighbors(runMatrix({ plan, jobs, selected }))
+  assert.deepEqual(adjacent(jobs[0]), { previous: undefined, next: jobs[2] })
+  assert.deepEqual(adjacent(jobs[3]), { previous: jobs[1], next: undefined })
+  assert.deepEqual(adjacent(jobs[6]), { previous: jobs[4], next: undefined })
+  assert.deepEqual(adjacent(jobs[8]), { previous: undefined, next: undefined })
+})
+
+test('combined reader keeps a pinned grade and its own trace identity as the live trial advances', () => {
+  const selected = jobs[1]
+  const stored = { ...row(1, 0), tag: 'saved' }
+  for (const index of [2, 3]) {
+    const current = { ...jobs[index], tag: 'live' }
+    const feed = { state: 'running', current, rows: [stored] }
+    const matrix = runMatrix({ plan, jobs, feed, selected })
+    assert.equal(matrix.current.row, stored)
+    assert.equal(matrix.current.state, 'failed')
+    assert.equal(matrix.cells.find(c => c.state === 'running').row, current)
+  }
+})
 
 test('unstarted plans keep every scheduled version, never infer a score or a position', () => {
   const matrix = runMatrix({ plan, jobs, feed: null })

@@ -39,7 +39,7 @@ export function runCells(jobs, feed) {
   })
 }
 
-export function runMatrix({ plan, jobs, selected, feed }) {
+export function runMatrix({ plan, jobs, selected, feed, supplements = [] }) {
   const focus = selected ?? jobs[0]
   const lane = plan.lanes.find((l) => l.suite === focus?.suite)
   if (!lane) return null
@@ -50,6 +50,10 @@ export function runMatrix({ plan, jobs, selected, feed }) {
     feed?.digest && feed.digest !== plan.digest &&
       !(plan.digest === campaign.digest && feed.digest === campaign.previous) ? null : feed,
   )
+  const supplement = supplements.find(s => s.parent === feed && s.parent.digest === plan.digest &&
+    lane.suite === s.suite && !plan.variants.includes(s.variant))
+  const variants = supplement ? [...plan.variants, supplement.variant] : plan.variants
+  if (supplement) cells.push(...supplement.cells)
   const rows = new Map()
   for (const cell of cells) {
     const { suite, variant, cap, id } = cell.job
@@ -61,11 +65,20 @@ export function runMatrix({ plan, jobs, selected, feed }) {
   const groups = [...rows.values()].sort((a, b) =>
     overview
       ? 0
-      : plan.variants.indexOf(a.variant) - plan.variants.indexOf(b.variant) ||
+      : variants.indexOf(a.variant) - variants.indexOf(b.variant) ||
         lane.caps.indexOf(a.cap) - lane.caps.indexOf(b.cap),
   )
   const current = cells.find((c) => identity(c.job) === identity(focus))
-  return { lane, groups, current, overview, cells }
+  return { lane, groups, current, overview, cells, supplement }
+}
+
+// Execution rotates versions. Reader arrows follow the panel columns, not the queue.
+export function questionNeighbors({ lane, groups, current }) {
+  const { variant, cap, id } = current.job
+  const group = groups.find(g => g.suite === lane.suite && g.variant === variant && g.cap === cap)
+  const column = lane.ids.indexOf(id)
+  const at = i => group?.byId.get(lane.ids[i])?.job
+  return { previous: at(column - 1), next: at(column + 1) }
 }
 
 const metrics = ['active', 'reasoning', 'generated']

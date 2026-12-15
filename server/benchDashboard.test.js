@@ -6,10 +6,84 @@ import { tmpdir } from 'node:os'
 import { Readable } from 'node:stream'
 import { EventEmitter } from 'node:events'
 import { createHash } from 'node:crypto'
+import { emptyDraft, shortPlan } from '../src/home/cohort.js'
+import campaign from '../benchmark/bench-ud-series-v2.json' with { type: 'json' }
 import budget from '../benchmark/bench-ud-budget-v1.json' with { type: 'json' }
 import future from '../benchmark/bench-ud-future-v1.json' with { type: 'json' }
+import divergence from '../benchmark/bench-ud-divergence-v1.json' with { type: 'json' }
+import divergenceLong from '../benchmark/bench-ud-divergence-long-v1.json' with { type: 'json' }
+import { groupRelease, publishGroup, roundView } from './benchDashboard.js'
 import { benchDashboard, checkedReport, checkedTurns, installProgress, longRepeat } from './benchDashboard.js'
 import { defaultPlan, jobs, seal, currentRegistry } from '../src/home/contracts.js'
+
+test('P119 is local only, binds to the matching Short session and exposes the decision without token IDs', async t => {
+  const { root, send, calls } = await harness(t)
+  const base = join(root, '.bench-cache','ud-study-v1')
+  const parent = join(base,'runs',future.digest)
+  const dir = join(base,'runs',divergence.digest)
+  const save = (folder,path,data) => writeFile(join(folder,path+'.json'), JSON.stringify(data), {mode:0o600})
+  const { digest } = divergence
+  assert.equal((await send('check', {plan:divergence})).status,400)
+  assert.equal((await send(digest)).data.live,null)
+  await mkdir(parent,{recursive:true})
+  const order = {plan:digest,parent:future.digest,session,protocol,deadline:Math.floor(Date.now()/1000)+3600}
+  await save(parent,'plan',future)
+  await save(parent,'protocol',{digest:protocol})
+  await save(parent,'live',{...live,digest:future.digest,rows:[]})
+  await save(base,'short-supplement',order)
+  assert.deepEqual((await send(future.digest)).data.live.supplement, {plan:digest, deadline:order.deadline})
+  for (const change of [{session:'other'}, {protocol:digest}, {deadline:1}, {plan:future.digest}]) {
+    await save(base,'short-supplement',{...order,...change})
+    assert.equal((await send(future.digest)).data.live.supplement,undefined)
+  }
+  await mkdir(join(dir,'0'),{recursive:true})
+  const [job] = jobs(divergence)
+  const tokens = [42,248069,32,248046]
+  const grade = {...row,...job,generated:4,reasoning:1,end:'submitted',reward:1,
+    gpqaStatus:'correct',naturalEnd:true,repeatTokens:0}
+  const turn = {...trace.turns[0],action:'submit',emitted:4,reasoning:1,tokenIds:tokens,
+    sequenceHash:createHash('sha256').update(JSON.stringify(tokens)).digest('hex')}
+  await save(dir,'plan',divergence)
+  await save(dir,'protocol',{digest:protocol})
+  await save(dir,'live',{...live,session:'a'.repeat(32),digest,rows:[grade]})
+  await save(dir,'0/reasoning',{...trace,digest,turns:[turn]})
+  await save(dir,'0/result',{job,protocol,tag,generated:4,gpqaStatus:'correct',turnsHash:'fixture',
+    observation:[1,43,248069,1]})
+  assert.equal((await send(digest)).status,400)
+  await save(dir,'parent',{plan:future.digest,session,grades:'f'.repeat(64)})
+  const {live:result} = (await send(digest)).data
+  assert.equal(result.parentSession,session)
+  assert.equal(result.parentGrades,'f'.repeat(64))
+  assert.deepEqual(result.rows,[{...grade,route:'H16.3',decisionIndex:1,repeatScan:null}])
+  assert.equal((await send(digest+'/turns/0')).data.turns[0].tokenIds,undefined)
+  assert.equal((await send('pause',{digest,session})).status,400)
+  assert.deepEqual(calls,[])
+})
+
+test('Long P119 reads the matching parent receipt without allowing execution or borrowing Short grades', async t => {
+  const { root, send, calls } = await harness(t)
+  const { digest } = divergenceLong
+  const dir = join(root,'.bench-cache','ud-study-v1','runs',digest)
+  assert.equal((await send('check',{plan:divergenceLong})).status,400)
+  assert.equal((await send(digest)).data.live,null)
+  await mkdir(dir,{recursive:true})
+  const save = (name,data) => writeFile(join(dir,name+'.json'),JSON.stringify(data),{mode:0o600})
+  await save('plan',divergenceLong)
+  await save('protocol',{digest:protocol})
+  await save('live',{...live,digest,rows:[]})
+  const ref = {plan:future.digest,session:'a'.repeat(32),grades:'c'.repeat(64),short:'d'.repeat(64)}
+  await save('parent',{...ref,plan:divergence.digest})
+  assert.equal((await send(digest)).status,400)
+  await save('parent',ref)
+  const {live:report} = (await send(digest)).data
+  assert.equal(report.parentGrades,ref.grades)
+  assert.equal(report.parentSession,ref.session)
+  assert.deepEqual(report.rows,[])
+  assert.equal((await send('pause',{digest,session:ref.session})).status,400)
+  assert.equal((await send('pause',{digest,session})).status,200)
+  assert.deepEqual(JSON.parse(await readFile(join(dir,'stop.json'),'utf8')),{digest,session})
+  assert.deepEqual(calls,[])
+})
 
 test('Original budget pilot reads its own private grades. The general editor cannot launch it', async t => {
   const { root, send, calls } = await harness(t)
@@ -294,4 +368,97 @@ test('Repetition audit handles long periods without using answer tokens', () => 
   assert.deepEqual(longRepeat(ids, ids.length), { start: 1, length: 1505, period: 501 })
   assert.equal(longRepeat(Array(127).fill(1), 127), null)
   assert.deepEqual(longRepeat(Array(130).fill(1), 128), { start: 0, length: 128, period: 1 })
+})
+
+test('Round selection is private, revision-bound and editable until Long freezes. Saving never starts a job', async t => {
+  const { root, send, calls } = await harness(t)
+  const base = join(root,'.bench-cache','ud-study-v1')
+  const view = (await send('round')).data
+  assert.equal(view.valid,false)
+  assert.equal(view.short,null)
+  assert.equal(view.long,null)
+  assert.equal(view.nomination,null)
+  assert.equal((await send('round-review',{previous:null,next:{evidence:'e'.repeat(64),candidates:['H1']}})).status,400)
+  assert.deepEqual(view.winners,[])
+  const next = { ...emptyDraft, include:['H16.2'] }
+  const action = { previous: emptyDraft, next }
+  const parent = join(base,'runs',campaign.digest)
+  await mkdir(parent,{recursive:true})
+  await writeFile(join(parent,'plan.json'),JSON.stringify(campaign))
+  assert.equal((await send('round',action,'http://other')).status,400)
+  for (const change of [{start:true},{next:{...next, include:['P111']}},{next:{...next,include:['H3','H3']}}])
+    assert.equal((await send('round',{...action,...change})).status,400)
+  assert.deepEqual((await send('round',action)).data.draft,next)
+  assert.equal((await send('round',action)).status,400)
+  await writeFile(join(base,'round-long-v1.json'),'{}',{mode:0o600})
+  assert.equal((await send('round',{previous:next,next:emptyDraft})).status,400)
+  assert.equal((await send('check',{plan:shortPlan})).status,400)
+  assert.deepEqual(calls,[])
+})
+
+test('P106 diagnostic reveals only matched totals and cannot substitute for a generated grade', async t => {
+  const {root,send} = await harness(t)
+  const {digest} = shortPlan
+  const path = join(root,'.bench-cache','ud-study-v1','runs',digest)
+  const [job] = jobs(shortPlan)
+  const grade = {...row,...job, gpqaStatus:'wrong',naturalEnd:true,end:'submitted',repeatTokens:0}
+  const probe = {correct:true,inputs:20,seconds:0.1,slots:'private'}
+  const result = {job,tag,protocol,gpqaStatus:'wrong',diagnosticWall:5,
+    diagnostic:{eligible:true,baseCorrect:false,fourth:probe,terminal:{...probe,correct:false}}}
+  const save = (file,data) => writeFile(join(path,file+'.json'),JSON.stringify(data),{mode:0o600})
+  await mkdir(join(path,'0'),{recursive:true})
+  await save('plan',shortPlan)
+  await save('protocol',{digest:protocol})
+  await save('live',{...live,digest,rows:[grade]})
+  await save('0/result',result)
+  const {data} = await send('round')
+  assert.equal(data.short.done,1)
+  assert.equal(data.baseline.ok,0)
+  assert.equal(data.short.diagnostic.fourth.fixed,1)
+  assert.equal(data.short.diagnostic.terminal.correct,0)
+  assert.ok(!JSON.stringify(data).includes('private'))
+  await save('0/result',{...result,tag:'other'})
+  assert.equal((await send('round')).data.short.diagnostic,null)
+})
+
+test('Saved stage revisions are local, exclusive and independent of a release', async t => {
+  const { root, send, calls } = await harness(t)
+  const board = (await send('overview')).data
+  assert.deepEqual(board.groups,[])
+  assert.equal(board.previous,null)
+  assert.equal(board.valid,false)
+  const input = {stage:'short',picked:['P119','H39'],evidence:board.revisionKey}
+  assert.equal((await send('groups',input)).status,400)
+  const fixture = {...board,valid:true,winners:['P119']}
+  await assert.rejects(publishGroup(root,{...input,evidence:'0'.repeat(64)},fixture))
+  await assert.rejects(publishGroup(root,{...input,picked:['P106']},fixture))
+  const short = await publishGroup(root,input,fixture)
+  await assert.rejects(publishGroup(root,input,fixture))
+  assert.equal(short.revision,2)
+  assert.deepEqual(short.variants,['Original','P119','H37','H39','H37-M'])
+  assert.deepEqual(short.qualified,[])
+  const next = await roundView(root)
+  assert.equal(next.groups[0].plan.digest,short.digest)
+  assert.ok(!next.groups[0].report)
+  assert.notEqual(next.revisionKey,board.revisionKey)
+  assert.equal((await send('groups/check',{digest:short.digest,deadline:2000000000})).status,400)
+  assert.equal((await send('check',{plan:short})).status,400)
+  await assert.rejects(publishGroup(root,input,{...next,valid:true}))
+  const long = await publishGroup(root,{...input,stage:'long',evidence:next.revisionKey},
+    {...next,valid:true,winners:['P119']})
+  assert.deepEqual(long.qualified,['P119'])
+  const last = await roundView(root)
+  const official = await publishGroup(root,{...input,stage:'official',evidence:last.revisionKey},{...last,valid:true})
+  const base = {...await roundView(root),valid:true}
+  assert.throws(() => groupRelease(base,official.digest))
+  assert.throws(() => groupRelease(base,long.digest))
+  assert.equal(groupRelease(base,short.digest).jobs,55)
+  assert.equal(groupRelease({...base,short:{state:'complete'}},long.digest).jobs,100)
+  assert.throws(() => groupRelease({...base,long:{state:'running'}},short.digest))
+  const slot = base.groups.find(item => item.plan.digest === short.digest)
+  slot.report = {state:'complete'}
+  assert.throws(() => groupRelease(base,short.digest))
+  slot.report = {state:'paused',session:'session'}
+  assert.equal(groupRelease(base,short.digest).session,'session')
+  assert.deepEqual(calls,[])
 })

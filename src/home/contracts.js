@@ -1,4 +1,9 @@
-// Home v2–v8. This module compiles plans, with no scheduler or inference side effects.
+import { shortPlan, longDraft } from './cohort.js'
+import { stageDraft } from './stagePlan.js'
+// Home v2–v11. This module compiles plans, with no scheduler or inference side effects.
+import officialProfile from '../../benchmark/ud-official-128-v1.json' with { type: 'json' }
+import divergence from '../../benchmark/bench-ud-divergence-v1.json' with { type: 'json' }
+import divergenceLong from '../../benchmark/bench-ud-divergence-long-v1.json' with { type: 'json' }
 import budget from '../../benchmark/bench-ud-budget-v1.json' with { type: 'json' }
 import future from '../../benchmark/bench-ud-future-v1.json' with { type: 'json' }
 import evidence from '../../benchmark/ud-future-screen-v1.json' with { type: 'json' }
@@ -70,6 +75,35 @@ export function taskDraft(arms = ['Original']) {
 }
 
 function shape(plan) {
+  if (plan?.version === 11) {
+    const {digest: _, ...draft} = plan
+    check(plan.revision > 1 && (plan.stage === 'official' || plan.picked?.length > 0) || !plan.digest, 'Invalid stage revision')
+    const expected = stageDraft(plan.stage,plan.revision,plan.picked,plan.qualified,plan.evidence)
+    check(JSON.stringify(canonical(draft)) === JSON.stringify(canonical(expected)), 'Invalid stage revision')
+    return
+  }
+  if (plan?.version === 10) {
+    const { digest: _, ...draft } = plan
+    const { digest: pin, ...fixed } = shortPlan
+    const expected = plan.id === fixed.id ? fixed : longDraft(plan.winners, plan.selection, plan.shortGrades)
+    check(pin === '3f74daa054ae6e823cf2c76de6a0d7f5760a44de56bc881b626754dab89c0058' &&
+      fixed.source === campaign.digest && fixed.sources.future === future.digest && fixed.sources.route === divergence.digest &&
+      JSON.stringify(canonical(draft)) === JSON.stringify(canonical(expected)), 'Invalid grouped GPQA plan')
+    return
+  }
+  if (plan?.version === 9) {
+    const { digest: _, ...draft } = plan
+    const long = plan.id === divergenceLong.id
+    const { digest: pin, ...fixed } = long ? divergenceLong : divergence
+    check(divergence.digest === '2e44ec2e99b31e774a449f6df3735e4f0ff8d9181bdfa57240873841baa85fb9' &&
+      (long ? pin === '80177c172c1b49a8b94e04cabf85c1cdd8d27cfd6bbf1265a417945138f3f148' &&
+        fixed.afterLong === future.digest && fixed.requiresShort === divergence.digest && fixed.autoStart === false
+        : fixed.afterShort === future.digest) && fixed.source === campaign.digest &&
+      fixed.sourceReceipt === future.sourceReceipt && fixed.policy === policy.digest &&
+      fixed.registry === unsloth.registry && fixed.autoTransfer === false &&
+      JSON.stringify(canonical(draft)) === JSON.stringify(canonical(fixed)), 'Invalid P119 supplement')
+    return
+  }
   if (plan?.version === 8) {
     const { digest: _, ...draft } = plan
     const { digest: pin, ...fixed } = budget
@@ -185,6 +219,18 @@ async function digest(value) {
 }
 
 async function verifyRegistry(version) {
+  if (version === 11) {
+    await validate(shortPlan)
+    const {digest: pin, ...profile} = officialProfile
+    check(pin === 'fac1cccc6b167dfd67632afacad4875718dd44c03823df44a51c4c07e9e53425' &&
+      await digest(profile) === pin && profile.source === shortPlan.digest, 'Invalid stage revision')
+  }
+  if (version === 10) {
+    const { digest: pin, ...fixed } = shortPlan
+    check(await digest(fixed) === pin, 'GPQA batch changed')
+    await validate(divergence)
+  }
+  if (version === 9) await validate(future)
   if (version === 8) {
     check(await digest(taskDraft()) === budget.source, 'Budget source changed')
   }
@@ -239,6 +285,7 @@ export async function seal(draft) {
   const plan = structuredClone(draft)
   shape(plan)
   if (Object.hasOwn(plan, 'digest')) return validate(plan)
+  if (plan.version === 11) check(plan.revision > 1 && (plan.stage === 'official' || plan.picked.length > 0), 'Invalid stage revision')
   await verifyRegistry(plan.version)
   return { ...plan, digest: await digest(plan) }
 }
@@ -273,6 +320,7 @@ export function jobs(plan) {
 }
 
 const errors = {
+  'Invalid P119 supplement': 'Supplemento P119 non valido',
   'Invalid Future protocol': 'Protocollo Future non valido',
   'Invalid baseline protocol': 'Protocollo di controllo non valido',
   'Invalid plan fields': 'Campi del piano non validi',

@@ -1,0 +1,128 @@
+import target from '../../benchmark/ud-official-128-v1.json' with { type: 'json' }
+import route from '../../benchmark/bench-ud-divergence-v1.json' with { type: 'json' }
+import prior from '../../benchmark/bench-ud-series-v2.json' with { type: 'json' }
+import future from '../../benchmark/bench-ud-future-v1.json' with { type: 'json' }
+import { choices, emptyDraft, longLane, roster, shortPlan } from './cohort.js'
+
+export const stagePaths = { short: 'ud-round-short', long: 'ud-round-long', official: 'official' }
+export const stageOf = page => Object.keys(stagePaths).find(stage => stagePaths[stage] === page)
+
+// Register only executable identities here. A proposal, a display name or a browser draft
+// cannot supply a model path, weight, tool, question, decoder or budget.
+export const stageRows = { ...prior.closeRows, ...future.closeRows, ...shortPlan.closeRows }
+export const requiresAdapter = id => id === 'P119' || Object.hasOwn(future.candidates,id)
+export const members = variants => choices.filter(id => variants.includes(id))
+export const requiredParent = (id, selected) => Object.entries(future.candidates)
+  .some(([candidate,parent]) => selected.includes(candidate) && parent === id)
+
+// Links only seed an editable list. Only exact, executable revisions are admitted.
+export function admitted(item) {
+  if (item.origin !== 'catalog' || item.state !== 'screen') return []
+  if (item.id === future.family && item.revision === future.proposal) return members(Object.keys(future.candidates))
+  return item.revision === route.proposal && item.id === route.variants[0] ? members(route.variants) : []
+}
+
+export function additions(text) {
+  const ids = text?.split(',') ?? []
+  return ids.length && ids.length === new Set(ids).size && members(ids).length === ids.length ? members(ids) : []
+}
+
+export function addLink(stage, ids, lang) {
+  if (!Object.hasOwn(stagePaths,stage) || !additions(ids.join(',')).length) return null
+  return '#home/' + stagePaths[stage] + '/add/' + members(ids).join(',') + '/' + lang
+}
+
+export function stageRoster(stage, picked) {
+  if (!Object.hasOwn(stagePaths,stage) || !Array.isArray(picked) ||
+    JSON.stringify(members(picked)) !== JSON.stringify(picked)) throw Error('Invalid roster')
+  return stage === 'official' ? ['Original', ...picked] : roster([], { ...emptyDraft, include:picked })
+}
+
+export function asSelection(winners, picked) {
+  return {
+    ...emptyDraft,
+    include: picked.filter(id => !winners.includes(id)),
+    exclude: winners.filter(id => !picked.includes(id)),
+  }
+}
+
+export function stageSource(stage) {
+  return stage === 'official' ? target.digest : shortPlan.digest
+}
+
+// Preview and saved revisions use the same job projection. A preview has no digest or release.
+export function stageDraft(stage, revision, picked, qualified, evidence) {
+  const variants = stageRoster(stage,picked)
+  if (!Number.isSafeInteger(revision) || revision < 1 || revision > 9999 ||
+    typeof evidence !== 'string' || !/^[a-f0-9]{64}$/.test(evidence) ||
+    !Array.isArray(qualified) || JSON.stringify(members(qualified)) !== JSON.stringify(qualified) ||
+    qualified.some(id => !picked.includes(id)) || (stage === 'short' && qualified.length)) throw Error('Invalid stage revision')
+  const official = stage === 'official'
+  const lanes = official ? target.lanes : stage === 'short' ? shortPlan.lanes : [longLane]
+  return {
+    version:11, id:'ud-group-' + stage, stage, revision, source:stageSource(stage), evidence,
+    mode:variants.length === 1 ? 'pilot' : 'comparison', variants, picked, qualified,
+    capture:true, context:official ? target.modelContext : shortPlan.context,
+    turnCap:official ? target.turnCap : lanes[0].caps[0], lanes,
+    registry:shortPlan.registry, policy:shortPlan.policy, seed:shortPlan.seed,
+    closeRows:Object.fromEntries(variants.filter(id => id !== 'P119').map(id => [id,stageRows[id]])),
+    ...(official ? { requires:target.requires, inputLimit:target.inputLimit, planningOnly:true } :
+      { execution:shortPlan.execution, split:shortPlan.split }),
+    autoStart:false, autoTransfer:false,
+  }
+}
+
+export function eligible(stage, board) {
+  return stage === 'short' ? [] : stage === 'long' ? board.winners : board.review
+}
+
+export function revisionChoices(board, stage) {
+  return (board.groups ?? []).filter(item => item.plan.stage === stage)
+}
+
+// One latest complete paired result per ID. Earlier receipts stay reachable under their own rounds.
+export function currentEvidence(board) {
+  if (!board.repeats?.length) return board
+  const latest = [...board.repeats].sort((a,b) => a.revision - b.revision)
+  const byId = board.byId.map(item => {
+    const row = { ...item }
+    for (const {stage,revision,results} of latest) {
+      const result = results[item.id]
+      if (!result?.complete) continue
+      if (stage === 'short') Object.assign(row,{ result, shortRevision:revision })
+      if (stage === 'long') Object.assign(row,{ measured:result, longRevision:revision })
+    }
+    row.review = !!(row.result?.transfer && !row.result.awaitingGroup && row.measured?.transfer &&
+      (row.longRevision || board.long?.state === 'complete' && board.frozen?.variants.includes(row.id)))
+    return row
+  })
+  return { ...board, byId,
+    winners:byId.filter(r => r.result?.qualified).map(r => r.id),
+    review:byId.filter(r => r.review).map(r => r.id),
+  }
+}
+
+// Preserve a live route when another round is drafted in parallel.
+export function currentGroup(board, stage) {
+  const groups = revisionChoices(board,stage)
+  const first = stage === 'short' ? {plan:shortPlan,report:board.short}
+    : stage === 'long' ? {plan:board.frozen ?? board.readyLong,report:board.long} : {}
+  const versions = [first,...groups]
+  return versions.find(item => ['running','preparing','checking','power'].includes(item.report?.state)) ?? versions.at(-1)
+}
+
+export function overviewBoard(source) {
+  const board = currentEvidence(source)
+  const short = currentGroup(board,'short')
+  const long = currentGroup(board,'long')
+  const official = currentGroup(board,'official')
+  const candidates = long.plan?.version === 11 ? long.plan.qualified : long.plan?.winners ?? board.winners
+  return {
+    ...board, short:short.report, long:long.report, winners:candidates,
+    frozen:long.plan?.version === 11 ? long.plan : board.frozen,
+    variants:long.plan?.variants ?? board.variants,
+    draft:long.plan?.version === 11 ? {include:long.plan.picked} : board.draft,
+    totalShort:short.plan.lanes[0].ids.length * short.plan.variants.length,
+    officialPlan:official.plan,
+  }
+}

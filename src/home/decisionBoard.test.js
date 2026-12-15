@@ -26,7 +26,7 @@ test('Research provenance, localized search and stable links stay independent of
     assert.equal(new Set(rows.map((r) => r.id)).size, rows.length)
     assert.deepEqual(
       visibleIdeas(rows, '', 'screen').map((r) => r.id),
-      ['P112'],
+      ['P119', 'P112'],
     )
     assert.equal(visibleIdeas(rows, 'H39.1', '')[0].id, 'P112')
     const idea = visibleIdeas(rows, 'p118', '')[0]
@@ -56,6 +56,6 @@ test('Local and agent notes keep identities and can never silently enter a plan'
   assert.equal(rows[2].id, local.id + '.v1')
   assert.equal(rows[2].citation, null)
   assert.equal(rows[2].state, 'pending')
-  assert.equal(visibleIdeas(rows, '', 'screen').length, 1)
+  assert.equal(visibleIdeas(rows, '', 'screen').length, 2)
   assert.equal(rows.length, proposals.length + 3)
 })

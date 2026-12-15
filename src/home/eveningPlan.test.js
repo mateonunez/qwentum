@@ -161,3 +161,23 @@ test('A long night cannot override a task watchdog or the supervisor stopping ma
   assert.equal(late.remainingSeconds, 8410)
   assert.equal(late.fits, false)
 })
+
+import routed from '../../benchmark/bench-ud-divergence-v1.json' with { type: 'json' }
+test('Only linked Short parity adds a separately priced, approval-gated Long scenario', () => {
+  const result = j => ({...grade(j),gpqaStatus:'unfinished'})
+  const future = record(screening,jobs(screening).slice(0,77).map(result),'paused')
+  Object.assign(future.feed,{session:'parent',protocol:'a'.repeat(64)})
+  const divergence = record(routed,jobs(routed).map(j=>({...result(j),route:'Original',decisionIndex:3})))
+  Object.assign(divergence.feed,{session:'pilot',parentSession:'parent',protocol:'b'.repeat(64)})
+  const report = eveningPlan({...input,future,divergence})
+  assert.deepEqual(report.steps.map(s=>s.total),[1,88,140,20])
+  assert.equal(report.steps[1].done,88)
+  assert.equal(report.steps[3].reason,'long')
+  assert.equal(report.steps[3].seconds,2000)
+  assert.equal(report.autoStart,false)
+  future.feed.state='complete'
+  future.feed.rows=jobs(screening).map(result)
+  assert.equal(eveningPlan({...input,future,divergence,divergenceLong:idle}).steps[3].reason,'approval')
+  divergence.feed.parentSession='other'
+  assert.equal(eveningPlan({...input,future,divergence}).steps.length,3)
+})

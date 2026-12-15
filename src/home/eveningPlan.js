@@ -1,6 +1,8 @@
 import calibration from '../../benchmark/bench-ud-budget-v1.json' with { type: 'json' }
 import screening from '../../benchmark/bench-ud-future-v1.json' with { type: 'json' }
 import archive from '../../benchmark/bench-ud-series-v2.json' with { type: 'json' }
+import routed from '../../benchmark/bench-ud-divergence-long-v1.json' with { type: 'json' }
+import { linkedPanel } from './divergence.js'
 import { jobs, taskDraft } from './contracts.js'
 import { budgetReadings, projectBudget } from './officialBudget.js'
 import { deadlines, minRate } from './runReport.js'
@@ -118,7 +120,7 @@ function parentPrices(previous) {
 }
 
 // A planning scenario only. The two releases require separate approvals and exclusive access.
-export function eveningPlan({ pilot, handoff, tasks, budget, previous, future, now = Date.now() } = {}) {
+export function eveningPlan({ pilot, handoff, tasks, budget, previous, future, divergence, divergenceLong, now = Date.now() } = {}) {
   const window = night(now)
   const source = pilot?.digest === calibration.source ? observation(pilot, tasks) : null
   const readings = source ? budgetReadings(pilot, source) : []
@@ -136,7 +138,8 @@ export function eveningPlan({ pilot, handoff, tasks, budget, previous, future, n
     eligible ? approval : status('waiting', 'pilot'),
   )
 
-  const price = parentPrices(observation(archive, previous))
+  const prior = observation(archive, previous)
+  const price = parentPrices(prior)
   const report = observation(screening, future)
   const list = jobs(screening)
   const panel = (id, gate) =>
@@ -154,6 +157,27 @@ export function eveningPlan({ pilot, handoff, tasks, budget, previous, future, n
     short.state === 'complete' ? (price ? approval : missing) : status('waiting', 'short'),
   )
   const steps = [baseline, short, long]
+  const shortCheck = linkedPanel(report, divergence?.feed)
+  if (shortCheck?.suite === 'gpqa-short') {
+    short.done += shortCheck.cells.length
+    short.total += shortCheck.cells.length
+    // Conservative route proxy, excluding the unknown cost of comparing the two draws.
+    const routePrice = job => {
+      if (!price) return null
+      const costs = [routed.reference, routed.edited].map(variant =>
+        prior.rows.find(r => r.suite === job.suite && r.id === job.id && r.cap === job.cap &&
+          r.variant === variant && archive.closeRows[variant] === routed.closeRows[variant])?.wall)
+      return costs.every(n => Number.isFinite(n) && n > 0) ? Math.max(...costs) : null
+    }
+    const ready = long.state === 'complete' && report.state === 'complete'
+    const native = ready ? observation(routed, divergenceLong) : {state:'planned', rows:[]}
+    const next = planned('p119', 'ud-future-long', jobs(routed), native, routePrice,
+      ready ? approval : status('waiting','long'))
+    if (next.state === 'complete' && !linkedPanel(report,native)) {
+      Object.assign(next, {done:null, seconds:null}, review)
+    }
+    steps.push(next)
+  }
   const seconds = sum(steps.map((step) => step.seconds))
 
   const estimate = coding ? projectBudget(coding, cap) : null

@@ -6,9 +6,28 @@ import plan from '../../benchmark/bench-ud-future-v1.json' with { type: 'json' }
 import { futurePairs } from './futurePairs.js'
 import { jobs } from './contracts.js'
 import { runCells } from './runResults.js'
+import { divergencePairs } from './divergence.js'
 
 export const selectionReceipt = receipt.digest
 export const screeningLimits = plan.screen
+
+// Use the transfer thresholds as a reference only. The P119 contract measures native
+// parity on exposed prompts and cannot enroll a candidate in the transfer suite.
+export function routingReview(panel) {
+  if (!panel) return null
+  const pair = divergencePairs(panel.feed, panel.parent)
+  if (!pair || pair.candidate.count !== panel.jobs.length) return null
+  const costs = [
+    ['reasoning','reasoningSavings'], ['generated','tokenSavings'], ['active','activeSavings'],
+  ].map(([field, rule]) => {
+    const a = pair.original[field], b = pair.candidate[field]
+    return { field, threshold: rules.gates[rule], saving: a > 0 && Number.isFinite(b) ? 1 - b / a : null }
+  })
+  const originals = panel.parent.rows.filter(r => r.suite === panel.suite)
+  const repeated = originals.every(r => Number.isInteger(r.closes)) ?
+    originals.filter(r => r.closes > 1).length : null
+  return { ...pair, costs, repeated, mainCount: originals.length }
+}
 function repeatEvidence({ repeatScan: s, repeatTokens, reasoning }) {
   return (
     Number.isSafeInteger(repeatTokens) &&

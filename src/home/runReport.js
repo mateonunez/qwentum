@@ -1,3 +1,5 @@
+import divergence from '../../benchmark/bench-ud-divergence-v1.json' with { type: 'json' }
+import { stageRows } from './stagePlan.js'
 import { jobs, validate } from './contracts.js'
 import { runCells } from './runResults.js'
 import { futurePairs } from './futurePairs.js'
@@ -135,6 +137,11 @@ export async function resultSummary(plan, feed) {
     ...(frozen.previous && { previousPlanDigest: frozen.previous, developmentDigest: frozen.development }),
     ...(frozen.version === 6 && { qualificationDigest: frozen.source, policyDigest: frozen.policy }),
     ...(frozen.version === 8 && { pilotPlanDigest: frozen.source, policyDigest: frozen.policy, autoTransfer: false }),
+    ...(frozen.version === 9 && {
+      proposal: frozen.proposal, split: frozen.split, goal: frozen.goal, sourceReceipt: frozen.sourceReceipt,
+      ...(frozen.afterLong ? { afterLong: frozen.afterLong, requiresShort: frozen.requiresShort } : { afterShort: frozen.afterShort }),
+      comparators: frozen.comparators, coupling: frozen.coupling, commit: frozen.commit, autoTransfer: false,
+    }),
     updatedAt: new Date(feed.updated).toISOString(),
     coverage: { graded: done, planned: trials.length, complete: done === trials.length },
     mode: frozen.mode,
@@ -143,7 +150,7 @@ export async function resultSummary(plan, feed) {
       runtime: metal.runtime,
       revision: metal.revision,
       weights: metal.shards.map((file) => file.sha256),
-      contextWindow: frozen.version === 5 || frozen.version === 7 || frozen.digest === '83ade11b41e1e10e69c8ac2b6e58d64b0fd5a379d802a3e8ac088af2a4b95688' ? 6144 : metal.window,
+      contextWindow: frozen.planningOnly ? frozen.context : [5,7,9,10,11].includes(frozen.version) || frozen.digest === '83ade11b41e1e10e69c8ac2b6e58d64b0fd5a379d802a3e8ac088af2a4b95688' ? 6144 : metal.window,
       gpuLayers: frozen.version >= 5 || frozen.digest === '83ade11b41e1e10e69c8ac2b6e58d64b0fd5a379d802a3e8ac088af2a4b95688' ? 31 : 'all',
     }),
     effort: pilot.settings.effort,
@@ -151,7 +158,11 @@ export async function resultSummary(plan, feed) {
     language: pilot.settings.language,
     context: frozen.context,
     turnCap: frozen.turnCap,
-    closeRows: Object.fromEntries(frozen.variants.map((id) => [id, (frozen.closeRows ?? registry.arms)[id]])),
+    ...(frozen.version >= 10 && { stageRevision:frozen.revision,
+      ...(frozen.stage && {stage:frozen.stage,evidence:frozen.evidence}),autoTransfer:false }),
+    closeRows: frozen.version >= 10 ? Object.fromEntries([...new Set(frozen.variants.flatMap(id =>
+      id === 'P119' ? ['Original','H16.3'] : [id]))].map(id => [id, stageRows[id]])) : frozen.version === 9 ? frozen.closeRows :
+      Object.fromEntries(frozen.variants.map((id) => [id, (frozen.closeRows ?? registry.arms)[id]])),
     benchmarks: frozen.lanes.map(({ suite }) => ({
       suite,
       ...(suite.startsWith('gpqa-')
@@ -169,6 +180,11 @@ export async function resultSummary(plan, feed) {
             ...(job.suite.startsWith('gpqa-') && {
               repeatTokens: row.repeatTokens ?? null, gpqaStatus: row.gpqaStatus, naturalEnd: row.naturalEnd,
               ...(frozen.version === 7 && { closes: row.closes ?? null }),
+              ...((frozen.version === 9 || (frozen.version >= 10 && row.variant === 'P119')) && {
+                route: [divergence.reference, divergence.edited].includes(row.route) ? row.route : null,
+                decisionIndex: Number.isSafeInteger(row.decisionIndex) && row.decisionIndex >= 0 &&
+                  row.decisionIndex < row.generated ? row.decisionIndex : null,
+              }),
               sequenceChecked: row.repeatScan !== undefined,
               repeatedSpan: row.repeatScan ? {
                 start: row.repeatScan.start, length: row.repeatScan.length, period: row.repeatScan.period,

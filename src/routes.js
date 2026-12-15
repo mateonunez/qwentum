@@ -17,19 +17,27 @@ const historical = new Set([
 ])
 
 // Keep shared experiment and report bookmarks working after the Home migration.
+export function archivedWorkspace(path) {
+  return /^home\/(?:decisions\/gpqa|gpqa-(?:short|long)|ud-(?:gpqa|(?:study|all|future)(?:-short|-long)?|tasks(?:-terminal|-deepswe|-nl2repo|-128)?))$/.test(path)
+}
+
+export function isBenchHome(path) {
+  if (/^home\/(ud-round-short|ud-round-long|official)\/add\/[HP]\d+(?:\.\d+)?(?:,[HP]\d+(?:\.\d+)?){0,11}$/.test(path)) return true
+  if (/^home\/(ud-round-short|ud-round-long|official)\/(r[1-9]\d{0,3}|analysis|plan|ranking|questions)$/.test(path)) return true
+  return /^home\/(gpqa(?:\/[\w.+°-]+)?|live|official|baseline|ud-gpqa|plans|ud-(?:round|study|all|future)(?:-short|-long)?|ud-tasks(?:-terminal|-deepswe|-nl2repo|-128)?|gpqa-short|gpqa-long|terminal|deepswe|nl2repo|compare\/[\w.+-]+|(?:decisions|propose)(?:\/[\w.+-]+)?)$/.test(path)
+}
+
 export function routeFor(hash) {
   const language = hash.endsWith('/it') ? '/it' : '/en'
   const path = hash.replace(/^#/, '').replace(/\/(en|it)$/, '').replace(/347%C2%B0/i, '347°').replace(/%2B/ig, '+')
   const [, id] = path.split('/')
   let section = 'ultima/live'
+  if (isBenchHome(path)) return path + language
   if (!path || path === 'home') return 'home/live' + language
   if (/^hypotheses\/research\/[a-z0-9-]+$/.test(path)) return path + language
-  if (/^home\/gpqa(?:\/[\w.+°-]+)?$/.test(path)) return path + language
-  if (/^home\/compare\/[\w.+-]+$/.test(path)) return path + language
-  if (/^home\/(?:decisions|propose)(?:\/[\w.+-]+)?$/.test(path)) return path + language
   if (/^home\/screen\/D\d{3,}$/.test(path)) return path + language
   if (/^hypotheses(?:\/[\w.+°-]+)?$/.test(path)) return path + language
-  if (/^home\/(live|screen|review|baseline|ud-gpqa|plans|ud-(?:study|all|future)(?:-short|-long)?|ud-tasks(?:-terminal|-deepswe|-nl2repo|-128)?|gpqa-short|gpqa-long|terminal|deepswe|nl2repo|(?:v[123]-)?(?:short|long)(?:\/E\d+\/[\w.+°-]+)?)$/.test(path))
+  if (/^home\/(screen|review|(?:v[123]-)?(?:short|long)(?:\/E\d+\/[\w.+°-]+)?)$/.test(path))
     return path + language
   if (path === 'lab' || path === 'lab/weights') return path + language
   if (/^lab\/view\/[\w.+°-]+(?:\/(?:short|long)\/[\w.+°-]+\/(?:reasoning|emitted|ms)\/E\d+|\/(?:coverage|cost|omit|step)\/\d+)?$/.test(path))
