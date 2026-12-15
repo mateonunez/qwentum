@@ -1,0 +1,102 @@
+{
+  "version": 10,
+  "id": "ud-screen-short-01",
+  "revision": 1,
+  "mode": "comparison",
+  "variants": [
+    "Original",
+    "H16.1",
+    "H16.5"
+  ],
+  "capture": true,
+  "context": 6144,
+  "turnCap": 1024,
+  "lanes": [
+    {
+      "suite": "gpqa-short",
+      "ids": [
+        "E27",
+        "E28",
+        "E30",
+        "E36",
+        "E41",
+        "E54",
+        "E62",
+        "E66",
+        "E81",
+        "E90",
+        "E92"
+      ],
+      "caps": [
+        1024
+      ]
+    }
+  ],
+  "registry": "cdf78e0fa660225a74490c2bd95dbe1a4b78928081186ce6c757fc1e77ae7a5c",
+  "source": "2818dee3df34a586d82d0d7c45376dfc06790f80cbbe1c04d02726efe6a3526d",
+  "development": "09e11ba13ffeeb18f221963e584200f666a8e0690e3ace0af450829d27fe2e5d",
+  "seed": 74112,
+  "policy": "48a98abf305876582ca31f647bbf81f77bbeba1c0bb3996b81ece494a222556f",
+  "split": "exploratory-exposed",
+  "autoStart": false,
+  "autoTransfer": false,
+  "closeRows": {
+    "Original": "7aa9e06e6ec73d3c5e1a63fa143bb01e44fc794e08c3e7d4020c91ebf22a3c3c",
+    "H16.1": "f4a3711000bcd002ea90aba978204fef00414e6bd73c12dcc1794c8f59cb37a0",
+    "H16.5": "8139d2aa07bf4c17d66d3a75b11a60159cc268fe6170390444646a985c5304a2"
+  },
+  "sources": {
+    "selection": "2818dee3df34a586d82d0d7c45376dfc06790f80cbbe1c04d02726efe6a3526d",
+    "future": "9d07175bf9e146a82e50d214ad4393c9c852bab164a13174444ee7f380d93af0",
+    "route": "2e44ec2e99b31e774a449f6df3735e4f0ff8d9181bdfa57240873841baa85fb9"
+  },
+  "grades": {
+    "selection": "bcfecde9c1c350113663b4c66f0604c0f1406a248dacb7b449e9053341fee4f9",
+    "future": "3250c4a068fdfc7fb69a3ffcbf43ff0feaca3737b1330c77a68ffd066ddedc4d",
+    "route": "4778125bb6678263b80340b20edcd6c7a96bf37b6bb8bcf29a31c8ff8df4e1f7"
+  },
+  "diagnostic": {
+    "id": "P106.v2",
+    "arm": "Original",
+    "compare": "terminal-runner-up",
+    "orders": 2,
+    "endpoint": "paired-slot-readout",
+    "maxProbes": 4,
+    "ranked": false
+  },
+  "advance": {
+    "minimumGain": 1,
+    "lost": 0,
+    "newWrong": 0,
+    "newInvalid": 0,
+    "loops": 0,
+    "custom": true
+  },
+  "longOrder": [
+    "Original",
+    "P119",
+    "H1",
+    "H2",
+    "H3",
+    "H16.1",
+    "H16.5",
+    "H16.2",
+    "H16.3",
+    "H29",
+    "H39.1",
+    "H29-M",
+    "H37",
+    "H39",
+    "H37-M"
+  ],
+  "execution": {
+    "gpuLayers": 31,
+    "batch": 512,
+    "microBatch": 128,
+    "temperature": 1,
+    "topK": 20,
+    "topP": 0.95,
+    "repeatHold": 256
+  },
+  "digest": "3f74daa054ae6e823cf2c76de6a0d7f5760a44de56bc881b626754dab89c0058"
+}

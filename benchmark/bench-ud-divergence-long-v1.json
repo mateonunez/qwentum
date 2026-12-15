@@ -1,0 +1,80 @@
+{
+  "version": 9,
+  "id": "ud-p119-long-01",
+  "revision": 1,
+  "mode": "pilot",
+  "variants": [
+    "P119"
+  ],
+  "capture": true,
+  "context": 6144,
+  "turnCap": 4096,
+  "lanes": [
+    {
+      "suite": "gpqa-long",
+      "ids": [
+        "E32",
+        "E33",
+        "E39",
+        "E44",
+        "E47",
+        "E49",
+        "E52",
+        "E57",
+        "E64",
+        "E68",
+        "E70",
+        "E74",
+        "E79",
+        "E80",
+        "E82",
+        "E88",
+        "E89",
+        "E91",
+        "E94",
+        "E95"
+      ],
+      "caps": [
+        4096
+      ]
+    }
+  ],
+  "registry": "cdf78e0fa660225a74490c2bd95dbe1a4b78928081186ce6c757fc1e77ae7a5c",
+  "source": "2818dee3df34a586d82d0d7c45376dfc06790f80cbbe1c04d02726efe6a3526d",
+  "sourceReceipt": "dd73757483034fda6620e1b252d4ebfa44caefa9702ad3b6858597fff4eb2610",
+  "policy": "48a98abf305876582ca31f647bbf81f77bbeba1c0bb3996b81ece494a222556f",
+  "proposal": "P119.v1",
+  "split": "exploratory-exposed",
+  "goal": "native-parity",
+  "reference": "Original",
+  "edited": "H16.3",
+  "comparators": [
+    "Original",
+    "H16.3",
+    "H16.2",
+    "H29"
+  ],
+  "coupling": "clone-before-draw",
+  "commit": "edited-first-close-only",
+  "seed": 74112,
+  "execution": {
+    "gpuLayers": 31,
+    "batch": 512,
+    "microBatch": 128,
+    "temperature": 1,
+    "topK": 20,
+    "topP": 0.95,
+    "maxLogitError": 0.0001,
+    "repeatHold": 256,
+    "matchFirstSplitAndSelectedStream": true
+  },
+  "closeRows": {
+    "Original": "7aa9e06e6ec73d3c5e1a63fa143bb01e44fc794e08c3e7d4020c91ebf22a3c3c",
+    "H16.3": "7226b81e16092a28b3b5da3c1321c89b6f02332419909a1b8a125962f8a85504"
+  },
+  "autoTransfer": false,
+  "afterLong": "9d07175bf9e146a82e50d214ad4393c9c852bab164a13174444ee7f380d93af0",
+  "requiresShort": "2e44ec2e99b31e774a449f6df3735e4f0ff8d9181bdfa57240873841baa85fb9",
+  "autoStart": false,
+  "digest": "80177c172c1b49a8b94e04cabf85c1cdd8d27cfd6bbf1265a417945138f3f148"
+}

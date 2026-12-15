@@ -1,0 +1,51 @@
+{
+  "id": "ud-official-128-01",
+  "revision": 1,
+  "stage": "after-long-review",
+  "source": "3f74daa054ae6e823cf2c76de6a0d7f5760a44de56bc881b626754dab89c0058",
+  "registry": "cdf78e0fa660225a74490c2bd95dbe1a4b78928081186ce6c757fc1e77ae7a5c",
+  "policy": "48a98abf305876582ca31f647bbf81f77bbeba1c0bb3996b81ece494a222556f",
+  "reference": "Original",
+  "modelContext": 131072,
+  "inputLimit": 122880,
+  "turnCap": 8192,
+  "lanes": [
+    {
+      "suite": "terminal",
+      "ids": [
+        "coq-block-bound"
+      ],
+      "caps": [
+        131072
+      ]
+    },
+    {
+      "suite": "deepswe",
+      "ids": [
+        "fastapi-implicit-head-options"
+      ],
+      "caps": [
+        131072
+      ]
+    },
+    {
+      "suite": "nl2repo",
+      "ids": [
+        "retrying"
+      ],
+      "caps": [
+        131072
+      ]
+    }
+  ],
+  "requires": [
+    "completed-long",
+    "paired-review",
+    "operator-selection",
+    "context-memory-check",
+    "fresh-isolation-check",
+    "operator-approval"
+  ],
+  "autoStart": false,
+  "digest": "fac1cccc6b167dfd67632afacad4875718dd44c03823df44a51c4c07e9e53425"
+}
