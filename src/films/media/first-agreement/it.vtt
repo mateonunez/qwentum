@@ -1,0 +1,67 @@
+WEBVTT
+
+1
+00:00:00.633 --> 00:00:04.333
+Se tre risposte coincidono, possiamo
+smettere di ragionare?
+
+2
+00:00:04.600 --> 00:00:08.067
+Abbiamo messo alla prova questa
+intuizione su Qwen4.
+
+3
+00:00:09.500 --> 00:00:14.500
+Abbiamo fermato il ragionamento in
+trentacinque punti, distribuiti su sei
+domande.
+
+4
+00:00:14.767 --> 00:00:19.467
+Da ogni punto abbiamo chiesto una risposta,
+cambiando tre volte il seme casuale.
+
+5
+00:00:20.900 --> 00:00:24.867
+In venti casi le tre continuazioni hanno
+scelto la stessa opzione.
+
+6
+00:00:25.133 --> 00:00:28.767
+Dieci volte era corretta. Le altre dieci,
+era sbagliata.
+
+7
+00:00:30.200 --> 00:00:36.300
+Seguiamo una sola domanda. Dopo centoventotto token,
+una risposta sbagliata è già molto stabile.
+
+8
+00:00:36.567 --> 00:00:41.633
+Se chiudiamo qui, la probabilità di rispondere
+bene è al massimo del ventitré per cento.
+
+9
+00:00:41.900 --> 00:00:45.633
+A cinquecentododici token, supera il
+novantuno per cento.
+
+10
+00:00:47.067 --> 00:00:50.833
+Cosa succede se ci fermiamo al primo
+accordo fra tre risposte?
+
+11
+00:00:51.100 --> 00:00:56.633
+Nel replay recuperiamo una risposta corretta, ma ne
+perdiamo due. Passiamo da tre a due su sei.
+
+12
+00:00:58.067 --> 00:01:00.900
+L’accordo ci dice quanto una scelta si
+ripete.
+
+13
+00:01:01.167 --> 00:01:06.467
+Per fermarci in tempo dobbiamo prevedere se
+continuare può ancora correggere un errore.

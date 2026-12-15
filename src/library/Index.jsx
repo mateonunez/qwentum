@@ -13,6 +13,8 @@ import {
   LibraryBig,
 } from 'lucide-react'
 import { evidenceLabel, label, link, stamp } from './Labels.js'
+import { FilmShelf } from '../films/Films.jsx'
+import { filmsFor } from '../films/films.js'
 import { searchRecords } from './records.js'
 
 const kinds = ['all', 'method', 'study', 'proposal']
@@ -124,6 +126,7 @@ export default function Index({ data, t, lang, filter, setFilter }) {
         </div>
       </div>
       <Covers {...{ data, t, lang }} />
+      <FilmShelf {...{ t, lang }} />
       <details className="ql-primer">
         <summary>{t('Come leggere le schede', 'How to read the cards')}</summary>
         <p>
@@ -281,7 +284,7 @@ export default function Index({ data, t, lang, filter, setFilter }) {
               <span className="ql-code">{r.id}</span>
               <span className="ql-name">
                 <strong>{r.title[lang]}</strong>
-                <span>{caption(r, t, lang)}</span>
+                <span>{caption(r, t, lang)}{filmsFor(r).length > 0 && ' · Video'}</span>
               </span>
               <span className="ql-summary">{r.summary[lang]}</span>
               <span className="ql-status">{evidenceLabel(r, lang)}</span>

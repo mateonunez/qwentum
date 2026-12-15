@@ -1,0 +1,72 @@
+WEBVTT
+
+1
+00:00:00.633 --> 00:00:03.333
+What does one extra correct answer cost?
+
+2
+00:00:03.600 --> 00:00:08.900
+Let’s compare two Qwen4 weight edits that
+change when reasoning ends.
+
+3
+00:00:10.333 --> 00:00:13.433
+Take the same twenty questions in the
+Long panel.
+
+4
+00:00:13.700 --> 00:00:18.300
+H16.3 solves five. H37 solves six.
+
+5
+00:00:18.567 --> 00:00:21.367
+Let’s unpack that one-point lead.
+
+6
+00:00:22.800 --> 00:00:26.967
+On question 82, a wrong answer becomes
+correct.
+
+7
+00:00:27.233 --> 00:00:32.033
+On 91, we recover an answer that
+previously had an invalid format.
+
+8
+00:00:32.300 --> 00:00:36.000
+On 49, we lose a correct answer.
+
+9
+00:00:37.433 --> 00:00:41.167
+Now add up the reasoning tokens across
+all twenty questions.
+
+10
+00:00:41.433 --> 00:00:45.600
+H37 uses 2,474 more.
+
+11
+00:00:45.867 --> 00:00:47.500
+Where do they come from?
+
+12
+00:00:48.933 --> 00:00:55.067
+On question 33, we go from 894 tokens to
+the 4,096-token limit.
+
+13
+00:00:55.333 --> 00:00:58.933
+This question alone adds 3,202 tokens.
+
+14
+00:00:59.200 --> 00:01:02.933
+Across the other nineteen we save 728.
+
+15
+00:01:04.367 --> 00:01:07.400
+All twenty questions count in the result.
+
+16
+00:01:07.667 --> 00:01:15.967
+We’ve located the extra cost. Can we avoid it on new
+questions while keeping every correct answer?

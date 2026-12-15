@@ -1,4 +1,5 @@
 import { label } from './Labels.js'
+import { filmsFor } from '../films/films.js'
 import { sources } from '../science/sources.js'
 
 const fold = (s) =>
@@ -37,6 +38,7 @@ export function searchRecords(records, query) {
           r.group,
           r.rule,
           r.inspiration,
+          ...filmsFor(r).flatMap((film) => ['video', ...film.title, ...film.question]),
           ...sources
             .filter((source) => source.ids.includes(r.id))
             .flatMap((source) => [source.title, source.authors, source.url]),

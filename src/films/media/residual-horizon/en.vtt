@@ -1,0 +1,120 @@
+WEBVTT
+
+1
+00:00:00.633 --> 00:00:03.133
+How much of the future is in a single
+token?
+
+2
+00:00:03.400 --> 00:00:07.200
+We tried to look two steps ahead inside
+Qwen4.
+
+3
+00:00:08.633 --> 00:00:11.900
+I observe the sunlight. I listen to the
+voice of the sea.
+
+4
+00:00:12.167 --> 00:00:16.467
+Stop at “la”. The token is identical, but
+the two contexts differ.
+
+5
+00:00:17.900 --> 00:00:22.500
+Try a prediction. Guessing “voce” instead
+of “luce” misses the first step.
+
+6
+00:00:22.767 --> 00:00:27.167
+You can still get the second one right.
+Both sentences continue with “del”.
+
+7
+00:00:28.600 --> 00:00:33.667
+Before writing “la”, the model represents
+its context with 2,048 numbers.
+
+8
+00:00:33.933 --> 00:00:39.867
+Picture an arrow. Its projection onto the weights
+for “la” determines that token’s score.
+
+9
+00:00:41.300 --> 00:00:44.767
+Remove that projection. The remaining
+arrow is the residual.
+
+10
+00:00:45.033 --> 00:00:49.767
+Two states can give “la” the same score
+while retaining different residuals.
+
+11
+00:00:51.200 --> 00:00:55.900
+Across six questions we isolated 657
+positions.
+
+12
+00:00:56.167 --> 00:01:02.133
+The next token was forced by the sampler. Examples
+from other questions shared the same ending.
+
+13
+00:01:02.400 --> 00:01:07.533
+Text pools their predictions. Geometry
+picks the most similar state.
+
+14
+00:01:08.967 --> 00:01:14.567
+One step ahead, text gets 77 right. The
+hidden state gets 95.
+
+15
+00:01:14.833 --> 00:01:18.200
+Two steps ahead, the counts are 21 and
+35.
+
+16
+00:01:18.467 --> 00:01:21.900
+When both tokens must match, that falls
+to 9 versus 16.
+
+17
+00:01:23.333 --> 00:01:28.633
+What about the residual? In a wider
+comparison the full state gets 121 right.
+
+18
+00:01:28.900 --> 00:01:34.333
+Removing the current token’s direction
+gives 120. Almost the same result.
+
+19
+00:01:35.767 --> 00:01:40.533
+With two more seeds on the same six questions,
+the first-step advantage disappears.
+
+20
+00:01:40.800 --> 00:01:46.533
+On token pairs, the state gets 7 of 554
+right. Text gets none.
+
+21
+00:01:47.967 --> 00:01:54.867
+Even selecting successful predictions in
+hindsight covers at most 102 of 3,020 positions.
+
+22
+00:01:55.133 --> 00:01:59.800
+Verification still costs time. Actual
+speed gains remain unmeasured.
+
+23
+00:02:01.233 --> 00:02:03.867
+We have a clue two steps ahead.
+
+24
+00:02:04.133 --> 00:02:09.067
+The next test is knowing when to trust
+that clue on unseen questions.

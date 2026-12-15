@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { entries, registered, eligibility, gpqaOnly } from '../home/variants.js'
 import { ArrowUpRight, ArrowLeft, Link2, Download, Copy, Check, FilePlus2, FlaskConical } from 'lucide-react'
 import { labLink } from '../lab/contract.js'
+import { FilmLink } from '../films/Films.jsx'
 import { Evidence } from './Evidence.jsx'
 import { evidenceLabel, label, link, stamp } from './Labels.js'
 import { derivedProposals, proposalLink } from './records.js'
@@ -134,6 +135,7 @@ export default function Details({ data, r, t, lang }) {
             </p>
             {r.rule && <code className="ql-rule">{r.rule}</code>}
           </div>
+          <FilmLink record={r} {...{ t, lang }} />
           {r.kind === 'method' && <PlanEntry id={r.id} t={t} lang={lang} />}
           <Evidence {...{ r, t, lang, data }} />
         </div>

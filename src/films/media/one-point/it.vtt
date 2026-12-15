@@ -1,0 +1,82 @@
+WEBVTT
+
+1
+00:00:00.633 --> 00:00:03.333
+Quanto costa una risposta corretta in
+più?
+
+2
+00:00:03.600 --> 00:00:08.900
+Guardiamo due modifiche ai pesi di Qwen4 che
+cambiano quando termina il ragionamento.
+
+3
+00:00:10.333 --> 00:00:13.433
+Prendiamo le stesse venti domande del
+gruppo esteso.
+
+4
+00:00:13.700 --> 00:00:18.300
+Con H16.3 ne risolviamo cinque. Con H37,
+sei.
+
+5
+00:00:18.567 --> 00:00:21.367
+Vediamo come nasce quel punto di
+vantaggio.
+
+6
+00:00:22.800 --> 00:00:26.967
+Sulla domanda 82, una risposta sbagliata
+diventa corretta.
+
+7
+00:00:27.233 --> 00:00:32.033
+Sulla 91, recuperiamo una risposta che
+prima aveva un formato non valido.
+
+8
+00:00:32.300 --> 00:00:36.000
+Sulla 49, invece, perdiamo una risposta
+giusta.
+
+9
+00:00:37.433 --> 00:00:41.167
+Ora sommiamo i token di ragionamento di
+tutte e venti le domande.
+
+10
+00:00:41.433 --> 00:00:45.600
+H37 ne usa
+duemilaquattrocentosettantaquattro in
+più.
+
+11
+00:00:45.867 --> 00:00:47.500
+Da dove arrivano?
+
+12
+00:00:48.933 --> 00:00:55.067
+Sulla domanda 33 passiamo da
+ottocentonovantaquattro token al limite di
+quattromilanovantasei.
+
+13
+00:00:55.333 --> 00:00:58.933
+Da sola, questa domanda aggiunge
+tremiladuecentodue token.
+
+14
+00:00:59.200 --> 00:01:02.933
+Sulle altre diciannove ne risparmiamo
+settecentoventotto.
+
+15
+00:01:04.367 --> 00:01:07.400
+Teniamo tutte e venti le domande nel
+risultato.
+
+16
+00:01:07.667 --> 00:01:15.967
+Abbiamo scoperto dove si concentra il costo. Ora dobbiamo capire se
+possiamo evitarlo su domande nuove, senza perdere risposte corrette.

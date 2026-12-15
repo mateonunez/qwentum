@@ -14,6 +14,10 @@ The [48-question local diagnostic](benchmark/README.md) includes its own prompts
 
 See [Transfer](benchmark/TRANSFER.md#provenance-and-scoring) for the Terminal-Bench, DeepSWE and NL2Repo revisions and local sampling rules. Review each source’s terms independently before obtaining or distributing task material.
 
+## Hypotheses videos
+
+The [video guides](src/films/films.js) use original illustrations and music, Inter and IBM Plex Mono, and Italian speech synthesized locally with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) using the `if_sara` voice. Remotion renders the scenes. The application serves the resulting MP4s, stills and captions. It does not include speech-model parameters or the rendering environment.
+
 ## Dependencies
 
 [package-lock.json](package-lock.json) records the JavaScript dependencies and their declared licenses. The UI bundles Inter and IBM Plex Mono via Fontsource. `npm run build` includes the project license, this notice and the original runtime dependency licenses in `dist/NOTICES.txt`. Keep that file and the copied model license at `dist/licenses/Apache-2.0.txt` with the compiled application.

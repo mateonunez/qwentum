@@ -6,6 +6,7 @@ import { searchRecords, proposalLink, derivedProposals } from '../library/record
 import { link, stamp } from '../library/Labels.js'
 import { labLink } from './contract.js'
 import { recordsForLab, screeningRecords, visual } from './replay.js'
+import { FilmLink } from '../films/Films.jsx'
 import Paired from './Paired.jsx'
 import { Region, Scenario } from './Scenarios.jsx'
 import './lab.css'
@@ -203,6 +204,7 @@ function Workspace({ record, records, data, settings, t, lang }) {
       <h2>
         <span>{record.screen?.revision ?? record.id}</span> {record.title[lang]}
       </h2>
+      {!local && <FilmLink record={record} compact {...{ t, lang }} />}
       {mode === 'paired' ? (
         <details className="lxIntro">
           <summary>{t('Cosa cambia in questa versione?', 'What changes in this version?')}</summary>

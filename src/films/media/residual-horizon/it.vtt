@@ -1,0 +1,121 @@
+WEBVTT
+
+1
+00:00:00.633 --> 00:00:03.133
+Quanto futuro c’è in un singolo token?
+
+2
+00:00:03.400 --> 00:00:07.200
+Abbiamo provato a guardare due passi
+avanti, dentro Qwen4.
+
+3
+00:00:08.633 --> 00:00:11.900
+Osservo la luce del sole. Ascolto la voce
+del mare.
+
+4
+00:00:12.167 --> 00:00:16.467
+Fermiamoci su «la». Il token è identico,
+ma i due contesti sono diversi.
+
+5
+00:00:17.900 --> 00:00:22.500
+Ora prova a indovinare. Se dici «voce» al
+posto di «luce», sbagli il primo passo.
+
+6
+00:00:22.767 --> 00:00:27.167
+Ma puoi ancora indovinare il secondo. In
+entrambe le frasi arriva «del».
+
+7
+00:00:28.600 --> 00:00:33.667
+Prima di scrivere «la», il modello rappresenta il
+contesto con duemilaquarantotto numeri.
+
+8
+00:00:33.933 --> 00:00:39.867
+Immaginali come una freccia. La sua proiezione sui pesi
+di «la» determina il punteggio di quel token.
+
+9
+00:00:41.300 --> 00:00:44.767
+Togli quella proiezione. La freccia che
+resta è il residuo.
+
+10
+00:00:45.033 --> 00:00:49.767
+Due stati possono dare lo stesso punteggio a
+«la» e conservare residui diversi.
+
+11
+00:00:51.200 --> 00:00:55.900
+Nei dati di sei domande abbiamo isolato
+seicentocinquantasette posizioni.
+
+12
+00:00:56.167 --> 00:01:02.133
+Il token immediato era obbligato. Più esempi, presi da
+altre domande, finivano con gli stessi token.
+
+13
+00:01:02.400 --> 00:01:07.533
+Il testo mette insieme le loro previsioni. La
+geometria sceglie lo stato più simile.
+
+14
+00:01:08.967 --> 00:01:14.567
+Un passo avanti, il testo indovina settantasette
+volte. Lo stato interno, novantacinque.
+
+15
+00:01:14.833 --> 00:01:18.200
+Due passi avanti, il confronto è ventuno
+a trentacinque.
+
+16
+00:01:18.467 --> 00:01:21.900
+Per indovinarli entrambi, scendiamo a
+nove contro sedici.
+
+17
+00:01:23.333 --> 00:01:28.633
+E il residuo? In un confronto più ampio, lo
+stato completo indovina centoventuno volte.
+
+18
+00:01:28.900 --> 00:01:34.333
+Togliendo la direzione del token attuale,
+arriviamo a centoventi. Quasi lo stesso risultato.
+
+19
+00:01:35.767 --> 00:01:40.533
+Con altri due semi, sulle stesse sei domande,
+il vantaggio sul primo passo scompare.
+
+20
+00:01:40.800 --> 00:01:46.533
+Sulla coppia, lo stato indovina sette volte su
+cinquecentocinquantaquattro. Il testo, zero.
+
+21
+00:01:47.967 --> 00:01:54.867
+Anche scegliendo a posteriori solo le previsioni riuscite,
+copriremmo al massimo centodue posizioni su tremilaventi.
+
+22
+00:01:55.133 --> 00:01:59.800
+Resta il costo della verifica.
+L’accelerazione reale è ancora da
+misurare.
+
+23
+00:02:01.233 --> 00:02:03.867
+Abbiamo una traccia a due passi di
+distanza.
+
+24
+00:02:04.133 --> 00:02:09.067
+La prossima prova è riconoscere quando fidarci
+di quella traccia, su domande mai viste.

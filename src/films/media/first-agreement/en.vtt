@@ -1,0 +1,64 @@
+WEBVTT
+
+1
+00:00:00.633 --> 00:00:04.333
+If three answers agree, is it safe to
+stop reasoning?
+
+2
+00:00:04.600 --> 00:00:08.067
+We tested this idea on Qwen4.
+
+3
+00:00:09.500 --> 00:00:14.500
+We paused reasoning at 35 points across
+six questions.
+
+4
+00:00:14.767 --> 00:00:19.467
+At each point we requested an answer
+using three different random seeds.
+
+5
+00:00:20.900 --> 00:00:24.867
+At 20 points the three continuations
+picked the same option.
+
+6
+00:00:25.133 --> 00:00:28.767
+Ten times it was correct. Ten times it
+was wrong.
+
+7
+00:00:30.200 --> 00:00:36.300
+Follow one question. At 128 tokens a
+wrong answer is already very stable.
+
+8
+00:00:36.567 --> 00:00:41.633
+If we stop here, the chance of a correct
+answer is at most 23 percent.
+
+9
+00:00:41.900 --> 00:00:45.633
+At 512 tokens, it exceeds 91 percent.
+
+10
+00:00:47.067 --> 00:00:50.833
+What happens if we stop at the first
+three-way agreement?
+
+11
+00:00:51.100 --> 00:00:56.633
+In replay we recover one correct answer and lose
+two. We go from three out of six to two.
+
+12
+00:00:58.067 --> 00:01:00.900
+Agreement tells us how often a choice
+repeats.
+
+13
+00:01:01.167 --> 00:01:06.467
+To stop at the right moment we must predict
+whether continuing could still fix an error.
