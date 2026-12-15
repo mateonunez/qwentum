@@ -5,8 +5,34 @@ import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { Readable } from 'node:stream'
 import { EventEmitter } from 'node:events'
-import { benchDashboard, checkedReport, checkedTurns } from './benchDashboard.js'
+import { createHash } from 'node:crypto'
+import budget from '../benchmark/bench-ud-budget-v1.json' with { type: 'json' }
+import future from '../benchmark/bench-ud-future-v1.json' with { type: 'json' }
+import { benchDashboard, checkedReport, checkedTurns, installProgress, longRepeat } from './benchDashboard.js'
 import { defaultPlan, jobs, seal, currentRegistry } from '../src/home/contracts.js'
+
+test('Original budget pilot reads its own private grades. The general editor cannot launch it', async t => {
+  const { root, send, calls } = await harness(t)
+  const { digest } = budget
+  assert.equal((await send('check', {plan:budget})).status,400)
+  assert.equal((await send(digest)).data.live,null)
+  const dir = join(root, '.bench-cache','ud-study-v1','runs',digest)
+  const [job] = jobs(budget)
+  await mkdir(join(dir,'0'),{recursive:true})
+  const grade = {...row,...job, end:'submitted',reward:1}
+  for(const [name, data] of [
+    ['live',{...live,digest,state:'complete',rows:[grade]}], ['protocol',{digest:protocol}], ['plan',budget],
+    ['0/reasoning',{...trace,digest}],
+  ]) await writeFile(join(dir,name + '.json'),JSON.stringify(data),{mode:0o600})
+  assert.deepEqual((await send(digest)).data.live.rows,[grade])
+  assert.equal((await send(digest + '/turns/0')).data.turns[0].private,undefined)
+  await writeFile(join(dir,'live.json'),JSON.stringify({...live,digest}))
+  assert.equal((await send(digest)).status,400)
+  assert.deepEqual(calls,[])
+})
+
+import metal from '../benchmark/bench-ud-v1.json' with { type: 'json' }
+import baseline from '../benchmark/bench-baseline-plan.json' with { type: 'json' }
 
 const plan = await seal(defaultPlan())
 const { digest } = plan
@@ -129,6 +155,35 @@ async function harness(t) {
   }
   return { calls, send, root }
 }
+
+test('Future GPQA remains read-only. Report verified close counts and aggregate coverage only', async t => {
+  const { root, send, calls } = await harness(t)
+  const { digest } = future
+  const dir = join(root, '.bench-cache', 'ud-study-v1', 'runs', digest)
+  assert.equal((await send('check', { plan: future })).status, 400)
+  assert.equal((await send(digest)).data.live, null)
+  assert.deepEqual(calls, [])
+  const [job] = jobs(future)
+  const tokenIds = [...Array(10).fill(42), 248069, 32]
+  const sequenceHash = createHash('sha256').update(JSON.stringify(tokenIds)).digest('hex')
+  const grade = { ...row, ...job, end: 'submitted', naturalEnd: true, gpqaStatus: 'wrong', repeatTokens: 0 }
+  const source = { ...trace, digest, turns: [{ ...trace.turns[0], action: 'submit', tokenIds, sequenceHash }] }
+  const result = { tag, job, protocol, gpqaStatus: 'wrong', reward: 0, closes: 1, observation: [1,0,1,2],
+    coverage: { terminal: false, history: false, fourth: true } }
+  await mkdir(join(dir, '0'), { recursive: true })
+  for (const [name, obj] of [
+    ['live', { ...live, digest, rows: [grade] }], ['plan', future], ['protocol', { digest: protocol }],
+    ['0/reasoning', source], ['0/result', result],
+  ]) await writeFile(join(dir, name + '.json'), JSON.stringify(obj), { mode: 0o600 })
+  const view = (await send(digest)).data.live
+  assert.equal(view.rows[0].closes, 1)
+  assert.deepEqual(view.coverage[job.suite], { graded: 1, comparable: 1, terminal: 0, history: 0, fourth: 1 })
+  assert.doesNotMatch(JSON.stringify(view), /tokenIds|observation|sequenceHash/)
+  await rm(join(dir, '0/result.json'))
+  const missing = (await send(digest)).data.live
+  assert.equal(missing.coverage, null)
+  assert.equal(missing.rows[0].closes, 1)
+})
 test('only explicit same-origin approval of a preflighted digest can dispatch a job, once', async (t) => {
   const { send, calls } = await harness(t)
   assert.equal((await send('check', { plan }, 'http://foreign')).status, 400)
@@ -206,4 +261,37 @@ test('turn timings are optional, measured from generation start, and separate fr
     { first: NaN, seconds: 10 },
   ])
     assert.throws(() => read(timing))
+})
+
+test('Model staging exposes byte counts only and a receipt cannot waive a missing shard', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'ud-test-'))
+  try {
+    await writeFile(join(dir, metal.shards[1].file + '.part'), 'partial')
+    await writeFile(join(dir, 'receipt.json'), 'private')
+    assert.deepEqual(await installProgress(dir), {
+      bytes: 7, total: metal.shards.reduce((n, p) => n + p.bytes, 0), staged: false,
+    })
+  } finally {
+    await rm(dir, { recursive: true, force: true })
+  }
+})
+
+test('Only a submitted answer can score on the Original check', () => {
+  const graded = { ...row, ...jobs(baseline)[0], repeatTokens: 10 }
+  const report = (change) => checkedReport(baseline, {
+    ...live, digest: baseline.digest, rows: [{ ...graded, ...change }],
+  })
+  assert.equal(report({}).rows[0].repeatTokens, 10)
+  assert.equal(report({ end: 'submitted', reward: 1 }).rows[0].reward, 1)
+  for (const fields of [{ repeatTokens: 11 }, { reward: 1 }, { reward: 0.5 }, { end: 'turns' }])
+    assert.throws(() => report(fields))
+})
+
+test('Repetition audit handles long periods without using answer tokens', () => {
+  const block = Array.from({ length: 501 }, (_, i) => i)
+  const ids = [999, ...block, ...block, ...block, 0, 1, 2000]
+  assert.equal(longRepeat(ids, 1503), null)
+  assert.deepEqual(longRepeat(ids, ids.length), { start: 1, length: 1505, period: 501 })
+  assert.equal(longRepeat(Array(127).fill(1), 127), null)
+  assert.deepEqual(longRepeat(Array(130).fill(1), 128), { start: 0, length: 128, period: 1 })
 })

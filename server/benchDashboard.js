@@ -1,7 +1,16 @@
 // Loopback-only control surface. Never accept executable paths, shell commands or arbitrary task IDs.
-import { readFile, mkdir, open, rename, writeFile } from 'node:fs/promises'
+import { lstat, readFile, mkdir, open, rename, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { randomBytes } from 'node:crypto'
+import { homedir } from 'node:os'
+import { udOverview } from './udStudy.js'
+import campaign from '../benchmark/bench-ud-series-v2.json' with { type: 'json' }
+import budget from '../benchmark/bench-ud-budget-v1.json' with { type: 'json' }
+import future from '../benchmark/bench-ud-future-v1.json' with { type: 'json' }
+import series from '../benchmark/bench-ud-series-v1.json' with { type: 'json' }
+import metal from '../benchmark/bench-ud-v1.json' with { type: 'json' }
+import baseline from '../benchmark/bench-baseline-plan.json' with { type: 'json' }
+import pilot from '../benchmark/bench-ud-pilot.json' with { type: 'json' }
+import { createHash, randomBytes } from 'node:crypto'
 import { execFile, spawn } from 'node:child_process'
 import { promisify } from 'node:util'
 import { checkedEdits, checkedHashes, gpqaHistory, gpqaSnapshot, gpqaTrace } from './gpqaReport.js'
@@ -35,6 +44,30 @@ const check = (ok) => {
 const count = (n) => Number.isSafeInteger(n) && n >= 0
 const json = async (file) => JSON.parse(await readFile(file, 'utf8'))
 const base = (root) => join(root, '.bench-cache', 'bench-v2')
+
+// Only count bytes at the fixed local paths. File presence cannot authorize a run.
+export async function installProgress(dir) {
+  async function size(name) {
+    try {
+      const file = await lstat(join(dir, name))
+      check(file.isFile())
+      return file.size
+    } catch (e) {
+      if (e.code === 'ENOENT') return null
+      throw e
+    }
+  }
+  let bytes = 0, total = 0, complete = true
+  for (const part of metal.shards) {
+    const final = await size(part.file)
+    const present = final ?? await size(part.file + '.part') ?? 0
+    check(present <= part.bytes)
+    complete &&= final === part.bytes
+    total += part.bytes
+    bytes += present
+  }
+  return { bytes, total, staged: complete && (await size('receipt.json')) > 0 }
+}
 
 export function checkedReport(plan, live) {
   const list = jobs(plan)
@@ -79,6 +112,19 @@ export function checkedReport(plan, live) {
           count(r.generated) &&
           count(r.reasoning),
       )
+      if (job.suite.startsWith('gpqa-')) {
+        const status = { submitted: r.reward ? 'correct' : 'wrong', invalid: 'invalid', limit: 'unfinished' }
+        check(r.gpqaStatus === status[r.end] && typeof r.naturalEnd === 'boolean')
+        check(r.naturalEnd || r.generated === job.cap)
+        result.gpqaStatus = r.gpqaStatus
+        result.naturalEnd = r.naturalEnd
+      }
+      if (job.suite === 'baseline' || job.suite.startsWith('gpqa-')) {
+        check(count(r.repeatTokens) && r.repeatTokens <= r.reasoning)
+        check(['submitted', 'invalid', 'limit'].includes(r.end) && [0, 1].includes(r.reward))
+        check(r.reward === 0 || r.end === 'submitted')
+        result.repeatTokens = r.repeatTokens
+      }
       result.reward = r.reward
     }
     check(!(r.generated > job.cap || r.reasoning > r.generated))
@@ -140,9 +186,122 @@ export function checkedTurns(plan, live, index, data) {
   return { index, tag: row.tag, protocol: live.protocol, digest: plan.digest, turns }
 }
 
+// Matches benchmark/repetition.py. This second detector runs only on finished, local sequences.
+export function longRepeat(ids, limit) {
+  let best = null
+  for (let period = 1; period * 3 <= limit; period++) {
+    let count = period
+    for (let i = period; i < limit; i++) {
+      count = ids[i] === ids[i - period] ? count + 1 : period
+      if (count >= 128 && count >= 3 * period && count > (best?.length ?? 0)) {
+        best = { period, length: count, start: i + 1 - count }
+      }
+    }
+  }
+  return best
+}
+
+const repeatCache = new Map()
+async function scanCompleted(dir, plan, live, row) {
+  const key = JSON.stringify([dir, plan.digest, live.protocol, row.index, row.tag])
+  if (!repeatCache.has(key)) {
+    const data = await json(join(dir, String(row.index), 'reasoning.json'))
+    checkedTurns(plan, live, row.index, data)
+    check(data.turns.length === 1)
+    const { tokenIds, sequenceHash } = data.turns[0]
+    check(Array.isArray(tokenIds) && tokenIds.length === row.generated && tokenIds.every(count))
+    check(createHash('sha256').update(JSON.stringify(tokenIds)).digest('hex') === sequenceHash)
+    if (repeatCache.size >= 4096) repeatCache.clear()
+    const scan = { repeatScan: longRepeat(tokenIds, row.reasoning) }
+    if (plan.digest === future.digest) scan.closes = tokenIds.filter(id => id === 248069).length
+    repeatCache.set(key, scan)
+  }
+  Object.assign(row, repeatCache.get(key))
+}
+
+// Only report counts of covered pairs. Never return the observed alternatives or answer keys.
+async function passiveCoverage(dir, live) {
+  const panels = {}
+  for (const row of live.rows) {
+    if (row.variant !== future.observation.arm) continue
+    const result = await optional(join(dir, String(row.index), 'result.json'))
+    check(result?.tag === row.tag && result.protocol === live.protocol && result.job.index === row.index &&
+      result.job.cap === row.cap && result.reward === row.reward && count(row.closes) &&
+      result.job.id === row.id && result.job.variant === row.variant && result.job.suite === row.suite &&
+      result.gpqaStatus === row.gpqaStatus && result.closes === row.closes)
+    const totals = panels[row.suite] ??= { graded: 0, comparable: 0, terminal: 0, history: 0, fourth: 0 }
+    totals.graded++
+    if (result.coverage === null) continue
+    check(['correct', 'wrong'].includes(row.gpqaStatus))
+    totals.comparable++
+    for (const k of ['terminal', 'history', 'fourth']) {
+      check(typeof result.coverage?.[k] === 'boolean')
+      if (result.coverage[k]) totals[k]++
+    }
+  }
+  return panels
+}
+
+async function optional(file) {
+  try {
+    const stat = await lstat(file)
+    check(stat.isFile() && stat.uid === process.getuid() && !(stat.mode & 0o077) && stat.size <= 262144)
+    return await json(file)
+  } catch (e) {
+    if (e.code !== 'ENOENT') throw e
+    return null
+  }
+}
+
+// Return bounded development counters only. A research receipt can never supply campaign grades.
+async function udResearch(dir) {
+  const root = join(dir, 'future-native')
+  const ref = await optional(join(root, 'current.json'))
+  if (!ref) return null
+  check(ref.source === campaign.digest && typeof ref.study === 'string' && sha.test(ref.study) && count(ref.expires))
+  const folder = join(root, ref.study)
+  const status = await optional(join(folder, 'state.json'))
+  if (!status) return ref.expires > Date.now() ? { phase: 'planned' } : null
+  const stages = { preparing: 0, calibration: 6, pilot: 18, serial: 1, text: 1, signs: 1, repeat: 1, complete: 0, review: 0 }
+  check(status.study === ref.study && typeof status.phase === 'string' && Object.hasOwn(stages, status.phase))
+  const { phase, completed, total, updated } = status
+  check(total === stages[phase] && count(completed) && completed <= total && count(updated)
+    && count(status.deadline) && updated <= Math.ceil(Date.now() / 1000))
+  if (phase === 'complete') {
+    const receipt = await optional(join(folder, 'complete.json'))
+    check(receipt?.study === ref.study && ['calibration', 'pilot', 'exact'].every(k =>
+      typeof receipt.outputs?.[k] === 'string' && sha.test(receipt.outputs[k])))
+  } else if (Date.now() > status.deadline * 1000 || Date.now() - updated * 1000 > 1800_000) {
+    return { phase: 'review' }
+  }
+  return { phase, completed, total }
+}
+
+// A queue pointer can select a view, never grant permission or supply grades.
+export async function udCampaign(root) {
+  const dir = join(root, '.bench-cache', 'ud-study-v1')
+  const [handoff, plan, second] = await Promise.all([
+    optional(join(dir, 'handoff.json')), optional(join(dir, 'tasks.json')),
+    optional(join(dir, 'runs', campaign.digest, 'protocol.json')),
+  ])
+  if (handoff) check(handoff.source === series.digest && handoff.next === campaign.digest &&
+    ['waiting', 'screening', 'transfer', 'review', 'finished'].includes(handoff.state) &&
+    count(handoff.updated))
+  if (second) check(typeof second.digest === 'string' && sha.test(second.digest))
+  if (plan) check(plan.version === 6 && (await validate(plan)).digest === plan.digest && second)
+  const waiting = handoff?.state === 'waiting' && Date.now() - handoff.updated > 45000
+  const research = second && await udResearch(dir).catch(() => ({ phase: 'unavailable' }))
+  return { state: waiting ? 'stale' : handoff?.state ?? null, extended: !!second, tasks: plan,
+    ...(research && { research }) }
+}
+
 async function snapshot(root, digest) {
   check(typeof digest === 'string' && sha.test(digest))
-  const dir = join(base(root), digest)
+  const local = [series.digest, campaign.digest, future.digest, budget.digest].includes(digest) ||
+    (await optional(join(root, '.bench-cache', 'ud-study-v1', 'tasks.json')))?.digest === digest
+  const dir = local
+    ? join(root, '.bench-cache', 'ud-study-v1', 'runs', digest)
+    : join(base(root), digest)
   const raw = await json(join(dir, 'live.json')).catch((e) => {
     if (e.code === 'ENOENT') return null
     throw e
@@ -150,7 +309,16 @@ async function snapshot(root, digest) {
   if (!raw) return {}
   const plan = await validate(await json(join(dir, 'plan.json')))
   check(plan.digest === digest && (await json(join(dir, 'protocol.json'))).digest === raw.protocol)
-  return { dir, plan, live: checkedReport(plan, raw) }
+  check(local === (plan.version >= 5))
+  const live = checkedReport(plan, raw)
+  if (plan.capture && plan.lanes[0].suite.startsWith('gpqa-')) {
+    for (const row of live.rows) {
+      // A missing private trace leaves this separate diagnostic unmeasured.
+      await scanCompleted(dir, plan, live, row).catch(() => {})
+    }
+  }
+  if (digest === future.digest) live.coverage = await passiveCoverage(dir, live).catch(() => null)
+  return { dir, plan, live }
 }
 
 async function save(root, plan, gpqa) {
@@ -256,6 +424,10 @@ export function benchDashboard(root, services = { inspect, start }) {
     }
     res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
     try {
+      if (req.url === '/bench/ud-campaign' && req.method === 'GET')
+        return send(await udCampaign(root))
+      if (req.url === '/bench/ud-development' && req.method === 'GET')
+        return send({ summary: await udOverview(root) })
       const gpqa = req.url.startsWith('/bench/gpqa/')
       const url = gpqa ? req.url.replace('/bench/gpqa/', '/bench/') : req.url
       const get = gpqa ? gpqaSnapshot : snapshot
@@ -265,8 +437,13 @@ export function benchDashboard(root, services = { inspect, start }) {
       if (route && req.method === 'GET') {
         const [, digest, index] = route
         const { dir, plan, live } = await get(root, digest)
-        if (index == null)
+        if (index == null) {
+          const showInstall = !gpqa && !live && [baseline.digest, pilot.digest].includes(digest)
+          const installation = showInstall
+            ? await installProgress(join(homedir(), '.local/share/qwentum', metal.id)).catch(() => null)
+            : null
           return send({
+            ...(installation && { installation }),
             ...(gpqa && plan ? { plan } : {}),
             live: live ?? null,
             pending: worker?.digest === digest,
@@ -274,6 +451,7 @@ export function benchDashboard(root, services = { inspect, start }) {
             ...(worker?.gpqa ? { gpqaWorker: worker.digest } : {}),
             failed: last?.digest === digest && last.failed,
           })
+        }
         check(live)
         if (gpqa) return send(await gpqaTrace({ dir, plan, live }, +index))
         return send(checkedTurns(plan, live, +index, await json(join(dir, index, 'reasoning.json'))))
@@ -298,6 +476,8 @@ export function benchDashboard(root, services = { inspect, start }) {
       }
       if (url === '/bench/check') {
         const plan = await (gpqa ? validateRun : validate)(data.plan)
+        // The sealed series uses its own operator CLI. Never write it into bench-v2.
+        check(gpqa || plan.version < 5)
         const until = gpqa ? data.until : null
         if (gpqa) check(['short', 'long'].includes(until))
         const file = await save(root, plan, gpqa)
