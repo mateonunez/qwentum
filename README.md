@@ -42,7 +42,7 @@ On a [prepared operator Mac](docs/gpqa-screening.md), **Check plan** rebuilds th
 
 [Home](http://127.0.0.1:5173/#home/live/en) shows the next decision. [Short](http://127.0.0.1:5173/#home/ud-round-short/plan/en), [Long](http://127.0.0.1:5173/#home/ud-round-long/plan/en) and [official benchmarks](http://127.0.0.1:5173/#home/official/plan/en) share one layout. Choose versions in **Plan**, inspect **Questions & reasoning**, then check **Ranking** and **Analysis**.
 
-On a prepared Mac, open [Decisions](http://127.0.0.1:5173/#home/decisions/P119/en) and choose **Add to Short** for a reviewed contract. Change the picks or carry them forward. A plus marks a manual exception. Saving preserves prior measurements. GPQA requires a separate launch confirmation. Official picks are nominations for review. See the [operator guide](docs/grouped-gpqa.md) and [decision criteria](docs/decisions.md).
+On a prepared Mac, open [Decisions](http://127.0.0.1:5173/#home/decisions/P119/en) and choose **Add to Short** for a reviewed contract. Change the picks or carry them forward. The **Manual** label identifies exceptions to the selection rule. Saving preserves prior measurements. GPQA requires a separate launch confirmation. Official picks are nominations for review. See the [operator guide](docs/grouped-gpqa.md) and [decision criteria](docs/decisions.md).
 
 | Goal | Start here | Available with a fresh checkout |
 | --- | --- | --- |

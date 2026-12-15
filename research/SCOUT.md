@@ -12,6 +12,12 @@ A research agent proposes one falsifiable change. The main reviewer checks its s
 4. The main reviewer independently checks the source, searches for counterexamples, checks the protocol and asks whether a cheaper control explains the finding. Record the proposal before reviewing it. Use its returned digest to bind the review. State the smallest measurement that could change the decision.
 5. Check the saved decision with `list`. Return the local permalink `#home/decisions/<id>/en`. If no useful change emerged, report why and leave the inbox untouched. Do not edit frozen records, launch a model, run a grader, alter a queue or create repository history.
 
+## Check the handoff in Home
+
+A chat handoff alone is invisible to Home. When a distinct proposal merits review, the research agent or reviewer records it once using the CLI below. Check for an existing revision first. Use the exact parent revision (for example `P118.v1`) to link both directions. Keep a single proposal ID across review, and retain the digest returned by submission.
+
+In **Decisions → Research and results**, the **Agent** filter shows the private inbox. Check that the submitted ID appears as **Needs review**, then verify the matching review and next step at the same link. The inbox refreshes every fifteen seconds while visible. The separate GPQA readout uses registered contracts and matched results only. A review never changes the roster. A follow-up cannot inherit the parent’s results.
+
 ## Private notes
 
 The [CLI](../scripts/scout.mjs) accepts a single UTF-8 JSON object on standard input. The output of `submit` and `review` contains an ID and a SHA-256 digest. The local development server reads the inbox. The public website has no access to it.

@@ -6,6 +6,14 @@
 
 **Start with the decision that would change your next experiment.** Does a method fix a wrong answer, avoid an invalid response, save work or reproduce the same output faster? Each claim needs its own control. The plan stays fixed when a new idea arrives.
 
+## Reading Decisions
+
+**Research and results** brings unreviewed agent notes, registered GPQA contracts and their follow-ups into one list. **Needs review** includes open catalog items and local drafts. **Agent** shows submissions from the private inbox. **Results** shows proposals with a linked measurement, including separate development diagnostics. Check the source and revision before interpreting the status.
+
+- On the operator Mac, GPQA refreshes every five seconds and the inbox every fifteen seconds while visible. The timestamp shows when both sources were last checked. The refresh button rechecks both sources. A conversation alone creates no record. Follow the [research handoff](../research/SCOUT.md) to submit and review a note.
+- Open [P119](http://127.0.0.1:5173/#home/decisions/P119/en) or [P112](http://127.0.0.1:5173/#home/decisions/P112/en) for the latest complete paired result per version. A selected Long candidate can still have no Long score. A manual selection leaves the screening decision intact. **Method and sources** retains the original assessment. Related reviews point to the exact parent revision.
+- P106.v2 measures extra reads only. P117 and P118 show [native development evidence](../research/screen/NATIVE-STUDY.md). These observations cannot qualify an arm. The public build uses checked-in evidence and browser drafts, with no private inbox or operator results.
+
 ## Research and screening
 
 1. **Research.** Search by code, name, mechanism or source. Filter by origin and status. A research agent supplies a bilingual note with a prediction, cost, control and falsifier. The reviewer binds a decision to that exact revision. Only a development decision opens a prefilled draft. Keep a proposal, a replay and a registered hypothesis distinct. [Local instructions](../research/SCOUT.md).

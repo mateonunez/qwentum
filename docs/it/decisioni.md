@@ -6,6 +6,14 @@
 
 **Parti dalla decisione che cambierebbe la prossima prova.** Il metodo corregge una risposta errata, evita un formato invalido, riduce il lavoro o riproduce la stessa sequenza più velocemente? Ogni obiettivo richiede un controllo adatto. Quando arriva una nuova idea il piano in corso resta invariato.
 
+## Come leggere Decisioni
+
+**Ricerca e prove** riunisce le note in attesa di revisione, i contratti GPQA e i loro sviluppi. **Da valutare** comprende anche le proposte aperte del catalogo e le bozze locali. **Agente** mostra le proposte ricevute nella casella privata. **Esiti** mostra le proposte con misure collegate, inclusa la diagnostica di sviluppo. Verifica origine e revisione prima di interpretare lo stato.
+
+- Sul Mac, a pagina visibile, i risultati GPQA si aggiornano ogni cinque secondi e le note ogni quindici. L’orario indica l’ultima lettura comune delle fonti. Il pulsante di aggiornamento le ricontrolla entrambe. Una conversazione da sola non crea una scheda. Segui il [passaggio di consegne](../../research/SCOUT.md) per depositare e valutare una nota.
+- Apri [P119](http://127.0.0.1:5173/#home/decisions/P119/it) o [P112](http://127.0.0.1:5173/#home/decisions/P112/it) per vedere l’ultimo confronto completo e abbinato per versione. Una candidata nel piano Esteso può ancora essere in attesa di misura. La selezione manuale conserva l’esito dello screening. **Metodo e fonti** conserva la valutazione iniziale. Le revisioni collegate puntano alla versione esatta di partenza.
+- P106.v2 misura soltanto letture aggiuntive. P117 e P118 mostrano lo [studio nativo di sviluppo](studio-nativo.md). Queste osservazioni non qualificano una variante. Il sito pubblico usa dati inclusi nel progetto e bozze del browser, senza accesso alla casella privata o agli esiti del Mac.
+
 ## Ricerca e screening
 
 1. **Ricerca.** Cerca per codice, nome, meccanismo o fonte. Filtra per origine e stato. Un agente propone una scheda bilingue con previsione, costo, controllo e criterio di scarto. Chi la esamina lega una decisione a quella revisione. Solo il passaggio a sviluppo permette di aprire una bozza precompilata. Tieni distinti proposta, simulazione su tracce e ipotesi registrata. [Istruzioni locali](../../research/SCOUT.md).
