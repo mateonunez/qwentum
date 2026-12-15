@@ -6,6 +6,7 @@ import { shortPlan, emptyDraft, validDraft, validNomination, selectionBoard, com
 import { linkedPanel } from '../src/home/divergence.js'
 import { udOverview } from './udStudy.js'
 import { researchInbox, confirmationPool, localConfirmation } from './researchInbox.js'
+import { changeSchedule, scheduleView } from './runSchedules.js'
 import target from '../benchmark/ud-official-128-v1.json' with { type: 'json' }
 import campaign from '../benchmark/bench-ud-series-v2.json' with { type: 'json' }
 import budget from '../benchmark/bench-ud-budget-v1.json' with { type: 'json' }
@@ -366,6 +367,13 @@ export async function saveSelection(root, data) {
     JSON.stringify(await selectionFile(root)) === JSON.stringify(data.previous) &&
     !(await optional(join(dir, 'round-long-v1.json'))))
   check((await validate(await json(join(dir, 'runs', campaign.digest, 'plan.json')))).digest === campaign.digest)
+  // An armed first Long round is already approved even before its first receipt.
+  // An operator may still save a separate revision alongside it.
+  if ((await readdir(dir)).some(name => name === 'schedules-v1' || name.startsWith('local.qwentum.gpqa-long-'))) {
+    const board = await roundView(root)
+    check(!(await scheduleView(root,board)).some(s => s.stage === 'long' && s.revision === 1 &&
+      ['scheduled','starting','inactive'].includes(s.state)))
+  }
   const tmp = join(dir, 'selection-' + token() + '.tmp')
   await writeFile(tmp, JSON.stringify(data.next) + '\n', { flag: 'wx', mode: 0o600 })
   await rename(tmp, join(dir, 'round-selection-v1.json'))
@@ -600,7 +608,7 @@ async function nativeCheck(root, group) {
   return JSON.parse(stdout)
 }
 
-export function groupRelease(board, digest) {
+export function groupRelease(board, digest, {future = false} = {}) {
   check(board.valid && sha.test(digest))
   const item = board.groups.find(g => g.plan.digest === digest)
   const plan = item?.plan ?? board.frozen ?? board.readyLong
@@ -609,7 +617,9 @@ export function groupRelease(board, digest) {
     ['gpqa-short','gpqa-long'].includes(plan.lanes[0].suite))
   if (plan.lanes[0].suite === 'gpqa-long') check(board.short?.state === 'complete')
   check(!report || ['paused','pressure','storage','watchdog'].includes(report.state))
-  check(![board.short,board.long,...board.groups.map(g => g.report)].some(r =>
+  // Read-only preparation of a later revision may happen while a different
+  // group runs. Dispatch always calls this again with the strict default.
+  check(future || ![board.short,board.long,...board.groups.map(g => g.report)].some(r =>
     r && ['running','preparing','checking','power'].includes(r.state)))
   return {stage:plan.stage ?? 'long',revision:plan.revision,session:report?.session ?? null,
     digest, jobs:jobs(plan).length}
@@ -651,8 +661,18 @@ async function body(req) {
   return JSON.parse(Buffer.concat(chunks).toString('utf8'))
 }
 
+export const groupServices = { board:roundView, release:groupRelease, nativeCheck, start }
+
 // Tokens are process-local, single-use, short-lived and specific to the checked plan.
 export function benchDashboard(root, services = { inspect, start, nativeCheck }) {
+  const scheduling = { ...groupServices, ...services }
+  async function immediateGroup(digest, deadline) {
+    const board = await roundView(root)
+    const windows = await scheduleView(root,board,scheduling)
+    check(!windows.some(s => s.stage !== 'official' && ['scheduled','starting','inactive'].includes(s.state) &&
+      (s.digest === digest || s.start < deadline && s.deadline > Date.now()/1000)))
+    return groupRelease(board,digest)
+  }
   let savingSelection = false
   let grant,
     worker,
@@ -665,11 +685,24 @@ export function benchDashboard(root, services = { inspect, start, nativeCheck })
     }
     res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
     try {
-      if (req.url === '/bench/round' && req.method === 'GET') return send(await roundView(root))
-      if (req.url === '/bench/overview' && req.method === 'GET') {
+      if (['/bench/round','/bench/overview'].includes(req.url) && req.method === 'GET') {
         const board = await roundView(root)
+        try { board.schedules = await scheduleView(root,board,scheduling) }
+        catch { board.scheduleError = true }
+        if (req.url === '/bench/round') return send(board)
         const previous = await previousActivity(root).catch(() => ({ state:'unavailable' }))
         return send({ ...board, previous })
+      }
+      if (req.url === '/bench/schedule' && req.method === 'POST') {
+        check(!savingSelection && !launching)
+        savingSelection = true
+        try {
+          const input = await body(req)
+          return send(await changeSchedule(root,input,scheduling))
+        } catch (error) {
+          const code = error.reason ?? 'unavailable'
+          return send({error:code},code === 'conflict' ? 409 : 400)
+        } finally { savingSelection = false }
       }
       if (['/bench/round','/bench/groups'].includes(req.url) && req.method === 'POST') {
         check(!savingSelection)
@@ -742,7 +775,7 @@ export function benchDashboard(root, services = { inspect, start, nativeCheck })
       if (url === '/bench/groups/check') {
         check(!gpqa && !worker && !launching && Object.keys(data).sort().join() === 'deadline,digest' &&
           Number.isSafeInteger(data.deadline) && data.deadline > Date.now()/1000)
-        const group = groupRelease(await roundView(root), data.digest)
+        const group = await immediateGroup(data.digest,data.deadline)
         const result = await services.nativeCheck(root,group)
         check(result.launched === false && result.jobs === group.jobs && result.plan === group.digest &&
           sha.test(result.approval) && !worker && !launching && data.deadline > Date.now()/1000)
@@ -800,7 +833,7 @@ export function benchDashboard(root, services = { inspect, start, nativeCheck })
           grant.digest === data.approve &&
           Date.now() < grant.expires &&
           !worker &&
-          !launching,
+          !launching && !savingSelection,
       )
       const { file, digest, protocol, until, group } = grant
       grant = null
@@ -808,7 +841,7 @@ export function benchDashboard(root, services = { inspect, start, nativeCheck })
       try {
         if (group) {
           check(until === data.deadline && until > Date.now()/1000 &&
-            JSON.stringify(groupRelease(await roundView(root),digest)) === JSON.stringify(group))
+            JSON.stringify(await immediateGroup(digest,until)) === JSON.stringify(group))
         }
         const output = group ? join(rounds(root),'group-' + digest) : file
         const child = await services.start(root, output, digest, protocol, gpqa, until, group)
