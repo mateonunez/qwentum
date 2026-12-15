@@ -40,6 +40,8 @@ On a [prepared operator Mac](docs/gpqa-screening.md), **Check plan** rebuilds th
 
 ## Plan a comparison
 
+[Home → Decisions](http://127.0.0.1:5173/#home/decisions/en) follows an idea from its source to a paired test. See [how to reject, isolate or replicate a result](docs/decisions.md) and [what can run in one evening](docs/evening.md). The browser can review evidence without starting inference.
+
 | Goal | Start here | Available with a fresh checkout |
 | --- | --- | --- |
 | Understand an edit | [Lab](http://127.0.0.1:5173/#lab/weights/en) | Inspect a BF16 weight slice, change the angle and phase, save a browser experiment. |

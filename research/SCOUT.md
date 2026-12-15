@@ -1,0 +1,37 @@
+# Research agent handoff
+
+[Operator guide](../docs/decisions.md) · [Guida in italiano](../docs/it/decisioni.md) · [Home](http://127.0.0.1:5173/#home/decisions/en)
+
+A research agent proposes one falsifiable change. The main reviewer checks its source, novelty, evidence and cost separately. Neither role can register a benchmark arm through this interface. A clean checkout has no notes, scheduled tasks or model dependency.
+
+## One research cycle
+
+1. Read `AGENTS.md`, the [catalog](../public/docs/README.md), current protocols, negative results and `node scripts/scout.mjs list`. Review pending work before looking for another idea.
+2. Use a primary source. Compare against the closest existing mechanism and its simplest control. Describe the data available **at the decision time**. Count prefill, extra branches, sampling, verification, rollback, setup and active time when applicable. Never use a future output to select an action. Treat any post hoc choice as discovery.
+3. Return at most one distinct proposal to the main reviewer. Supply a prediction, a failure condition and the specific task where it could help. Skip it if the cause is already covered or the only support is a reused score. Never run downloaded snippets. Keep prompts, keys, traces, private paths and credentials out of notes and searches.
+4. The main reviewer independently checks the source, searches for counterexamples, checks the protocol and asks whether a cheaper control explains the finding. Record the proposal before reviewing it. Use its returned digest to bind the review. State the smallest measurement that could change the decision.
+5. Check the saved decision with `list`. Return the local permalink `#home/decisions/<id>/en`. If no useful change emerged, report why and leave the inbox untouched. Do not edit frozen records, launch a model, run a grader, alter a queue or create repository history.
+
+## Private notes
+
+The [CLI](../scripts/scout.mjs) accepts a single UTF-8 JSON object on standard input. The output of `submit` and `review` contains an ID and a SHA-256 digest. The local development server reads the inbox. The public website has no access to it.
+
+```sh
+node scripts/scout.mjs list
+node scripts/scout.mjs submit < "$private/proposal.json"
+node scripts/scout.mjs review < "$private/review.json"
+```
+
+Keep inputs outside version control. The [validator](../server/researchInbox.js) rejects unknown fields, control characters, empty strings, outsize records and overwrites. Each bilingual value is an object with exactly two single-line strings, `en` and `it`, each at most 600 characters. Titles allow 100. Maximum document size is 16 KiB.
+
+| Proposal field | Value |
+| --- | --- |
+| `id` | Lowercase slug of 3–44 letters, digits or hyphens starting with a letter, followed by `.v1`. Increment the version for any revision. |
+| `parent` | Original, an H/R/P record or a prior note ID. From v2 onward use the immediate predecessor. A reviewer verifies external lineage. |
+| `goal`, `reference` | One of `quality`, `speed`, `exact` and an explicit reference such as `Original`. |
+| `source` | Research URL allowed by [citationHref](../src/home/intake.js). Verify the paper supports the mechanism. |
+| `title`, `mechanism`, `prediction`, `control`, `falsifier`, `cost` | Six bilingual values. Separate observed results, estimates and missing evidence. |
+
+A review has only `id`, `sourceDigest` from submission, `decision`, plus bilingual `reason` and `next`. Use `develop` for a testable idea, `isolate` for an ambiguous mechanism, `hold` for missing evidence or prerequisites and `reject` for a falsified revision. Only a matching `develop` review can prefill a local proposal. New hypotheses still require a separately reviewed implementation.
+
+Under `.bench-cache/research-inbox-v1`, private files are linked into place once. The CLI writes one proposal and at most one review per revision. SHA-256 prevents accidental mismatches. It cannot certify independent authorship, publication time or the scientific claim. A new review of a changed idea needs a new revision. See the [synthetic examples](../server/researchInbox.test.js) and [confirmation tests](screen/confirmation.test.js).

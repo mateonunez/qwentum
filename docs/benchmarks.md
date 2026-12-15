@@ -4,6 +4,8 @@
 
 ## Find a run
 
+Start with the [evening plan](evening.md) for estimates and the order of approvals. Open [Decisions](decisions.md) to review the research, reasons for a hold and requirements for a fresh comparison.
+
 [Home](http://127.0.0.1:5173/#home/live/en) separates two decisions. [GPQA screening](http://127.0.0.1:5173/#home/ud-future/en) compares hypotheses on Short and Long. Use the comparison menu for Future, the previous selection and Compact Q8. Each run keeps its own denominator. The counters show how many trials received a grade. Open the ranking, then a question and its recorded reasoning to investigate a result.
 
 [Official benchmarks](http://127.0.0.1:5173/#home/ud-tasks/en) groups the math and coding tasks. Choose a suite to filter the budget, reasoning and results. These are local samples of the named benchmarks. [Local plans](http://127.0.0.1:5173/#home/plans/en) under **Tools** keeps editable drafts separate. Opening a page never starts a run.

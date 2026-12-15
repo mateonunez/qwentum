@@ -6,6 +6,7 @@
 
 ### Lab and reports
 
+- [Decisions](docs/decisions.md) connects research notes, GPQA outcomes and paired validation on two disjoint sets of questions. The [evening plan](docs/evening.md) estimates remaining work from local measurements and keeps both launches manual.
 - [GPQA screening](docs/gpqa-screening.md) brings paired Short and Long evidence to Home. Select catalog methods and local revisions, import development measurements and prepare a separate validation on unseen questions.
 
 - Explore a weight transformation, inspect its BF16 rounding and compare it with the [local paired test](benchmark/README.md).

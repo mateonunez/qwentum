@@ -4,6 +4,7 @@
 
 | Voglio… | Da dove parto |
 | --- | --- |
+| Decidere quali idee meritano un altro test | [Decisioni](it/decisioni.md) · [Piano serale](it/serata.md) · [Contratto per gli agenti](../research/SCOUT.md) |
 | Riprodurre il grafico di un’ipotesi | [Laboratorio](http://127.0.0.1:5173/#lab/it) · [Leggere un grafico e salvare una revisione](it/ipotesi.md#contratto-del-lab) |
 | Capire quando un token cambia la risposta | [P116 · Protocollo e risultati](it/primo-passaggio.md) · [Laboratorio](http://127.0.0.1:5173/#lab/view/P116/it) |
 | Leggere i risultati nativi | [Sensibilità al campionamento, uscite P118 e sequenze P117](it/studio-nativo.md) |

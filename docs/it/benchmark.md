@@ -4,6 +4,8 @@
 
 ## Trovare una prova
 
+Il [piano serale](serata.md) mostra le stime e l’ordine delle autorizzazioni. In [Decisioni](decisioni.md) trovi la ricerca, i motivi di una sospensione e i requisiti per un confronto su domande nuove.
+
 [Home](http://127.0.0.1:5173/#home/live/it) separa due decisioni. [Screening GPQA](http://127.0.0.1:5173/#home/ud-future/it) confronta le ipotesi su Breve ed Esteso. Il menu dei confronti permette di passare da Future alla selezione precedente e a Compact Q8. Ogni confronto conserva il proprio denominatore. I contatori indicano quante prove hanno ricevuto una valutazione. Dalla classifica puoi aprire una domanda e consultarne il ragionamento registrato.
 
 [Benchmark ufficiali](http://127.0.0.1:5173/#home/ud-tasks/it) raccoglie i compiti di matematica e coding. Scegli una suite per filtrare budget, ragionamento e risultati. Si tratta di campioni locali dei benchmark indicati. In **Strumenti** trovi le bozze modificabili sotto [Piani locali](http://127.0.0.1:5173/#home/plans/it). Aprire una pagina lascia ferme le prove.

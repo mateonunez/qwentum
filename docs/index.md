@@ -4,6 +4,7 @@
 
 | I want to… | Start here |
 | --- | --- |
+| Decide which ideas need another test | [Decisions](decisions.md) · [Evening plan](evening.md) · [Research agent handoff](../research/SCOUT.md) |
 | Reproduce a hypothesis visually | [Lab](http://127.0.0.1:5173/#lab/en) · [Reading a graph and saving a revision](HYPOTHESES.md#lab-contract) |
 | Inspect how one token changes a forced answer | [P116 protocol and results](../research/screen/FIRST-PASSAGE.md) · [Interactive Lab](http://127.0.0.1:5173/#lab/view/P116/en) |
 | Read the measured native results | [Sampler sensitivity, P118 exits and P117 sequence checks](../research/screen/NATIVE-STUDY.md) |
