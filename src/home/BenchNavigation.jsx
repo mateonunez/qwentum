@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import {
-  Activity, ArrowUpRight, ChevronDown, FlaskConical, LayoutDashboard,
+  Activity, ArrowUpRight, ChevronDown, FlaskConical, GitPullRequest, LayoutDashboard,
   LibraryBig, Menu, Plus, Radar, SlidersHorizontal, Trophy, X,
 } from 'lucide-react'
 import { screeningLink, screeningRuns, sections } from './benchSections.js'
@@ -26,7 +26,8 @@ export function WorkspaceNav({ t, section, gpqaWorker }) {
   const [expanded, setExpanded] = useState(false)
   const href = path => '#home/' + path + t('/it', '/en')
   const destinations = [
-    ['overview', LayoutDashboard, t('Panoramica', 'Overview')],
+    ['overview', LayoutDashboard, t('Panoramica', 'Overview'), t('Sintesi','Overview')],
+    ['decisions', GitPullRequest, t('Decisioni', 'Decisions')],
     ['screening', Radar, t('Screening GPQA', 'GPQA screening'), 'GPQA'],
     ['official', Trophy, t('Benchmark ufficiali', 'Official benchmarks'), t('Ufficiali', 'Official')],
   ]

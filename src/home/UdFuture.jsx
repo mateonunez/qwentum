@@ -54,6 +54,7 @@ export function FuturePlan({ t }) {
     <div className="ufIntro">
       <h2 id="uf-title"><FlaskConical />{t('Ipotesi in prova', 'Hypotheses under test')}</h2>
       <a href={futureLink('P112', language)}>P112 · {t('Metodo','Method')} <ArrowUpRight /></a>
+      <a href={'#home/decisions/gpqa/' + language}>{t('Criteri ed esiti','Rules and outcomes')} <ArrowUpRight /></a>
     </div>
     <p>{t('Dopo la prima chiusura confrontiamo tre regole. Originale resta il riferimento comune.',
       'After the first close we compare three rules. Original is the common reference.')}</p>

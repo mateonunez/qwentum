@@ -26,7 +26,7 @@ export function routeFor(hash) {
   if (/^hypotheses\/research\/[a-z0-9-]+$/.test(path)) return path + language
   if (/^home\/gpqa(?:\/[\w.+°-]+)?$/.test(path)) return path + language
   if (/^home\/compare\/[\w.+-]+$/.test(path)) return path + language
-  if (/^home\/propose(?:\/[\w.+-]+)?$/.test(path)) return path + language
+  if (/^home\/(?:decisions|propose)(?:\/[\w.+-]+)?$/.test(path)) return path + language
   if (/^home\/screen\/D\d{3,}$/.test(path)) return path + language
   if (/^hypotheses(?:\/[\w.+°-]+)?$/.test(path)) return path + language
   if (/^home\/(live|screen|review|baseline|ud-gpqa|plans|ud-(?:study|all|future)(?:-short|-long)?|ud-tasks(?:-terminal|-deepswe|-nl2repo|-128)?|gpqa-short|gpqa-long|terminal|deepswe|nl2repo|(?:v[123]-)?(?:short|long)(?:\/E\d+\/[\w.+°-]+)?)$/.test(path))

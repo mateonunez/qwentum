@@ -285,12 +285,17 @@
   .wsCardIntro {margin:17px 0 13px;}
   .wsCardIntro p {min-height:0;}
 }
-@media(max-width:620px){
+@media(max-width:760px){
   .wsRail nav.wsMainNav a b { display:block; font-weight:550; }
   .wsRail nav.wsMainNav a span { display:none; }
   .wsRail nav.wsMainNav a { justify-content:center; flex:1; padding:7px; font-size:12px; gap:6px; }
   .wsRail nav a svg { width:15px; height:15px; }
   .wsRail .wsTools a { font-size:12px; padding:9px 6px; gap:6px; }
+}
+@media(max-width:510px) {
+  .wsRail nav.wsMainNav a svg { display:none; }
+  .wsRail nav.wsMainNav a {padding-inline:3px;}
+  .wsRail .wsExpand {min-width:36px;padding:8px;}
 }
 @media(max-width:385px){
   .wsCard footer .wsTrial {order:1;}

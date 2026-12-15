@@ -11,6 +11,7 @@ import first from '../../benchmark/bench-ud-series-v1.json' with { type: 'json' 
 import { runStatus, suiteKind, shortCap } from './benchWorkspace.js'
 import { overviewReport, screeningLink } from './benchSections.js'
 import { WorkspaceNav } from './BenchNavigation.jsx'
+import EveningPlan from './EveningPlan.jsx'
 import { useRun } from './useRun.js'
 
 const icons = { terminal: Sigma, deepswe: Braces, nl2repo: FolderGit2, 'gpqa-short': Clock3, 'gpqa-long': Layers }
@@ -112,6 +113,8 @@ export default function BenchOverview({ lang, queue, saved, blocked }) {
         <Activity /><b>{live[2]}</b><span>{latest ? latest.variant + ' · ' + latest.id : runStatus(live[0].state,t)}</span>
         <strong>{t('Segui live','Follow live')} <ArrowRight /></strong>
       </a>}
+      <EveningPlan lang={lang} pilot={queue.pilot} handoff={queue.state} tasks={tasks?.record} budget={followup.record}
+        previous={previous.record} future={screen.record} />
       <div className="wsCards">
         <WorkspaceCard lang={lang} report={screen} href={suite => href(screeningLink('ud-future', suite))}
           description={t('H39 e H39.1 riducono le doppie chiusure senza perdere risposte corrette?',

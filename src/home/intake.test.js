@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { cohortKey, localCandidates, readSelection } from './gpqa.js'
 import {
   addProposal,
+  agentSeed,
   catalogueHref,
   citationHref,
   draftKey,
@@ -29,6 +30,26 @@ function storage() {
     getItem: (key) => values.get(key) ?? null,
   }
 }
+
+test('Only a matching development review can suggest editable text with its own lineage', () => {
+  const digest = '2'.repeat(64)
+  const text = {it:'Ipotesi di prova',en:'Example hypothesis'}
+  const note = {
+    id:'test-route.v1',digest,reference:'Original',source:'https://arxiv.org/abs/2411.07180',
+    title:text,mechanism:text,control:text,prediction:text,falsifier:text,
+  }
+  for (const decision of ['isolate','hold','reject',undefined])
+    assert.equal(agentSeed({...note,review:{decision,sourceDigest:digest}},'en'),null)
+  assert.equal(agentSeed({...note,review:{decision:'develop',sourceDigest:'f'.repeat(64)}},'it'),null)
+  const seed = agentSeed({...note,review:{decision:'develop',sourceDigest:digest}},'it')
+  const fields = editorValues(null,seed)
+  const item = proposal('hypothesis',fields)
+  assert.equal(item.mechanism,text.it)
+  assert.match(item.id,/^P-local-/)
+  assert.equal(item.stage,'proposal')
+  assert.deepEqual(item.parents,['P-agent-test-route.v1'])
+  assert.equal(catalogueHref(item.parents[0],'en'),'#home/decisions/test-route.v1/en')
+})
 
 const form = {
   en: ' First hit ',

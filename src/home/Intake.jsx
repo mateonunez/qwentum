@@ -399,6 +399,9 @@ function Details({ selected, items, navigate, t, hidden, toggleVisibility }) {
         <small>{t(selected.title.en, selected.title.it)}</small>
       </div>
       <div className="qiBar">
+        <a className="hmBtn" href={'#home/decisions/' + ref(selected) + t('/it','/en')}>
+          <ListChecks /> {t('Decisioni', 'Decisions')}
+        </a>
         {selected.kind === 'hypothesis' && (
           <a className="hmBtn" href={labLink(ref(selected), t('it', 'en'))}>
             <FlaskConical /> {t('Apri nel Lab', 'Open in Lab')}

@@ -3,12 +3,14 @@ import { scheduleSummary } from './runReport.js'
 
 export const sections = {
   overview: 'live',
+  decisions: 'decisions',
   screening: 'ud-future',
   official: 'ud-tasks',
   plans: 'plans',
 }
 
 export function sectionOf(page) {
+  if (page === 'decisions') return 'decisions'
   if (page === 'live') return 'overview'
   if (page === 'ud-tasks' || page.startsWith('ud-tasks-')) return 'official'
   if (page === 'gpqa' || /^gpqa-(short|long)$/.test(page) || /^ud-(gpqa|all|study|future)(-|$)/.test(page)) return 'screening'

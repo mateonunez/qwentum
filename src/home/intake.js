@@ -5,7 +5,7 @@ import { validLab, labFromEditor } from '../lab/contract.js'
 const prefix = 'qwentum.home.proposal.v1.'
 const hiddenPrefix = 'qwentum.gpqa.hidden.v1.'
 const local = /^P-local-[a-f0-9]{8}$/
-const related = /^(?:[PRHD]\d[\w.+-]{0,40}|P-local-[a-f0-9]{8}\.v[1-9]\d{0,5})$/
+const related = /^(?:[PRHD]\d[\w.+-]{0,40}|P-local-[a-f0-9]{8}\.v[1-9]\d{0,5}|P-agent-[a-z][a-z0-9-]{2,43}\.v[1-9]\d{0,3})$/
 const baseline = /^(?:Original|H\d[\w.+-]{0,40})$/
 const fields = [
   'version',
@@ -195,9 +195,23 @@ export function editorValues(base, seed) {
 }
 
 export function catalogueHref(id, language) {
+  if (typeof id === 'string' && related.test(id) && id.startsWith('P-agent-'))
+    return '#home/decisions/' + id.slice(8) + (language === 'it' ? '/it' : '/en')
   if (typeof id !== 'string' || (id !== 'Original' && !(related.test(id) && /^[HRP]\d/.test(id)))) return null
   const record = id.replace(/^(P\d+)\.v\d+$/, '$1')
   return '#hypotheses/' + encodeURIComponent(record) + (language === 'it' ? '/it' : '/en')
+}
+
+// Only an independently reviewed development lead can prefill a proposal.
+// The operator still edits it, saves a local ID and decides how to test it.
+export function agentSeed(note, lang) {
+  if (!note || note.review?.decision !== 'develop' || note.review.sourceDigest !== note.digest ||
+      !/^[a-f0-9]{64}$/.test(note.digest) || !related.test('P-agent-'+note.id)) return null
+  return {
+    id:'P-agent-'+note.id, title:note.title, reference:note.reference, source:note.source,
+    mechanism:note.mechanism[lang], control:note.control[lang], criterion:note.prediction[lang],
+    falsifier:note.falsifier[lang],
+  }
 }
 
 // Imported citations are plain text unless the entire field points to a known research host.

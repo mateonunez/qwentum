@@ -53,6 +53,7 @@ import './home.css'
 import './bench.css'
 import './benchWorkspace.css'
 
+const Decisions = lazy(() => import('./Decisions.jsx'))
 const Screening = lazy(() => import('./GpqaScreen.jsx'))
 
 function Schedule({ lang: { t, fmt }, jobs, plan, source, feed, onPick, selected, configure, scope, visit }) {
@@ -713,6 +714,9 @@ export default function BenchHome({ section, english }) {
     <UltimaTips key={section} />
     <BenchOverview lang={lang} queue={queue} saved={planForSection(repo, 'home/live')} blocked={blocked} />
   </>
+  if (section.split('/')[1] === 'decisions') return <Suspense fallback={<p role="status">…</p>}>
+    <Decisions lang={lang} selected={section.split('/')[2]} />
+  </Suspense>
   const plan = campaignPlan(queue, section, planForSection(repo, section))
   if (!plan) return <p role="alert">{lang.t('Piano locale non disponibile','Local plan unavailable')}</p>
   return (
