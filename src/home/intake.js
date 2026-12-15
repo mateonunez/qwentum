@@ -23,6 +23,7 @@ const fields = [
   'source',
 ]
 export const maxBytes = 32768
+export const proposalLimits = Object.freeze({ title: 90, reference: 42 })
 export const ref = (item) => item.id + '.v' + item.revision
 
 function check(ok, code = 'invalid') {
@@ -74,7 +75,7 @@ export function validateProposal(item) {
     )
   }
   check(
-    exact(title, ['en', 'it']) && [title.en, title.it].every((v) => text(v, 90) && !v.includes('\n')),
+    exact(title, ['en', 'it']) && [title.en, title.it].every((v) => text(v, proposalLimits.title) && !v.includes('\n')),
     'title',
   )
   check(typeof item.reference === 'string' && baseline.test(item.reference), 'reference')
@@ -157,9 +158,9 @@ export function setScreeningHidden(item, hidden, store = localStorage) {
 
 // A catalogue entry can suggest editable text, never an identity, stage or plan setting.
 const legacyLimits = {
-  en: 90,
-  it: 90,
-  reference: 42,
+  en: proposalLimits.title,
+  it: proposalLimits.title,
+  reference: proposalLimits.reference,
   parents: 350,
   mechanism: 1000,
   control: 1000,
@@ -210,7 +211,7 @@ export function agentSeed(note, lang) {
   return {
     id:'P-agent-'+note.id, title:note.title, reference:note.reference, source:note.source,
     mechanism:note.mechanism[lang], control:note.control[lang], criterion:note.prediction[lang],
-    falsifier:note.falsifier[lang],
+    falsifier:note.falsifier[lang], cost:note.cost?.[lang], next:note.review.next?.[lang],
   }
 }
 

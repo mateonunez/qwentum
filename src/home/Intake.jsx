@@ -22,6 +22,7 @@ import {
   maxBytes,
   parseProposal,
   proposal,
+  proposalLimits,
   readDrafts,
   readProposals,
   ref,
@@ -228,11 +229,12 @@ function LabFields({ data, bind, t }) {
 
 function Editor({ kind, base, seed, onSave, t, error }) {
   const benchmark = kind === 'benchmark'
+  const fromAgent = seed?.id?.startsWith('P-agent-')
   const key = draftKey(kind, base, seed)
   const paper = seed && sources.find((item) => seed.id === 'paper-' + item.id)
   const [restored] = useState(() => drafts().find((d) => d.key === key))
   const [data, setData] = useState(() => restored?.values ?? {
-    ...editorValues(base, seed), ...(!benchmark && !base?.lab && { metric: '' }),
+    ...editorValues(base, seed), ...(!benchmark && !base?.lab && !fromAgent && { metric: '' }),
   })
   const [status, setStatus] = useState(restored ? 'restored' : '')
   const sample = example(benchmark, t)
@@ -290,9 +292,11 @@ function Editor({ kind, base, seed, onSave, t, error }) {
       ) : (
         seed && (
           <small>
-            {t('Spunto dal catalogo', 'Catalogue inspiration')} ·{' '}
+            {fromAgent ? t('Proposta di ricerca', 'Research proposal') : t('Spunto dal catalogo', 'Catalogue inspiration')} ·{' '}
             <Related id={seed.parent || seed.id} t={t} items={[]} /> ·{' '}
             {t('Verifica i campi prima di salvare.', 'Review the fields before saving.')}
+            {fromAgent && seed.cost && <><br /><b>{t('Costo', 'Cost')}</b> · {seed.cost}</>}
+            {fromAgent && seed.next && <><br /><b>{t('Prossimo passo', 'Next step')}</b> · {seed.next}</>}
           </small>
         )
       )}
@@ -327,11 +331,11 @@ function Editor({ kind, base, seed, onSave, t, error }) {
         <div className="qiPair">
           <label>
             {t('Nome inglese', 'English name')}
-            <input {...bind('en')} lang="en" required maxLength={90} />
+            <input {...bind('en')} lang="en" required maxLength={proposalLimits.title} />
           </label>
           <label>
             {t('Nome italiano', 'Italian name')}
-            <input {...bind('it')} lang="it" required maxLength={90} />
+            <input {...bind('it')} lang="it" required maxLength={proposalLimits.title} />
           </label>
         </div>
         {textBox(idea)}
@@ -342,7 +346,7 @@ function Editor({ kind, base, seed, onSave, t, error }) {
         </legend>
         <label>
           {t('Modello di riferimento', 'Baseline')}
-          <input {...bind('reference')} required maxLength={42} placeholder="Original, H16.3" />
+          <input {...bind('reference')} required maxLength={proposalLimits.reference} placeholder="Original, H16.3" />
         </label>
         {test.map(textBox)}
       </fieldset>

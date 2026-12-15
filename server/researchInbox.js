@@ -3,7 +3,7 @@ import { createHash, randomBytes } from 'node:crypto'
 import { link, lstat, mkdir, open, readdir, unlink } from 'node:fs/promises'
 import { constants } from 'node:fs'
 import { join } from 'node:path'
-import { citationHref } from '../src/home/intake.js'
+import { citationHref, proposalLimits } from '../src/home/intake.js'
 import { checkExposure } from '../research/screen/exposure.mjs'
 import { confirmFamily } from '../research/screen/confirmation.js'
 
@@ -61,9 +61,9 @@ function validate(mode, value) {
   )
   requireValue(
     text(value.parent, 64) &&
-      /^(?:Original|[HRP]\d[\w.+-]*|[a-z][a-z0-9-]*\.v\d+)$/.test(value.parent) &&
+      (/^(?:Original|[HRP]\d[\w.+-]*)$/.test(value.parent) || code.test(value.parent)) &&
       value.id !== value.parent &&
-      text(value.reference, 45) &&
+      text(value.reference, proposalLimits.reference) &&
       /^(?:Original|H\d[\w.+-]*)$/.test(value.reference),
     'lineage',
   )
@@ -74,7 +74,7 @@ function validate(mode, value) {
     'goal or citation',
   )
   for (const k of ['title', 'mechanism', 'control', 'prediction', 'falsifier', 'cost'])
-    requireValue(pair(value[k], k === 'title' ? 100 : 600), k)
+    requireValue(pair(value[k], k === 'title' ? proposalLimits.title : 600), k)
 }
 
 async function folder(root, create = false, area = section) {

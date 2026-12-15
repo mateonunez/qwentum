@@ -4,6 +4,7 @@ import { mkdtemp, mkdir, rm, symlink, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { appendNote, researchInbox, confirmationPool, localConfirmation } from './researchInbox.js'
+import { agentSeed, editorValues, proposal } from '../src/home/intake.js'
 
 const text = { en: 'Test proposal', it: 'Proposta di prova' }
 const idea = {
@@ -49,10 +50,44 @@ test('Researcher and reviewer record linked revisions without assigning grades o
   assert.equal((await researchInbox(root)).invalid, 1)
 })
 
+test('A development review reaches the draft without clipping its title or baseline', async (t) => {
+  const root = await scratch(t)
+  const note = {
+    ...idea,
+    title: { en: 'A'.repeat(90), it: 'B'.repeat(90) },
+    reference: 'H1' + 'a'.repeat(40),
+  }
+  await assert.rejects(
+    appendNote(root, 'submit', { ...note, title: { ...note.title, en: 'C'.repeat(91) } }),
+    /title/,
+  )
+  await assert.rejects(appendNote(root, 'submit', { ...note, reference: note.reference + 'b' }), /lineage/)
+  const { digest } = await appendNote(root, 'submit', note)
+  await appendNote(root, 'review', {
+    id: note.id,
+    sourceDigest: digest,
+    decision: 'develop',
+    reason: text,
+    next: text,
+  })
+  const { items } = await researchInbox(root)
+  for (const language of ['it', 'en']) {
+    const seed = agentSeed(items[0], language)
+    assert.equal(seed.next, text[language])
+    assert.equal(seed.cost, note.cost[language])
+    const saved = proposal('hypothesis', editorValues(null, seed))
+    assert.deepEqual(saved.title, note.title)
+    assert.equal(saved.reference, note.reference)
+    assert.deepEqual(saved.parents, ['P-agent-fixture.v1'])
+    assert.equal(saved.stage, 'proposal')
+  }
+})
+
 test('Untrusted research notes cannot provide arbitrary fields, unsafe URLs or filesystem paths', async (t) => {
   const root = await scratch(t)
   for (const extra of [
     { id: '../file.v1' },
+    { parent: 'alias.v0' },
     { source: 'file:///test' },
     { source: 'https://github.com.evil.example/' },
     { reference: ['Original'] },

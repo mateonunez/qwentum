@@ -22,7 +22,7 @@ node scripts/scout.mjs submit < "$private/proposal.json"
 node scripts/scout.mjs review < "$private/review.json"
 ```
 
-Keep inputs outside version control. The [validator](../server/researchInbox.js) rejects unknown fields, control characters, empty strings, outsize records and overwrites. Each bilingual value is an object with exactly two single-line strings, `en` and `it`, each at most 600 characters. Titles allow 100. Maximum document size is 16 KiB.
+Keep inputs outside version control. The [validator](../server/researchInbox.js) rejects unknown fields, control characters, empty strings, outsize records and overwrites. Each bilingual value is an object with exactly two single-line strings, `en` and `it`, each at most 600 characters. Titles allow 90 and reference IDs allow 42, matching Home. Maximum document size is 16 KiB.
 
 | Proposal field | Value |
 | --- | --- |
