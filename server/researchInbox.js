@@ -1,0 +1,216 @@
+// Local, append-only research notes. Files cannot supply scores or worker commands.
+import { createHash, randomBytes } from 'node:crypto'
+import { link, lstat, mkdir, open, readdir, unlink } from 'node:fs/promises'
+import { constants } from 'node:fs'
+import { join } from 'node:path'
+import { citationHref } from '../src/home/intake.js'
+import { checkExposure } from '../research/screen/exposure.mjs'
+import { confirmFamily } from '../research/screen/confirmation.js'
+
+const code = /^[a-z][a-z0-9-]{2,43}\.v[1-9]\d{0,3}$/
+const hash = /^[a-f0-9]{64}$/
+const section = 'research-inbox-v1'
+const maxBytes = 16384
+const text = (s, max = 600) =>
+  typeof s === 'string' &&
+  s.length > 0 &&
+  s.trim() === s &&
+  s.length <= max &&
+  !/[\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/.test(s)
+const fields = (item, keys) =>
+  item &&
+  typeof item === 'object' &&
+  Object.keys(item).length === keys.length &&
+  keys.every((k) => Object.hasOwn(item, k))
+const pair = (v, max) => fields(v, ['it', 'en']) && text(v.it, max) && text(v.en, max)
+const requireValue = (ok, field) => {
+  if (!ok) throw Error('Invalid ' + field)
+}
+const sha = (s) => createHash('sha256').update(s).digest('hex')
+
+function validate(mode, value) {
+  requireValue(text(value?.id, 50) && code.test(value.id), 'research revision')
+  if (mode === 'review') {
+    requireValue(
+      fields(value, ['id', 'sourceDigest', 'decision', 'reason', 'next']) &&
+        text(value.sourceDigest, 64) &&
+        hash.test(value.sourceDigest) &&
+        ['develop', 'isolate', 'reject', 'hold'].includes(value.decision) &&
+        pair(value.reason) &&
+        pair(value.next),
+      'independent review',
+    )
+    return
+  }
+  requireValue(
+    mode === 'submit' &&
+      fields(value, [
+        'id',
+        'parent',
+        'goal',
+        'source',
+        'reference',
+        'title',
+        'mechanism',
+        'control',
+        'prediction',
+        'falsifier',
+        'cost',
+      ]),
+    'proposal fields',
+  )
+  requireValue(
+    text(value.parent, 64) &&
+      /^(?:Original|[HRP]\d[\w.+-]*|[a-z][a-z0-9-]*\.v\d+)$/.test(value.parent) &&
+      value.id !== value.parent &&
+      text(value.reference, 45) &&
+      /^(?:Original|H\d[\w.+-]*)$/.test(value.reference),
+    'lineage',
+  )
+  requireValue(
+    ['quality', 'speed', 'exact'].includes(value.goal) &&
+      text(value.source, 400) &&
+      citationHref(value.source),
+    'goal or citation',
+  )
+  for (const k of ['title', 'mechanism', 'control', 'prediction', 'falsifier', 'cost'])
+    requireValue(pair(value[k], k === 'title' ? 100 : 600), k)
+}
+
+async function folder(root, create = false, area = section) {
+  let dir = root
+  for (const part of ['.bench-cache', area]) {
+    dir = join(dir, part)
+    if (create)
+      await mkdir(dir, { mode: 0o700 }).catch((e) => {
+        if (e.code !== 'EEXIST') throw e
+      })
+    const s = await lstat(dir)
+    requireValue(
+      s.isDirectory() && s.uid === process.getuid() && !(s.mode & (part === area ? 0o077 : 0o022)),
+      'research directory',
+    )
+  }
+  return dir
+}
+
+const pathFor = (dir, mode, id) => join(dir, id + '.' + mode + '.json')
+async function privateText(name, limit) {
+  const file = await open(name, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK)
+  try {
+    const info = await file.stat()
+    requireValue(
+      info.isFile() && info.size <= limit && !(info.mode & 0o077) && info.uid === process.getuid(),
+      'private document',
+    )
+    return await file.readFile('utf8')
+  } finally {
+    await file.close()
+  }
+}
+
+// Expose counts only for the exact proposed selection. The trusted digest covers
+// the source revisions, eligibility rules, split and private exposure ledger.
+export async function confirmationPool(root) {
+  try {
+    const dir = await folder(root, false, 'confirmation-pool-v1')
+    const raw = await privateText(join(dir, 'pool.json'), 128 * 1024)
+    requireValue(sha(raw) === '0a406efbbf466cc9a9c213b110295c2eefacafdbbcadbba6f3a44b6937c97d78', 'pool')
+    const pool = JSON.parse(raw)
+    requireValue(checkExposure(pool).ok, 'exposure')
+    return {
+      name: 'MMLU-Redux 2.0',
+      validation: pool.validation.length,
+      repeat: pool.repeat.length,
+      selection: pool.selection,
+    }
+  } catch (error) {
+    if (error.code === 'ENOENT') return null
+    throw error
+  }
+}
+
+// Recompute on demand from a fixed pair of private files. A caller cannot
+// supply a path or a precomputed decision. Only aggregates can leave the Mac.
+export async function localConfirmation(root) {
+  let dir
+  try {
+    dir = await folder(root, false, 'confirmation-review-v3')
+  } catch (error) {
+    if (error.code === 'ENOENT') return null
+    throw error
+  }
+  const loadFile = async (name) => JSON.parse(await privateText(join(dir, name), 64 * 1024 * 1024))
+  const manifest = await loadFile('plan.json')
+  const data = await loadFile('trials.json')
+  return confirmFamily(manifest, data)
+}
+
+async function load(dir, mode, id) {
+  const raw = await privateText(pathFor(dir, mode, id), maxBytes)
+  const note = JSON.parse(raw)
+  requireValue(note?.id === id, 'note identity')
+  validate(mode, note)
+  return { ...note, digest: sha(raw) }
+}
+
+// Only the CLI calls this function. Same-directory hard links prevent concurrent replacements.
+export async function appendNote(root, mode, note) {
+  validate(mode, note)
+  const raw = JSON.stringify(note) + '\n'
+  requireValue(Buffer.byteLength(raw) <= maxBytes, 'size')
+  const dir = await folder(root, true)
+  const { id } = note
+  if (mode === 'review') {
+    const original = await load(dir, 'submit', id)
+    requireValue(note.sourceDigest === original.digest, 'source digest')
+  } else {
+    const [base, version] = id.split('.v')
+    if (+version > 1) requireValue(note.parent === base + '.v' + (Number(version) - 1), 'parent revision')
+    if (code.test(note.parent)) await load(dir, 'submit', note.parent)
+  }
+  const temp = join(dir, '.' + randomBytes(16).toString('hex'))
+  const handle = await open(temp, 'wx', 0o600)
+  try {
+    await handle.writeFile(raw)
+    await handle.sync()
+    await link(temp, pathFor(dir, mode, id))
+  } finally {
+    await handle.close()
+    await unlink(temp)
+  }
+  return { id, digest: sha(raw) }
+}
+
+export async function researchInbox(root) {
+  let dir
+  try {
+    dir = await folder(root)
+  } catch (error) {
+    if (error.code === 'ENOENT') return { items: [], invalid: 0 }
+    throw error
+  }
+  const names = new Set(await readdir(dir))
+  const ids = [...names]
+    .filter((n) => n.endsWith('.submit.json'))
+    .map((n) => n.slice(0, -12))
+    .sort()
+  requireValue(ids.length <= 2000, 'inbox size')
+  const items = []
+  let invalid = 0
+  for (const id of ids) {
+    try {
+      requireValue(code.test(id), 'file name')
+      const proposal = await load(dir, 'submit', id)
+      let review = null
+      if (names.has(id + '.review.json')) {
+        review = await load(dir, 'review', id)
+        requireValue(review.sourceDigest === proposal.digest, 'source digest')
+      }
+      items.push({ ...proposal, review })
+    } catch {
+      invalid++
+    }
+  }
+  return { items, invalid }
+}

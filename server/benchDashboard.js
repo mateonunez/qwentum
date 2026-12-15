@@ -3,6 +3,7 @@ import { lstat, readFile, mkdir, open, rename, writeFile } from 'node:fs/promise
 import { join } from 'node:path'
 import { homedir } from 'node:os'
 import { udOverview } from './udStudy.js'
+import { researchInbox, confirmationPool, localConfirmation } from './researchInbox.js'
 import campaign from '../benchmark/bench-ud-series-v2.json' with { type: 'json' }
 import budget from '../benchmark/bench-ud-budget-v1.json' with { type: 'json' }
 import future from '../benchmark/bench-ud-future-v1.json' with { type: 'json' }
@@ -424,6 +425,13 @@ export function benchDashboard(root, services = { inspect, start }) {
     }
     res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
     try {
+      if (req.url === '/bench/confirmation-review' && req.method === 'GET')
+        return send({ report: await localConfirmation(root) })
+      if (req.url === '/bench/research-inbox' && req.method === 'GET') {
+        const [inbox, pool] = await Promise.allSettled([researchInbox(root), confirmationPool(root)])
+        return send({ ...inbox.value, pool: pool.value ?? null, poolError: pool.status === 'rejected',
+          inboxError: inbox.status === 'rejected' })
+      }
       if (req.url === '/bench/ud-campaign' && req.method === 'GET')
         return send(await udCampaign(root))
       if (req.url === '/bench/ud-development' && req.method === 'GET')
