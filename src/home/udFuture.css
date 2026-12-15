@@ -1,0 +1,49 @@
+.ufBrief {
+  background:#11151d;
+  border:1px solid var(--edge);
+  border-radius:14px;
+  padding:var(--pad) var(--pad) 4px;
+}
+.ufIntro,.ufIntro h2,.ufIntro a,.ufDesign a,.ufDesign > div > div + div {
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+.ufIntro { justify-content:space-between; margin-bottom:9px; }
+.ufIntro h2 { color:#edf2fb; }
+.ufIntro a { font-size:12px; gap:4px; }
+.ufDesign {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  margin:16px 0;
+  border:1px solid var(--edge);
+  background:#0b0e15;
+  border-radius:10px;
+}
+.ufDesign > div { display:grid; gap:14px; align-content:space-between; padding:16px; }
+.ufDesign > div + div { border-left:1px solid var(--edge); }
+.ufDesign > div[data-rule=restore] { background:#bdf98209; }
+.ufDesign b { color:#edf2fb; font-weight:580; font-size:14px; }
+.ufDesign small { display:block; font-size:12px; line-height:1.5; margin-top:5px; }
+.ufDesign a { color:var(--lilac); font:500 13px var(--mono); gap:4px; }
+.ufDesign a:hover { color:white; }
+.ufDesign a svg { width:13px; height:13px; color:currentColor; }
+.ufDesign [data-rule=restore] a { color:var(--lime); }
+.ufDesign > div > div + div { flex-wrap:wrap; gap:6px 16px; }
+.ufReason { display:grid; gap:10px; margin-bottom:12px; }
+.ufPairs b { color:#eef0f6; }
+.ufReason { grid-template-columns:minmax(210px,34%) 1fr; line-height:1.55; }
+.ufBrief summary svg:last-child { margin-left:auto; }
+.ufPairs { scroll-margin-top:70px; }
+.ufPairs h2 { color:var(--ink,#edf2fb); margin-bottom:10px; }
+.ufPairs .udScroll { margin-block:8px; }
+@container(max-width:670px) {
+  .ufIntro {flex-wrap:wrap;}
+  .ufIntro a {font-size:11px;}
+  .ufDesign {grid-template-columns:1fr;}
+  .ufDesign > div {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px;}
+  .ufDesign > div + div {border-left:0;border-top:1px solid var(--edge);}
+  .ufDesign > div > div + div {justify-content:flex-end;gap:8px;}
+  .ufReason {grid-template-columns:1fr;gap:5px;}
+  .ufDesign small {margin-top:2px;}
+}

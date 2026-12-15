@@ -1,22 +1,99 @@
 import { useState } from 'react'
 import { ArrowUpRight, Activity, Clock3, Download, ChevronDown } from 'lucide-react'
-import { transferNames } from '../transfer.js'
-import { arm, shortCap, runStatus } from './benchWorkspace.js'
-import { budgetScenario, resultSummary, scheduleSummary } from './runReport.js'
+import { suiteLabel } from '../transfer.js'
+import { arm, shortCap, runStatus, suiteKind } from './benchWorkspace.js'
+import { laneState } from './benchSections.js'
+import { baselineHealth, budgetScenario, resultSummary, scheduleSummary } from './runReport.js'
 import { jump } from './RunBoard'
 import './runOverview.css'
 
 const hours = (s, fmt) =>
   s == null ? '—' : s < 60 ? fmt(s, 1) + ' s' : s < 3600 ? fmt(s / 60, 1) + ' min' : fmt(s / 3600, 2) + ' h'
 
-export function Workline({ lang: { t, fmt }, plan, jobs, feed, scope, go, unavailable, onPick }) {
-  const all = scheduleSummary(jobs, feed)
+export function OriginalHealth({ cells, t, fmt }) {
+  const stats = baselineHealth(cells)
+  if (!stats) return null
+  const full = cells.filter((c) => c.graded && c.row.repeatScan !== undefined)
+  const items = [
+    [t('Corrette', 'Correct'), stats.correct + '/' + stats.graded],
+    [t('Errate', 'Wrong'), stats.wrong],
+    [t('Formato', 'Invalid format'), stats.invalid],
+    [t('Al limite', 'Token limit'), stats.limit],
+    [t('Cicli brevi', 'Short patterns'), stats.scanned ? stats.loops + '/' + stats.scanned : '—'],
+    ...(cells[0]?.job.suite.startsWith('gpqa-')
+      ? [[t('Cicli ≥128 tok', 'Loops ≥128 tok'), full.length ? full.filter((c) => c.row.repeatScan).length + '/' + full.length : '—']]
+      : [[t('Ciclo più lungo', 'Longest loop'), stats.longest === null ? '—' : fmt(stats.longest) + ' tok']]),
+  ]
+  return (
+    <div className="qwCosts">
+      <div>
+        <span>{t('Originale', 'Original')}</span>
+        {items.map(([label, value]) => <span key={label}>{label}<b>{value}</b></span>)}
+      </div>
+      <p>{cells[0]?.job.suite.startsWith('gpqa-') ? t(
+        'Cicli brevi · 8 copie di 1–16 token. Cicli ≥128 tok · almeno 3 copie esatte di qualsiasi periodo. Solo tracce disponibili, anche se la risposta è corretta.',
+        'Short patterns · 8 copies of 1–16 tokens. Loops ≥128 tok · at least 3 exact copies of any period. Available traces only, including correct answers.',
+      ) : t(
+        'Solo domande valutate. Un ciclo è una sequenza di 1–16 token ripetuta almeno 8 volte di seguito. Può comparire anche in una risposta corretta.',
+        'Graded questions only. A loop is a 1–16 token pattern repeated at least 8 times in a row. Correct answers can also contain loops.',
+      )}</p>
+    </div>
+  )
+}
+
+export function Workline({ lang: { t, fmt }, plan, jobs, feed, scope, go, unavailable, onPick, focused, visit, status }) {
+  const all = scheduleSummary(scope ? jobs.filter(j => j.suite === scope) : jobs, feed)
   const focus = all.focus
   const id = focus?.job
   const live = all.active
   const isHeld = all.waiting
-  const running = feed?.state === 'running'
+  const running = !!live
   const label = live ? t('Ora', 'Now') : isHeld ? t('Da verificare', 'Needs review') : t('Prossima', 'Next')
+  if (focused) {
+    const gpqa = plan.lanes[0].suite.startsWith('gpqa-')
+    return (
+      <div className="wsPanels">
+        {plan.lanes.length > 1 && <div className="wsLanes" role="group" aria-label={t('Filtra per gruppo', 'Filter by panel')}>
+          <button type="button" aria-pressed={!scope} onClick={() => go('live')}>
+            <b>{t('Tutto','All')}</b>
+          </button>
+          {plan.lanes.map(({ suite, caps, ids }) => {
+            const x = scheduleSummary(jobs.filter(j => j.suite === suite), feed)
+            const state = laneState(x, status)
+            const label = gpqa ? suiteKind(suite,t) : suiteLabel(suite,t)
+            const count = (unavailable ? '—' : x.done) + '/' + x.total
+            return <button type="button" key={suite} aria-pressed={scope === suite}
+              aria-label={label + ' · ' + caps.map(n => fmt(n)).join(' / ') + ' tok · ' + count}
+              onClick={() => go(suite)}>
+              <span className="wsFullName">
+                <b>{label}</b>
+                <small>{gpqa ? fmt(ids.length) + t(' domande', ' questions') : suiteKind(suite,t)}
+                  {' · '}{caps.map(n => fmt(n)).join(' / ')} tok</small>
+              </span>
+              <span className="wsShortName">
+                <b>{({terminal: 'Coq', deepswe: 'DeepSWE'})[suite] ?? label}</b>
+                <small>{gpqa ? fmt(ids.length) + ' · ' : ''}{caps.map(shortCap).join(' / ')} tok</small>
+              </span>
+              <span data-state={state}>
+                <em>{count}</em>
+                {['running','paused','review','power','storage','pressure'].includes(state) &&
+                  <small>{runStatus(state,t)}</small>}
+              </span>
+            </button>
+          })}
+        </div>}
+        {id && !unavailable && <div className="wsNext">
+          <button type="button" onClick={() => { onPick(id); visit(focus.row?.turns ? 'reasoning' : 'questions') }}>
+            {live ? <Activity /> : <ArrowUpRight />}
+            <strong>{isHeld && status === 'paused' ? t('In pausa','Paused') :
+              status === 'planned' ? t('Prima prova','First trial') : label}</strong>
+            {suiteLabel(id.suite,t)} · {arm(id.variant,t)} · {gpqa ? id.id : t('Compito ', 'Task ') + id.id}
+          </button>
+          <span>{plan.variants.length} {plan.variants.length === 1 ? t('versione','version') : t('versioni','versions')}</span>
+        </div>}
+      </div>
+    )
+  }
   return (
     <div className="qwOverview">
       <div role="group" className="qwLanes" aria-label={t('Stato per benchmark', 'Benchmark progress')}>
@@ -46,7 +123,7 @@ export function Workline({ lang: { t, fmt }, plan, jobs, feed, scope, go, unavai
               onClick={() => go(selected ? 'live' : suite)}
             >
               <span>
-                <b>{transferNames[suite]}</b>{' '}
+                <b>{suiteLabel(suite, t)}</b>{' '}
                 <em>
                   {unavailable ? '—' : x.done}/{x.total}
                 </em>
@@ -58,12 +135,16 @@ export function Workline({ lang: { t, fmt }, plan, jobs, feed, scope, go, unavai
               <progress
                 max={x.total}
                 value={unavailable ? undefined : x.done}
-                aria-label={transferNames[suite]}
+                aria-label={suiteLabel(suite, t)}
               />
             </button>
           )
         })}
       </div>
+      {(plan.lanes[0].suite === 'baseline' || plan.lanes[0].suite.startsWith('gpqa-')) && !unavailable && (
+        <OriginalHealth cells={all.cells.filter((c) =>
+          (!scope || c.job.suite === scope) && c.job.variant === 'Original')} t={t} fmt={fmt} />
+      )}
       {id && !unavailable && (
         <div className="qwFocus">
           <button
@@ -83,7 +164,9 @@ export function Workline({ lang: { t, fmt }, plan, jobs, feed, scope, go, unavai
           )}
           {!live && !isHeld && (
             <span>
-              {t('Per turno', 'Per turn')} · {fmt(plan.context)} in / {fmt(plan.turnCap)} out
+              {plan.version >= 5 && id.suite.startsWith('gpqa-')
+                ? <>{t('Contesto', 'Context')} · {fmt(plan.context)} · {fmt(id.cap)} {t('in uscita', 'output')}</>
+                : <>{t('Per turno', 'Per turn')} · {fmt(plan.context)} in / {fmt(plan.turnCap)} out</>}
             </span>
           )}
         </div>
@@ -118,7 +201,7 @@ export function Capacity({ list, lang: { t, fmt } }) {
           {rows.map((r) => (
             <div key={r.suite}>
               <span>
-                {transferNames[r.suite]}
+                {suiteLabel(r.suite, t)}
                 <small>
                   {shortCap(r.max)} tok · {hours(r.seconds, fmt)}
                 </small>
@@ -156,7 +239,7 @@ export function Capacity({ list, lang: { t, fmt } }) {
                     ·{' '}
                     {rows
                       .filter((r) => r.atRisk)
-                      .map((r) => transferNames[r.suite] + ' (' + r.atRisk + '/' + r.count + ')')
+                      .map((r) => suiteLabel(r.suite, t) + ' (' + r.atRisk + '/' + r.count + ')')
                       .join(', ')}
                   </p>
                 )}
@@ -237,7 +320,7 @@ export function ReceiptCosts({ summary: x, lang: { t, fmt } }) {
           'Elapsed time includes setup. External waits and discarded attempts are excluded.',
         )}
       </p>
-      {x.limited > 0 && (
+      {x.limited > 0 && x.cells[0]?.job.suite !== 'baseline' && !x.cells[0]?.job.suite.startsWith('gpqa-') && (
         <p className="bxWarning">
           {t('Fermate al limite', 'Stopped at a limit')} · {x.limited} ·{' '}
           {t('con punti per i file salvati', 'with credit for saved files')} · {x.limitCredits}

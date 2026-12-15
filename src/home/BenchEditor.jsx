@@ -15,8 +15,9 @@ import { arm, shortCap, suiteKind, planDraft, updateSuite, participants } from '
 import VariantPicker from './VariantPicker.jsx'
 import { Capacity } from './RunOverview'
 import { deadlines, minRate } from './runReport.js'
+import metal from '../../benchmark/bench-ud-v1.json' with { type: 'json' }
 import { eligibility, registered } from './variants.js'
-import { transferNames, pilotTasks } from '../transfer.js'
+import { suiteLabel, pilotTasks } from '../transfer.js'
 import { Prompt } from '../TestCatalog'
 import catalog from '../../benchmark/transfer-v1.json'
 
@@ -56,6 +57,7 @@ function Edit({ lang, plan, plans, names, save, ideas, draft, set, toggle, reque
   const [error, warn] = useState('')
   const [busy, work] = useState(false)
   const input = useRef(null)
+  const ud = draft.version === 4
   let list = []
   try {
     list = jobs(draft)
@@ -143,6 +145,16 @@ function Edit({ lang, plan, plans, names, save, ideas, draft, set, toggle, reque
             />
           </label>
         </div>
+        {ud ? (
+          <p>{t(
+            'Solo Originale. Le modifiche Q8 di Compact richiedono una nuova calibrazione.',
+            'Original only. Compact Q8 edits require fresh calibration.',
+          )}</p>
+        ) : <>
+        {requested && <p>{t(
+          'Bozza per Compact su Strata. Il pilota Unsloth resta separato.',
+          'Draft for Compact on Strata. The Unsloth pilot stays separate.',
+        )}</p>}
         <VariantPicker {...{ t, names, ideas, toggle, requested }} active={draft.variants} />
         <p role="status">
           {draft.variants.length === 1
@@ -159,6 +171,10 @@ function Edit({ lang, plan, plans, names, save, ideas, draft, set, toggle, reque
                 'Same tasks across all benchmarks in this plan.',
               )}
         </p>
+        </>}
+        {draft.lanes[0]?.suite === 'baseline' ? (
+          <p>{t('Controllo fisso · 12 domande · 1.024 token ciascuna.', 'Fixed check · 12 questions · 1,024 tokens each.')}</p>
+        ) : <>
         <h3>{t('Prove e budget totali', 'Tasks and total budgets')}</h3>
         <p>
           {t(
@@ -173,7 +189,7 @@ function Edit({ lang, plan, plans, names, save, ideas, draft, set, toggle, reque
               <summary>
                 <ChevronRight />
                 <span>
-                  <b>{transferNames[suite]}</b> · {lane?.ids.length ?? 0}/{tasks.length}
+                  <b>{suiteLabel(suite, t)}</b> · {lane?.ids.length ?? 0}/{tasks.length}
                 </span>
                 <strong>
                   {lane
@@ -221,7 +237,7 @@ function Edit({ lang, plan, plans, names, save, ideas, draft, set, toggle, reque
             <label key={key}>
               {label}
               <select value={draft[key]} onChange={(e) => change({ [key]: +e.target.value })}>
-                {opts.map((v) => (
+                {opts.filter((v) => !ud || v <= (key === 'context' ? metal.inputLimit : metal.turnLimit)).map((v) => (
                   <option key={v} value={v}>
                     {fmt(v)}
                   </option>
@@ -230,6 +246,7 @@ function Edit({ lang, plan, plans, names, save, ideas, draft, set, toggle, reque
             </label>
           ))}
         </div>
+        </>}
         <label className="bxToggle">
           <input
             type="checkbox"
@@ -239,7 +256,7 @@ function Edit({ lang, plan, plans, names, save, ideas, draft, set, toggle, reque
           {t('Conserva il ragionamento solo su questo Mac', 'Keep reasoning on this Mac only')}
         </label>
         <p>
-          {t(
+          {ud ? metal.model + ' · ' + metal.runtime + ' · High · EN · ' + metal.decoding : t(
             'Qwen4 Compact · High · greedy · inglese · processo singolo. Ogni revisione conserva i risultati precedenti.',
             'Qwen4 Compact · High · greedy · English · one worker. Earlier results stay with their revision.',
           )}
@@ -279,7 +296,7 @@ export function Editor(props) {
   } = props
   const [draft, set] = useState(() => planDraft(props.plan, props.plans, props.requested))
   const toggle = (id) => {
-    if (!registered(id)) return
+    if (draft.version === 4 || !registered(id)) return
     const active = draft.variants
     const next = active.includes(id) ? active.filter((v) => v !== id) : [...active, id]
     set({ ...draft, variants: next, mode: next.length > 1 ? 'comparison' : 'pilot' })
@@ -299,7 +316,7 @@ export function Editor(props) {
       <div className="hmPills bxTabs">
         {[
           ['plan', t('Piano', 'Plan')],
-          ['ideas', t('Idee e prove', 'Ideas & evidence')],
+          ...(draft.version === 4 ? [] : [['ideas', t('Idee e prove', 'Ideas & evidence')]]),
           ['intake', t('Proposte', 'Proposals')],
         ].map(([id, label]) => (
           <button key={id} aria-pressed={tab === id} onClick={() => go(id)}>
@@ -328,19 +345,34 @@ export function Editor(props) {
   )
 }
 
-export function Tests({ selected, plan, lang: { t }, close, names }) {
+export function Tests({ selected, plan, lang: { t, fmt }, close, names }) {
   const [focus, set] = useState(selected)
   return (
     <Drawer title={t('Test del piano', 'Planned tests')} close={close} closeLabel={t('Chiudi', 'Close')}>
       <div className="bxBody">
-        {participants(plan).included.map((id) => (
+        {plan.version >= 4 && (
+          <p>{metal.model} · {metal.runtime} · {metal.decoding}</p>
+        )}
+        {plan.version >= 5
+          ? plan.variants.map((id) => (
+            <p key={id}>
+              <b>{id}</b> · {names[id]} · {plan.afterClose && t('Riga iniziale ', 'Initial row ')}
+              Q6_K <code>{plan.closeRows[id].slice(0,12)}</code>
+              {plan.afterClose && <> · {{
+                keep: t('Punteggio invariato', 'Unchanged score'),
+                mask: t('Blocca ulteriori chiusure', 'Block further closes'),
+                restore: t('Dopo la prima chiusura ripristina il punteggio originale', 'Restore the original score after the first close'),
+              }[plan.afterClose[id]]}</>}
+            </p>
+          ))
+          : participants(plan).included.map((id) => (
           <p key={id}>
             <b>{id}</b> · {names[id]} · {eligibility(id, t)}
           </p>
         ))}
         {plan.lanes.map((l) => (
           <div key={l.suite}>
-            <h3>{transferNames[l.suite]}</h3>
+            <h3>{suiteLabel(l.suite, t)}</h3>
             <div className="hmPills">
               {l.ids.map((id) => (
                 <button
@@ -356,7 +388,20 @@ export function Tests({ selected, plan, lang: { t }, close, names }) {
           </div>
         ))}
         <h3>{focus.id}</h3>
-        <div className="bxPrompt">
+        {focus.suite.startsWith('gpqa-') ? (
+          <p>
+            {suiteKind(focus.suite, t)} · {fmt(plan.lanes.find((l) => l.suite === focus.suite).caps[0])} tok
+            <br />{t('GPQA Extended in inglese. Testo e risposte restano sul Mac.',
+              'English GPQA Extended. Questions and keys stay on this Mac.')}
+          </p>
+        ) : focus.suite === 'baseline' ? (
+          <p>
+            {{ M: t('Matematica', 'Math'), L: t('Logica', 'Logic'), P: 'Python' }[focus.id[0]]}
+            {' · '}{t('Domanda', 'Question')} {focus.id.slice(1)} · {fmt(plan.turnCap)} tok
+            <br />{t('Una lettera A–D dopo la chiusura. Errori, formato e limiti restano separati.',
+              'One letter A–D after closing. Wrong answers, format errors and limits stay separate.')}
+          </p>
+        ) : <div className="bxPrompt">
           <Prompt
             key={focus.suite + '-' + focus.id}
             item={pilotTasks[focus.suite].find((task) => task.id === focus.id)}
@@ -364,7 +409,7 @@ export function Tests({ selected, plan, lang: { t }, close, names }) {
             expected={catalog.promptDigest}
             t={t}
           />
-        </div>
+        </div>}
       </div>
     </Drawer>
   )
@@ -445,6 +490,7 @@ export function Review({ lang: { t, fmt }, plan, feed, pause, close, refresh, na
             ? t('Solo Originale', 'Original only')
             : t('Confronto con Originale', 'Comparison with Original')}
         </h3>
+        {plan.version === 4 && <p>{metal.model} · {metal.runtime} · {metal.decoding}</p>}
         {participants(plan).included.map((id) => (
           <p key={id}>
             <b>{id}</b> · {names[id]} · {eligibility(id, t)}
@@ -452,7 +498,7 @@ export function Review({ lang: { t, fmt }, plan, feed, pause, close, refresh, na
         ))}
         {plan.lanes.map((l) => (
           <div key={l.suite} className="hmLine bxSummary">
-            <strong>{transferNames[l.suite]}</strong>
+            <strong>{suiteLabel(l.suite, t)}</strong>
             <span>
               {l.ids.length} × {l.caps.map((n) => fmt(n)).join(' / ')} tok
             </span>

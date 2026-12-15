@@ -29,7 +29,7 @@ export function routeFor(hash) {
   if (/^home\/propose(?:\/[\w.+-]+)?$/.test(path)) return path + language
   if (/^home\/screen\/D\d{3,}$/.test(path)) return path + language
   if (/^hypotheses(?:\/[\w.+°-]+)?$/.test(path)) return path + language
-  if (/^home\/(live|screen|review|terminal|deepswe|nl2repo|(?:v[123]-)?(?:short|long)(?:\/E\d+\/[\w.+°-]+)?)$/.test(path))
+  if (/^home\/(live|screen|review|baseline|ud-gpqa|plans|ud-(?:study|all|future)(?:-short|-long)?|ud-tasks(?:-terminal|-deepswe|-nl2repo|-128)?|gpqa-short|gpqa-long|terminal|deepswe|nl2repo|(?:v[123]-)?(?:short|long)(?:\/E\d+\/[\w.+°-]+)?)$/.test(path))
     return path + language
   if (path === 'lab' || path === 'lab/weights') return path + language
   if (/^lab\/view\/[\w.+°-]+(?:\/(?:short|long)\/[\w.+°-]+\/(?:reasoning|emitted|ms)\/E\d+|\/(?:coverage|cost|omit|step)\/\d+)?$/.test(path))

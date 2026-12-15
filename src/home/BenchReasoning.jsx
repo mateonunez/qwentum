@@ -186,6 +186,7 @@ function TurnReader({ lang: { t, fmt }, plan, feed, row, active, trace }) {
 
 export default function Reasoning({ lang, plan, feed, selected, names, tests }) {
   const { t, fmt } = lang
+  const gpqa = plan.version >= 5 && selected.suite.startsWith('gpqa-')
   const live = feed?.current?.index === selected.index
   const row = live ? feed.current : feed?.rows.find((r) => r.index === selected.index)
   const hold = feed?.holds.find((r) => r.index === selected.index)
@@ -209,6 +210,10 @@ export default function Reasoning({ lang, plan, feed, selected, names, tests }) 
     timeout: t('Tempo scaduto', 'Timeout'),
     turns: t('Limite turni', 'Turn limit'),
   }
+  const status = {
+    correct: t('Corretta', 'Correct'), wrong: t('Errata', 'Wrong'),
+    unfinished: t('Incompleta', 'Unfinished'), invalid: t('Formato', 'Invalid format'),
+  }[row?.gpqaStatus]
   const metric = (n, d = 0) => (Number.isFinite(n) ? fmt(n, d) : '—')
   return (
     <section className={'qLive bxReason' + (row && !live ? ' closed' : '')}>
@@ -230,7 +235,7 @@ export default function Reasoning({ lang, plan, feed, selected, names, tests }) 
             : live || feed?.state === 'stale'
               ? runStatus(feed.state, t)
               : row
-                ? t('Valutata', 'Graded') + ' · ' + end[row.end]
+                ? t('Valutata', 'Graded') + ' · ' + (status ?? end[row.end])
                 : hold
                   ? t('Sospesa', 'On hold')
                   : t('In attesa', 'Pending')}
@@ -255,6 +260,18 @@ export default function Reasoning({ lang, plan, feed, selected, names, tests }) 
               <span>
                 {t('Ragionamento', 'Reasoning')} <b>{metric(row.reasoning)}</b>
               </span>
+              {Number.isInteger(row.repeatTokens) && (
+                <span title={t('Sequenza esatta ripetuta almeno 8 volte con periodo da 1 a 16 token.',
+                  'Exact pattern repeated at least 8 times with a period of 1–16 tokens.')}>
+                  {t('Ciclo breve', 'Short pattern')} <b>{metric(row.repeatTokens)} tok</b>
+                </span>
+              )}
+              {row.repeatScan !== undefined && (
+                <span>
+                  {t('Ciclo ≥128', 'Loop ≥128')}{' '}
+                  <b>{row.repeatScan ? fmt(row.repeatScan.length) + ' tok · P ' + row.repeatScan.period : t('Nessuno', 'None')}</b>
+                </span>
+              )}
               <span>
                 {t('Ingressi', 'Input')} <b>{metric(row.inputs)}</b>
               </span>
@@ -284,7 +301,10 @@ export default function Reasoning({ lang, plan, feed, selected, names, tests }) 
               {fmt(selected.cap)} <small>tok</small>
             </strong>
           </div>
-          <div className="bxLimits">
+          {gpqa ? <div className="bxLimits">
+            <b>{t('Finestra di contesto', 'Context window')} · {fmt(plan.context)} tok</b>
+            <div><span>{t('Massimo generabile', 'Generation limit')} · {fmt(selected.cap)} tok</span></div>
+          </div> : <div className="bxLimits">
             <b>{t('Per turno', 'Per turn')}</b>
             <div className="bxBar">
               <i style={{ width: (100 * plan.context) / (plan.context + plan.turnCap) + '%' }} />
@@ -298,7 +318,7 @@ export default function Reasoning({ lang, plan, feed, selected, names, tests }) 
                 {fmt(plan.turnCap)} {t('in uscita', 'output')}
               </span>
             </div>
-          </div>
+          </div>}
           <p>
             <LockKeyhole />
             {hold

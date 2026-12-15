@@ -1,3 +1,7 @@
+import series from '../../benchmark/bench-ud-series-v1.json' with { type: 'json' }
+import udGpqa from '../../benchmark/bench-ud-gpqa-fit.json' with { type: 'json' }
+import baseline from '../../benchmark/bench-baseline-plan.json' with { type: 'json' }
+import unsloth from '../../benchmark/bench-ud-pilot.json' with { type: 'json' }
 import preset from '../../benchmark/bench-tonight-v2.json' with { type: 'json' }
 import { currentRegistry, validate, variants } from './contracts.js'
 
@@ -12,23 +16,38 @@ export function addPlan(repo, next) {
 
 export async function restore(raw) {
   await validate(preset)
-  if (!raw) return fallback
+  await validate(unsloth)
+  await validate(baseline)
+  await validate(udGpqa)
+  await validate(series)
+  if (!raw) return addPlan(addPlan(fallback, unsloth), baseline)
   const { plans, active } = JSON.parse(raw)
   if (!Array.isArray(plans) || plans.length > 500) throw Error('Invalid library')
   const repo = (await Promise.all(plans.map(validate))).reduce(addPlan, fallback)
   return { ...repo, active: repo.plans.some((p) => p.digest === active) ? active : preset.digest }
 }
 
+export function planForSection(repo, section) {
+  if (['home/ud-gpqa', 'home/gpqa-short', 'home/gpqa-long'].includes(section)) return udGpqa
+  if (['home/ud-study', 'home/ud-study-short', 'home/ud-study-long'].includes(section)) return series
+  if (section === 'home/baseline') return baseline
+  const active = repo.plans.find((p) => p.digest === repo.active)
+  // Catalog links target Compact edits. Leave the persisted pilot unchanged until the user saves.
+  if (section.startsWith('home/compare/') && active.version >= 4)
+    return repo.plans.findLast((p) => p.version < 4) ?? preset
+  return active
+}
+
 export function revision(plan, plans) {
   const { digest, ...draft } = structuredClone(plan)
-  draft.revision = Math.max(...plans.filter((p) => p.id === plan.id).map((p) => p.revision)) + 1
-  return { ...draft, ...currentRegistry }
+  draft.revision = Math.max(plan.revision, ...plans.filter((p) => p.id === plan.id).map((p) => p.revision)) + 1
+  return plan.version >= 4 ? draft : { ...draft, ...currentRegistry }
 }
 
 // A catalog link only prepares a draft. It must not remove an existing selection.
 export function planDraft(plan, plans, requested) {
   const draft = revision(plan, plans)
-  if (requested && variants.includes(requested) && !draft.variants.includes(requested)) {
+  if (draft.version < 4 && requested && variants.includes(requested) && !draft.variants.includes(requested)) {
     draft.variants.push(requested)
     draft.mode = 'comparison'
   }
@@ -61,6 +80,9 @@ export function fresh(report, digest, now = Date.now()) {
 
 export const suiteKind = (suite, t) =>
   ({
+    'gpqa-short': t('Breve', 'Short'),
+    'gpqa-long': t('Esteso', 'Long'),
+    baseline: t('Controllo locale', 'Local check'),
     terminal: t('Matematica · Coq', 'Mathematics · Coq'),
     deepswe: t('Coding · Manutenzione', 'Coding · Maintenance'),
     nl2repo: t('Coding · Creazione', 'Coding · Creation'),
@@ -93,6 +115,6 @@ export const runStatus = (state, t) =>
 export function participants(plan) {
   return {
     included: plan.variants.filter((id) => id !== 'Original'),
-    available: variants.filter((id) => !plan.variants.includes(id)),
+    available: plan.version >= 4 ? [] : variants.filter((id) => !plan.variants.includes(id)),
   }
 }

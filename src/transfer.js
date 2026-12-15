@@ -2,7 +2,12 @@ import manifest from '../benchmark/transfer-v1.json' with { type: 'json' }
 import pilot from '../benchmark/transfer-pilot-v1.json' with { type: 'json' }
 
 export const transferGroups = { math: ['terminal'], python: ['deepswe', 'nl2repo'] }
-export const transferNames = { terminal: 'Terminal-Bench 4.1', deepswe: 'DeepSWE 1.1', nl2repo: 'NL2Repo' }
+export const transferNames = { 'gpqa-short': 'GPQA · Short', 'gpqa-long': 'GPQA · Long', baseline: 'Qwentum 12 · EN', terminal: 'Terminal-Bench 4.1', deepswe: 'DeepSWE 1.1', nl2repo: 'NL2Repo' }
+export function suiteLabel(suite, t) {
+  if (suite === 'gpqa-short') return t('GPQA · Breve', 'GPQA · Short')
+  if (suite === 'gpqa-long') return t('GPQA · Esteso', 'GPQA · Long')
+  return transferNames[suite]
+}
 export function transferCount(lane) {
   return transferGroups[lane].reduce((count, group) => count + manifest.panels[group].tasks.length, 0)
 }

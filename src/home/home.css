@@ -312,7 +312,7 @@
 .hmReadTabs button:hover {
   background: #242934;
 }
-.hmHome button[aria-pressed='true']:not(.hmCells button):not(.qlTools button):not(.bpGrid button, .bpLegend button, .bpTrace button, .gsSteps button, .gsItem button) {
+.hmHome button[aria-pressed='true']:not(.hmCells button, .wsViews button, .wsLanes button):not(.qlTools button):not(.bpGrid button, .bpLegend button, .bpTrace button, .gsSteps button, .gsItem button) {
   background: #bdf98212;
   color: var(--lime);
   box-shadow: inset 0 0 0 1px #bdf98252;

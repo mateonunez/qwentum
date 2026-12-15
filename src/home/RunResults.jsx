@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { Activity, ArrowUpRight, ChevronRight, Grid2X2, Search } from 'lucide-react'
-import { transferNames } from '../transfer.js'
+import { suiteLabel } from '../transfer.js'
 import { duration } from '../unifiedView.js'
 import { tasks } from './budgetResults.js'
 import { runMatrix, runStandings } from './runResults.js'
@@ -199,7 +199,8 @@ function Metric({ field }) {
 }
 
 function SuitePicker({ lang: { t }, plan, jobs, selected, onPick }) {
-  if (plan.lanes.length === 1) return <span className="rrSuite">{transferNames[selected.suite]}</span>
+  if (plan.lanes.length === 1 || jobs.every(j => j.suite === selected.suite))
+    return <span className="rrSuite">{suiteLabel(selected.suite, t)}</span>
   return (
     <select
       value={selected.suite}
@@ -215,7 +216,7 @@ function SuitePicker({ lang: { t }, plan, jobs, selected, onPick }) {
     >
       {plan.lanes.map((l) => (
         <option key={l.suite} value={l.suite}>
-          {transferNames[l.suite]}
+          {suiteLabel(l.suite, t)}
         </option>
       ))}
     </select>
@@ -259,7 +260,7 @@ function TaskReference({ pair, states, lang: { t, fmt }, onPick }) {
   )
 }
 
-function Selection({ cell, states, lang: { t, fmt }, names, onPick, plan, references }) {
+function Selection({ cell, states, lang: { t, fmt }, names, onPick, plan, references, visit }) {
   const { job, row, state, graded } = cell
   const labels = fields(t)
   const { id, variant, cap } = job
@@ -275,12 +276,13 @@ function Selection({ cell, states, lang: { t, fmt }, names, onPick, plan, refere
     <div className="rrSelection">
       <div className="hmLine">
         <strong>{id}</strong>
-        {row && state !== 'held' && (
+        {row && (state !== 'held' || row.turns > 0) && (
           <button
             className="hmBtn"
             onClick={() => {
               onPick(job)
-              jump('home-reasoning')
+              if (visit) visit('reasoning')
+              else jump('home-reasoning')
             }}
           >
             {plan.capture === false ? t('Turni', 'Turns') : t('Ragionamento', 'Reasoning')}
@@ -360,7 +362,7 @@ function PilotList({ matrix: { cells, current }, states, lang: { t, fmt }, onPic
           >
             <b className={states[state][1]}>{states[state][0]}</b>
             <span>
-              <strong>{transferNames[job.suite]}</strong>
+              <strong>{suiteLabel(job.suite, t)}</strong>
               <small>
                 {title(job.suite, job.id)} · {fmt(job.cap)}
                 {t(' token', ' tokens')}
@@ -407,7 +409,7 @@ function Matrix({ matrix: { lane, groups, current }, states, lang: { t, fmt }, o
   const visible = groups.some((g) => g.byId.get(current.job.id) === current)
   return (
     <div ref={frame} className="hmScroll rrGrid">
-      <table className="hmCells" aria-label={transferNames[lane.suite]}>
+      <table className="hmCells" aria-label={suiteLabel(lane.suite, t)}>
         <thead>
           <tr>
             <th scope="col">{solo && multiple ? 'Budget' : t('Versione', 'Version')}</th>
@@ -522,7 +524,7 @@ export function RunQuestions(props) {
           ) : (
             <SuitePicker {...props} selected={current.job} />
           )}
-          {feed?.current && onFollow && (
+          {feed?.current && feed.state === 'running' && onFollow && (
             <button
               className="hmBtn"
               aria-pressed={following}
@@ -642,7 +644,7 @@ export function RunRanking(props) {
   ]
   const change = byBudget ? 'variant' : 'cap'
   const choices = byBudget ? plan.variants : lane.caps
-  const describe = (g) => (overview ? transferNames[g.suite] : byBudget ? fmt(g.cap) : arm(g.variant, t))
+  const describe = (g) => (overview ? suiteLabel(g.suite, t) : byBudget ? fmt(g.cap) : arm(g.variant, t))
   const baseline = rows.find((r) => r.baseline)
   const graded = rows.some((r) => r.graded)
   function metric(r, key) {
@@ -658,7 +660,8 @@ export function RunRanking(props) {
         type="button"
         onClick={() => {
           onPick(focus)
-          jump('home-questions')
+          if (props.visit) props.visit('questions')
+          else jump('home-questions')
         }}
         aria-label={fieldsByKey[key][0] + ' ' + changes.length + ' · ' + action}
         {...tip(action, changes.join(' · '))}
@@ -713,7 +716,7 @@ export function RunRanking(props) {
     </>
   )
   return (
-    <RankingSection t={t} controls={controls}>
+    <RankingSection t={t} controls={controls} pilot={overview && !!props.visit}>
       <div className="hmLine hmRankTools rrRankTools">
         <span>
           {overview ? (
@@ -759,7 +762,7 @@ export function RunRanking(props) {
       <div className="hmScroll rrRanking">
         <table
           aria-label={
-            (overview ? job.variant : transferNames[lane.suite]) + ' · ' + t('Classifica', 'Ranking')
+            (overview ? job.variant : suiteLabel(lane.suite, t)) + ' · ' + t('Classifica', 'Ranking')
           }
         >
           <thead>
@@ -782,7 +785,8 @@ export function RunRanking(props) {
                     <button
                       onClick={() => {
                         onPick(selected)
-                        jump('home-questions')
+                        if (props.visit) props.visit('questions')
+                        else jump('home-questions')
                       }}
                       data-u-preview=""
                       {...tip(describe(g), t('Apri domanda', 'Open question') + ' · ' + selected.id)}

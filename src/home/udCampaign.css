@@ -1,0 +1,26 @@
+.udCampaign .bxRoster { padding-block: 10px; margin-block: 10px; }
+.udCampaign .bxRoster .bxEntrants { flex-wrap:wrap; }
+.udCampaign .bxEntrants a { font-size:12px; }
+.udCampaign .bxRoster .bxAvailable { line-height:1.45; }
+.udCampaign .udStudy { margin-top:18px; }
+.udCampaign .udStudy summary { min-height:44px; }
+
+.udResearch {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px 24px;
+  padding:12px 16px;
+  margin-top:10px;
+  border:1px solid var(--edge);
+  border-radius:10px;
+  background:#141522;
+  font-size:13px;
+}
+.udResearch small { display:block; margin-top:4px; color:var(--soft); }
+.udResearch [role=status] { color:var(--lilac); line-height:1.55; }
+.udResearch [role=status] b { white-space:nowrap; font-family:var(--mono); }
+.udResearch a { display:inline-flex; gap:4px; align-items:center; min-height:32px; color:var(--lime); }
+.udResearch a + a { margin-left:18px; }
+.udResearch svg { width:14px; height:14px; }

@@ -21,26 +21,6 @@
   outline: 2px solid var(--lime);
   outline-offset: 1px;
 }
-.bxHome .hmMenu .hmBtn {
-  justify-content: flex-start;
-  background: none;
-  border-color: transparent;
-  padding: 9px 10px;
-  font-size: 13px;
-  font-weight: 520;
-  gap: 9px;
-}
-.bxHome .hmMenu .hmBtn:hover {
-  background: #1b222e;
-  color: var(--lime);
-}
-.bxVersions a {
-  justify-content: space-between;
-}
-.bxVersions a svg {
-  width: 13px;
-  opacity: 0.65;
-}
 .hmHome .bxTop {
   color: var(--soft);
   font-size: 12px;
@@ -493,15 +473,6 @@ body:has(.bxDialog[open]) {
   }
 }
 @media (max-width: 900px) {
-  .bxVersions a {
-    display: none;
-  }
-  .bxHome .hmMenu .hmBtn {
-    white-space: nowrap;
-  }
-  .bxHome .hmRail .hmMenu {
-    flex-shrink: 0;
-  }
   .bxHome .bxDialog .bxBody,
   .bxDialog > header,
   .bxDialog footer,
@@ -638,11 +609,6 @@ body:has(.bxDialog[open]) {
 .hmHome .bxRoster .bxEvidence + button {
   margin-left: 0;
 }
-.bxHome .bxStudy a {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
 .bxDialog .bxArmsTitle {
   margin: 20px 0 9px;
 }
@@ -775,11 +741,6 @@ body:has(.bxDialog[open]) {
   }
 }
 
-@media (max-width:1000px) {
-  .bxHome .hmRail .bxVersions,
-  .bxHome .hmRail .bxLanes {display:none}
-  .bxHome .hmRail {overflow:visible;gap:4px;padding-block:9px}
-}
 @container (max-width:355px) {
   .hmHome .bxRoster .hmBtn {
     padding-inline: 6px;
@@ -960,18 +921,4 @@ body:has(.bxDialog[open]) {
 }
 .bxSearch:focus-within {
   box-shadow: 0 0 0 1px var(--lime);
-}
-
-.bxActiveDot { height:7px; width:7px; background:var(--lime); border-radius:50%; margin-left:auto }
-.hmHome .bxNavigation a {display:flex;align-items:center;gap:8px}
-.bxHome .hmRail:has(.bxNavigation a:last-child[aria-current]) .bxStudy button {display:none}
-@media (max-width:1000px){
-  .bxHome .hmRail .bxNavigation > a{display:flex;align-items:center}
-  .bxHome .hmRail .bxNavigation{gap:4px;}
-  .bxHome .hmRail .bxStudy{margin-left:auto}
-}
-@media (max-width:610px){
-  .bxHome .hmRail .bxStudy{display:none}
-  .bxHome .hmRail .bxNavigation{width:100%;display:grid;grid-template-columns:1fr 1fr}
-  .bxHome .hmRail .bxNavigation > a{justify-content:center;gap:5px;font-size:12px;padding:8px 3px}
 }

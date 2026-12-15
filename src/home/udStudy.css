@@ -1,0 +1,43 @@
+.udStudy {
+  font-size: 13px;
+  color: var(--soft);
+  margin-top: 12px;
+}
+.udStudy details {
+  border-top: 1px solid var(--edge);
+}
+.udStudy summary,
+.udFilters {
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 600;
+  color: var(--ink, #edf2fb);
+  padding: 11px 0;
+  list-style: none;
+}
+.udStudy summary::-webkit-details-marker { display:none }
+.udStudy summary small { margin-left:auto; color:var(--soft); font-weight:400; white-space:nowrap }
+.udStudy svg { width:16px; height:16px; color:#bdf884; flex:none }
+.udStudy details[open] summary svg:last-child { transform:rotate(180deg) }
+.udStudy p { line-height:1.55; margin:4px 0 12px }
+.udFilters { justify-content:space-between; flex-wrap:wrap; cursor:auto }
+.udFilters input { color:inherit; font-size:13px; padding:7px 10px; max-width:100%; background:#0b0f15; border:1px solid var(--edge); border-radius:7px }
+.udScroll { max-height:330px; overflow:auto; margin:6px 0 15px; scrollbar-width:thin }
+.udStudy table { width:100%; border-collapse:separate; border-spacing:0; font-variant-numeric:tabular-nums }
+.udStudy th,.udStudy td { text-align:right; padding:7px 8px; border-bottom:1px solid var(--edge); white-space:nowrap }
+.udStudy tr > :nth-child(-n + 2) { text-align:left }
+.udStudy thead th { position:sticky; top:0; background:#11151d; z-index:1 }
+.udStudy a { display:inline-flex; align-items:center; gap:4px; color:#bdf884; text-decoration:none }
+.udStudy a:hover { text-decoration:underline }
+.udStudy a svg { width:12px; height:12px }
+@media(max-width:580px) {
+  .udStudy summary { font-size:12px; line-height:1.4 }
+  .udStudy summary small { display:none }
+  .udStudy summary svg:last-child { margin-left:auto }
+}
+.udPairs tbody th { position:sticky; left:0; background:#11151d; color:var(--ink,#edf2fb); text-align:left }
+.udPairs thead th:first-child { left:0; z-index:2 }
+.udPairs td[data-alert="true"],.udPairs td[data-decision="hold"] { color:#ffab91 }
+.udPairs td[data-decision="review"] { color:#bdf884 }

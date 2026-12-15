@@ -5,6 +5,7 @@ import {
   ListChecks,
   Trophy,
   CalendarDays,
+  Gauge,
   ChartNoAxesColumn,
 } from 'lucide-react'
 
@@ -31,13 +32,15 @@ export default function RunBoard({
   questions,
   ranking,
   plan,
+  workspace,
+  analysis,
 }) {
   const { t, fmt } = lang
   return (
     <>
       <div className="hmHeading">
         <div>
-          <div className="hmKicker">
+          <div className="hmKicker" data-state={workspace?.status}>
             {kicker}{' '}
             <span className={live ? 'hmLive' : ''}>
               {live && <i />}
@@ -64,6 +67,9 @@ export default function RunBoard({
       </div>
       {participants}
       {resources}
+      {workspace ? (
+        <WorkspaceViews {...{ t, follow, plan, reasoning, questions, ranking, analysis, workspace }} />
+      ) : <>
       <div className="hmToolbar">
         {follow && (
           <button className="hmBtn" onClick={follow}>
@@ -108,17 +114,47 @@ export default function RunBoard({
       {questions}
       {ranking}
       {plan && <div id="home-plan">{plan}</div>}
+      </>}
     </>
   )
 }
 
-export function RankingSection({ t, controls, children }) {
+function WorkspaceViews({ t, follow, plan, reasoning, questions, ranking, analysis, workspace }) {
+  const { activePanel, visit, pilot } = workspace
+  const views = [
+    ...(workspace.budget ? [['budget', Gauge, 'Budget', workspace.budget]] : []),
+    ['plan', CalendarDays, t('Piano', 'Plan'), plan],
+    ['reasoning', AudioLines, t('Ragionamento', 'Reasoning'), reasoning],
+    ['questions', ListChecks, t('Domande', 'Questions'), questions],
+    ['ranking', Trophy, pilot ? t('Risultati', 'Results') : t('Classifica', 'Ranking'), ranking],
+    ...(workspace.analysis ? [['analysis', ChartNoAxesColumn, t('Analisi', 'Analysis'), analysis]] : []),
+  ]
+  const [selected, ,label, contents] = views.find(([id]) => id === activePanel) ?? views[0]
+  return <>
+    <div id="ws-views" className="wsViews" role="group" aria-label={t('Vista del confronto', 'Comparison view')}>
+      {views.map(([id, Icon, text]) => <button key={id} type="button" aria-pressed={id === selected}
+        aria-controls="ws-content" onClick={() => visit(id)}>
+        <Icon />{text}
+      </button>)}
+      {follow && <button className="wsFollowing" type="button" onClick={follow}>
+        <Activity />{t('Segui live', 'Follow live')}
+      </button>}
+    </div>
+    <div id="ws-content" role="region" aria-label={label} className="wsContent">
+      <div id={selected === 'plan' || selected === 'reasoning' ? 'home-' + selected : undefined}>
+        {contents}
+      </div>
+    </div>
+  </>
+}
+
+export function RankingSection({ t, controls, children, pilot }) {
   return (
     <section className="hmPanel hmRanking" id="home-ranking">
       <div className="hmLine">
         <h2>
           <ChartNoAxesColumn />
-          {t('Classifica', 'Ranking')}
+          {pilot ? t('Risultati','Results') : t('Classifica', 'Ranking')}
         </h2>
         <div className="hmPills">{controls}</div>
       </div>

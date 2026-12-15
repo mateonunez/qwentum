@@ -128,7 +128,7 @@ function Detail({ row, baseline, lang, included, chosen, toggle, back, review })
           </button>
         )}
         {row.registered && (
-          <a className="hmBtn" href={link(included ? 'home/live' : 'home/compare/' + id)}>
+          <a className="hmBtn" href={link(included ? 'home/plans' : 'home/compare/' + id)}>
             {included ? t('Nel piano di trasferimento', 'In transfer plan') : t('Aggiungi al trasferimento', 'Add to transfer')}
             <ArrowUpRight />
           </a>

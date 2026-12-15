@@ -1,7 +1,10 @@
 import { jobs, validate } from './contracts.js'
 import { runCells } from './runResults.js'
+import { futurePairs } from './futurePairs.js'
 import pilot from '../../benchmark/transfer-pilot-v1.json' with { type: 'json' }
 import original from '../../benchmark/transfer-nights-v1.json' with { type: 'json' }
+import baseline from '../../benchmark/bench-baseline-v1.json' with { type: 'json' }
+import metal from '../../benchmark/bench-ud-v1.json' with { type: 'json' }
 import extended from '../../benchmark/bench-registry-v1.json' with { type: 'json' }
 
 // Keep worker safety settings observable. Tests check these against bench_runner.py.
@@ -10,6 +13,24 @@ export const cutoffs = ['limit', 'turns', 'prefill', 'timeout']
 const sum = (list, field) =>
   list.length && list.every((r) => Number.isFinite(r[field])) ? list.reduce((v, r) => v + r[field], 0) : null
 export const minRate = (tokens, seconds) => (seconds > 0 ? Math.ceil((tokens * 10) / seconds) / 10 : null)
+
+// Loops overlap outcome categories. Only count observed, graded traces in the loop denominator.
+export function baselineHealth(cells) {
+  const grades = cells.filter((c) => (c.job.suite === 'baseline' || c.job.suite.startsWith('gpqa-')) && c.graded)
+  if (!grades.length) return null
+  const scans = grades.filter((c) => Number.isSafeInteger(c.row.repeatTokens))
+  const count = (state) => grades.filter((c) => c.state === state).length
+  return {
+    graded: grades.length,
+    correct: count('solved'),
+    wrong: count('failed'),
+    invalid: count('invalid'),
+    limit: count('limit'),
+    scanned: scans.length,
+    loops: scans.length ? scans.filter((c) => c.row.repeatTokens > 0).length : null,
+    longest: scans.length ? Math.max(...scans.map((c) => c.row.repeatTokens)) : null,
+  }
+}
 
 export function scheduleSummary(list, feed) {
   const cells = runCells(list, feed)
@@ -89,26 +110,55 @@ export async function resultSummary(plan, feed) {
   const { cells, done } = scheduleSummary(trials, feed)
   if (!done || done !== feed.rows.length || (feed.state === 'complete' && done !== trials.length))
     throw Error('Inconsistent grades')
-  const registry = frozen.version === 2 ? original : extended
+  const registry = frozen.version >= 4 ? metal : frozen.version === 2 ? original : extended
   return {
     schema: 'qwentum.results.v1',
     planDigest: frozen.digest,
     protocolDigest: feed.protocol,
     registryDigest: frozen.registry,
+    ...(frozen.version === 5 && { originalPlanDigest: frozen.source }),
+    ...(frozen.version === 7 && {
+      split: frozen.split, sourceReceipt: frozen.sourceReceipt, candidates: frozen.candidates,
+      controls: frozen.controls, afterClose: frozen.afterClose, observation: frozen.observation,
+      proposal: frozen.proposal, screening: frozen.screen,
+      comparisons: frozen.lanes.map(({ suite }) => {
+        const totals = feed.coverage?.[suite]
+        const keys = ['graded', 'comparable', 'terminal', 'history', 'fourth']
+        const observed = totals && keys.every(k => Number.isSafeInteger(totals[k]) && totals[k] >= 0)
+        return {
+          suite, pairs: futurePairs(feed, suite),
+          pairCoverage: observed ? Object.fromEntries(keys.map(k => [k, totals[k]])) : null,
+        }
+      }),
+      autoTransfer: false,
+    }),
+    ...(frozen.previous && { previousPlanDigest: frozen.previous, developmentDigest: frozen.development }),
+    ...(frozen.version === 6 && { qualificationDigest: frozen.source, policyDigest: frozen.policy }),
+    ...(frozen.version === 8 && { pilotPlanDigest: frozen.source, policyDigest: frozen.policy, autoTransfer: false }),
     updatedAt: new Date(feed.updated).toISOString(),
     coverage: { graded: done, planned: trials.length, complete: done === trials.length },
     mode: frozen.mode,
-    model: pilot.settings.model,
+    model: registry === metal ? metal.model : pilot.settings.model,
+    ...(registry === metal && {
+      runtime: metal.runtime,
+      revision: metal.revision,
+      weights: metal.shards.map((file) => file.sha256),
+      contextWindow: frozen.version === 5 || frozen.version === 7 || frozen.digest === '83ade11b41e1e10e69c8ac2b6e58d64b0fd5a379d802a3e8ac088af2a4b95688' ? 6144 : metal.window,
+      gpuLayers: frozen.version >= 5 || frozen.digest === '83ade11b41e1e10e69c8ac2b6e58d64b0fd5a379d802a3e8ac088af2a4b95688' ? 31 : 'all',
+    }),
     effort: pilot.settings.effort,
-    decoding: pilot.settings.decoding,
+    decoding: registry === metal ? metal.decoding : pilot.settings.decoding,
     language: pilot.settings.language,
     context: frozen.context,
     turnCap: frozen.turnCap,
-    closeRows: Object.fromEntries(frozen.variants.map((id) => [id, registry.arms[id]])),
+    closeRows: Object.fromEntries(frozen.variants.map((id) => [id, (frozen.closeRows ?? registry.arms)[id]])),
     benchmarks: frozen.lanes.map(({ suite }) => ({
       suite,
-      sourceDigest: pilot.suites[suite].sourceDigest,
-      scoring: pilot.suites[suite].scoring,
+      ...(suite.startsWith('gpqa-')
+        ? { sourceDigest: '0926ee24949d02ed6748eb75a2611546c34479e30ddc42efd01d6f1681aaa48a',
+            scoring: 'GPQA strict · high · natural stop' }
+        : { sourceDigest: suite === 'baseline' ? baseline.sourceDigest : pilot.suites[suite].sourceDigest,
+            scoring: suite === 'baseline' ? baseline.scoring : pilot.suites[suite].scoring }),
       attemptSeconds: deadlines[suite],
     })),
     trials: cells.map(({ job, graded, row }) => ({
@@ -116,6 +166,15 @@ export async function resultSummary(plan, feed) {
       grade: graded
         ? {
             reward: row.reward,
+            ...(job.suite.startsWith('gpqa-') && {
+              repeatTokens: row.repeatTokens ?? null, gpqaStatus: row.gpqaStatus, naturalEnd: row.naturalEnd,
+              ...(frozen.version === 7 && { closes: row.closes ?? null }),
+              sequenceChecked: row.repeatScan !== undefined,
+              repeatedSpan: row.repeatScan ? {
+                start: row.repeatScan.start, length: row.repeatScan.length, period: row.repeatScan.period,
+              } : null,
+            }),
+            ...(job.suite === 'baseline' && { repeatTokens: row.repeatTokens ?? null }),
             end: row.end,
             ...Object.fromEntries(measures.map((key) => [key, Number.isFinite(row[key]) ? row[key] : null])),
           }
