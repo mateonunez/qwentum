@@ -6,7 +6,7 @@ import atlas from '../../research/screen/sky-result.json' with { type: 'json' }
 import divergence from '../../benchmark/bench-ud-divergence-v1.json' with { type: 'json' }
 
 export const reviewStates = (t) => ({
-  screen: t('GPQA · Breve', 'GPQA · Short'),
+  screen: t('Contratto GPQA', 'GPQA contract'),
   pending: t('Da valutare', 'Needs review'),
   develop: t('Sviluppo', 'Development'),
   isolate: t('Isolata', 'Isolated'),
@@ -48,7 +48,7 @@ function compactDecision(id, t) {
 }
 
 function fromCatalog(p, t) {
-  const planned = p.id === plan.family
+  const planned = p.id === plan.family && p.revision === plan.proposal
   const routed = p.revision === divergence.proposal && p.id === divergence.variants[0]
   const filter = decision(p.kind)
   const bound = ceiling(p.kind)
@@ -78,7 +78,7 @@ function fromCatalog(p, t) {
   return {
     id: p.id,
     revision: p.revision ?? p.id,
-    diagnostic: p.id === 'P106' ? 'P106.v2' : undefined,
+    diagnostic: p.revision === 'P106.v1' ? 'P106.v2' : undefined,
     title: t(...p.title),
     origin: 'catalog',
     goal: p.goal,
@@ -145,6 +145,7 @@ function fromAgent(note, t) {
     reference: note.reference,
     source: note.source,
     digest: note.digest,
+    reviewDigest: note.review?.digest,
     state: note.review?.decision ?? 'pending',
     mechanism: read(note.mechanism),
     control: read(note.control),
@@ -197,7 +198,7 @@ export function decisionBoard(t, agents = [], local = []) {
         ...item.terms,
         item.reference,
         ...(item.parents ?? []),
-        item.mechanism,
+        item.mechanism, item.control, item.finding, item.next,
         item.source,
       ].join(' '),
     ),
@@ -208,7 +209,7 @@ export function visibleIdeas(items, query, filter) {
   const parts = clean(query).split(/\s+/)
   const selected = items.filter(
     (p) =>
-      (!filter || (filter === 'future' && p.lab) || p.state === filter || p.origin === filter) && parts.every((word) => p.index.includes(word)),
+      (!filter || (filter === 'future' && p.lab) || (filter === 'evidence' && p.evidence) || p.state === filter || p.origin === filter) && parts.every((word) => p.index.includes(word)),
   )
   const match = selected.find((p) => clean(p.id) === clean(query) || clean(p.revision) === clean(query))
   return match ? [match, ...selected.filter((p) => p !== match)] : selected

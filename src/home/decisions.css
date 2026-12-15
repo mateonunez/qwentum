@@ -6,7 +6,7 @@
 .dbTabs {border-bottom:1px solid var(--edge);margin-bottom:18px;}
 .dbTabs a {padding:11px 12px;color:var(--soft);border-bottom:2px solid transparent;text-decoration:none;font-weight:580;min-height:43px;}
 .dbTabs a[aria-current] {border-color:var(--lime);color:var(--lime);}
-.dbMain a:hover {color:white;}
+.dbMain a:hover {color:var(--lime);}
 .dbLibrary {display:grid;grid-template-columns:clamp(280px,31%,368px) minmax(0,1fr);align-items:start;gap:18px;}
 .dbMain :is(.dbSidebar,.dbPaper) {border:1px solid var(--edge);background:var(--surface);border-radius:14px;min-width:0;}
 .dbSidebar {padding:12px;position:sticky;top:80px;}
@@ -21,10 +21,27 @@
 .dbSearch button {display:grid;place-items:center;}
 .dbFilter {margin:8px 0 12px;}
 .dbFilter small {color:var(--soft);font:500 12px var(--mono);}
-.dbPending {display:flex;align-items:center;width:100%;justify-content:space-between;font-size:12px;color:#ffd18d;margin:-6px 0 5px;padding:8px;}
-.dbPending[aria-pressed=true] {border-radius:8px;background:#ffd18d14;}
+.dbQuick {display:flex;flex-wrap:wrap;gap:5px;}
+.dbQuick button {display:flex;align-items:center;justify-content:center;flex:auto;gap:5px;border:1px solid var(--edge);
+  border-radius:8px;min-height:34px;padding:4px 7px;font-size:12px;background:var(--panel);color:var(--soft);cursor:pointer;}
+.dbQuick b {font-weight:600;font-variant-numeric:tabular-nums;color:var(--plot-ink);}
+.dbQuick button:disabled {cursor:default;opacity:.65;}
+.dbQuick button:is([aria-pressed=true],:hover):enabled {border-color:var(--lime);color:var(--lime);
+  background:color-mix(in srgb,var(--lime) 7%,var(--surface));}
+.dbFresh {display:block;padding:9px 3px;color:var(--muted);font:11px/1.5 var(--mono);}
+.dbRelated {border-block:1px solid var(--edge);margin-top:16px;padding:13px 0;}
+.dbRelated h3 {font-size:13px;font-weight:600;color:var(--soft);margin:0 0 4px;}
+.dbRelated a {display:flex;align-items:center;gap:9px;min-height:38px;color:var(--plot-ink);
+  text-decoration:none;font-size:13px;font-weight:500;line-height:1.55;}
+.dbRelated a:hover span {text-decoration:underline;}
+.dbRelated a small {margin-left:auto;color:var(--lilac);flex:none;font-size:12px;}
+.dbRelated svg {flex:none;width:16px;color:var(--soft);}
+.dbPaper .dbOutcomes>div {grid-template-columns:minmax(106px,23%) minmax(0,1fr);padding-block:8px;}
+.dbOutcomes dt {font-size:13px;font-weight:550;}
+.dbOutcomes dd {font-variant-numeric:tabular-nums;}
+.dbMain .dbList small[data-state=below], .dbMain .dbBadge[data-state=below] {color:var(--soft);}
 .dbMain .dbBack {display:none;}
-.dbList {max-height:clamp(210px,calc(100dvh - 350px),690px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#454c57 transparent;overscroll-behavior:contain;}
+.dbList {max-height:clamp(210px,calc(100dvh - 410px),690px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#454c57 transparent;overscroll-behavior:contain;}
 .dbList a {display:grid;gap:5px;border:1px solid transparent;padding:10px;border-radius:9px;text-decoration:none;font-weight:540;overflow-wrap:anywhere;}
 .dbList a:hover {background:#191f29;}
 .dbList a[data-selected=true] {border-color:#526c43;background:#1a231e;}
@@ -89,7 +106,7 @@
 @container(max-width:820px) {
   .dbLibrary {grid-template-columns:255px minmax(0,1fr);gap:10px;}
   .dbArms {grid-template-columns:1fr;}
-  .dbPaper dl>div {grid-template-columns:1fr;gap:4px;}
+  .dbPaper dl>div,.dbPaper .dbOutcomes>div {grid-template-columns:1fr;gap:4px;}
 }
 @container(max-width:660px) {
   .dbLibrary {grid-template-columns:minmax(0,1fr);}

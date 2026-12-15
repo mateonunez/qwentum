@@ -16,18 +16,22 @@ import { futureLink } from '../../research/screen/futureProposals.js'
 import { ArchiveLink, WorkspaceNav } from './BenchNavigation.jsx'
 import { readProposals } from './intake.js'
 import { decisionBoard, reviewStates, visibleIdeas } from './decisionBoard.js'
-import { admitted, addLink } from './stagePlan.js'
+import { admitted, addLink, stagePaths } from './stagePlan.js'
+import { useCohort } from './useCohort.js'
+import { decisionActivity } from './decisionEvidence.js'
 import { HistoricalReserve } from './Cohort.jsx'
 import ScreenReview from './ScreenReview.jsx'
 import ReviewConfirmation from './ReviewConfirmation.jsx'
 import './decisions.css'
 
-function useInbox() {
+function useInbox(watch) {
   const [epoch, reload] = useState(0)
   const [notes, set] = useState({})
   useEffect(() => {
     const controller = new AbortController()
+    let timer
     async function read() {
+      if (controller.signal.aborted) return
       let browser
       try {
         browser = readProposals()
@@ -40,7 +44,11 @@ function useInbox() {
       } catch {
         inbox = { inboxError: true, poolError: true }
       }
-      if (!controller.signal.aborted) set({ browser, inbox, loaded: true })
+      if (controller.signal.aborted) return
+      set({ browser, inbox, loaded:true, readAt:Date.now() })
+      if (watch && import.meta.env.DEV && !document.hidden) timer = setTimeout(() => {
+        if (!document.hidden) read()
+      }, 15000)
     }
     function refresh() {
       if (!document.hidden) reload((n) => n + 1)
@@ -49,17 +57,25 @@ function useInbox() {
     document.addEventListener('visibilitychange', refresh)
     read()
     return () => {
+      clearTimeout(timer)
       controller.abort()
       window.removeEventListener('storage', refresh)
       document.removeEventListener('visibilitychange', refresh)
     }
-  }, [epoch])
+  }, [epoch, watch])
   return { ...notes, refresh: () => reload((n) => n + 1) }
 }
 
-function Paper({ item: p, parent, onParent, t }) {
+function Paper({ item: p, parent, followups, onParent, t }) {
   const lang = t('it', 'en')
   const intake = addLink('short', admitted(p), lang)
+  const { evidence } = p
+  const destination = evidence?.stage
+  const review = destination && {
+    long:t('Rivedi Esteso','Review Long'),
+    official:t('Rivedi candidature','Review nominations'),
+    short:evidence?.previous ? t('Rivedi il confronto','Review comparison') : t('Vedi Breve','View Short'),
+  }[destination]
   const sources = {
     agent: t('Agente di ricerca', 'Research agent'),
     local: t('Questo browser', 'This browser'),
@@ -75,44 +91,44 @@ function Paper({ item: p, parent, onParent, t }) {
       <div className="dbByline">
         <code>{p.revision}</code> · {sources[p.origin]}
         {p.goal && ' · ' + goals[p.goal]}
-        <span className="dbBadge" data-state={p.state}>
-          {reviewStates(t)[p.state]}
+        <span className="dbBadge" data-state={p.evidence?.tone ?? p.state}>
+          {evidence?.label ?? reviewStates(t)[p.state]}
         </span>
       </div>
       <h2 id="idea-title">{p.title}</h2>
       <p>{p.mechanism}</p>
       <div className="dbVerdict">
-        <strong>{p.origin === 'agent' ? t('Revisione', 'Review') : t('Decisione', 'Decision')}</strong>
-        <p>
-          {p.finding ??
-            t(
-              'La proposta attende una valutazione del metodo e dei controlli.',
-              'The proposed method and controls await review.',
-            )}
-        </p>
+        {evidence ? <>
+          <strong>{evidence.paired ? t('Confronto con Originale','Compared with Original') :
+            p.diagnostic ? t('Verifica separata','Separate diagnostic') : t('Studio nativo','Native study')}</strong>
+          <dl className="dbOutcomes">{evidence.rows.map(([label,value]) =>
+            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+        </> : <>
+          <strong>{p.origin === 'agent' ? t('Revisione', 'Review') : t('Decisione', 'Decision')}</strong>
+          <p>{p.finding ?? t('La proposta attende una valutazione del metodo e dei controlli.',
+            'The proposed method and controls await review.')}</p>
+        </>}
         <strong>{t('Prossimo passo', 'Next step')}</strong>
         <p>
-          {p.next ??
+          {evidence?.next ?? p.next ??
             t(
               'Controlla fonte, costo, varianti simili e criterio di scarto prima di preparare un test.',
               'Check the source, cost, related variants and falsifier before preparing a test.',
             )}
         </p>
       </div>
-      {p.diagnostic && <p><b>{p.diagnostic}</b> · {t('Le nuove verifiche su Originale sono una misura separata. Il risultato della proposta iniziale resta invariato.',
+      {p.diagnostic && !evidence && <p><b>{p.diagnostic}</b> · {t('Le nuove verifiche su Originale sono una misura separata. Il risultato della proposta iniziale resta invariato.',
         'The new checks on Original are separate. The original proposal keeps its recorded decision.')}</p>}
       <div className="dbActions">
-        {p.diagnostic && <a className="hmBtn bxPrimary" href={'#home/ud-round-short/analysis/' + lang}>
+        {review && <a className="hmBtn bxPrimary" href={'#home/' + (evidence.previous ? 'ud-future-short' : stagePaths[destination] + '/plan') + '/' + lang}>
+          {review} <ArrowRight />
+        </a>}
+        {p.diagnostic && <a className="hmBtn bxPrimary" href={'#home/ud-round-short/r1/analysis/' + lang}>
           {t('Vedi diagnostica','View diagnostic')} <ArrowRight />
         </a>}
-        {intake && <a className="hmBtn bxPrimary" href={intake}>
+        {intake && <a className={review ? 'hmBtn' : 'hmBtn bxPrimary'} href={intake}>
           {t('Aggiungi al Breve','Add to Short')} <ArrowRight />
         </a>}
-        {p.state === 'screen' && (
-          <a className="hmBtn" href={'#home/ud-future-short/' + lang}>
-            {t('Screening precedente', 'Prior screening')} <ArrowRight />
-          </a>
-        )}
         {p.lab && (
           <a className="hmBtn" href={futureLink(p.id, lang)}>
             <FlaskConical />
@@ -130,9 +146,18 @@ function Paper({ item: p, parent, onParent, t }) {
           </a>
         )}
       </div>
+      {followups.length > 0 && <div className="dbRelated">
+        <h3>{t('Revisioni collegate','Related reviews')}</h3>
+        {followups.map(child => <a key={child.id} href={'#home/decisions/' + child.id + '/' + lang} onClick={onParent}>
+          <span>{child.title}</span><small>{reviewStates(t)[child.state]}</small><ChevronRight />
+        </a>)}
+      </div>}
       <details className="dbMethod" key={p.id}>
         <summary>{t('Metodo e fonti','Method and sources')}</summary>
         <div className="dbActions">
+        {p.state === 'screen' && !evidence?.previous && <a className="hmBtn" href={'#home/ud-future-short/' + lang}>
+          {t('Screening precedente', 'Prior screening')} <ArrowRight />
+        </a>}
         {p.origin !== 'agent' && (
           <a className="hmBtn" href={'#home/propose/' + p.id + '/' + lang}>
             {p.origin === 'local'
@@ -150,6 +175,7 @@ function Paper({ item: p, parent, onParent, t }) {
       </div>
       <dl>
         {[
+          [t('Valutazione iniziale','Initial assessment'), evidence && p.finding],
           [t('Previsione', 'Prediction'), p.prediction],
           [t('Controllo', 'Control'), p.control],
           [t('Criterio di scarto', 'Falsifier'), p.falsifier],
@@ -158,7 +184,8 @@ function Paper({ item: p, parent, onParent, t }) {
           [t('Origine', 'Based on'), p.parents?.join(' · ')],
           [t('Formula', 'Formula'), p.formula],
           [t('Fonte', 'Source'), !p.citation && p.source],
-          ['SHA-256', p.digest],
+          [t('SHA-256 proposta','Proposal SHA-256'), p.digest],
+          [t('SHA-256 revisione','Review SHA-256'), p.reviewDigest],
         ].map(
           ([label, value]) =>
             value && (
@@ -181,17 +208,30 @@ function Paper({ item: p, parent, onParent, t }) {
 
 function Research({ lang: { t }, selected, notes }) {
   const { browser, inbox, refresh, loaded } = notes
+  const board = useCohort()
+  const readAt = Math.min(notes.readAt,board.readAt)
+  const ready = board.valid && !board.error && !browser?.error && !inbox?.inboxError && Number.isFinite(readAt)
   const [filter, change] = useState('')
   const [query, search] = useState('')
   const [offset, more] = useState(25)
   const inspector = useRef(null)
   const sidebar = useRef(null)
   const [detail, showDetail] = useState(Boolean(selected))
-  const list = useMemo(() => decisionBoard(t, inbox?.items, browser?.items), [browser, inbox, t])
+  const records = useMemo(() => decisionBoard(t, inbox?.items, browser?.items), [browser, inbox, t])
+  const list = decisionActivity(records,board,t)
   const items = visibleIdeas(list, query, filter)
-  const chosen = items.find((row) => row.id === selected || row.revision === selected)
-  const missing = selected && !filter && !query && !chosen
+  // A review can leave the pending filter while it is open. Keep the permalink
+  // attached to that record until the reader changes the filter or search.
+  const matches = row => row.id === selected || row.revision === selected
+  const chosen = (detail ? list : items).find(matches)
+  const missing = selected && (detail || (!filter && !query)) && !chosen
   const current = missing ? null : (chosen ?? items[0])
+  useEffect(() => {
+    if (detail && chosen && !items.includes(chosen)) {
+      change('')
+      search('')
+    }
+  }, [detail, chosen, items])
   const count = Math.max(offset, chosen ? items.indexOf(chosen) + 1 : 0)
   const states = reviewStates(t)
   const origins = {
@@ -200,7 +240,11 @@ function Research({ lang: { t }, selected, notes }) {
     catalog: t('Catalogo', 'Catalog'),
   }
   const invalid = (browser?.invalid ?? 0) + (inbox?.invalid ?? 0)
-  const pending = list.filter((p) => p.state === 'pending').length
+  const filters = [
+    ['pending', states.pending, list.filter(p => p.state === 'pending').length],
+    ['agent', origins.agent, inbox?.items?.length],
+    ['evidence',t('Esiti','Results'),list.filter(p => p.evidence).length],
+  ]
   useEffect(() => {
     if (detail && chosen && inspector.current && window.matchMedia('(max-width: 700px)').matches) {
       inspector.current.scrollIntoView({ block: 'start' })
@@ -225,6 +269,10 @@ function Research({ lang: { t }, selected, notes }) {
           {invalid > 0 && t('Schede non valide escluse', 'Excluded invalid records') + ' · ' + invalid}
         </p>
       )}
+      {board.error && <p className="dbAlert" role="alert">
+        {t('Non riesco a verificare GPQA. Restano visibili le valutazioni di ricerca.',
+          'GPQA results unavailable. Showing research assessments.')}
+      </p>}
       <section className="dbLibrary" data-detail={!!(detail && chosen)}>
         <div className="dbSidebar" ref={sidebar}>
           <div className="dbSearch">
@@ -236,12 +284,13 @@ function Research({ lang: { t }, selected, notes }) {
                 placeholder={t('Codice, nome o idea', 'Code, name or idea')}
                 value={query}
                 onChange={(e) => {
+                  showDetail(false)
                   search(e.target.value)
                   more(25)
                 }}
               />
             </label>
-            <button type="button" aria-label={t('Aggiorna proposte', 'Refresh proposals')} onClick={refresh}>
+            <button type="button" aria-label={t('Aggiorna proposte', 'Refresh proposals')} onClick={() => { refresh(); board.refresh() }}>
               <RefreshCw />
             </button>
           </div>
@@ -250,11 +299,13 @@ function Research({ lang: { t }, selected, notes }) {
               aria-label={t('Filtra proposte', 'Filter proposals')}
               value={filter}
               onChange={(e) => {
+                showDetail(false)
                 change(e.target.value)
                 more(25)
               }}
             >
               <option value="">{t('Tutte le proposte', 'All proposals')}</option>
+              <option value="evidence">{t('Con esiti','With results')}</option>
               <option value="future">Future-Weight Programming · {list.filter(p => p.lab).length}</option>
               {[
                 [t('Origine', 'Origin'), origins, 'origin'],
@@ -276,20 +327,18 @@ function Research({ lang: { t }, selected, notes }) {
               {items.length} {t('proposte', 'proposals')}
             </small>
           </div>
-          {pending > 0 && (
-            <button
-              className="dbPending"
-              aria-pressed={filter === 'pending'}
-              onClick={() => {
-                change(filter === 'pending' ? '' : 'pending')
-                search('')
-                more(25)
-              }}
-            >
-              {states.pending} · {pending}
-              <ChevronRight />
-            </button>
-          )}
+          <div className="dbQuick" aria-label={t('Filtri rapidi','Quick filters')} role="group">
+            {filters.map(([id,label,n]) => <button key={id} type="button" aria-pressed={filter === id}
+              disabled={!n && filter !== id}
+              onClick={() => { showDetail(false); change(filter === id ? '' : id); search(''); more(25) }}>
+              {label} <b>{n ?? '—'}</b>
+            </button>)}
+          </div>
+          <small className="dbFresh">
+            {!import.meta.env.DEV ? t('Solo dati pubblici','Public records only') :
+              ready ? t('Ultima lettura','Last checked') + ' · ' + new Date(readAt).toLocaleTimeString(t('it-IT','en-GB')) :
+              !loaded || board.loading ? t('Aggiornamento…','Refreshing…') : t('Dati locali parziali','Partial local data')}
+          </small>
           <div className="dbList">
             {items.slice(0, count).map((p) => (
               <a
@@ -301,7 +350,7 @@ function Research({ lang: { t }, selected, notes }) {
               >
                 <span>
                   <code>{p.id}</code>
-                  <small data-state={p.state}>{states[p.state]}</small>
+                  <small data-state={p.evidence?.tone ?? p.state}>{p.evidence?.label ?? states[p.state]}</small>
                 </span>
                 <span>
                   {p.title}
@@ -324,6 +373,7 @@ function Research({ lang: { t }, selected, notes }) {
           {current ? (
             <Paper
               item={current}
+              followups={list.filter(p => p.origin === 'agent' && p.parents.includes(current.revision))}
               parent={list.find(
                 ({ id, revision }) => id === current.parents?.[0] || revision === current.parents?.[0],
               )}
@@ -370,7 +420,7 @@ function Research({ lang: { t }, selected, notes }) {
 export default function Decisions({ lang, selected }) {
   const { t } = lang
   const page = ['gpqa', 'confirmation'].includes(selected) ? selected : 'research'
-  const notes = useInbox()
+  const notes = useInbox(page === 'research')
   if (page === 'gpqa') return <div className="hmHome bxHome wsHome">
     <WorkspaceNav section="archive" t={t} />
     <div className="hmMain wsOverview dbMain">
@@ -390,16 +440,13 @@ export default function Decisions({ lang, selected }) {
         <div className="wsWelcome">
           <div>
             <h1>{t('Decisioni', 'Decisions')}</h1>
-            <p>{t('Esamina le proposte e le prove necessarie per confermarle.',
-              'Review proposals and the evidence needed to confirm them.')}</p>
+            <p>{t('Dalla proposta alla revisione, con esiti e prossimi passi.',
+              'Follow proposals through review, results and next steps.')}</p>
           </div>
-          <a className="hmBtn" href={'#home/ud-round-long' + t('/it','/en')}>
-            {t('Selezione Esteso','Long selection')} <ArrowRight />
-          </a>
         </div>
         <div role="navigation" aria-label={t('Fasi della ricerca', 'Research stages')} className="dbTabs">
           {[
-            [Telescope, 'research', t('Proposte', 'Proposals')],
+            [Telescope, 'research', t('Ricerca e prove', 'Research and results')],
             [ShieldCheck, 'confirmation', t('Conferma', 'Confirmation')],
           ].map(([Icon, key, name]) => (
             <a

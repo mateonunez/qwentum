@@ -29,7 +29,7 @@ export function useCohort(enabled = true, overview = false) {
           await validate(item.plan)
           if (item.report) item.report = fresh(item.report,item.plan.digest)
         }
-        if (!request.signal.aborted) setRecord(board)
+        if (!request.signal.aborted) setRecord({ ...board, readAt:Date.now() })
       } catch {
         if (!request.signal.aborted) setRecord({ ...preview, error: true, draft: emptyDraft })
       } finally {
@@ -76,5 +76,5 @@ export function useCohort(enabled = true, overview = false) {
     reload(i => i + 1)
     if (!result.ok || !validDraft((await result.json()).draft)) throw Error('Selection conflict')
   }
-  return { ...(record ?? preview), saveGroup, loading: !record && import.meta.env.DEV, save }
+  return { ...(record ?? preview), refresh:() => reload(i => i + 1), saveGroup, loading: !record && import.meta.env.DEV, save }
 }
