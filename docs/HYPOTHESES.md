@@ -4,6 +4,8 @@
 
 **Question to try** — Did H37 fix mistakes, or did it finish more answers? Open [its card](../public/docs/cards/method/H37.md). Select GPQA Long in the [local app](http://127.0.0.1:5173/#hypotheses/H37/en), then switch the reference from Original to H31. [Walk through the arithmetic](METHODS.md#h37--what-actually-changed). The reference changes which problem the method appears to solve.
 
+**Watch a comparison.** [The cost of one point](http://127.0.0.1:5173/#hypotheses/video-one-point/en) follows H37 and H16.3 to E33. See the [video guide](films.md) for all episodes, interpretation limits and the workflow for adding one.
+
 ## Lab contract
 
 Select **Open in Lab** on any hypothesis. Search by ID, title or formula and filter by view. **Hypothesis card** returns to the source. The Lab works from public files and local proposals. It never writes to the queue or loads a model.

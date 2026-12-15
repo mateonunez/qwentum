@@ -4,6 +4,8 @@
 
 **H37 corregge risposte sbagliate o riesce a terminare più spesso?** Apri [H37](http://127.0.0.1:5173/#hypotheses/H37/it), seleziona Esteso e cambia il riferimento da Original a H31. Confronta le correzioni, i recuperi e le risposte corrette perse. La stessa variante può risolvere problemi diversi a seconda del riferimento scelto.
 
+**Guarda un confronto.** [Il prezzo di un punto](http://127.0.0.1:5173/#hypotheses/video-one-point/it) segue H37 e H16.3 fino a E33. La [guida ai video](video.md) raccoglie gli episodi, i limiti e il metodo per prepararne altri.
+
 ## Contratto del Lab
 
 Scegli **Apri nel Lab** da qualsiasi ipotesi. Cerca per codice, titolo o formula e filtra per vista. **Scheda ipotesi** torna alla fonte. Il laboratorio legge i file pubblici e le proposte locali. Non carica il modello e non scrive nella coda.

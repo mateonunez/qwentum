@@ -9,6 +9,10 @@ Start with [README.md](README.md) for the product, [CONTEXT.md](CONTEXT.md) for 
 - Derive a result from the source records. Distinguish a proposal, a replay, a graded answer and a repeated validation. Keep wrong, invalid and unfinished results separate. Never turn a missing observation into a zero.
 - Preserve permanent IDs, per-question matching, digests and recorded evidence, including negative findings. Add a revision when changing a hypothesis or protocol. Never regenerate a frozen report to silence a failing check.
 
+## Explain a hypothesis
+
+When a visual mechanism, counterexample or paired result changes how a reader would interpret an idea, follow the [video guide](docs/films.md) ([Italiano](docs/it/video.md)). Connect the exact revision to Hypotheses and the Lab. Keep the control, costs, failures and next test visible. Use reviewed aggregates, bilingual captions and a transcript. Editorial coverage never promotes a candidate or authorizes execution.
+
 ## Respect the running experiment
 
 Reading a report is separate from running inference. Do not start a model, change the queue, signal a worker, clear a lock, edit a live snapshot, change a budget or run a verifier unless the operator requests that action. A screening decision cannot authorize execution. Run checks in an isolated copy when this checkout is in use.
