@@ -2,6 +2,22 @@
 // catalog records. Local outcomes and enrollment always come from the corresponding reports.
 export const sources = [
   {
+    id: 'sampling-coupling',
+    title: 'Coupling without Communication and Drafter-Invariant Speculative Decoding',
+    year: 2024,
+    authors: 'Majid Daliri, Christopher Musco, Ananda Theertha Suresh',
+    url: 'https://arxiv.org/abs/2408.07978',
+    ids: ['P119'],
+    supports: {
+      en: 'Coupling two distributions determines how often paired draws agree. Shared randomness alone leaves the coupling unspecified.',
+      it: 'L’accoppiamento di due distribuzioni determina quanto spesso le estrazioni coincidono. Usare lo stesso seme lascia aperta la scelta dell’accoppiamento.',
+    },
+    limit: {
+      en: 'P119 uses the recorded sampler and changes the routing policy. The paper gives no accuracy or latency guarantee for this rule.',
+      it: 'P119 usa il campionatore registrato e cambia la scelta del percorso. Lo studio non garantisce accuratezza o latenza per questa regola.',
+    },
+  },
+  {
     id: 'oilbird',
     title: 'Oilbird: Training-Free Speculative Decoding with Keys the Verifier Already Computes',
     year: 2026,

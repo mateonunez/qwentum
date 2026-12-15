@@ -3,6 +3,7 @@ import { stabilityTrials } from './stabilityProposals.js'
 import { phaseTrials } from './phaseProposals.js'
 import { passageTrial } from './firstPassageProposal.js'
 import { interferenceTrial } from './interferenceProposal.js'
+import { divergenceTrial } from './firstDivergenceProposal.js'
 import { convergenceTrial } from './convergenceProposal.js'
 import { rivalTrials } from './rivalProposals.js'
 import evidence from './future-weights-v1.json' with { type: 'json' }
@@ -128,6 +129,6 @@ const originalTrials = [
 }))
 
 export const futureTrials = [
-  ...originalTrials, ...rivalTrials, ...stabilityTrials, ...phaseTrials, passageTrial, interferenceTrial, convergenceTrial,
+  ...originalTrials, ...rivalTrials, ...stabilityTrials, ...phaseTrials, passageTrial, interferenceTrial, convergenceTrial, divergenceTrial,
 ]
 export const futureLink = (id, lang) => '#lab/future/' + id + '/' + lang

@@ -203,7 +203,7 @@ GPQA snapshot 2026-12-13T21:41:07.078Z. Counts refer to entries. Only complete p
 | [R107](cards/study/R107.md) | Silent parallel reasoning | pending | open |
 | [R108](cards/study/R108.md) | When to answer early | retire | negative |
 
-## Proposals · 118
+## Proposals · 119
 
 | ID | Name | Topic | Status |
 | --- | --- | --- | --- |
@@ -325,3 +325,4 @@ GPQA snapshot 2026-12-13T21:41:07.078Z. Counts refer to entries. Only complete p
 | [P116](cards/proposal/P116.md) | First Passage Susceptibility | Future-Weight Programming | Native probes · offline scoring |
 | [P117](cards/proposal/P117.md) | Interference Memory | Future-Weight Programming | offline |
 | [P118](cards/proposal/P118.md) | Semantic Convergence | Future-Weight Programming | offline |
+| [P119](cards/proposal/P119.md) | First Divergence | Future-Weight Programming | offline |

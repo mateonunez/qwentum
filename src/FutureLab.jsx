@@ -4,6 +4,7 @@ import StabilityLab from './StabilityLab.jsx'
 import PhaseMemoryLab from './PhaseMemoryLab.jsx'
 import FirstPassageLab from './FirstPassageLab.jsx'
 import InterferenceLab from './InterferenceLab.jsx'
+import FirstDivergenceLab from './FirstDivergenceLab.jsx'
 import ConvergenceLab from './ConvergenceLab.jsx'
 import NativeEvidence from './NativeEvidence.jsx'
 import nativeReport from '../research/screen/native-study-v1.json' with { type: 'json' }
@@ -497,6 +498,7 @@ const planes = {
   'phase-memory-v1': PhaseMemoryLab,
   'first-passage-susceptibility-v1': FirstPassageLab,
   'interference-memory-v1': InterferenceLab,
+  'first-divergence-v1': FirstDivergenceLab,
   'semantic-convergence-v1': ConvergenceLab,
 }
 export default function FutureLab({ id, t, lang, embedded = false, expected }) {
@@ -509,6 +511,7 @@ export default function FutureLab({ id, t, lang, embedded = false, expected }) {
   const rivals = View === RivalLab
   const passage = View === FirstPassageLab
   const memory = View === InterferenceLab
+  const divergence = View === FirstDivergenceLab
   const convergence = View === ConvergenceLab
   const fmt = (v, d) =>
     v.toLocaleString(lang === 'it' ? 'it-IT' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d })
@@ -521,8 +524,9 @@ export default function FutureLab({ id, t, lang, embedded = false, expected }) {
           {t('Laboratorio', 'Lab')} · {id}
         </a>
         <span>
-          <FlaskConical /> Qwen4 {memory || convergence ? 'Unsloth UD-IQ3_XXS' : 'Compact'} ·{' '}
-          {memory || convergence ? t('Studio nativo e replay', 'Native study and replay') :
+          <FlaskConical /> Qwen4 {memory || convergence || divergence ? 'Unsloth UD-IQ3_XXS' : 'Compact'} ·{' '}
+          {divergence ? t('Replay su GPQA già viste', 'Replay on previously seen GPQA questions') :
+          memory || convergence ? t('Studio nativo e replay', 'Native study and replay') :
           passage ? t('19 chiusure forzate · Sviluppo', '19 forced stops · Development') :
             phase ? t('Verifica offline', 'Offline screen') : View === StabilityLab
             ? t('Stabilità · replay offline', 'Stability · offline replay')
@@ -536,7 +540,9 @@ export default function FutureLab({ id, t, lang, embedded = false, expected }) {
         <a href={'#home/ud-future/' + lang}>{t('Confronto separato su Unsloth', 'Separate Unsloth comparison')} · GPQA · H39 / H39.1 ↗</a>
       </p>}
       <p>
-        {convergence ? t('P118 · Quando conviene proseguire per correggere una risposta sbagliata?',
+        {divergence ? t('P119 · Cosa cambia quando il primo token diverso chiude il ragionamento?',
+          'P119 · What changes when the first different token ends reasoning?') :
+          convergence ? t('P118 · Quando conviene proseguire per correggere una risposta sbagliata?',
           'P118 · When does more reasoning rescue a wrong early answer?') :
           memory ? t('P117 · Quando il testo si ripete, lo stato interno aiuta a scegliere come proseguire?',
           'P117 · When text repeats, can the hidden state help pick the continuation?') :
