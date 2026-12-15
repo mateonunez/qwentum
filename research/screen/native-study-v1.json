@@ -1,0 +1,684 @@
+{
+  "P117": {
+    "controls": {
+      "repeat": {
+        "count": 2904,
+        "firstDifference": null,
+        "fork": null,
+        "histogram": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "seconds": 99.087602
+      },
+      "serial": {
+        "count": 2904,
+        "firstDifference": null,
+        "fork": null,
+        "histogram": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "seconds": 158.120998
+      },
+      "signs": {
+        "count": 4096,
+        "firstDifference": 43,
+        "fork": {
+          "batchOffset": 0,
+          "checks": 5,
+          "tieBeforeDifference": false
+        },
+        "histogram": [
+          1418,
+          390,
+          158,
+          78,
+          113
+        ],
+        "seconds": 635.970804
+      },
+      "text": {
+        "count": 3861,
+        "firstDifference": 43,
+        "fork": {
+          "batchOffset": 0,
+          "checks": 5,
+          "tieBeforeDifference": false
+        },
+        "histogram": [
+          1564,
+          302,
+          112,
+          64,
+          107
+        ],
+        "seconds": 597.030206
+      }
+    },
+    "eligible": false,
+    "groups": 1,
+    "matchesPilot": true,
+    "parity": false
+  },
+  "P118": {
+    "clusterDrop": [
+      4951,
+      7820,
+      7567,
+      3759,
+      7820,
+      7183
+    ],
+    "collectionSeconds": 2432.631,
+    "eligible": false,
+    "emitted": 44401,
+    "first": [
+      2,
+      1,
+      1,
+      0
+    ],
+    "groups": 6,
+    "missing": 0,
+    "nativeSavings": null,
+    "oracle": 12,
+    "original": {
+      "correct": 6,
+      "invalid": 0,
+      "unfinished": 9,
+      "wrong": 3
+    },
+    "perStep": {
+      "128": {
+        "missing": 0,
+        "pairs": {
+          "all": 18,
+          "correct": 9,
+          "correctAgreement": 4,
+          "invalid": 1,
+          "originalCorrect": 6,
+          "rescuedByContinuing": 2,
+          "semanticCorrect": 9,
+          "semanticWrong": 8,
+          "stableWrong": 2,
+          "strictGained": 5,
+          "strictLost": 2,
+          "unfinished": 0,
+          "unknown": 1,
+          "unknownOnCorrect": 0,
+          "wrong": 8
+        }
+      },
+      "256": {
+        "missing": 0,
+        "pairs": {
+          "all": 18,
+          "correct": 8,
+          "correctAgreement": 5,
+          "invalid": 3,
+          "originalCorrect": 6,
+          "rescuedByContinuing": 0,
+          "semanticCorrect": 8,
+          "semanticWrong": 7,
+          "stableWrong": 2,
+          "strictGained": 3,
+          "strictLost": 1,
+          "unfinished": 0,
+          "unknown": 3,
+          "unknownOnCorrect": 1,
+          "wrong": 7
+        }
+      },
+      "32": {
+        "missing": 0,
+        "pairs": {
+          "all": 18,
+          "correct": 5,
+          "correctAgreement": 3,
+          "invalid": 3,
+          "originalCorrect": 6,
+          "rescuedByContinuing": 3,
+          "semanticCorrect": 5,
+          "semanticWrong": 10,
+          "stableWrong": 3,
+          "strictGained": 2,
+          "strictLost": 3,
+          "unfinished": 0,
+          "unknown": 3,
+          "unknownOnCorrect": 0,
+          "wrong": 10
+        }
+      },
+      "64": {
+        "missing": 0,
+        "pairs": {
+          "all": 18,
+          "correct": 6,
+          "correctAgreement": 3,
+          "invalid": 3,
+          "originalCorrect": 6,
+          "rescuedByContinuing": 3,
+          "semanticCorrect": 6,
+          "semanticWrong": 9,
+          "stableWrong": 3,
+          "strictGained": 3,
+          "strictLost": 3,
+          "unfinished": 0,
+          "unknown": 3,
+          "unknownOnCorrect": 0,
+          "wrong": 9
+        }
+      }
+    },
+    "policies": {
+      "confidence": {
+        "pairs": {
+          "all": 18,
+          "correct": 6,
+          "correctAgreement": 5,
+          "invalid": 0,
+          "originalCorrect": 6,
+          "rescuedByContinuing": 1,
+          "semanticCorrect": 6,
+          "semanticWrong": 4,
+          "stableWrong": 3,
+          "strictGained": 1,
+          "strictLost": 1,
+          "unfinished": 8,
+          "unknown": 8,
+          "unknownOnCorrect": 0,
+          "wrong": 4
+        },
+        "savedEmitted": 5712,
+        "savedReasoning": 5715,
+        "triggered": {
+          "all": 4,
+          "correct": 2,
+          "correctAgreement": 1,
+          "invalid": 0,
+          "originalCorrect": 2,
+          "rescuedByContinuing": 1,
+          "semanticCorrect": 2,
+          "semanticWrong": 2,
+          "stableWrong": 1,
+          "strictGained": 1,
+          "strictLost": 1,
+          "unfinished": 0,
+          "unknown": 0,
+          "unknownOnCorrect": 0,
+          "wrong": 2
+        },
+        "withoutBest": 1685
+      },
+      "freeze": {
+        "pairs": {
+          "all": 18,
+          "correct": 7,
+          "correctAgreement": 5,
+          "invalid": 0,
+          "originalCorrect": 6,
+          "rescuedByContinuing": 1,
+          "semanticCorrect": 7,
+          "semanticWrong": 3,
+          "stableWrong": 2,
+          "strictGained": 2,
+          "strictLost": 1,
+          "unfinished": 8,
+          "unknown": 8,
+          "unknownOnCorrect": 0,
+          "wrong": 3
+        },
+        "savedEmitted": 7820,
+        "savedReasoning": 7819,
+        "triggered": {
+          "all": 4,
+          "correct": 3,
+          "correctAgreement": 1,
+          "invalid": 0,
+          "originalCorrect": 2,
+          "rescuedByContinuing": 1,
+          "semanticCorrect": 3,
+          "semanticWrong": 1,
+          "stableWrong": 0,
+          "strictGained": 2,
+          "strictLost": 1,
+          "unfinished": 0,
+          "unknown": 0,
+          "unknownOnCorrect": 0,
+          "wrong": 1
+        },
+        "withoutBest": 3759
+      },
+      "margin": {
+        "pairs": {
+          "all": 18,
+          "correct": 6,
+          "correctAgreement": 5,
+          "invalid": 0,
+          "originalCorrect": 6,
+          "rescuedByContinuing": 1,
+          "semanticCorrect": 6,
+          "semanticWrong": 4,
+          "stableWrong": 3,
+          "strictGained": 1,
+          "strictLost": 1,
+          "unfinished": 8,
+          "unknown": 8,
+          "unknownOnCorrect": 0,
+          "wrong": 4
+        },
+        "savedEmitted": 5712,
+        "savedReasoning": 5715,
+        "triggered": {
+          "all": 4,
+          "correct": 2,
+          "correctAgreement": 1,
+          "invalid": 0,
+          "originalCorrect": 2,
+          "rescuedByContinuing": 1,
+          "semanticCorrect": 2,
+          "semanticWrong": 2,
+          "stableWrong": 1,
+          "strictGained": 1,
+          "strictLost": 1,
+          "unfinished": 0,
+          "unknown": 0,
+          "unknownOnCorrect": 0,
+          "wrong": 2
+        },
+        "withoutBest": 1685
+      },
+      "quiet": {
+        "pairs": {
+          "all": 18,
+          "correct": 7,
+          "correctAgreement": 5,
+          "invalid": 0,
+          "originalCorrect": 6,
+          "rescuedByContinuing": 1,
+          "semanticCorrect": 7,
+          "semanticWrong": 3,
+          "stableWrong": 2,
+          "strictGained": 2,
+          "strictLost": 1,
+          "unfinished": 8,
+          "unknown": 8,
+          "unknownOnCorrect": 0,
+          "wrong": 3
+        },
+        "savedEmitted": 7820,
+        "savedReasoning": 7819,
+        "triggered": {
+          "all": 4,
+          "correct": 3,
+          "correctAgreement": 1,
+          "invalid": 0,
+          "originalCorrect": 2,
+          "rescuedByContinuing": 1,
+          "semanticCorrect": 3,
+          "semanticWrong": 1,
+          "stableWrong": 0,
+          "strictGained": 2,
+          "strictLost": 1,
+          "unfinished": 0,
+          "unknown": 0,
+          "unknownOnCorrect": 0,
+          "wrong": 1
+        },
+        "withoutBest": 3759
+      },
+      "random": {
+        "pairs": {
+          "all": 18,
+          "correct": 5,
+          "correctAgreement": 4,
+          "invalid": 2,
+          "originalCorrect": 6,
+          "rescuedByContinuing": 1,
+          "semanticCorrect": 5,
+          "semanticWrong": 5,
+          "stableWrong": 3,
+          "strictGained": 1,
+          "strictLost": 2,
+          "unfinished": 6,
+          "unknown": 8,
+          "unknownOnCorrect": 1,
+          "wrong": 5
+        },
+        "savedEmitted": 14719,
+        "savedReasoning": 15082,
+        "triggered": {
+          "all": 5,
+          "correct": 1,
+          "correctAgreement": 0,
+          "invalid": 2,
+          "originalCorrect": 2,
+          "rescuedByContinuing": 1,
+          "semanticCorrect": 1,
+          "semanticWrong": 2,
+          "stableWrong": 0,
+          "strictGained": 1,
+          "strictLost": 2,
+          "unfinished": 0,
+          "unknown": 2,
+          "unknownOnCorrect": 1,
+          "wrong": 2
+        },
+        "withoutBest": 10153
+      },
+      "time": {
+        "pairs": {
+          "all": 18,
+          "correct": 5,
+          "correctAgreement": 5,
+          "invalid": 0,
+          "originalCorrect": 6,
+          "rescuedByContinuing": 1,
+          "semanticCorrect": 5,
+          "semanticWrong": 5,
+          "stableWrong": 3,
+          "strictGained": 0,
+          "strictLost": 1,
+          "unfinished": 8,
+          "unknown": 8,
+          "unknownOnCorrect": 0,
+          "wrong": 5
+        },
+        "savedEmitted": 8540,
+        "savedReasoning": 8543,
+        "triggered": {
+          "all": 4,
+          "correct": 0,
+          "correctAgreement": 0,
+          "invalid": 0,
+          "originalCorrect": 1,
+          "rescuedByContinuing": 1,
+          "semanticCorrect": 0,
+          "semanticWrong": 4,
+          "stableWrong": 2,
+          "strictGained": 0,
+          "strictLost": 1,
+          "unfinished": 0,
+          "unknown": 0,
+          "unknownOnCorrect": 0,
+          "wrong": 4
+        },
+        "withoutBest": 4481
+      }
+    },
+    "reached": 72,
+    "reasoning": 44362,
+    "sameWithoutMotion": 18
+  },
+  "earlyTransitions": {
+    "correct": {
+      "correct": 1,
+      "invalid": 0,
+      "unfinished": 0,
+      "wrong": 1
+    },
+    "invalid": {
+      "correct": 0,
+      "invalid": 0,
+      "unfinished": 0,
+      "wrong": 0
+    },
+    "unfinished": {
+      "correct": 1,
+      "invalid": 0,
+      "unfinished": 0,
+      "wrong": 0
+    },
+    "wrong": {
+      "correct": 1,
+      "invalid": 0,
+      "unfinished": 0,
+      "wrong": 0
+    }
+  },
+  "outputs": {
+    "calibration": "cd09247fe21ba2ec1515137451a24b853e448ccf281c4fc10f839d1438265d5d",
+    "exact": "618ff01f971c778a03e020294b7310e822d05019130b9264430bdc480d282676",
+    "pilot": "42c53f4ce499425cccbe7b641e604b6f04e3d4c9435fe9b6d4441cb22b0c63c9"
+  },
+  "policy": "2bbc8aa84350f0e23d8d48df6c7c3214c0e5d72bd21687e124efd84581e9e5a9",
+  "r2": {
+    "changedDirect": 26,
+    "changedStatusPredicted": 10,
+    "cloneAfterDraw": {
+      "changedFirst": 32,
+      "changedStatus": 22,
+      "paired": 35,
+      "truncated": 2
+    },
+    "confirmed": 14,
+    "direct": 28,
+    "independent": {
+      "74115": {
+        "changedFirst": 34,
+        "changedStatus": 18,
+        "paired": 35,
+        "truncated": 2
+      },
+      "74116": {
+        "changedFirst": 34,
+        "changedStatus": 18,
+        "paired": 35,
+        "truncated": 2
+      },
+      "74117": {
+        "changedFirst": 34,
+        "changedStatus": 19,
+        "paired": 35,
+        "truncated": 3
+      }
+    },
+    "outcomes": {
+      "74115": {
+        "correct": 13,
+        "gained": 7,
+        "invalid": 2,
+        "lost": 8,
+        "truncated": 2,
+        "unfinished": 0,
+        "wrong": 20
+      },
+      "74116": {
+        "correct": 14,
+        "gained": 8,
+        "invalid": 2,
+        "lost": 8,
+        "truncated": 2,
+        "unfinished": 0,
+        "wrong": 19
+      },
+      "74117": {
+        "correct": 15,
+        "gained": 8,
+        "invalid": 6,
+        "lost": 7,
+        "truncated": 3,
+        "unfinished": 0,
+        "wrong": 14
+      },
+      "after-draw-t": {
+        "correct": 18,
+        "gained": 11,
+        "invalid": 5,
+        "lost": 7,
+        "truncated": 2,
+        "unfinished": 0,
+        "wrong": 12
+      },
+      "reset": {
+        "correct": 14,
+        "gained": 0,
+        "invalid": 5,
+        "lost": 0,
+        "truncated": 2,
+        "unfinished": 0,
+        "wrong": 16
+      }
+    },
+    "predicted": 14,
+    "stableStatus": 9
+  },
+  "revision": "UD-FWP-native-v1",
+  "sensitivity": {
+    "agreement": [
+      8,
+      7,
+      8,
+      1,
+      7,
+      4
+    ],
+    "schedules": {
+      "H16": {
+        "agreement": [
+          0,
+          2,
+          2,
+          0,
+          0,
+          1
+        ],
+        "outcomes": {
+          "74115": {
+            "correct": 1,
+            "invalid": 1,
+            "unfinished": 0,
+            "wrong": 3
+          },
+          "74116": {
+            "correct": 1,
+            "invalid": 0,
+            "unfinished": 0,
+            "wrong": 4
+          },
+          "74117": {
+            "correct": 2,
+            "invalid": 1,
+            "unfinished": 0,
+            "wrong": 2
+          },
+          "after-draw-t": {
+            "correct": 2,
+            "invalid": 1,
+            "unfinished": 0,
+            "wrong": 2
+          },
+          "reset": {
+            "correct": 5,
+            "invalid": 0,
+            "unfinished": 0,
+            "wrong": 0
+          }
+        },
+        "selected": 5
+      },
+      "H31": {
+        "agreement": [
+          0,
+          3,
+          1,
+          0,
+          1,
+          0
+        ],
+        "outcomes": {
+          "74115": {
+            "correct": 1,
+            "invalid": 1,
+            "unfinished": 0,
+            "wrong": 3
+          },
+          "74116": {
+            "correct": 1,
+            "invalid": 0,
+            "unfinished": 0,
+            "wrong": 4
+          },
+          "74117": {
+            "correct": 1,
+            "invalid": 1,
+            "unfinished": 0,
+            "wrong": 3
+          },
+          "after-draw-t": {
+            "correct": 1,
+            "invalid": 1,
+            "unfinished": 0,
+            "wrong": 3
+          },
+          "reset": {
+            "correct": 5,
+            "invalid": 0,
+            "unfinished": 0,
+            "wrong": 0
+          }
+        },
+        "selected": 5
+      },
+      "H37": {
+        "agreement": [
+          0,
+          2,
+          2,
+          0,
+          1,
+          0
+        ],
+        "outcomes": {
+          "74115": {
+            "correct": 1,
+            "invalid": 1,
+            "unfinished": 0,
+            "wrong": 3
+          },
+          "74116": {
+            "correct": 1,
+            "invalid": 0,
+            "unfinished": 0,
+            "wrong": 4
+          },
+          "74117": {
+            "correct": 2,
+            "invalid": 1,
+            "unfinished": 0,
+            "wrong": 2
+          },
+          "after-draw-t": {
+            "correct": 1,
+            "invalid": 1,
+            "unfinished": 0,
+            "wrong": 3
+          },
+          "reset": {
+            "correct": 5,
+            "invalid": 0,
+            "unfinished": 0,
+            "wrong": 0
+          }
+        },
+        "selected": 5
+      }
+    },
+    "sixCorrect": {
+      "74115": 0,
+      "74116": 1,
+      "74117": 0,
+      "after-draw-t": 1,
+      "reset": 0
+    }
+  },
+  "split": "development",
+  "study": "8cfa771e54e1ae2a7b5d9c8d2e754cc92c3a2b0e52fcea56bc2f9d210145620b"
+}

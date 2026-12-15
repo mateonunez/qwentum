@@ -1,0 +1,87 @@
+{
+  "observations": "3058f3cd830bac1c5367508f22ca4f7b13d6c57d37fcbdcb6bfb8ae7430784e4",
+  "audit": "8723d262794f73a7bc2eb8d6900493280f95e14af8c742443346f387cd928d18",
+  "implementation": "28ef0626c66a334897f10a84b6fc5e32905df66ee2457c1c1224acfe5b5f4469",
+  "schema": "ud-draw-audit-v1",
+  "seed": 74112,
+  "resetQuantile": 0.9707336885971322,
+  "tolerance": 0.0001,
+  "natural": {
+    "recorded": 252,
+    "eligible": 250,
+    "excluded": 2,
+    "direct": 191,
+    "rankCounts": [
+      53,
+      70,
+      34,
+      34
+    ],
+    "bound": 114,
+    "byStatus": {
+      "correct": {
+        "eligible": 91,
+        "direct": 71,
+        "bound": 35
+      },
+      "wrong": {
+        "eligible": 116,
+        "direct": 87,
+        "bound": 57
+      },
+      "invalid": {
+        "eligible": 43,
+        "direct": 33,
+        "bound": 22
+      }
+    }
+  },
+  "fixed": {
+    "recorded": 36,
+    "eligible": 35,
+    "excluded": 1,
+    "direct": 28,
+    "rankCounts": [
+      11,
+      9,
+      4,
+      4
+    ],
+    "bound": 14,
+    "byStatus": {
+      "correct": {
+        "eligible": 14,
+        "direct": 14,
+        "bound": 7
+      },
+      "wrong": {
+        "eligible": 16,
+        "direct": 10,
+        "bound": 6
+      },
+      "invalid": {
+        "eligible": 5,
+        "direct": 4,
+        "bound": 1
+      }
+    }
+  },
+  "conditional": true,
+  "newGenerations": 0,
+  "stableFixed": {
+    "prompts": 6,
+    "required": 6,
+    "allCorrect": 1,
+    "allSupportedCorrect": 0,
+    "supportedPerPrompt": [
+      6,
+      6,
+      5,
+      6,
+      6,
+      6
+    ]
+  },
+  "gradesChanged": null,
+  "gradesRewritten": false
+}

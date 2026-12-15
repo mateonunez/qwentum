@@ -1,0 +1,218 @@
+{
+  "comparator": {
+    "panels": [
+      {
+        "paired": {
+          "common": 7,
+          "commonNonempty": 7,
+          "earlier": 7,
+          "examples": [
+            {
+              "common": true,
+              "h2": "correct",
+              "id": "E81",
+              "original": "correct",
+              "savedEmitted": 847,
+              "savedReasoning": 845
+            }
+          ],
+          "gain": 1,
+          "h2": {
+            "activeSeconds": 363.907,
+            "correct": 5,
+            "emitted": 4753,
+            "invalid": 0,
+            "reasoning": 4725,
+            "unfinished": 3,
+            "wrong": 3
+          },
+          "invalidToCorrect": 0,
+          "loss": 0,
+          "n": 11,
+          "original": {
+            "activeSeconds": 300.092,
+            "correct": 4,
+            "emitted": 6423,
+            "invalid": 0,
+            "reasoning": 6396,
+            "unfinished": 4,
+            "wrong": 3
+          },
+          "originalCorrect": 4,
+          "originalWrong": 3,
+          "sameCorrect": 4,
+          "sameWrong": 3,
+          "unfinishedToCorrect": 1,
+          "unknownOnCorrect": 0,
+          "wrongAgain": 3,
+          "wrongToCorrect": 0
+        },
+        "planned": 11,
+        "suite": "gpqa-short"
+      },
+      {
+        "paired": {
+          "common": 12,
+          "commonNonempty": 11,
+          "earlier": 13,
+          "examples": [
+            {
+              "common": true,
+              "h2": "correct",
+              "id": "E47",
+              "original": "correct",
+              "savedEmitted": 698,
+              "savedReasoning": 698
+            },
+            {
+              "common": true,
+              "h2": "invalid",
+              "id": "E49",
+              "original": "correct",
+              "savedEmitted": -54,
+              "savedReasoning": 65
+            },
+            {
+              "common": true,
+              "h2": "correct",
+              "id": "E70",
+              "original": "correct",
+              "savedEmitted": 129,
+              "savedReasoning": 129
+            }
+          ],
+          "gain": 2,
+          "h2": {
+            "activeSeconds": 2180.789,
+            "correct": 7,
+            "emitted": 44339,
+            "invalid": 4,
+            "reasoning": 43892,
+            "unfinished": 6,
+            "wrong": 3
+          },
+          "invalidToCorrect": 1,
+          "loss": 1,
+          "n": 20,
+          "original": {
+            "activeSeconds": 2594.777,
+            "correct": 6,
+            "emitted": 57635,
+            "invalid": 4,
+            "reasoning": 57045,
+            "unfinished": 9,
+            "wrong": 1
+          },
+          "originalCorrect": 6,
+          "originalWrong": 1,
+          "sameCorrect": 5,
+          "sameWrong": 1,
+          "unfinishedToCorrect": 1,
+          "unknownOnCorrect": 1,
+          "wrongAgain": 1,
+          "wrongToCorrect": 0
+        },
+        "planned": 20,
+        "suite": "gpqa-long"
+      }
+    ],
+    "receiptDigest": "9839352b46782c8141c23a758f689680f2c222a6e94ac207d2c8ab19fc72607b"
+  },
+  "development": {
+    "calibration": {
+      "cloneAfterDraw": null,
+      "excludedStates": 58,
+      "featureDigest": "d5cc06b80aa13d0049e0a1c6b6e6cc33c847f10df3a0d795777cbce9786dab59",
+      "fixedStatus": {
+        "correct": 14,
+        "invalid": 5,
+        "unfinished": 0,
+        "wrong": 16
+      },
+      "independent": null,
+      "missing": 1,
+      "restore": "missing",
+      "stable": 0,
+      "supported": 35,
+      "validStates": 3020
+    },
+    "earlyCorrect": null,
+    "fullAnswers": null,
+    "maxCloseError": 2e-06,
+    "measuredTime": null,
+    "policies": {
+      "confidence": {
+        "differences": 4,
+        "exits": 2
+      },
+      "freeze": {
+        "differences": 0,
+        "exits": 2
+      },
+      "margin": {
+        "differences": 4,
+        "exits": 2
+      },
+      "quiet": {
+        "differences": 0,
+        "exits": 2
+      },
+      "random": {
+        "differences": 4,
+        "exits": 3
+      },
+      "time": {
+        "differences": 2,
+        "exits": 2
+      }
+    },
+    "rank": 3,
+    "semanticAgreement": null,
+    "shadow": [
+      {
+        "first": 2,
+        "freeze": 2,
+        "observed": 6,
+        "quiet": 2,
+        "random": 1,
+        "t": 32
+      },
+      {
+        "first": 0,
+        "freeze": 0,
+        "observed": 6,
+        "quiet": 0,
+        "random": 0,
+        "t": 64
+      },
+      {
+        "first": 0,
+        "freeze": 0,
+        "observed": 6,
+        "quiet": 0,
+        "random": 1,
+        "t": 128
+      },
+      {
+        "first": 0,
+        "freeze": 0,
+        "observed": 6,
+        "quiet": 0,
+        "random": 2,
+        "t": 256
+      }
+    ]
+  },
+  "family": "semantic-convergence-v1",
+  "newGenerations": 0,
+  "observations": "3058f3cd830bac1c5367508f22ca4f7b13d6c57d37fcbdcb6bfb8ae7430784e4",
+  "optionRows": "5af9b95a7e481dfd954bb983de19e05f991c9266524151cd26f1c26e699576d1",
+  "plan": "2bbc8aa84350f0e23d8d48df6c7c3214c0e5d72bd21687e124efd84581e9e5a9",
+  "revision": "P118.v1",
+  "sources": {
+    "convergence.py": "3ef9ae176f6d691c7104011b9d195b5f944cf41d9313a44c4e8b160334ffe6de",
+    "convergence_contract.py": "f8dc4812d439dd976c36276b120a712e7a2a5bcb07f433409bf8ab76fde53c9f"
+  },
+  "split": "development",
+  "supported": false
+}

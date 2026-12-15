@@ -1,0 +1,138 @@
+{
+  "revision": "P118.v1",
+  "family": "semantic-convergence-v1",
+  "mechanism": "Semantic Freeze",
+  "split": "development",
+  "status": "hold",
+  "supported": false,
+  "parents": [
+    "R108",
+    "P109.v1",
+    "P110.v1",
+    "P111.v1",
+    "P116.v1",
+    "H2"
+  ],
+  "model": "Qwen4-35B-A3B UD-IQ3_XXS",
+  "runtime": "llama.cpp b13267",
+  "capture": "8cdd47c63760fee2a5220f4501e0fefa22d3dfaf8f61bbc29c4abfa0660d11a6",
+  "observations": "3058f3cd830bac1c5367508f22ca4f7b13d6c57d37fcbdcb6bfb8ae7430784e4",
+  "source": "f16aaefa568323fc47ff1f28de0cbd053cb80b321354d98f85bdc2118314fdb4",
+  "protocol": "de081721a2d08009c34519d07b17f34bc1297608a724efc040fd6a93e71156c4",
+  "parentProtocol": "3f3f2af76b72ea2c6ef3f5c893172f68efe1b5d235b3408a33495971f204d6dd",
+  "r2": {
+    "fixed": [
+      80,
+      128,
+      192,
+      256,
+      384,
+      512
+    ],
+    "support": 35,
+    "branchCap": 8,
+    "resetSeed": 74112,
+    "clone": "after-draw-t",
+    "independentSeeds": [
+      74115,
+      74116,
+      74117
+    ],
+    "requires": [
+      "uninterrupted-equals-restored",
+      "sampler-stream-parity",
+      "filtered-distribution-receipts",
+      "missingness-mask"
+    ]
+  },
+  "pilot": {
+    "groups": 6,
+    "seeds": [
+      74112,
+      74113,
+      74114
+    ],
+    "cap": 4096,
+    "checkpoints": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "firstOnly": true,
+    "selection": "shadow",
+    "branches": "all-reached",
+    "exit": "forced-CLOSE-then-same-sampler",
+    "missing": "unreached"
+  },
+  "trigger": {
+    "window": 16,
+    "maxCenteredRms": 0.25,
+    "minOrthogonalRatio": 0.1,
+    "sameUniqueLeader": true,
+    "rank": 3,
+    "controlSeed": 517350
+  },
+  "controls": [
+    "Original",
+    "H2",
+    "time",
+    "confidence",
+    "margin",
+    "equal-rank-random",
+    "no-orthogonal-motion"
+  ],
+  "track": "speed",
+  "gates": {
+    "minTimeSavings": 10,
+    "minEmittedSavings": 15,
+    "noCorrectLost": true,
+    "noWrongExits": true,
+    "newWrong": 0,
+    "newInvalid": 0,
+    "newUnfinished": 0,
+    "requireIndependentRepeat": true,
+    "autoPromotion": false
+  },
+  "exposed": [
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "UD GPQA Short",
+    "UD GPQA Long"
+  ],
+  "ledger": {
+    "family": "future-weight-programming",
+    "ordered": [
+      "R108",
+      "P109.v1",
+      "P110.v1",
+      "P111.v1",
+      "P112.v1",
+      "P113.v1",
+      "P114.v1",
+      "P115.v1",
+      "P116.v1",
+      "H2",
+      "UD-DRAW-AUDIT.r1",
+      "P117.v1",
+      "P118.v1"
+    ],
+    "testedConfirmatory": 0,
+    "search": [
+      "elapsed",
+      "confidence",
+      "margin",
+      "equal-rank-random",
+      "no-orthogonal-motion",
+      "Semantic Freeze"
+    ],
+    "multiplicity": "Holm over all locked confirmatory entries across batches",
+    "unit": "independent prompt group",
+    "expansion": "new revision",
+    "alpha": 0.05
+  }
+}
