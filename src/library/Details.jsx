@@ -3,7 +3,7 @@ import { entries, registered, eligibility, gpqaOnly } from '../home/variants.js'
 import { ArrowUpRight, ArrowLeft, Link2, Download, Copy, Check, FilePlus2, FlaskConical } from 'lucide-react'
 import { labLink } from '../lab/contract.js'
 import { Evidence } from './Evidence.jsx'
-import { label, link, stamp } from './Labels.js'
+import { evidenceLabel, label, link, stamp } from './Labels.js'
 import { derivedProposals, proposalLink } from './records.js'
 import { CardText } from './CardText.jsx'
 import { sources } from '../science/sources.js'
@@ -110,7 +110,7 @@ export default function Details({ data, r, t, lang }) {
             <div className="ql-code">
               {label(r.kind, lang)} {r.topic[lang] !== r.title[lang] && <span> / {r.topic[lang]}</span>}
               <span className="ql-status">
-                {label(r.status, lang)}
+                {evidenceLabel(r, lang)}
                 {r.status === 'scheduled' &&
                   entries[r.id]?.panels?.short &&
                   ' · ' + t('catalogo del ', 'catalog on ') + stamp(data, lang)}

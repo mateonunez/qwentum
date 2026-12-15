@@ -1,0 +1,188 @@
+.cvLab {
+  grid-column: 1/-1;
+  container-type: inline-size;
+}
+.cvLab .cvMeta {
+  font: 12px/1.6 var(--mono);
+  color: var(--violet);
+  padding-bottom: 16px;
+  margin-bottom: 17px;
+  border-bottom: 1px solid var(--edge);
+}
+.cvLab p,
+.cvLab li {
+  font-size: 14px;
+}
+.cvLab h3 {
+  font-size: 17px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+.cvLab ol {
+  display: grid;
+  gap: 12px;
+  color: #b6c0d0;
+  padding-left: 22px;
+  margin-top: 16px;
+}
+.cvLab li::marker,
+.cvLab strong,
+.cvWindows b {
+  color: var(--lime);
+}
+.cvLab .cvNote {
+  padding: 10px 14px;
+  background: #1b1e2b;
+  color: #ded6fa;
+  border-left: 2px solid var(--violet);
+  margin-top: 16px;
+}
+.cvNative caption {
+  color: var(--soft);
+  text-align: left;
+  padding-bottom: 6px;
+}
+.cvNative .cvColumns > div {
+  min-width: 0;
+}
+.cvNative th { overflow-wrap: anywhere; }
+.cvNative .fwPills { flex-wrap: wrap; }
+.cvNative > .fwPills { margin: 16px 0 20px; }
+.cvNative .fwPills button { white-space: normal; }
+.cvColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 3cqw, 38px);
+}
+.cvColumns .fwPills,
+.cvCells,
+.cvLab table,
+.cvDecisions {
+  margin: 14px 0;
+}
+.cvWindows {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 17px 0;
+}
+.cvWindows > div {
+  display: grid;
+  gap: 7px;
+  background: #0b0e15;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  text-align: center;
+  padding: 11px 5px;
+  font: 13px var(--mono);
+  color: #afb6c5;
+}
+.cvWindows b {
+  font-size: 19px;
+}
+.cvWindows > div > div {
+  display: flex;
+  gap: 3px;
+  justify-content: center;
+}
+.cvWindows i {
+  height: 9px;
+  width: 7px;
+  border-radius: 2px;
+  background: #343c4b;
+}
+.cvWindows [data-hit='true'] {
+  background: var(--lime);
+}
+.cvCells > div,
+.cvDecisions > div {
+  border-bottom: 1px solid var(--edge);
+  padding: 10px 0;
+  font-size: 13px;
+  gap: 12px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+.cvCells dd {
+  color: var(--violet);
+  margin: 0;
+  font: 13px var(--mono);
+}
+.cvDecisions > div {
+  grid-template-columns: 145px 90px 1fr;
+}
+.cvDecisions > div > :first-child {
+  font: 12px var(--mono);
+}
+.cvDecisions > div > span:last-child {
+  color: #b6c0d0;
+}
+.cvLab table {
+  width: 100%;
+  font-size: 13px;
+  border-collapse: collapse;
+}
+.cvLab th,
+.cvLab td {
+  padding: 7px 3px;
+  text-align: right;
+  border-bottom: 1px solid var(--edge);
+  font-size: 13px;
+  color: inherit;
+}
+.cvLab th:first-child {
+  text-align: left;
+}
+.cvLab th {
+  color: #b6c0d0;
+  font-weight: 500;
+}
+.cvLab td {
+  font-family: var(--mono);
+}
+@container (max-width:820px) {
+  .cvColumns {
+    grid-template-columns: 1fr;
+  }
+  .cvColumns > div + div {
+    padding-top: 16px;
+    border-top: 1px solid var(--edge);
+  }
+}
+@container (max-width:540px) {
+  .cvDecisions > div {
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+  }
+  .cvDecisions > div > span:last-child {
+    grid-column: 1/-1;
+  }
+  .cvLab .fwPills button {
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+  .cvLab .fwPills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  .cvColumns .fwPills {
+    grid-template-columns: 1fr;
+  }
+  .cvWindows > div {
+    padding-inline: 3px;
+  }
+  .cvWindows {
+    gap: 4px;
+  }
+  .cvWindows i {
+    width: 5px;
+  }
+  .cvLab table,
+  .cvLab td,
+  .cvLab th {
+    font-size: 12px;
+    white-space: normal;
+  }
+}

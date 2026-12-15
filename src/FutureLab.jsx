@@ -2,6 +2,11 @@ import { useState } from 'react'
 import { ArrowLeft, ArrowUpRight, FlaskConical, RotateCcw } from 'lucide-react'
 import StabilityLab from './StabilityLab.jsx'
 import PhaseMemoryLab from './PhaseMemoryLab.jsx'
+import FirstPassageLab from './FirstPassageLab.jsx'
+import InterferenceLab from './InterferenceLab.jsx'
+import ConvergenceLab from './ConvergenceLab.jsx'
+import NativeEvidence from './NativeEvidence.jsx'
+import nativeReport from '../research/screen/native-study-v1.json' with { type: 'json' }
 import RivalLab from './RivalLab.jsx'
 import experiment from '../research/screen/future-weights-v1.json'
 import refit from '../research/screen/future-refit-v2.json'
@@ -490,6 +495,9 @@ const planes = {
   'answer-stability-v1': StabilityLab,
   'historical-rival-v1': RivalLab,
   'phase-memory-v1': PhaseMemoryLab,
+  'first-passage-susceptibility-v1': FirstPassageLab,
+  'interference-memory-v1': InterferenceLab,
+  'semantic-convergence-v1': ConvergenceLab,
 }
 export default function FutureLab({ id, t, lang, embedded = false, expected }) {
   const [revision, reset] = useState(0)
@@ -499,6 +507,9 @@ export default function FutureLab({ id, t, lang, embedded = false, expected }) {
   if (!proposal || !View || (expected && proposal.revision !== expected))
     return <p role="alert">{t('Vista non disponibile per questa revisione.', 'View unavailable for this revision.')}</p>
   const rivals = View === RivalLab
+  const passage = View === FirstPassageLab
+  const memory = View === InterferenceLab
+  const convergence = View === ConvergenceLab
   const fmt = (v, d) =>
     v.toLocaleString(lang === 'it' ? 'it-IT' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d })
   return (
@@ -510,8 +521,10 @@ export default function FutureLab({ id, t, lang, embedded = false, expected }) {
           {t('Laboratorio', 'Lab')} · {id}
         </a>
         <span>
-          <FlaskConical /> Qwen4 Compact ·{' '}
-          {phase ? t('Verifica offline', 'Offline screen') : View === StabilityLab
+          <FlaskConical /> Qwen4 {memory || convergence ? 'Unsloth UD-IQ3_XXS' : 'Compact'} ·{' '}
+          {memory || convergence ? t('Studio nativo e replay', 'Native study and replay') :
+          passage ? t('19 chiusure forzate · Sviluppo', '19 forced stops · Development') :
+            phase ? t('Verifica offline', 'Offline screen') : View === StabilityLab
             ? t('Stabilità · replay offline', 'Stability · offline replay')
             : rivals
               ? t('Analisi offline · H33.1', 'Offline analysis · H33.1')
@@ -519,8 +532,17 @@ export default function FutureLab({ id, t, lang, embedded = false, expected }) {
         </span>
       </div>
       <h1>Future-Weight Programming</h1>
+      {['P106', 'P112'].includes(id) && <p>
+        <a href={'#home/ud-future/' + lang}>{t('Confronto separato su Unsloth', 'Separate Unsloth comparison')} · GPQA · H39 / H39.1 ↗</a>
+      </p>}
       <p>
-        {phase ? t('Quanto possiamo anticipare durante il ragionamento, e cosa succede dopo la prima chiusura?',
+        {convergence ? t('P118 · Quando conviene proseguire per correggere una risposta sbagliata?',
+          'P118 · When does more reasoning rescue a wrong early answer?') :
+          memory ? t('P117 · Quando il testo si ripete, lo stato interno aiuta a scegliere come proseguire?',
+          'P117 · When text repeats, can the hidden state help pick the continuation?') :
+          passage ? t('P116 · Possiamo prevedere se un altro token cambierà la correttezza?',
+          'P116 · Can we tell whether another token will change correctness?') :
+          phase ? t('Quanto possiamo anticipare durante il ragionamento, e cosa succede dopo la prima chiusura?',
           'How far can we draft during reasoning, and what happens after the first close?') : View === StabilityLab
           ? t(
               'Possiamo distinguere una risposta corretta da una risposta sicura ma errata?',
@@ -552,6 +574,7 @@ export default function FutureLab({ id, t, lang, embedded = false, expected }) {
         </button>
       </div>
       <div className="fwPlanes">
+        {(memory || convergence) && <NativeEvidence key={'native-' + id + revision} id={id} t={t} fmt={fmt} report={nativeReport} />}
         <View key={id + revision} t={t} fmt={fmt} id={id} lang={lang} />
       </div>
       <section className="fwPanel fwDecision">
@@ -566,14 +589,15 @@ export default function FutureLab({ id, t, lang, embedded = false, expected }) {
         <p>{t(...proposal.how)}</p>
         <p>
           <strong>
-            {proposal.verdict === 'hold'
+            {memory || convergence ? t('Prima del test nativo', 'Before native testing') : proposal.verdict === 'hold'
               ? t('In attesa', 'On hold')
               : t('Versione scartata', 'Revision dropped')}
           </strong>{' '}
           · {t(...proposal.finding)}
         </p>
         <details>
-          <summary>{t('Formula e criterio di prova', 'Formula and test criterion')}</summary>
+          <summary>{memory || convergence ? t('Protocollo originale e criteri', 'Original protocol and criteria') :
+            t('Formula e criterio di prova', 'Formula and test criterion')}</summary>
           <code>{proposal.formula}</code>
           {[proposal.prediction, proposal.control, proposal.test, proposal.reopen].map(([it, en]) => (
             <p key={en}>{t(it, en)}</p>
@@ -584,7 +608,8 @@ export default function FutureLab({ id, t, lang, embedded = false, expected }) {
         </details>
       </section>
       <p className="fwFoot">
-        {t(
+        {passage || memory || convergence ? t('Risultati di sviluppo registrati sul modello locale. Aprire il Lab non avvia il modello.',
+          'Development results recorded on the local model. Opening the Lab does not start inference.') : t(
           'Simulazione classica su dati registrati. Nessun peso installato, nessuna nuova risposta GPQA.',
           'Classical replay on recorded data. No weights installed or new GPQA answers generated.',
         )}

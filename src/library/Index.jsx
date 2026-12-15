@@ -12,7 +12,7 @@ import {
   Lightbulb,
   LibraryBig,
 } from 'lucide-react'
-import { label, link, stamp } from './Labels.js'
+import { evidenceLabel, label, link, stamp } from './Labels.js'
 import { searchRecords } from './records.js'
 
 const kinds = ['all', 'method', 'study', 'proposal']
@@ -148,7 +148,7 @@ export default function Index({ data, t, lang, filter, setFilter }) {
       </details>
       <div className="ql-section">
         <div>
-          <h2>{t('Catalogo', 'Catalog')} · Qwen4 Compact</h2>
+          <h2>{t('Catalogo', 'Catalog')} · Qwen4</h2>
           <p>
             {t(
               families +
@@ -163,7 +163,7 @@ export default function Index({ data, t, lang, filter, setFilter }) {
           </p>
         </div>
         <span className="ql-stamp">
-          {t('Dati GPQA', 'GPQA snapshot')} · {stamp(data, lang)}
+          {t('Dati GPQA', 'GPQA snapshot')} · Compact · {stamp(data, lang)}
         </span>
       </div>
       <div className="ql-tools" id="ql-tools">
@@ -284,7 +284,7 @@ export default function Index({ data, t, lang, filter, setFilter }) {
                 <span>{caption(r, t, lang)}</span>
               </span>
               <span className="ql-summary">{r.summary[lang]}</span>
-              <span className="ql-status">{label(r.status, lang)}</span>
+              <span className="ql-status">{evidenceLabel(r, lang)}</span>
               <ArrowRight />
             </a>
           ))

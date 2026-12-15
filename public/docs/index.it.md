@@ -203,7 +203,7 @@ Edizione GPQA 2026-12-13T21:41:07.078Z. I conteggi indicano il numero di schede.
 | [R107](cards/study/R107.it.md) | Ragionamento parallelo silenzioso | In attesa | Aperto |
 | [R108](cards/study/R108.it.md) | Quando anticipare la risposta? | Archiviare | Negativo |
 
-## Proposte · 115
+## Proposte · 118
 
 | ID | Nome | Tema | Stato |
 | --- | --- | --- | --- |
@@ -322,3 +322,6 @@ Edizione GPQA 2026-12-13T21:41:07.078Z. I conteggi indicano il numero di schede.
 | [P113](cards/proposal/P113.it.md) | Spareggio geometrico a 64 coordinate | Programmare il futuro nei pesi | Solo offline |
 | [P114](cards/proposal/P114.it.md) | Memoria dell’attenzione per scegliere il seguito | Programmare il futuro nei pesi | Solo offline |
 | [P115](cards/proposal/P115.it.md) | Memoria compressa durante il ragionamento | Programmare il futuro nei pesi | Solo offline |
+| [P116](cards/proposal/P116.it.md) | Suscettibilità al primo passaggio | Programmare il futuro nei pesi | Misure native · analisi offline |
+| [P117](cards/proposal/P117.it.md) | Memoria per interferenza | Programmare il futuro nei pesi | Solo offline |
+| [P118](cards/proposal/P118.it.md) | Convergenza semantica | Programmare il futuro nei pesi | Solo offline |

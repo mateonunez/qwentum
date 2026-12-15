@@ -203,7 +203,7 @@ GPQA snapshot 2026-12-13T21:41:07.078Z. Counts refer to entries. Only complete p
 | [R107](cards/study/R107.md) | Silent parallel reasoning | pending | open |
 | [R108](cards/study/R108.md) | When to answer early | retire | negative |
 
-## Proposals · 115
+## Proposals · 118
 
 | ID | Name | Topic | Status |
 | --- | --- | --- | --- |
@@ -322,3 +322,6 @@ GPQA snapshot 2026-12-13T21:41:07.078Z. Counts refer to entries. Only complete p
 | [P113](cards/proposal/P113.md) | A 64-coordinate suffix tie-break | Future-Weight Programming | offline |
 | [P114](cards/proposal/P114.md) | Attention memory for continuation selection | Future-Weight Programming | offline |
 | [P115](cards/proposal/P115.md) | Compressed memory during reasoning | Future-Weight Programming | offline |
+| [P116](cards/proposal/P116.md) | First Passage Susceptibility | Future-Weight Programming | Native probes · offline scoring |
+| [P117](cards/proposal/P117.md) | Interference Memory | Future-Weight Programming | offline |
+| [P118](cards/proposal/P118.md) | Semantic Convergence | Future-Weight Programming | offline |

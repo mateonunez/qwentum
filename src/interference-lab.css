@@ -1,0 +1,230 @@
+.imLab {
+  grid-column: 1/-1;
+  container-type: inline-size;
+}
+.imLab .imMeta {
+  color: var(--violet);
+  font: 12px/1.6 var(--mono);
+}
+.imLab h3 {
+  font-size: 17px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+.imLab h3:not(:first-child) {
+  margin-top: 22px;
+}
+.imLab p {
+  font-size: 14px;
+}
+.imLab strong,
+.imStats b {
+  color: var(--lime);
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.imStats b span,
+.imLab [data-loss='true'] {
+  color: #ffa48c;
+}
+.imStats,
+.imContent,
+.imNet,
+.imLags {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+.imStats,
+.imNet {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.imStats > div,
+.imNet > div,
+.imLags > div {
+  display: grid;
+  gap: 5px;
+  background: #0b0e15;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 13px;
+  color: #b9c3d5;
+}
+.imStats b {
+  font-size: clamp(16px, 2.4cqw, 26px);
+  font-weight: 550;
+  letter-spacing: -0.035em;
+}
+.imStats small {
+  font-size: 65%;
+  color: var(--muted);
+}
+.imContent {
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  gap: clamp(18px, 3cqw, 36px);
+  padding-top: 21px;
+  border-top: 1px solid var(--edge);
+}
+.imContent > div {
+  min-width: 0;
+}
+.imContent .fwPills {
+  margin: 16px 0;
+}
+.imNet,
+.imLags {
+  gap: 7px;
+  font-family: var(--mono);
+  text-align: center;
+}
+.imNet strong,
+.imLags strong {
+  font-size: 18px;
+}
+.imLags {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.imLags > div,
+.imNet > div {
+  padding: 10px 3px;
+  font-size: 12px;
+}
+.imDonors > div {
+  display: grid;
+  grid-template-columns: 0.6fr 1.1fr 1fr;
+  gap: 13px;
+  align-items: center;
+  padding: 13px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font: 13px var(--mono);
+}
+.imDonors > div:first-child {
+  line-height: 1.4;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--muted);
+  padding-block: 5px;
+}
+.imDonors [data-picked='true'] {
+  background: #19221b;
+  border-color: #52723d;
+  color: var(--lime);
+}
+.imRail {
+  display: block;
+  background: #282f3e;
+  height: 6px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.imDonors .imRail {
+  margin-top: 7px;
+}
+.imRail i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--violet);
+}
+[data-picked='true'] .imRail i,
+.imTokens [data-hit='true'] {
+  background: var(--lime);
+}
+.imTokens {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.imTokens i {
+  height: 16px;
+  width: 13px;
+  background: #343c4b;
+  border-radius: 3px;
+}
+.imTokens span {
+  margin-left: 4px;
+}
+.imBars {
+  margin: 19px 0;
+}
+.imBars > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(25px, 1fr) max-content;
+  gap: 10px;
+  align-items: center;
+  padding: 7px 0;
+  font-size: 13px;
+}
+.imBars strong {
+  min-width: 2.5ch;
+  text-align: right;
+  color: inherit;
+}
+.imSlider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.imSlider input {
+  width: 100%;
+  grid-column: 1/-1;
+  margin: 0;
+  height: 26px;
+  accent-color: var(--lime);
+}
+.imContent details {
+  margin-top: 18px;
+  font-size: 14px;
+}
+@container (max-width:800px) {
+  .imContent {
+    grid-template-columns: 1fr;
+  }
+  .imContent > div + div {
+    border-top: 1px solid var(--edge);
+    padding-top: 18px;
+  }
+}
+@container (max-width:540px) {
+  .imStats {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .imStats > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 10px;
+    flex-wrap: wrap;
+  }
+  .imStats b {
+    white-space: nowrap;
+  }
+  .imLab .fwPills button {
+    padding: 8px;
+    font-size: 12px;
+  }
+  .imDonors > div {
+    padding: 10px 5px;
+    gap: 6px;
+    font-size: 11px;
+    grid-template-columns: 0.5fr 1.15fr 1fr;
+  }
+  .imTokens {
+    gap: 2px;
+  }
+  .imTokens i {
+    width: 9px;
+  }
+  .imLags > div,
+  .imNet > div {
+    font-size: 11px;
+  }
+  .imBars > div {
+    grid-template-columns: 1.6fr 1fr max-content;
+  }
+}

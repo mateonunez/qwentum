@@ -1,4 +1,4 @@
-import { label, link as route } from '../src/library/Labels.js'
+import { evidenceLabel, label, link as route } from '../src/library/Labels.js'
 
 const code = (s) => '\x60' + s + '\x60'
 const link = (text, url) => '[' + text + '](' + url + ')'
@@ -9,6 +9,8 @@ const refs = (id) => (id === 'H37' ? ['H16.3', 'H31', 'Original'] : ['Original',
 export function markdown(lang) {
   const it = lang === 'it'
   const t = (en, italian) => (it ? italian : en)
+  const statusText = (r) => r.screen?.family === 'first-passage-susceptibility-v1'
+    ? evidenceLabel(r, lang) : t(r.status, label(r.status, lang))
   const text = (field) => md(field[lang])
   const file = (path) => (it ? path.replace(/\.md$/, '.it.md') : path)
   const indexName = t('README.md', 'index.it.md')
@@ -99,7 +101,7 @@ export function markdown(lang) {
       '',
       switcher(name, name.replace(/\.md$/, '.it.md')),
       '',
-      text(r.topic) + ' · **' + t(r.status, label(r.status, lang)) + '** · ' + t(r.kind, label(r.kind, lang)),
+      text(r.topic) + ' · **' + statusText(r) + '** · ' + t(r.kind, label(r.kind, lang)),
       '',
       text(r.summary),
       '',
@@ -146,7 +148,9 @@ export function markdown(lang) {
     } else if (r.screen.category === 'future') {
       const s = r.screen
       lines.push(
-        s.family === 'phase-memory-v1'
+        s.family === 'first-passage-susceptibility-v1'
+          ? t('## Development microbenchmark', '## Microbenchmark di sviluppo')
+          : s.family === 'phase-memory-v1'
           ? t('## Preliminary screen', '## Verifica preliminare')
           : t('## Development replay', '## Replay sui dati di sviluppo'),
         '',
@@ -173,7 +177,10 @@ export function markdown(lang) {
         '',
         text(s.reopen),
         '',
-        s.family === 'phase-memory-v1'
+        s.family === 'first-passage-susceptibility-v1'
+          ? t('19 forced stops on six previously seen questions. No independent validation.',
+              '19 chiusure forzate su sei domande già viste. Nessuna validazione indipendente.')
+          : s.family === 'phase-memory-v1'
           ? t('Exposed data only. No native trial or new grades.', 'Solo dati già visti. Nessuna prova nativa o nuova valutazione.')
           : s.family === 'answer-stability-v1'
           ? t(
@@ -300,7 +307,7 @@ export function markdown(lang) {
         const topic = r.review ? t(r.review.action, label(r.review.action, lang)) : text(r.topic)
         lines.push(
           '| ' +
-            [link(r.id, file(r.markdown)), text(r.title), topic, t(r.status, label(r.status, lang))].join(
+            [link(r.id, file(r.markdown)), text(r.title), topic, statusText(r)].join(
               ' | ',
             ) +
             ' |',

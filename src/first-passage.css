@@ -1,0 +1,51 @@
+.fpCaption {
+  font-size: 13px;
+  color: #b6c0d0;
+}
+.fpTabs { margin: 20px 0; }
+.fpPlot {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: clamp(3px, 1vw, 10px);
+  margin: 16px 0 10px;
+}
+.fpPlot button {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  padding: 12px 1px;
+  background: #0c1018;
+  color: #e7eaf0;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  font: 14px var(--mono);
+  cursor: pointer;
+}
+.fpPlot button[aria-pressed='true'] { border-color: var(--lime); background: #18221b; }
+.fpPlot button:hover { border-color: var(--violet); }
+.fpWell {
+  display: flex;
+  align-items: flex-end;
+  height: 118px;
+  width: 54%;
+  border-bottom: 1px solid #485269;
+}
+.fpWell span {
+  width: 100%;
+  border-radius: 5px 5px 0 0;
+  background: var(--violet);
+}
+.fpGrade { font: 600 13px 'Inter Variable', sans-serif; color: #ffcc89; }
+.fpGrade.correct { color: var(--lime); }
+.fpGrade.wrong { color: #ffa488; }
+.fpDetail { background: #0c1018; border-radius: 10px; padding: 14px; margin-top: 18px; }
+.fpDetail p { margin: 4px 0; }
+.fpStats { display: grid; gap: 8px; margin: 16px 0; }
+.fpStats > div { display: flex; justify-content: space-between; gap: 12px; }
+.fpStats b { font-family: var(--mono); white-space: nowrap; }
+.fpStudy + aside summary { cursor: pointer; color: var(--lime); }
+@media (max-width: 550px) {
+  .fpPlot button, .fpPlot .fpCaption, .fpGrade { font-size: 11px; }
+  .fpPlot button { min-width: 0; overflow-wrap: anywhere; }
+  .fpWell { height: 80px; }
+}

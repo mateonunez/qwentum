@@ -152,5 +152,6 @@ test('Stability cards separate matched questions from repeated checkpoints', asy
     11,
   )
   assert.equal(r.nativeFixes, null)
-  assert.equal(routeFor('#lab/future/P116/it'), 'ultima/live/it')
+  assert.equal(routeFor('#lab/future/P116/it'), 'lab/future/P116/it')
+  assert.equal(routeFor('#lab/future/P9999/it'), 'ultima/live/it')
 })

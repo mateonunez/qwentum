@@ -2,19 +2,35 @@
 // catalog records. Local outcomes and enrollment always come from the corresponding reports.
 export const sources = [
   {
+    id: 'oilbird',
+    title: 'Oilbird: Training-Free Speculative Decoding with Keys the Verifier Already Computes',
+    year: 2026,
+    authors: 'Tao Jin et al.',
+    url: 'https://arxiv.org/abs/2608.03839',
+    ids: ['P117'],
+    supports: {
+      en: 'Oilbird retrieves continuations using hidden states computed during verification and combines them with text matches.',
+      it: 'Oilbird cerca continuazioni usando gli stati interni calcolati durante la verifica e le combina con le corrispondenze testuali.',
+    },
+    limit: {
+      en: 'P117 uses sign bits within one prompt. Its replay leaves Metal latency and sampling equivalence open.',
+      it: 'P117 usa i bit di segno di una singola domanda. Restano da verificare la latenza su Metal e l’equivalenza del campionamento.',
+    },
+  },
+  {
     id: 'stopping-audit',
     title: 'Early Stopping in Large Reasoning Models: A Survey and Empirical Audit of Efficiency and Reliability',
     year: 2026,
     authors: 'Quang Hung Nguyen et al.',
     url: 'https://arxiv.org/abs/2611.00166',
-    ids: ['P112'],
+    ids: ['P112', 'P116', 'P118'],
     supports: {
       en: 'The audit counts verification and answer tokens and finds that reasoning can continue after a forced stop.',
       it: 'Lo studio conta verifica e risposta e rileva casi in cui il ragionamento prosegue dopo una chiusura forzata.',
     },
     limit: {
-      en: 'The audit does not test restoring one Qwen4 output row after the first close.',
-      it: 'Resta da provare il ripristino di una riga di uscita di Qwen4 dopo la prima chiusura.',
+      en: 'The audit tests neither Qwen4 row restoration nor our susceptibility score.',
+      it: 'Lo studio lascia aperti sia il ripristino della riga di Qwen4 sia il valore predittivo di χ.',
     },
   },
   {
