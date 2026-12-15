@@ -1,0 +1,136 @@
+{
+  "version": 7,
+  "id": "ud-future-01",
+  "revision": 1,
+  "mode": "comparison",
+  "variants": [
+    "Original",
+    "H37",
+    "H39",
+    "H37-M",
+    "H29",
+    "H39.1",
+    "H29-M"
+  ],
+  "capture": true,
+  "context": 6144,
+  "turnCap": 4096,
+  "lanes": [
+    {
+      "suite": "gpqa-short",
+      "ids": [
+        "E27",
+        "E28",
+        "E30",
+        "E36",
+        "E41",
+        "E54",
+        "E62",
+        "E66",
+        "E81",
+        "E90",
+        "E92"
+      ],
+      "caps": [
+        1024
+      ]
+    },
+    {
+      "suite": "gpqa-long",
+      "ids": [
+        "E32",
+        "E33",
+        "E39",
+        "E44",
+        "E47",
+        "E49",
+        "E52",
+        "E57",
+        "E64",
+        "E68",
+        "E70",
+        "E74",
+        "E79",
+        "E80",
+        "E82",
+        "E88",
+        "E89",
+        "E91",
+        "E94",
+        "E95"
+      ],
+      "caps": [
+        4096
+      ]
+    }
+  ],
+  "registry": "cdf78e0fa660225a74490c2bd95dbe1a4b78928081186ce6c757fc1e77ae7a5c",
+  "source": "2818dee3df34a586d82d0d7c45376dfc06790f80cbbe1c04d02726efe6a3526d",
+  "sourceReceipt": "dd73757483034fda6620e1b252d4ebfa44caefa9702ad3b6858597fff4eb2610",
+  "policy": "48a98abf305876582ca31f647bbf81f77bbeba1c0bb3996b81ece494a222556f",
+  "split": "exploratory-exposed",
+  "family": "P112",
+  "proposal": "P112.v1",
+  "candidates": {
+    "H39": "H37",
+    "H39.1": "H29"
+  },
+  "controls": {
+    "H39": "H37-M",
+    "H39.1": "H29-M"
+  },
+  "afterClose": {
+    "Original": "keep",
+    "H37": "keep",
+    "H39": "restore",
+    "H37-M": "mask",
+    "H29": "keep",
+    "H39.1": "restore",
+    "H29-M": "mask"
+  },
+  "closeRows": {
+    "Original": "7aa9e06e6ec73d3c5e1a63fa143bb01e44fc794e08c3e7d4020c91ebf22a3c3c",
+    "H37": "082b3dc0d04ac46811b960ed8aa5913f89a084259d5e35f1b1b15a1b27004f3f",
+    "H39": "082b3dc0d04ac46811b960ed8aa5913f89a084259d5e35f1b1b15a1b27004f3f",
+    "H37-M": "082b3dc0d04ac46811b960ed8aa5913f89a084259d5e35f1b1b15a1b27004f3f",
+    "H29": "bf9bd69d25cb16b8ce6126e028d039fdfc400214e0c9f937fcaecbb7c4286079",
+    "H39.1": "bf9bd69d25cb16b8ce6126e028d039fdfc400214e0c9f937fcaecbb7c4286079",
+    "H29-M": "bf9bd69d25cb16b8ce6126e028d039fdfc400214e0c9f937fcaecbb7c4286079"
+  },
+  "observation": {
+    "proposal": "P106",
+    "arm": "Original",
+    "steps": [
+      0,
+      64,
+      128,
+      256,
+      512
+    ],
+    "eligibility": "direct-valid-natural-letter",
+    "endpoint": "pair-coverage-only"
+  },
+  "seed": 74112,
+  "execution": {
+    "gpuLayers": 31,
+    "batch": 512,
+    "microBatch": 128,
+    "temperature": 1,
+    "topK": 20,
+    "topP": 0.95,
+    "maxLogitError": 0.0001,
+    "matchThroughFirstClose": true,
+    "repeatHold": 256
+  },
+  "screen": {
+    "minRepeatedQuestions": 2,
+    "minFormatRecoveries": 2,
+    "maxLost": 0,
+    "minWrongToCorrect": 2,
+    "maxActiveOverhead": 0.1,
+    "requireMaskAdvantage": true,
+    "requireFreshReplication": true,
+    "autoTransfer": false
+  },
+  "digest": "9d07175bf9e146a82e50d214ad4393c9c852bab164a13174444ee7f380d93af0"
+}

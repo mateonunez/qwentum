@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "split": "exposed",
+  "historical": {
+    "arms": {
+      "Original": {
+        "gpqa-short": {
+          "graded": 11,
+          "invalid": 0,
+          "repeated": 0
+        },
+        "gpqa-long": {
+          "graded": 20,
+          "invalid": 4,
+          "repeated": 0
+        }
+      },
+      "H1": {
+        "gpqa-short": {
+          "graded": 11,
+          "invalid": 0,
+          "repeated": 0
+        },
+        "gpqa-long": {
+          "graded": 20,
+          "invalid": 5,
+          "repeated": 0
+        }
+      },
+      "H2": {
+        "gpqa-short": {
+          "graded": 11,
+          "invalid": 0,
+          "repeated": 0
+        },
+        "gpqa-long": {
+          "graded": 20,
+          "invalid": 4,
+          "repeated": 1
+        }
+      },
+      "H3": {
+        "gpqa-short": {
+          "graded": 11,
+          "invalid": 0,
+          "repeated": 0
+        },
+        "gpqa-long": {
+          "graded": 20,
+          "invalid": 6,
+          "repeated": 0
+        }
+      },
+      "H16.3": {
+        "gpqa-short": {
+          "graded": 11,
+          "invalid": 1,
+          "repeated": 0
+        },
+        "gpqa-long": {
+          "graded": 20,
+          "invalid": 4,
+          "repeated": 1
+        }
+      },
+      "H37": {
+        "gpqa-short": {
+          "graded": 11,
+          "invalid": 2,
+          "repeated": 0
+        },
+        "gpqa-long": {
+          "graded": 20,
+          "invalid": 6,
+          "repeated": 4
+        }
+      },
+      "H16.2": {
+        "gpqa-short": {
+          "graded": 11,
+          "invalid": 1,
+          "repeated": 0
+        },
+        "gpqa-long": {
+          "graded": 20,
+          "invalid": 4,
+          "repeated": 1
+        }
+      },
+      "H29": {
+        "gpqa-short": {
+          "graded": 11,
+          "invalid": 0,
+          "repeated": 0
+        },
+        "gpqa-long": {
+          "graded": 20,
+          "invalid": 3,
+          "repeated": 2
+        }
+      }
+    },
+    "distinctRepeated": 7,
+    "graded": 248,
+    "source": "dd73757483034fda6620e1b252d4ebfa44caefa9702ad3b6858597fff4eb2610"
+  },
+  "development": {
+    "study": "8cfa771e54e1ae2a7b5d9c8d2e754cc92c3a2b0e52fcea56bc2f9d210145620b",
+    "fixed": 35,
+    "stable": 4,
+    "groups": 2,
+    "adjacentPairs": 2,
+    "trajectories": 18,
+    "consecutiveQuietExits": 0
+  },
+  "digest": "336599a17e65bfa9d694b33ee2e3c3b91493c46bc49fdf9c2ecd65c2de56a1a7"
+}
