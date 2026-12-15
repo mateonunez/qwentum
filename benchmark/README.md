@@ -1,4 +1,19 @@
-# Qwentum paired benchmark
+# Qwentum benchmarks
+
+[Operator guide](../docs/benchmarks.md) · [Italiano](../docs/it/benchmark.md) · [Current grouped runs](../docs/grouped-gpqa.md) · [Gruppi GPQA](../docs/it/gruppi-gpqa.md)
+
+## Find the right protocol
+
+| Study | Source of truth | How to read it |
+| --- | --- | --- |
+| Grouped GPQA on Unsloth UD-IQ3_XXS | [Initial panel](bench-ud-round-v1.json), [round runner](ud_round.py) and [saved revisions](ud_group.py) | Short uses 11 questions at 1,024 tokens. Long uses 20 different questions at 4,096. Count each version, including controls, once per question. Approve one revision and panel at a time. |
+| Official task pilot | [Proposed 128K profile](ud-official-128-v1.json) and [transfer review](../docs/grouped-gpqa.md#3-review-before-transfer) | The first proposed run uses Original on one task per suite. A Home reservation saves the time window only. Context, isolation, operator review and release are separate checks. |
+| Earlier Unsloth comparisons | [Selection](bench-ud-series-v2.json), [Future and P119](../docs/future-gpqa.md) and [budget pilot](../docs/evening.md) | Historical receipts remain paired with their original protocols. Reusing an observation leaves the number of measured trials unchanged. |
+| Compact | [Ultima](ULTIMA.md), [local formula editor](../docs/gpqa-screening.md) and [earlier contracts](CONTRACTS.md) | Q8 edits and their results belong to the Compact runtime. The 347° paired experiment below used a separate matrix edit and a local question bank. |
+
+[Overview](http://127.0.0.1:5173/#home/live/en) links to the active stage and [scheduled revisions](../docs/grouped-gpqa.md#schedule-a-round). A timer records intent. Confirm execution from the matching session and count only graded rows. Keep model assets, prompts, keys, traces, scheduling records and approval values private.
+
+## Archived 347° paired experiment
 
 Open the archived results in [Italian](http://127.0.0.1:5173/#archivio/local/it) or [English](http://127.0.0.1:5173/#archivio/local/en). The [Ultima live view](http://127.0.0.1:5173/#ultima/live/en) shows the ranking, plan and individual questions. See [Ultima](ULTIMA.md) for the comparison rules and limits.
 
@@ -50,7 +65,7 @@ The [Qwen4-35B-A3B model card](https://huggingface.co/Qwen/Qwen4-35B-A3B#benchma
 
 ## Reproduction on the same machine
 
-The UI and tests only require Node and the local fixture. To repeat inference with the same installed model and engine, from the project root run the following commands. The second command replaces the English report after validation. Omit `--english` to reproduce the Italian run instead. The cache directory holds private intermediate logits and logs.
+The UI and tests only require Node and the local fixture. The second command below launches **Compact inference** and replaces the English report after validation. Use it only with explicit operator approval, the original installed model and engine, an idle machine and an isolated checkout. Preserve the published report and digest. Omit `--english` to reproduce the Italian run instead. The cache directory holds private intermediate logits and logs.
 
 ```sh
 npm test

@@ -4,11 +4,14 @@
 
 ## Un’unica interfaccia per le tre fasi
 
-In **Piano** scegli le versioni da includere. **Domande e ragionamento** affianca ogni prova alla traccia locale. **Classifica** usa le domande comuni e **Analisi** spiega le decisioni. Prima dell’avvio si apre il piano. Durante l’esecuzione si aprono le domande e a fine prova la classifica. **Scegli versioni** riporta sempre al piano modificabile.
+Parti da [Panoramica](http://127.0.0.1:5173/#home/live/it). Una copia pulita mostra l’anteprima di Breve, Esteso e del piano ufficiale. Per vedere risposte già registrate apri [H16.1 sulla domanda E30](http://127.0.0.1:5173/#home/short/E30/H16.1/it) nell’archivio Compact. Per le operazioni seguenti serve il Mac dell’operatore.
+
+In **Piano** scegli le versioni da includere. **Domande e ragionamento** affianca ogni prova alla traccia locale. **Classifica** usa le domande comuni e **Analisi** spiega le decisioni. Prima dell’avvio si apre il piano. Durante l’esecuzione si aprono le domande e a fine prova la classifica. **Scegli versioni** riporta al piano.
 
 | Obiettivo | Azione sul Mac |
 | --- | --- |
 | Provare una proposta registrata | In [Decisioni](http://127.0.0.1:5173/#home/decisions/P119/it) scegli **Aggiungi al Breve**. P119.v1 aggiunge la regola di prima divergenza. P112.v1 aggiunge H39 e H39.1. |
+| Rivedere la selezione | In **Piano** cerca per codice, nome o proposta. Prova `P112` per trovare H39 e H39.1. Il filtro **Incluse** mostra le versioni scelte. Il lucchetto indica Originale e i controlli necessari. |
 | Ripetere una prova | Apri **Piano**, modifica la lista oppure scegli **Nuovo giro** per ripetere le stesse versioni. Usa **Salva nuovo giro**. Il menu **Giro** riapre le misure precedenti. |
 | Portare avanti una selezione | Sotto la lista scegli **Aggiungi a Esteso** o **Proponi per gli ufficiali**. Rivedi le aggiunte. Se le versioni sono tutte incluse, il collegamento apre il piano esistente. Puoi anche selezionare i metodi registrati nella fase di destinazione. |
 | Ritrovare i confronti precedenti | L’[Archivio](http://127.0.0.1:5173/#archivio/it) conserva i vecchi confronti e le prime decisioni di conferma. I collegamenti originali restano validi. |
@@ -17,9 +20,21 @@ Il collegamento a una bozza contiene solo codici del registro. Li aggiunge alla 
 
 Il registro iniziale comprende H1, H2, H3, H16.1, H16.2, H16.3, H16.5, H29, H37, H39, H39.1 e P119. Originale resta fisso. Un nuovo metodo richiede implementazione verificata, identità fissate, controlli e verifiche coerenti tra interfaccia ed esecutore. Una nota di ricerca, una bozza Compact o un file arbitrario non possono fornire codice all’esecutore. Il sito pubblico offre un’anteprima. Le modifiche locali richiedono le ricevute private verificate.
 
+## Programmare un giro
+
+1. Sul Mac dell’operatore apri il piano salvato di [Breve](http://127.0.0.1:5173/#home/ud-round-short/plan/it) o [Esteso](http://127.0.0.1:5173/#home/ud-round-long/plan/it) e scegli **Programma**. Verifica la revisione, le versioni, i controlli, il numero di prove e il limite di token.
+2. Imposta **Inizio** con un anticipo da un minuto a 30 giorni nel fuso orario del Mac. Scegli per **Pausa entro** un orario nelle 24 ore successive all’inizio. Se due giri GPQA si sovrappongono, **Usa il primo spazio libero** propone altri orari con la stessa durata. Controlla gli orari, spunta la casella di autorizzazione e scegli **Conferma orari**. L’autorizzazione vale per un solo avvio di quella revisione.
+3. In [Panoramica](http://127.0.0.1:5173/#home/live/it) controlla lo stato **Avvio programmato** e gli orari. Apri la revisione e scegli **Gestisci** → **Modifica orari** o **Annulla programmazione**. Conferma la modifica prima degli ultimi 30 secondi. L’annullamento conserva il piano e tutti i risultati.
+
+Cambiare la selezione crea una bozza separata. Per sostituire un gruppo già programmato, salva il nuovo giro, annulla il vecchio avvio e autorizza quello nuovo. Ogni fase richiede una decisione distinta.
+
+Il Mac gestisce l’attesa in locale. Tieni aperta la sessione, lascia il Mac acceso e alimentato e verifica che all’avvio abbia almeno il 70% di carica. Il processo ricontrolla il piano approvato, la memoria, lo spazio libero e l’accesso esclusivo al modello. Se il minuto previsto passa senza avvio, controlla lo stato in Home e scegli un nuovo orario. Non ci sono tentativi automatici.
+
+Per i [Benchmark ufficiali](http://127.0.0.1:5173/#home/official/plan/it) scegli **Prenota** → **Salva prenotazione**. **Solo prenotazione** registra gli orari proposti e lascia libero il modello. Il pilota da 128K e ogni candidatura richiedono [verifiche e approvazioni separate](#3-valuta-il-passaggio-agli-ufficiali).
+
 ## 1. Valuta insieme le nuove idee
 
-In [Decisioni → Proposte](http://127.0.0.1:5173/#home/decisions/research/it) trovi previsioni, controlli e motivi per accantonare una proposta. Per ricevere un punteggio serve un metodo eseguibile con un confronto compatibile. Le simulazioni, le letture diagnostiche e gli esiti negativi restano consultabili. Le idee che arrivano durante il test entrano nella revisione successiva.
+In [Decisioni → Ricerca e prove](http://127.0.0.1:5173/#home/decisions/research/it) trovi previsioni, controlli e motivi per accantonare una proposta. Per ricevere un punteggio serve un metodo eseguibile con un confronto compatibile. Le simulazioni, le letture diagnostiche e gli esiti negativi restano consultabili. Le idee che arrivano durante il test entrano nella revisione successiva.
 
 Il primo [Breve](http://127.0.0.1:5173/#home/ud-round-short/r1/it) alterna Originale, H16.1 e H16.5 sulle stesse 11 domande con 1.024 token generati per prova. Il [piano fissato](../../benchmark/bench-ud-round-v1.json) identifica modello, campionamento, calibrazione, righe Q6_K e ricevute dei risultati precedenti. Una misura assente resta sconosciuta. La griglia apre la traccia locale della prova selezionata.
 
@@ -35,7 +50,7 @@ Il primo [Breve](http://127.0.0.1:5173/#home/ud-round-short/r1/it) alterna Origi
 
 ### Controlli operativi
 
-Dopo il salvataggio di GPQA, apri **Verifica e avvia**. Controlla il riferimento, le candidate e gli eventuali controlli necessari. **Varianti e dettagli tecnici** mostra le impostazioni e l’impronta del piano. Imposta l’ora locale entro cui mettere in pausa il giro. L’avvio è manuale. Controlla il gruppo esatto, poi conferma e avvia esplicitamente le prove rimanenti. La verifica scade dopo due minuti ed è legata a piano, protocollo, adattatore, sessione e scadenza. La fase successiva resta in attesa di una nuova decisione.
+Per avviare subito GPQA, apri **Verifica e avvia**. Controlla il riferimento, le candidate e i controlli necessari. **Varianti e dettagli tecnici** mostra le impostazioni e l’impronta del piano. Imposta l’ora locale di pausa, verifica il gruppo e conferma le prove rimanenti. Questa verifica scade dopo due minuti ed è legata a piano, protocollo, adattatore, sessione e scadenza.
 
 Con l’ambiente Python già predisposto sul Mac, i comandi seguenti controllano il piano senza avviare il modello. Il controllo di Esteso richiede Breve completo. Se manca il lettore locale, compilalo una volta passando la cartella degli header verificati con `--headers`.
 

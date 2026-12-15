@@ -1,8 +1,17 @@
 # Quale ipotesi vale la pena misurare?
 
-[English](../gpqa-screening.md) · [Apri Screening GPQA](http://127.0.0.1:5173/#home/gpqa/it) · [Prepara una prova](benchmark.md)
+[English](../gpqa-screening.md) · [Gruppi GPQA](gruppi-gpqa.md) · [Compact Q8](http://127.0.0.1:5173/#home/gpqa/it) · [Prepara una prova](benchmark.md)
 
-## Avviare un confronto locale dalla Home
+## Scegliere il confronto
+
+| Punto di partenza | Prossimo passo |
+| --- | --- |
+| Un metodo registrato su Unsloth UD-IQ3_XXS | In [Breve → Piano](http://127.0.0.1:5173/#home/ud-round-short/plan/it) cerca per codice, nome o proposta. Salva un nuovo giro e [programma un singolo avvio](gruppi-gpqa.md#programmare-un-giro). Esamina i risultati di Breve prima di scegliere un gruppo separato per Esteso. |
+| Una proposta di ricerca | Apri [Decisioni](http://127.0.0.1:5173/#home/decisions/research/it) per esaminare evidenze e controlli. Solo le implementazioni già verificate possono entrare nel piano di una prova di gruppo. |
+| Una nuova formula per Compact | Segui la procedura locale qui sotto. Modifiche Q8 ed esiti restano associati a Compact. Per riusare l’idea su Unsloth servono un’implementazione Q6_K e una calibrazione dedicate. |
+| Misure raccolte su un altro sistema | Usa le [misure esterne](#misure-esterne-facoltative). I risultati importati servono alla revisione e lasciano invariata la coda locale. |
+
+## Avviare un confronto Compact locale dalla Home
 
 1. Scegli [Nuova ipotesi](http://127.0.0.1:5173/#home/gpqa/create/it) per definire una direzione dai pesi originali. Dalle un nome, scegli l’obiettivo, inserisci la direzione, verifica il controllo e premi **Salva e prepara**. Una nuova revisione conserva la formula precedente e i suoi risultati. Per cambiare obiettivo crea una revisione. Prova formule con obiettivi diversi in esecuzioni separate.
 2. Per dosare una modifica già registrata apri [Nuova variante](http://127.0.0.1:5173/#home/gpqa/new/it). Per ripetere un metodo al 100% scegli **Confronta → Prova su GPQA**. Per più metodi spunta le righe e apri **Prepara**. Da una proposta già scritta scegli **Definisci formula GPQA** per creare una revisione. Un altro decoder, uno strato diverso o un nuovo verificatore richiedono un’implementazione dedicata.
@@ -33,7 +42,7 @@ Servono il servizio di sviluppo (`npm run dev`), l’ambiente macOS/APFS predisp
 
 Live confronta solo le domande valutate per candidata, riferimento e controllo. Le percentuali positive sui costi indicano risparmio. Il tempo attivo comprende elaborazione del prompt e lettura dei punteggi per token. Il tempo totale comprende le pause. Gli esiti restano esplorativi anche dopo entrambi i gruppi. Conferma indipendente e trasferimento richiedono decisioni separate.
 
-## Leggere un confronto
+## Leggere un confronto Compact
 
 Apri [H37](http://127.0.0.1:5173/#home/gpqa/H37/it). Breve usa 11 domande con un massimo di 1.024 token. Esteso usa 20 domande diverse a 4.096 token. Per stimare l’effetto del budget servono le stesse domande a entrambe le soglie. La differenza fra queste due percentuali comprende anche la difficoltà delle domande.
 

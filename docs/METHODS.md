@@ -1,8 +1,19 @@
 # How to read an experiment
 
-[Italiano](it/metodi.md) · [Catalog](../public/docs/README.md) · [Reader and agent guide](HYPOTHESES.md) · [GPQA protocol](../benchmark/ULTIMA.md#focused-gpqa-long) · [Screening methods](../research/screen/README.md)
+[Italiano](it/metodi.md) · [Catalog](../public/docs/README.md) · [Reader and agent guide](HYPOTHESES.md) · [Grouped GPQA](grouped-gpqa.md) · [Compact protocol](../benchmark/ULTIMA.md#focused-gpqa-long) · [Screening methods](../research/screen/README.md)
 
 **Start with the comparison.** A shorter answer may be a premature stop. An extra correct answer may be a recovery from a timeout. A faster simulation may still cost more on the machine. The three examples below show how to tell.
+
+## Identify the evidence first
+
+| Source | What you can infer |
+| --- | --- |
+| [Compact snapshot](edition.json) | Recompute paired effects on the recorded panels. The method cards describe the edition at capture time. |
+| [Unsloth development study](../research/screen/NATIVE-STUDY.md) | Check a mechanism under controlled interventions. For P118 the same six questions yielded 18 natural answers over three seeds. Count six question groups when assessing independence. |
+| [Grouped GPQA](grouped-gpqa.md) | On the operator Mac, compare graded outcomes within one panel and round. Record the model, protocol, seed, budget, revision and plan digest. An ID such as H16.3 can appear under different models and sampling rules. |
+| [Independent confirmation](decisions.md#independent-confirmation) | Test the frozen claim on fresh question groups and a disjoint repeat. A roster, a reservation and a result on exposed questions each leave this test open. |
+
+For example, the [P119 replay](../research/screen/FIRST-DIVERGENCE.md) selects between two recorded continuations. It yields 15 correct out of 31 exposed questions. To assess the actual policy, look up [P119 in Decisions](http://127.0.0.1:5173/#home/decisions/P119/en) and inspect the linked Short and Long receipts separately. Charge the extra reads and routing time. Reusing the same questions can check the implementation but cannot establish generalization.
 
 ## H37 · What actually changed?
 
@@ -31,7 +42,7 @@ To reproduce the last row without inference, run `node scripts/docs.mjs show H37
 
 ## What counts as a measurement?
 
-- **Model and task.** These cards describe local experiments on Qwen4 Compact, English forced-choice GPQA Extended questions, High reasoning and greedy decoding. The [browser weight lab](../WEIGHT-SPACE-PROGRAMMING.md) uses a separate BF16 extract for illustration. Interference here uses classical computation. The evidence supports no claim of quantum acceleration.
+- **Model and task.** This H37 comparison uses Qwen4 Compact, English forced-choice GPQA Extended questions, High reasoning and greedy decoding. The [browser weight lab](../WEIGHT-SPACE-PROGRAMMING.md) uses a separate BF16 extract for illustration. Interference here uses classical computation. The evidence supports no claim of quantum acceleration.
 - **Short.** Eleven questions, 1,024 output tokens each. The 59 completed methods and controls give 649 graded decisions. Some approaches were designed after viewing previous results.
 - **Long.** Twenty different questions, 4,096 output tokens each, chosen from prior disagreements. The [focused roster](../benchmark/gpqa-focus-v1.json) retains 35 methods. Older plans described larger schedules. Deferred arms and the two archived H4-D answers stay outside this comparison. Timing supplements are a separate series.
 - **Comparison unit.** Within a panel, the question, answer order and budget must match. One question supplies one paired observation. A missing row has no grade. The five [H33 policies](../benchmark/H33.md) can share a replay, so five graded choices need not cost five independent generations.

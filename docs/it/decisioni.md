@@ -1,12 +1,12 @@
 # Dalla proposta al benchmark
 
-[Flusso attuale](gruppi-gpqa.md) · Breve, Esteso con selezione e pilota da 128K. I piani precedenti restano consultabili.
-
-[English](../decisions.md) · [Home → Decisioni](http://127.0.0.1:5173/#home/decisions/it) · [Piano serale archiviato](serata.md) · [Contratto per gli agenti](../../research/SCOUT.md)
+[English](../decisions.md) · [Home → Decisioni](http://127.0.0.1:5173/#home/decisions/it) · [Flusso attuale](gruppi-gpqa.md) · [Contratto per gli agenti](../../research/SCOUT.md)
 
 **Parti dalla decisione che cambierebbe la prossima prova.** Il metodo corregge una risposta errata, evita un formato invalido, riduce il lavoro o riproduce la stessa sequenza più velocemente? Ogni obiettivo richiede un controllo adatto. Quando arriva una nuova idea il piano in corso resta invariato.
 
 ## Come leggere Decisioni
+
+Apri [P118](http://127.0.0.1:5173/#home/decisions/P118/it) in una copia pulita. Leggi **Prossimo passo**, poi espandi **Metodo e fonti** e confronta la previsione iniziale con il pilota di sviluppo. La scheda [Conferma](http://127.0.0.1:5173/#home/decisions/confirmation/it) valuta uno studio separato su domande nuove.
 
 **Ricerca e prove** riunisce le note in attesa di revisione, i contratti GPQA e i loro sviluppi. **Da valutare** comprende anche le proposte aperte del catalogo e le bozze locali. **Agente** mostra le proposte ricevute nella casella privata. **Esiti** mostra le proposte con misure collegate, inclusa la diagnostica di sviluppo. Verifica origine e revisione prima di interpretare lo stato.
 
@@ -17,7 +17,8 @@
 ## Ricerca e screening
 
 1. **Ricerca.** Cerca per codice, nome, meccanismo o fonte. Filtra per origine e stato. Un agente propone una scheda bilingue con previsione, costo, controllo e criterio di scarto. Chi la esamina lega una decisione a quella revisione. Solo il passaggio a sviluppo permette di aprire una bozza precompilata. Tieni distinti proposta, simulazione su tracce e ipotesi registrata. [Istruzioni locali](../../research/SCOUT.md).
-2. Scegli **Aggiungi al Breve** su un contratto ammesso. Nei [piani di Breve, Esteso e ufficiali](gruppi-gpqa.md) puoi consultare l’ultimo confronto per versione, cambiare la lista e salvare un nuovo giro. Le aggiunte manuali restano visibili. Selezione, conferma scientifica e avvio sono decisioni separate.
+2. **Screening.** Scegli **Aggiungi al Breve** su un contratto GPQA. P119.v1 aggiunge una versione. P112.v1 corrisponde a H39 e H39.1 con i loro controlli. Sul Mac dell’operatore verifica la selezione e salva la bozza. Da [Panoramica](http://127.0.0.1:5173/#home/live/it) puoi [gestire l’avvio](gruppi-gpqa.md#programmare-un-giro). Se modifichi una lista già programmata crei una bozza separata.
+3. **Selezione.** Confronta le coppie complete su Breve, poi rivedi la lista per Esteso e le eventuali eccezioni manuali. I punteggi precedenti restano legati al proprio giro. Le candidature e le prenotazioni per gli ufficiali restano in revisione. Ogni avvio richiede un’autorizzazione separata.
 
 ## Confronti precedenti in Archivio
 
@@ -56,4 +57,4 @@ Scarta regressioni, cicli e chiusure premature errate. Verifica il vantaggio sul
 
 ## Confronto finale
 
-Misura prima Originale su compiti dedicati al budget. Riserva altri compiti per la valutazione. Fissa per ogni suite il budget minimo utilizzabile, il profilo hardware, il contesto, gli strumenti, i limiti di tempo, la valutazione e le candidate. Autorizza un confronto abbinato per destinazione solo dopo replica, revisione di compatibilità e controllo dell’ambiente. Riporta esiti rigorosi e costi totali inclusi i tentativi falliti. Un solo compito Coq non permette di stimare il punteggio di Terminal-Bench. [Controlli e condizioni di arresto](serata.md).
+Misura prima Originale su compiti dedicati al budget. Riserva altri compiti per la valutazione. Fissa per ogni suite il budget minimo utilizzabile, il profilo hardware, il contesto, gli strumenti, i limiti di tempo, la valutazione e le candidate. Autorizza un confronto abbinato per destinazione solo dopo replica, revisione di compatibilità e controllo dell’ambiente. Riporta esiti rigorosi e costi totali inclusi i tentativi falliti. Un solo compito Coq non permette di stimare il punteggio di Terminal-Bench. Consulta i [controlli attuali per il profilo 128K](gruppi-gpqa.md#3-valuta-il-passaggio-agli-ufficiali) e il [piano serale archiviato](serata.md).

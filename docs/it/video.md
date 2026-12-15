@@ -2,20 +2,22 @@
 
 [English](../films.md) · [Ipotesi](ipotesi.md) · [Apri il catalogo](http://127.0.0.1:5173/#hypotheses/it)
 
-Scegli un video nel catalogo, in una scheda collegata o nel Lab. Puoi saltare tra capitoli, attivare i sottotitoli o selezionare una frase della trascrizione. Il collegamento al Lab apre il metodo o il confronto pertinente. La pagina indica da quale prova provengono i risultati.
+**Cerchi una guida al portale?** La [dimostrazione del flusso di lavoro](guida-visiva.md) usa dati sintetici per mostrare come programmare un giro. Non presenta risultati sperimentali.
+
+I tre video di ricerca qui sotto sono inclusi nel repository. Dopo aver [avviato l’app locale](../../README.md#quick-start), sceglili dal catalogo, da una scheda collegata o dal Lab. Puoi guardarli e leggere le trascrizioni senza modello o risultati privati. Il lettore offre capitoli, sottotitoli italiani e inglesi, trascrizione con tempi selezionabili e collegamento all’esperimento. Se il file MP4 non è riproducibile, la trascrizione si apre automaticamente.
 
 | Episodio | Cosa osservare | Limiti delle prove |
 | --- | --- | --- |
-| [Residual Horizon](http://127.0.0.1:5173/#hypotheses/video-residual-horizon/it) | Possiamo indovinare il secondo token anche se sbagliamo il primo? | Analisi successiva a [P117.v1](../../public/docs/cards/proposal/P117.it.md). Il video valuta due posizioni dopo un token obbligato. P117 propone blocchi di quattro token. |
-| [Tre risposte. Un errore?](http://127.0.0.1:5173/#hypotheses/video-first-agreement/it) | Quando rischiamo di fermarci su una risposta sbagliata? | Analisi successiva a [P118.v1](../../public/docs/cards/proposal/P118.it.md). L’accordo fra tre risposte è una regola diversa da quella basata sui punteggi e sul movimento. Vedi lo [studio nativo](studio-nativo.md). |
-| [Il prezzo di un punto](http://127.0.0.1:5173/#hypotheses/video-one-point/it) | Una correzione, un recupero e una perdita danno una risposta corretta in più. | [H37 e H16.3 su E33](http://127.0.0.1:5173/#lab/view/H37/long/H16.3/reasoning/E33/it). Il confronto include tutte le 20 domande dell’Esteso. |
+| [Residual Horizon](http://127.0.0.1:5173/#hypotheses/video-residual-horizon/it) · 2:11 · [Trascrizione](../../src/films/media/residual-horizon/it.vtt) | Possiamo indovinare il secondo token anche se sbagliamo il primo? | Analisi successiva a [P117.v1](../../public/docs/cards/proposal/P117.it.md). Il video valuta due posizioni dopo un token obbligato. P117 propone blocchi di quattro token. |
+| [Tre risposte. Un errore?](http://127.0.0.1:5173/#hypotheses/video-first-agreement/it) · 1:08 · [Trascrizione](../../src/films/media/first-agreement/it.vtt) | Quando rischiamo di fermarci su una risposta sbagliata? | Analisi successiva a [P118.v1](../../public/docs/cards/proposal/P118.it.md). L’accordo fra tre risposte è una regola diversa da quella basata sui punteggi e sul movimento. Vedi lo [studio nativo](studio-nativo.md). |
+| [Il prezzo di un punto](http://127.0.0.1:5173/#hypotheses/video-one-point/it) · 1:18 · [Trascrizione](../../src/films/media/one-point/it.vtt) | Una correzione, un recupero e una perdita danno una risposta corretta in più. | [H37 e H16.3 su E33](http://127.0.0.1:5173/#lab/view/H37/long/H16.3/reasoning/E33/it). Il confronto include tutte le 20 domande dell’Esteso su Compact. |
 
 ## Come leggere i numeri
 
 I due video sulle proposte presentano analisi esplorative su sei domande di sviluppo. Le schede pubbliche e il Lab spiegano i metodi di partenza. Gli stati interni e le continuazioni rimangono privati. Il lettore pubblico non può ricalcolare le due analisi successive.
 
 - In Residual Horizon lo stato completo indovina 16 coppie contro 9 del testo su 657 posizioni. Con altri due semi sulle stesse domande otteniamo 7 contro 0 su 554 posizioni. Nel confronto a un passo su 861 posizioni, tolta la direzione del token attuale restano 120 corrispondenze contro 121 dello stato completo. Il limite a posteriori di 102 / 3.020 (3,38%) esclude il costo di verifica. Il risparmio di tempo resta da misurare.
-- Dopo la chiusura forzata in ciascuno dei 35 punti osserviamo tre estrazioni indipendenti. Ogni ramo ha un limite di otto token. Dei 20 accordi unanimi, 10 sono sbagliati. Fermarsi al primo accordo porterebbe le corrette da 3/6 a 2/6. Le barre di D5 delimitano la probabilità nell’albero finito. Vanno distinte dagli intervalli di confidenza e dagli esiti delle risposte naturali.
+- Dopo la chiusura forzata in ciascuno dei 35 punti riavviamo il campionatore con gli stessi tre semi (74115–74117). Ogni ramo ha un limite di otto token. Dei 20 accordi unanimi, 10 sono sbagliati. Fermarsi al primo accordo porterebbe le corrette da 3/6 a 2/6. Le barre di D5 delimitano la probabilità nell’albero finito. Vanno distinte dagli intervalli di confidenza e dagli esiti delle risposte naturali.
 - Il [replay per domanda](../../src/lab/replay.js) controlla ordine e impronte delle righe. H37 usa 13.049 token di ragionamento contro 10.575 di H16.3. E33 ne aggiunge 3.202 e le altre 19 ne risparmiano 728. Il totale resta +2.474. Il calcolo separato mostra quanto il confronto dipenda da una domanda.
 
 ## Quando preparare un altro video

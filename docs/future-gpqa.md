@@ -1,8 +1,10 @@
 # Archived Future protocol · GPQA on Unsloth
 
-[Current workflow](grouped-gpqa.md) · Short, selected Long and the 128K task pilot. Reopen P112 in a [new Short draft](http://127.0.0.1:5173/#home/decisions/P112/en) without resuming this historical queue.
+[Italiano](it/future-gpqa.md) · [Archived Future comparison](http://127.0.0.1:5173/#home/ud-future/en) · [Frozen plan](../benchmark/bench-ud-future-v1.json) · [Previous observations](../benchmark/ud-future-screen-v1.json)
 
-[Italiano](it/future-gpqa.md) · [Home](http://127.0.0.1:5173/#home/ud-future/en) · [Frozen plan](../benchmark/bench-ud-future-v1.json) · [Previous observations](../benchmark/ud-future-screen-v1.json)
+**For a new test**, open [P112](http://127.0.0.1:5173/#home/decisions/P112/en) or [P119](http://127.0.0.1:5173/#home/decisions/P119/en) in Decisions and choose **Add to Short**. In the [grouped workflow](grouped-gpqa.md), P112 adds H39 and H39.1 with their parents and masking controls. P119 occupies one version slot alongside Original. Save and review each panel separately.
+
+The **217** trials below belong to the historical P112 plan. Its P119 supplements have separate receipts. A new [Long group](http://127.0.0.1:5173/#home/ud-round-long/plan/en) can include P119 directly. For example, nine versions including P119 on 20 questions give **180** planned trials. The 20 P119 trials are already included. The selected plan determines the count.
 
 ## Why P112
 
@@ -43,6 +45,8 @@ P119 preserves Original’s four correct answers, corrects one wrong answer and 
 [Replay](../research/screen/FIRST-DIVERGENCE.md) estimates 9 of 20 correct for P119 on Long. Native execution on previously seen questions checks reproducibility and measures cost. Confirmation requires fresh groups, H16.2, H16.3 and a [matched-prefix control](../research/screen/prefixMatched.js). Original and H16.3 differ on strict correctness on two Short and eight Long questions. These are upper bounds. The control requires at least three such questions with a conditional routing probability strictly between zero and one, computed from both ordered distributions at the same prefix. Without those distributions the measurement remains unknown. [Decisions](http://127.0.0.1:5173/#home/decisions/gpqa/en) separates native comparisons from replay. No automatic transfer is configured.
 
 ## Offline check
+
+The commands below belong to the archived protocol. Use [the current operator checks](grouped-gpqa.md#operator-checks) for saved group revisions.
 
 On a prepared private installation, run `python -B benchmark/ud_future.py` with the study dependencies. Add `--headers <directory>` to compile the bridge against the pinned headers first. The default check verifies the historical receipts, initial rows and projection replay on 3,019 saved states. It never loads an inference context or opens the worker lock. Public Home can display the plan without private data.
 

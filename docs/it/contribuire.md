@@ -11,6 +11,7 @@ Segui la [guida all’ambiente locale](ambiente.md) in una copia pulita. Con Nod
 ## Cosa includere
 
 - **Interfaccia**. Verifica entrambe le lingue, la tastiera, gli schermi stretti e l’assenza di dati privati. Usa schermate con dati pubblici o sintetici.
+- **Guide visive**. Allinea i passaggi in [italiano](guida-visiva.md) e [inglese](../walkthrough.md) ai comandi del portale. Usa la versione statica per lo storico. Registra gli orari in una copia isolata con avvio disabilitato, indica in video i dati simulati e controlla tutta la registrazione prima di condividerla.
 - **Documentazione**. Mantieni il README in inglese e aggiorna le guide nelle due lingue. Conserva comandi, valori, identificativi e riferimenti alle fonti.
 - **Ipotesi**. Indica previsione, meccanismo, informazioni disponibili al momento della scelta, controllo e risultato che la smentirebbe. Usa il [modello per le proposte](../../.github/ISSUE_TEMPLATE/hypothesis.md).
 - **Esperimento**. Separa sviluppo e verifica. Registra piano, modello, ambiente, gruppi di domande, riferimenti, controlli e budget. Riporta anche le perdite e contabilizza il costo delle verifiche. La durata reale richiede una misura sul sistema di destinazione.

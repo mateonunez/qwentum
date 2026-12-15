@@ -2,7 +2,14 @@
 
 **English** · [Italiano](it/ambiente.md) · [Documentation](index.md)
 
-Choose the smallest setup that answers your question. Work in a fresh checkout, away from a timed benchmark. The repository includes public reports and a small BF16 extract. All commands below leave the benchmark queue alone.
+Work in a fresh checkout, away from a timed benchmark. The repository includes public reports and a small BF16 extract. All commands below leave the benchmark queue alone.
+
+| What you need | Where to start |
+| --- | --- |
+| Read a result without installing anything | [Catalog and evidence](#read-the-evidence) or the [visual guide](walkthrough.md) |
+| Explore the published app | [Static preview](#explore-the-public-build) on port 4173 |
+| Edit the app or follow links in the guides | [Development server](#edit-the-app) on port 5173 |
+| Manage an authorized GPQA run | [Operator workflow](grouped-gpqa.md#schedule-a-round) on a prepared Mac with private inputs and receipts |
 
 ## Read the evidence
 
@@ -34,9 +41,13 @@ Use the theme button next to the language switch to choose Light, Dark (default)
 
 ## Edit the app
 
-Run `npm run dev -- --host 127.0.0.1 --port 5173 --strictPort` for hot reload. Start with the [local routes](../README.md#explore-the-experiments). The [route parser](../src/routes.js) preserves older bookmarks. The [Lab calculations](../src/physics.js), [Home comparisons](../src/home/model.js) and [catalog generator](../scripts/docs.mjs) can be checked independently.
+After `npm ci`, run `npm run dev -- --host 127.0.0.1 --port 5173 --strictPort` for hot reload. Start at [Overview](http://127.0.0.1:5173/#home/live/en). A fresh checkout previews the three stages. Open [Decisions](http://127.0.0.1:5173/#home/decisions/en) for proposals or [Archive](http://127.0.0.1:5173/#archivio/en) for previous runs. The [route parser](../src/routes.js) preserves older bookmarks.
 
-On an operator’s Mac, the [development server](../vite.config.js) can serve same-origin requests for telemetry, prompts and past answers. The [receiver](../server/reasoning.js) on port 5173 tries to open `.bench-cache/stream/out` with the matching local Strata tokenizer. [Private history](../server/history.js) includes reversible token IDs. Keep this directory private. Never expose the development server through a tunnel, attach the cache to an issue or start a second receiver in an active checkout.
+### On the operator Mac
+
+The [development server](../vite.config.js) accepts local same-origin requests. [Home](../server/benchDashboard.js) reads verified group plans and results. The [scheduler](../server/runSchedules.js) stores the timing and authorization for each GPQA revision on that Mac. A confirmed timer belongs to the macOS session and survives closing the tab. Use **Manage** in Home to change or cancel it. The official 128K plan accepts reservations only.
+
+The [Compact receiver](../server/reasoning.js) on port 5173 uses the old Strata tokenizer for its own stream. Current Unsloth rounds use a separate runtime. [Private history](../server/history.js) includes reversible token IDs. Never expose the development server through a tunnel, attach `.bench-cache/` to an issue or start a second receiver in an active checkout.
 
 ## Check the research tools
 
@@ -56,6 +67,8 @@ The macOS kernel counter check skips other platforms. Full discovery can require
 | Symptom | Next check |
 | --- | --- |
 | Port in use | Leave any existing server alone. Pick a free port for static preview and update the browser URL. |
+| No scheduling controls | Check the port, the verified private setup and the saved revision. A fresh checkout can preview the plan. |
+| A scheduled start was missed | Check the session, power and available resources. [Review the round](grouped-gpqa.md#schedule-a-round) before authorizing another time. |
 | A question has metrics but no text | Check whether this is the public build. The original prompts and response history stay private. |
 | A report looks newer than a card | Compare the report time with `capturedAt` in the [catalog](../public/docs/catalog.json). |
 | Catalog mismatch | Inspect `git diff` and the edition before rebuilding anything. See [Methods](METHODS.md). |

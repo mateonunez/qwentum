@@ -1,18 +1,35 @@
 # Running a comparison in Home
 
-[Italiano](it/benchmark.md) · [Home](http://127.0.0.1:5173/#home/live/en) · [Contract format](../benchmark/CONTRACTS.md)
+[Italiano](it/benchmark.md) · [Home](http://127.0.0.1:5173/#home/live/en) · [Current grouped runs](grouped-gpqa.md) · [Earlier contracts v2–v8](../benchmark/CONTRACTS.md)
 
 ## Find a run
 
-Start with the [evening plan](evening.md) for estimates and the order of approvals. Open [Decisions](decisions.md) to review the research, reasons for a hold and requirements for a fresh comparison.
+Use [Overview](http://127.0.0.1:5173/#home/live/en) to [manage scheduled starts](grouped-gpqa.md#schedule-a-round). Open [Decisions](decisions.md) to review the research, reasons for a hold and requirements for a fresh comparison.
 
-[Home](http://127.0.0.1:5173/#home/live/en) separates two decisions. [GPQA screening](http://127.0.0.1:5173/#home/ud-future/en) compares hypotheses on Short and Long. Use the comparison menu for Future, the previous selection and Compact Q8. Each run keeps its own denominator. The counters show how many trials received a grade. Open the ranking, then a question and its recorded reasoning to investigate a result.
+| Where to go | What to check |
+| --- | --- |
+| [GPQA Short](http://127.0.0.1:5173/#home/ud-round-short/plan/en) and [Long](http://127.0.0.1:5173/#home/ud-round-long/plan/en) | Check the saved round, its versions and controls. Each GPQA start needs its own approval. A changed roster goes into a separate round once a start has been scheduled. |
+| [Official benchmarks](http://127.0.0.1:5173/#home/official/plan/en) | Review the proposed task pilot, nominate candidates or reserve a time. A reservation leaves the model free. |
+| [Archive](http://127.0.0.1:5173/#archivio/en) | Revisit [Future](future-gpqa.md), earlier Unsloth panels and Compact Q8. Each run keeps its own denominator. |
+| [Tools → Local plans](http://127.0.0.1:5173/#home/plans/en) | Edit separate drafts. The [formula workflow](gpqa-screening.md) uses Compact and its own registry. |
 
-[Official benchmarks](http://127.0.0.1:5173/#home/ud-tasks/en) groups the math and coding tasks. Choose a suite to filter the budget, reasoning and results. These are local samples of the named benchmarks. [Local plans](http://127.0.0.1:5173/#home/plans/en) under **Tools** keeps editable drafts separate. Opening a page never starts a run.
+**Scheduled start** records one authorization. Look for an active session and fresh progress to confirm that generation began. **Ranking** uses shared graded questions. Open **Questions & reasoning** to inspect a selected answer and its private trace. A missing trace cannot establish a grade.
 
 ## Budget for Original
 
-**Budget** compares 64K, 128K and 256K cumulative generated tokens per task. The local agent has a 16,384-token context with up to 6,144 input tokens and 8,192 generated tokens per turn. More total output allows additional turns. A capped turn can still interrupt work and older context may be omitted. **Inspect turns** shows tool calls and the available local trace.
+The [128K plan](../benchmark/ud-official-128-v1.json) proposes one Original task each for Terminal-Bench 4.1, DeepSWE 1.1 and NL2Repo. Read the context and generation limits separately.
+
+| Profile | Context window | Input per turn | Output per turn | Generated across all turns per task |
+| --- | ---: | ---: | ---: | ---: |
+| Proposed official pilot | 131,072 | 122,880 | 8,192 | 131,072 each |
+| [Earlier task pilot](http://127.0.0.1:5173/#home/ud-tasks/en) | 16,384 | 6,144 | 8,192 | 65,536 / 65,536 / 131,072 in suite order |
+| [Earlier Coq budget trial](../benchmark/bench-ud-budget-v1.json) | 16,384 | 6,144 | 8,192 | 131,072 for Coq only |
+
+A larger context retains more history. A larger task budget permits more generated tokens over multiple turns. The **8,192** limit can still cut an action short. Before the proposed pilot, complete Long, review paired results and operator selections, check memory at the new context size, verify isolation again and obtain approval. See [transfer review](grouped-gpqa.md#3-review-before-transfer). A successful pilot measures local feasibility on those tasks only.
+
+### Reading earlier budget estimates
+
+**Budget** compares 64K, 128K and 256K cumulative generated tokens per task. **Inspect turns** shows tool calls and the available local trace.
 
 A measured cell gives elapsed time and score. Only a graded Original attempt that exhausted its allowance supplies a rate. Divide the new cap by that end-to-end rate, including tools and grading, to estimate the time to use every token. A submission can arrive earlier. The local time limits are 30,500 seconds for Terminal-Bench and 13,000 for DeepSWE. An estimate above a limit needs a separate time review. A missing measurement stays unknown.
 
@@ -20,7 +37,7 @@ The [Coq 128K comparison](http://127.0.0.1:5173/#home/ud-tasks-128/en) is a [sep
 
 ## Check Original first
 
-Open [Original · 12 questions](http://127.0.0.1:5173/#home/baseline/en) or select **original-12**. Saved Compact plans keep their own history. The [local check](../benchmark/bench-baseline-plan.json) takes the first four math, logic and Python items in each category of the existing English bank, in a fixed order. The model sees only the prompt and shuffled choices. Each question starts a fresh process, with high reasoning effort, one turn, no tools, at most 1,024 generated tokens and a 600-second timeout including load. The total ceiling is 12,288 tokens.
+For an initial Unsloth check, open [Original · 12 questions](http://127.0.0.1:5173/#home/baseline/en) or select **original-12**. Saved Compact plans keep their own history. The [local check](../benchmark/bench-baseline-plan.json) takes the first four math, logic and Python items in each category of the existing English bank, in a fixed order. The model sees only the prompt and shuffled choices. Each question starts a fresh process, with high reasoning effort, one turn, no tools, at most 1,024 generated tokens and a 600-second timeout including load. The total ceiling is 12,288 tokens.
 
 A valid answer requires one reasoning close, one uppercase letter A–D and a natural stop. Report correct, wrong, invalid and budget-limited outcomes separately. Interrupted attempts stay out of the denominator until graded. **Longest loop** counts the longest span of reasoning tokens repeating an exact pattern of 1–16 tokens at least eight times. A span of zero rules out only this particular pattern. A missing measurement stays blank. Check time to first token, active time and total time before interpreting speed. This familiar small set can expose a broken setup. It cannot certify reasoning quality on difficult tasks.
 
@@ -35,6 +52,8 @@ uv run --offline --no-project --python 3.12 --with numpy==2.5.5 --with tokenizer
 
 ## GPQA on Unsloth
 
+For new rounds use the [grouped GPQA guide](grouped-gpqa.md). The [initial Short manifest](../benchmark/bench-ud-round-v1.json) pins the inputs and supported versions. The [group runner](../benchmark/ud_group.py) checks each later saved revision against these identities. The earlier series below supplies historical evidence. Reusing an observation never adds a new trial to the count.
+
 [Original](http://127.0.0.1:5173/#home/ud-gpqa/en) and [the paired comparison](http://127.0.0.1:5173/#home/ud-study/en) have separate receipts. The [Original plan, revision 2](../benchmark/bench-ud-gpqa-fit.json) places 31 layers on Metal, with a microbatch of 128 and a 6,144-token context. Its two panels use distinct questions from GPQA Extended. Short has 11 items capped at 1,024 generated tokens each. Long has 20 capped at 4,096. Use the same input, seed and strict grading for each version. Prior Compact measurements also changed the runtime and sampling policy. A difference across these runs cannot isolate the effect of quantization.
 
 - **Check for loops.** In addition to the short pattern counter, the comparison checks for at least three exact copies spanning at least 128 reasoning tokens, including longer periods. A clean scan can still miss a model paraphrasing the same thought.
@@ -46,7 +65,7 @@ uv run --offline --no-project --python 3.12 --with numpy==2.5.5 --with tokenizer
 - **Leave out a development question.** `python3.12 -B benchmark/ud_folds.py --development DIGEST` refits each supported schedule on five prompts and measures the sixth. Concordance compares stopping probabilities at forced-correct and forced-wrong checkpoints within a prompt. A tie counts as half. Average only prompts with both outcomes. The diagnostic remains exploratory because the six questions have informed past designs.
 - **Review transfer.** The [task plan](../benchmark/bench-ud-transfer-v1.json) requires both panels to be complete for each candidate, with no correct answers lost, no new wrong or invalid answers and no long loops. Required savings on each panel are at least 15% in both reasoning and total generated tokens and 10% in active time. The three proposed tasks are a local pilot drawn from official suites. Release requires a separate context and isolation check and operator approval.
 
-### Seven variants and the task pilot
+### Earlier selection of seven variants and the task pilot
 
 [Home](http://127.0.0.1:5173/#home/live/en) links to the active stage. [GPQA selection](http://127.0.0.1:5173/#home/ud-all/en) keeps the 124 verified Original and H1–H3 records at their original indices. [Revision 2](../benchmark/bench-ud-series-v2.json) adds 124 new trials for H16.3 (temporal balance), H37 (adaptive static stop), H16.2 (prompt protection) and H29 (robust stop margin). Each uses a distinct Q6_K closing row on Unsloth. The combined denominator is **248**. The first stage remains available in [Archive](http://127.0.0.1:5173/#archivio/en). Later timing measurements can reflect a different machine load.
 
@@ -54,13 +73,15 @@ uv run --offline --no-project --python 3.12 --with numpy==2.5.5 --with tokenizer
 
 ### Recover a scheduled task pilot
 
+These recovery steps apply only to the earlier v6 handoff. A reservation in the current official plan has no worker to resume.
+
 The [task supervisor](../benchmark/ud_live_tasks.py) can reopen a failed preflight before any worker was requested, or resume a suspended pilot. It checks the original GPQA traces, decision, worker release and task plan again. The [live preflight](../benchmark/transfer_sandbox_live.py) reads current host pressure before each isolated guest. An unavailable or critical reading blocks the launch. The three synthetic guests and the 6,144-token context check must pass before grading.
 
 `python3.12 -B benchmark/ud_live_tasks.py --deadline UNIX_SECONDS` inspects the private receipts without running inference. Only after operator approval, repeat with the same absolute deadline and `--approve DIGEST` using the returned supervisor digest. The supervisor acquires the shared lock and records the previous session and both source hashes in a separate private receipt. It requests a pause 20 seconds before the deadline to allow worker shutdown. A subsequent approval preserves graded jobs and may restart an interrupted attempt. A pause is never a grade.
 
 ## Compact comparisons
 
-Start with [GPQA screening](gpqa-screening.md) to compare methods and prepare an independent review. Return here for a task-specific plan.
+The remaining setup and release instructions refer to the [Compact editor](http://127.0.0.1:5173/#home/plans/en). Its Q8 rows require the original runtime. For the Unsloth Q6_K comparison, use [grouped GPQA](grouped-gpqa.md).
 
 **Included hypotheses** shows the edits in this revision. **Original only** means the plan measures the baseline. Use **Choose hypotheses** and **Save plan** to create a comparison revision. Every included edit gets the same tasks and budgets as Original.
 

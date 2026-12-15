@@ -1,12 +1,12 @@
 # From a proposal to a benchmark
 
-[Current workflow](grouped-gpqa.md) · Short, selected Long and the 128K task pilot. Prior plans remain available.
-
-[Italiano](it/decisioni.md) · [Home → Decisions](http://127.0.0.1:5173/#home/decisions/en) · [Archived evening plan](evening.md) · [Agent contract](../research/SCOUT.md)
+[Italiano](it/decisioni.md) · [Home → Decisions](http://127.0.0.1:5173/#home/decisions/en) · [Current workflow](grouped-gpqa.md) · [Agent contract](../research/SCOUT.md)
 
 **Start with the decision that would change your next experiment.** Does a method fix a wrong answer, avoid an invalid response, save work or reproduce the same output faster? Each claim needs its own control. The plan stays fixed when a new idea arrives.
 
 ## Reading Decisions
+
+Try [P118](http://127.0.0.1:5173/#home/decisions/P118/en) in a fresh checkout. Read **Next step**, then expand **Method and sources** to see how the original prediction compares with the development pilot. The [Confirmation](http://127.0.0.1:5173/#home/decisions/confirmation/en) tab evaluates a separate study on new questions.
 
 **Research and results** brings unreviewed agent notes, registered GPQA contracts and their follow-ups into one list. **Needs review** includes open catalog items and local drafts. **Agent** shows submissions from the private inbox. **Results** shows proposals with a linked measurement, including separate development diagnostics. Check the source and revision before interpreting the status.
 
@@ -17,7 +17,8 @@
 ## Research and screening
 
 1. **Research.** Search by code, name, mechanism or source. Filter by origin and status. A research agent supplies a bilingual note with a prediction, cost, control and falsifier. The reviewer binds a decision to that exact revision. Only a development decision opens a prefilled draft. Keep a proposal, a replay and a registered hypothesis distinct. [Local instructions](../research/SCOUT.md).
-2. Open **Add to Short** on an admitted contract. On [Short, Long and official plans](grouped-gpqa.md), check the latest paired evidence for each version, change the roster and save a new round. A manual addition stays visible. Selecting a version never grants execution or confirmation.
+2. **Screening.** Choose **Add to Short** on a GPQA contract. P119.v1 adds one policy. P112.v1 maps to H39 and H39.1 with their controls. On the operator Mac, review the roster and save the draft. Use [Overview](http://127.0.0.1:5173/#home/live/en) to [manage its start](grouped-gpqa.md#schedule-a-round). Editing a scheduled roster creates a separate draft.
+3. **Selection.** Compare complete pairs on Short, then review the proposed Long roster and any manual exceptions. Keep earlier scores tied to their own round. Official nominations and reservations stay in review. Each launch requires separate approval.
 
 ## Earlier comparisons in the Archive
 
@@ -56,4 +57,4 @@ Reject regressions, loops and premature wrong exits. Check benefit over the matc
 
 ## Final comparison
 
-Measure Original on separate budget tasks first. Reserve other tasks for evaluation. Freeze the smallest viable budget for each suite, hardware profile, context, tools, watchdogs, scoring and candidate list. Approve one paired comparison per target only after replication, compatibility review and a successful environment check. Report strict grades and total costs, including failed attempts. A single Coq task cannot establish a full Terminal-Bench score. [Evening checks and stop conditions](evening.md).
+Measure Original on separate budget tasks first. Reserve other tasks for evaluation. Freeze the smallest viable budget for each suite, hardware profile, context, tools, watchdogs, scoring and candidate list. Approve one paired comparison per target only after replication, compatibility review and a successful environment check. Report strict grades and total costs, including failed attempts. A single Coq task cannot establish a full Terminal-Bench score. See [current 128K checks](grouped-gpqa.md#3-review-before-transfer) and the [archived evening plan](evening.md).

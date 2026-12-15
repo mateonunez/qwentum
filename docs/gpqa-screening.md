@@ -1,8 +1,17 @@
 # Which hypothesis is worth measuring next?
 
-[Italiano](it/screening-gpqa.md) · [Open GPQA screening](http://127.0.0.1:5173/#home/gpqa/en) · [Plan a trial](benchmarks.md)
+[Italiano](it/screening-gpqa.md) · [Grouped GPQA](grouped-gpqa.md) · [Compact Q8](http://127.0.0.1:5173/#home/gpqa/en) · [Plan a trial](benchmarks.md)
 
-## Run a local comparison in Home
+## Choose the comparison
+
+| What you have | Next step |
+| --- | --- |
+| A registered method on Unsloth UD-IQ3_XXS | In [Short → Plan](http://127.0.0.1:5173/#home/ud-round-short/plan/en), search by ID, name or proposal. Save a new round, then [schedule one start](grouped-gpqa.md#schedule-a-round). Review Short results before choosing a separate Long group. |
+| A research proposal | Open [Decisions](http://127.0.0.1:5173/#home/decisions/research/en) to inspect its evidence and controls. Only reviewed implementations can enter a grouped run. |
+| A new formula for Compact | Follow the local workflow below. Its Q8 edits and grades stay with Compact. Reusing the idea on Unsloth requires a separate Q6_K implementation and calibration. |
+| Measurements from another system | Use [external measurements](#optional-external-measurements). Imported results support a review. They leave the native queue unchanged. |
+
+## Run a local Compact comparison in Home
 
 1. Choose [New hypothesis](http://127.0.0.1:5173/#home/gpqa/create/en) to write a new direction from the original weights. Give it a name, choose a goal, enter the direction, review the control and select **Save and prepare**. A new revision preserves the earlier formula and its results. Change the goal by creating a revision. Compare formulas with different goals in separate runs.
 2. To scale an existing edit, open [New variant](http://127.0.0.1:5173/#home/gpqa/new/en). For a full-strength method, open **Compare → Test on GPQA**. Tick multiple rows and open **Prepare** for a group. For an existing written proposal, choose **Define GPQA formula** to create a revision. A different decoder, target layer or verifier needs its own implementation.
@@ -33,7 +42,7 @@ Local execution needs the development service (`npm run dev`), the prepared macO
 
 Live compares only questions graded for the candidate, reference and control. Positive cost percentages indicate savings. Active time includes prompt processing and stepwise readout. Elapsed time includes pacing. Outcomes are exploratory even after both panels finish. Independent validation and transfer require separate decisions.
 
-## Read one comparison
+## Read one Compact comparison
 
 Open [H37](http://127.0.0.1:5173/#home/gpqa/H37/en). The 11 Short questions have a 1,024-token cap. Long uses 20 different questions at 4,096. Never subtract the two percentages to estimate a budget effect. A budget experiment needs the same questions at both caps.
 

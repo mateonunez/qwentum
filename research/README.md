@@ -1,8 +1,10 @@
 # Qwentum · token prediction archive
 
-Open [Hypotheses in English](http://127.0.0.1:5173/#ultima/hypotheses/R100/en) or [Ipotesi in italiano](http://127.0.0.1:5173/#ultima/hypotheses/R100/it). The R series studies inference. It is independent of the H series, GPQA rosters, trained weights and live scores.
+Open [Hypotheses in English](http://127.0.0.1:5173/#hypotheses/R100/en) or [Ipotesi in italiano](http://127.0.0.1:5173/#hypotheses/R100/it). The [public catalog](../public/docs/README.md) includes 108 R records. A study can contain several runs or an untested idea. Its review describes the next useful experiment. A GPQA score requires a separate graded trial.
 
-[Screen new hypotheses](screen/README.md) with paired controls, archived Qwen4 probes and a separate review queue.
+For a worked example, compare [R104 in the Lab](http://127.0.0.1:5173/#lab/view/R104/en) with [run 4](evidence/R104.md#run-4) and the [interpretation guide](../docs/METHODS.md). A count of simulated rounds saved still leaves the native cost of verification open. The [archived Ultima viewer](http://127.0.0.1:5173/#ultima/hypotheses/R100/en) retains its original research views.
+
+To propose a follow-up, document the mechanism, cheaper control and failure condition in a [research handoff](SCOUT.md). [Screen new hypotheses](screen/README.md) and review admitted revisions in [Decisions](../docs/decisions.md) · [Decisioni](../docs/it/decisioni.md).
 
 ## Evidence and limits
 

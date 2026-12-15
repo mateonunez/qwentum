@@ -1,8 +1,15 @@
 # Hypothesis screening
 
-Open [Qwentum in English](http://127.0.0.1:5173/#ultima/hypotheses/screen/en) or [in Italian](http://127.0.0.1:5173/#ultima/hypotheses/screen/it). This local screen decides which configurations deserve a discussion. It has no messaging, model launch, scheduler or leaderboard integration. The live GPQA table is a descriptive check on a chosen reference. It excludes incomplete pairs and suppresses time comparisons when pacing differs. Short and Long stay separate.
+Open [Decisions](http://127.0.0.1:5173/#home/decisions/en) or [Decisioni](http://127.0.0.1:5173/#home/decisions/it) to review new proposals and linked measurements. The [research handoff](../SCOUT.md) records how a note becomes a reviewed revision. The procedure below documents the local batch scorer. Its verdicts never start a model.
 
-The [first 100 proposals and their structural limits](prospectus.md) are visible above the measured trials. P IDs track designs. A screen can eliminate a configuration before implementation. Only a scored trial counts in the benchmark.
+| What you need | Evidence to inspect |
+| --- | --- |
+| Revisit an early screen | The [archived Ultima screen](http://127.0.0.1:5173/#ultima/hypotheses/screen/en) and [batch examples](examples.json) preserve the scoring assumptions. Its descriptive GPQA table excludes incomplete pairs and suppresses time comparisons when pacing differs. |
+| Check a development signal | Compare [P117](INTERFERENCE-MEMORY.md) or [P118](SEMANTIC-CONVERGENCE.md) with the [native study](NATIVE-STUDY.md). Development diagnostics have their own denominators. |
+| Prepare a GPQA comparison | Inspect the [exact contract](../../src/home/stagePlan.js). P112.v1 maps to H39 and H39.1 with controls. P119.v1 retains its ID. Its [replay](FIRST-DIVERGENCE.md) and the operator's graded Short and Long trials are separate evidence. Follow the [grouped GPQA guide](../../docs/grouped-gpqa.md) · [Guida in italiano](../../docs/it/gruppi-gpqa.md). |
+| Confirm a claim | Use [confirmation v3](../../docs/decisions.md#independent-confirmation) · [Conferma in italiano](../../docs/it/decisioni.md#conferma-indipendente). Freeze the family of up to 300 claims across batches, apply Holm correction and require disjoint validation and repeat groups. The fixed ×100 screening correction below applies only to its own batch. |
+
+The [first 100 proposals and their structural limits](prospectus.md) describe designs P001–P100. A screen can eliminate a configuration before implementation. Only a scored trial counts in the benchmark.
 
 The [development follow-up](future-evidence.md) tests P028, P086 and first closure between H16.3 and H37. It separates pair discrimination, unrestricted prediction, verification cost and final quality. View the same evidence in [Home screening](http://127.0.0.1:5173/#home/screen/en). These exploratory results do not enter the measured-trial ledger.
 

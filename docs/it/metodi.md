@@ -1,8 +1,19 @@
 # Come interpretare un esperimento
 
-[English](../METHODS.md) · [Guida al catalogo](ipotesi.md) · [Indice italiano](../it.md) · [Protocollo GPQA](../../benchmark/ULTIMA.md#focused-gpqa-long)
+[English](../METHODS.md) · [Guida al catalogo](ipotesi.md) · [Indice italiano](../it.md) · [Gruppi GPQA](gruppi-gpqa.md) · [Protocollo Compact](../../benchmark/ULTIMA.md#focused-gpqa-long) · [Metodi di screening](../../research/screen/README.md)
 
 **Che cosa è cambiato?** Una risposta breve può essere prematura. Una risposta corretta in più può arrivare da una domanda prima rimasta incompleta. Una simulazione con meno passaggi può costare di più sul dispositivo. I tre esempi qui sotto mostrano come distinguere questi casi.
+
+## Identifica prima il tipo di evidenza
+
+| Fonte | Cosa puoi dedurre |
+| --- | --- |
+| [Fotografia di Compact](../edition.json) | Ricalcola le differenze sulle domande abbinate. Le schede dei metodi descrivono l’edizione alla data di acquisizione. |
+| [Studio di sviluppo su Unsloth](studio-nativo.md) | Verifica il meccanismo con interventi controllati. Per P118 le stesse sei domande hanno prodotto 18 risposte naturali con tre semi. Per valutare l’indipendenza conta sei gruppi di domande. |
+| [Gruppi GPQA](gruppi-gpqa.md) | Sul Mac dell’operatore confronta gli esiti valutati nello stesso gruppo e giro. Registra modello, protocollo, seme, budget, revisione e impronta del piano. Un codice come H16.3 può ricorrere con modelli e regole di campionamento diversi. |
+| [Conferma indipendente](decisioni.md#conferma-indipendente) | Verifica l’ipotesi fissata su gruppi di domande nuovi e ripeti su altri gruppi disgiunti. La selezione, la prenotazione e un esito su domande già viste lasciano aperta questa verifica. |
+
+Per esempio, il [replay di P119](prima-divergenza.md) sceglie fra due continuazioni registrate. Ottiene 15 corrette su 31 domande già osservate. Per valutare la strategia in esecuzione, cerca [P119 in Decisioni](http://127.0.0.1:5173/#home/decisions/P119/it) e controlla separatamente le ricevute di Breve ed Esteso. Includi il costo delle letture aggiuntive e della scelta del percorso. Ripetere le stesse domande può verificare l’implementazione, ma per valutare la generalizzazione servono domande nuove.
 
 ## H37 · Correggere un errore o riuscire a finire?
 
@@ -29,7 +40,7 @@ Per controllare la terza riga esegui `node scripts/docs.mjs show H37` e leggi `p
 
 ## Quali risultati si possono confrontare?
 
-- **Modello e compito.** Qwen4 Compact, domande a scelta multipla GPQA Extended in inglese, ragionamento High e scelta del token con il punteggio più alto. Il [laboratorio](../../WEIGHT-SPACE-PROGRAMMING.md) usa un estratto BF16 distinto. L’interferenza è calcolata in modo classico. Non ci sono prove di accelerazione quantistica.
+- **Modello e compito.** Questo confronto su H37 usa Qwen4 Compact, domande a scelta multipla GPQA Extended in inglese, ragionamento High e scelta del token con il punteggio più alto. Il [laboratorio](../../WEIGHT-SPACE-PROGRAMMING.md) usa un estratto BF16 distinto. L’interferenza è calcolata in modo classico. Non ci sono prove di accelerazione quantistica.
 - **Breve.** Undici domande con limite di 1.024 token. Le 59 configurazioni complete producono 649 decisioni. Alcuni metodi sono stati sviluppati dopo avere visto risultati precedenti.
 - **Esteso.** Venti domande diverse con limite di 4.096 token, scelte tra disaccordi precedenti. Il [piano ristretto](../../benchmark/gpqa-focus-v1.json) comprende 35 varianti. Le due risposte H4-D archiviate e i supplementi temporali non rientrano in questo confronto.
 - **Unità di misura.** Una domanda offre un’osservazione appaiata. Le cinque strategie [H33](../../benchmark/H33.md) possono condividere una generazione. Cinque giudizi non equivalgono a cinque repliche indipendenti.

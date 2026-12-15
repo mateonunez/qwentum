@@ -6,6 +6,18 @@
 
 **Watch a comparison.** [The cost of one point](http://127.0.0.1:5173/#hypotheses/video-one-point/en) follows H37 and H16.3 to E33. See the [video guide](films.md) for all episodes, interpretation limits and the workflow for adding one.
 
+## From a card to a run
+
+The [public catalog](../public/docs/catalog.json) has **304 bilingual records** in this revision. It covers 77 methods and controls, 108 studies and 119 proposals. Its GPQA scores come from the Compact snapshot of 13 December 2026 at 21:41 UTC. The proposal descriptions can include later research. Check the source you need before quoting a number.
+
+| Question | Where to look |
+| --- | --- |
+| What was proposed? | Open [P119.v1](../public/docs/cards/proposal/P119.md) for the frozen idea, control and original review. Its `offline` status describes the replay. |
+| What can we test? | [Decisions](decisions.md) checks the exact revision against the [registered contracts](../src/home/stagePlan.js). [P119](http://127.0.0.1:5173/#home/decisions/P119/en) keeps its proposal ID in GPQA. [P112](http://127.0.0.1:5173/#home/decisions/P112/en) supplies H39 and H39.1, each with a parent and a masking control. |
+| What actually ran? | On the operator Mac, open [Short](http://127.0.0.1:5173/#home/ud-round-short/plan/en) or [Long](http://127.0.0.1:5173/#home/ud-round-long/plan/en). Check the saved round, model and participants in **Plan**, then the graded rows in **Questions & reasoning**. A scheduled start records intent. A missing receipt leaves the result unknown. |
+
+Use the [grouped GPQA guide](grouped-gpqa.md) to prepare another round. Only the operator can approve a start. [Official nominations](http://127.0.0.1:5173/#home/official/plan/en) require a separate review. The public build can demonstrate the workflow without access to operator results.
+
 ## Lab contract
 
 Select **Open in Lab** on any hypothesis. Search by ID, title or formula and filter by view. **Hypothesis card** returns to the source. The Lab works from public files and local proposals. It never writes to the queue or loads a model.
@@ -17,15 +29,16 @@ Select **Open in Lab** on any hypothesis. Search by ID, title or formula and fil
 | [P001](http://127.0.0.1:5173/#lab/view/P001/en) and [P086](http://127.0.0.1:5173/#lab/view/P086/en) | Vary verification cost to recompute an upper bound or omit a trace to check coverage. Neither reports measured acceleration. |
 | [P115](http://127.0.0.1:5173/#lab/view/P115/en) | Inspect development data. Reset restores the registered starting point. Wide view opens the same experiment at its defaults. |
 | [P116](http://127.0.0.1:5173/#lab/view/P116/en) | Inspect pre-CLOSE movement, gap and susceptibility. Compare 13 exact replays with 6 new forced stops. The [development score](../research/screen/FIRST-PASSAGE.md) is computed offline from native measurements. |
-| [P117](http://127.0.0.1:5173/#lab/view/P117/en) | Switch between the newest occurrence and state sign agreement. Inspect the [controls and simulated costs](../research/screen/INTERFERENCE-MEMORY.md) on six Unsloth development traces. |
-| [P118](http://127.0.0.1:5173/#lab/view/P118/en) | Compare first exits with and without orthogonal motion. Read the [decisions and conditions for reopening](../research/screen/SEMANTIC-CONVERGENCE.md). No full branches measured yet. |
+| [P117](http://127.0.0.1:5173/#lab/view/P117/en) | Switch between the newest occurrence and state sign agreement. Compare the [six-trace replay](../research/screen/INTERFERENCE-MEMORY.md) with the [native check](../research/screen/NATIVE-STUDY.md). Both speculative streams first diverged from serial at token index 43. |
+| [P118](http://127.0.0.1:5173/#lab/view/P118/en) | Compare first exits with and without orthogonal motion. The [native study](../research/screen/NATIVE-STUDY.md) measured 18 natural answers and 72 forced branches across six questions. Removing the term changed none of the 18 decisions. |
+| [P119](http://127.0.0.1:5173/#lab/view/P119/en) | Follow the first token where H16.3 and Original differ. The [retrospective replay](../research/screen/FIRST-DIVERGENCE.md) reuses recorded continuations. Its token savings exclude the cost of choosing a path. |
 | Test diagram | Follow the mechanism through its controls and decision criteria. The view identifies missing evidence. |
 
 **Recompute** reloads both GPQA sources. The reader checks the panel size, budget, ordered question IDs and both row digests. A missing or mismatched row stops the comparison. The time selector requires zero pauses and full duty for every row in both arms. These archived panels use 1,024 or 4,096 tokens per answer. Treat results as descriptive. The [supplement index](../src/lab/supplements.json) fills only complete gaps in this edition. Inspect the proposed index with `node scripts/lab-supplements.mjs` and check source parity with `node --test src/lab/lab.test.js`. Preserve the original receipts.
 
 ### New hypotheses
 
-In [Home](http://127.0.0.1:5173/#home/propose/en), choose **New hypothesis** and complete **Reproduce in Lab**. This form uses version 2 and requires exactly one [declarative view](../src/lab/contract.js). Use `{"version":1,"view":"protocol"}` for a test diagram without numerical estimates. For a scenario, this example goes in the packet's `lab` field.
+Open [Home → New proposal](http://127.0.0.1:5173/#home/propose/en), choose **New hypothesis** and complete **Reproduce in Lab**. This form uses version 2 and requires exactly one [declarative view](../src/lab/contract.js). Use `{"version":1,"view":"protocol"}` for a test diagram without numerical estimates. For a scenario, this example goes in the packet's `lab` field.
 
 ```json
 {"version":1,"view":"coverage","metric":"emitted","baseline":1000,"prediction":850,"threshold":900}
@@ -33,7 +46,7 @@ In [Home](http://127.0.0.1:5173/#home/propose/en), choose **New hypothesis** and
 
 For share `x` from 0 to 1, the simulated mean is `(1 − x) × baseline + x × prediction`. At 50% the example yields 925, above the 900-token ceiling. The model assumes a uniform effect. Per-question means for `reasoning`, `emitted` and `ms` have an upper target. Accuracy (`accuracy`, 0–100%) has a lower target. No scenario verifies correctness or speed. The editor accepts numbers only. A changed assumption requires a new revision.
 
-The [GPQA formula editor](gpqa-screening.md) saves a version 3 revision with a typed direction, edit norm, goal and protocol view. A revision records a proposal. Check the matching private run before claiming any measured effect.
+The separate [GPQA formula editor](gpqa-screening.md) saves a version 3 Compact revision with a typed direction, edit norm, goal and protocol view. Both editors save drafts locally. Admission to a grouped Unsloth run requires a compatible implementation, controls and review.
 
 Use **Copy view link** for the selected pair, metric and question or the scenario slider. A local link requires the same revision. Export its JSON and import it in Home first on another browser. Legacy v1 packets and the original D register retain their diagrams. D entries remain browser-local. Benchmark proposals keep version 1. No links, scripts, model paths or executable settings are accepted inside `lab`.
 

@@ -6,6 +6,9 @@
 | --- | --- |
 | Lab | Browser experiments on a fixed BF16 slice. Projection and inversion are numerical measurements. |
 | Ultima | The recorded Qwen4 Compact comparison, its plans, diagnostics and reports. |
+| Round | A saved roster for one stage, bound to its controls, evidence, budget and ordered trials. Changing the roster preserves earlier rounds. |
+| Scheduled start | One local authorization to start a specific GPQA round within its start minute. The pause time limits its duration. Check the live session for actual progress. |
+| Reservation | Proposed time for an official benchmark review. Saving it grants no permission to run a task. |
 | Proposal · P | An idea with a mechanism, a control and a falsifier. A cost bound depends on its assumptions. |
 | Study · R | An archived research question. A numbered run inside a study identifies a specific program and its recorded output. |
 | Method · H | A named intervention or policy. Check the card and the panel for availability. Controls such as Original also have cards. |

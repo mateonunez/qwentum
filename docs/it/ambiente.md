@@ -4,6 +4,13 @@
 
 Usa una copia pulita, separata da eventuali benchmark in corso. Per leggere le misure e provare il laboratorio bastano i dati e l’estratto BF16 inclusi. Nessuno dei comandi qui sotto avvia il modello.
 
+| Obiettivo | Da dove partire |
+| --- | --- |
+| Leggere un risultato senza installare nulla | [Catalogo e misure](#leggere-il-catalogo) o [guida visiva](guida-visiva.md) |
+| Esplorare il sito pubblico | [Anteprima statica](#aprire-la-versione-pubblica) sulla porta 4173 |
+| Modificare l’app o seguire i collegamenti nelle guide | [Server di sviluppo](#modificare-lapp) sulla porta 5173 |
+| Gestire un giro GPQA autorizzato | [Guida per l’operatore](gruppi-gpqa.md#programmare-un-giro) sul Mac configurato con materiali e ricevute privati |
+
 ## Leggere il catalogo
 
 Puoi consultare le [schede](ipotesi.md) direttamente. Se hai Node.js 26, dalla radice del progetto puoi cercare e verificare i risultati anche senza installare pacchetti.
@@ -34,9 +41,13 @@ Dal pulsante del tema accanto alla lingua puoi scegliere Chiaro, Scuro (predefin
 
 ## Modificare l’app
 
-Con `npm run dev -- --host 127.0.0.1 --port 5173 --strictPort` l’app si aggiorna mentre modifichi i file. Parti dai [percorsi locali](../it.md#prima-visita). Puoi verificare separatamente i [calcoli](../../src/physics.js), i [confronti](../../src/home/model.js) e il [catalogo](../../scripts/docs.mjs).
+Dopo `npm ci`, esegui `npm run dev -- --host 127.0.0.1 --port 5173 --strictPort` per aggiornare l’app mentre modifichi i file. Parti da [Panoramica](http://127.0.0.1:5173/#home/live/it). Una copia pulita mostra l’anteprima delle tre fasi. Apri [Decisioni](http://127.0.0.1:5173/#home/decisions/it) per le proposte o [Archivio](http://127.0.0.1:5173/#archivio/it) per le prove precedenti. Il [gestore dei percorsi](../../src/routes.js) conserva i vecchi collegamenti.
 
-Sul Mac dell’operatore, il [server di sviluppo](../../vite.config.js) può leggere telemetria, domande e risposte locali. Il [ricevitore](../../server/reasoning.js) sulla porta 5173 cerca il tokenizer di Strata e usa `.bench-cache/stream/out`. Gli identificativi dei token nello [storico](../../server/history.js) permettono di ricostruire il testo. Mantieni privata la cache. Evita tunnel, proxy condivisi e un secondo ricevitore nella copia attiva.
+### Sul Mac dell’operatore
+
+Il [server di sviluppo](../../vite.config.js) accetta richieste locali dalla stessa origine. [Home](../../server/benchDashboard.js) legge i piani e i risultati verificati. Il [servizio di programmazione](../../server/runSchedules.js) conserva orari e autorizzazione di ogni revisione GPQA sul Mac. Una volta confermato, l’avvio resta programmato nella sessione macOS anche se chiudi la scheda. Usa **Gestisci** in Home per spostarlo o annullarlo. Il piano ufficiale da 128K accetta solo prenotazioni.
+
+Il [ricevitore Compact](../../server/reasoning.js) sulla porta 5173 usa il vecchio tokenizer di Strata per il proprio flusso. I giri attuali su Unsloth usano un motore separato. Gli identificativi dei token nello [storico privato](../../server/history.js) permettono di ricostruire il testo. Evita tunnel, allegati con la cartella `.bench-cache/` e un secondo ricevitore nella copia attiva.
 
 ## Verificare la ricerca
 
@@ -56,6 +67,8 @@ Il test dei contatori del kernel richiede macOS. Alcuni test esclusi da questa s
 | Sintomo | Verifica |
 | --- | --- |
 | Porta occupata | Lascia attivo il server esistente e scegli un’altra porta per l’anteprima. Aggiorna anche l’indirizzo nel browser. |
+| Comandi di programmazione assenti | Controlla porta, ambiente privato e revisione salvata. Una copia pulita consente di vedere il piano in anteprima. |
+| Ora di avvio superata | Verifica sessione, alimentazione e risorse disponibili. [Rivedi il giro](gruppi-gpqa.md#programmare-un-giro) prima di autorizzare un nuovo orario. |
 | Metriche presenti ma domanda assente | Controlla se stai leggendo la versione pubblica. Lo storico e i testi originali sono privati. |
 | Home mostra risultati più recenti di una scheda | Confronta la data del resoconto con `capturedAt` nel [catalogo](../../public/docs/catalog.json). |
 | Catalogo incoerente | Leggi `git diff` e controlla l’[edizione](../edition.json) prima di rigenerare file. |

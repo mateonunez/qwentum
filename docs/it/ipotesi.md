@@ -6,6 +6,18 @@
 
 **Guarda un confronto.** [Il prezzo di un punto](http://127.0.0.1:5173/#hypotheses/video-one-point/it) segue H37 e H16.3 fino a E33. La [guida ai video](video.md) raccoglie gli episodi, i limiti e il metodo per prepararne altri.
 
+## Dalla scheda alla prova
+
+In questa revisione il [catalogo pubblico](../../public/docs/catalog.json) raccoglie **304 schede bilingui** fra 77 metodi e controlli, 108 studi e 119 proposte. I punteggi GPQA provengono dalla fotografia di Compact del 13 dicembre 2026 alle 21:41 UTC. Le descrizioni delle proposte possono includere ricerche successive. Prima di citare un numero, verifica da quale fonte arriva.
+
+| Domanda | Dove guardare |
+| --- | --- |
+| Qual era l’idea? | Apri [P119.v1](../../public/docs/cards/proposal/P119.it.md) per leggere proposta, controllo e valutazione iniziale. Lo stato `offline` descrive il replay. |
+| Cosa possiamo provare? | [Decisioni](decisioni.md) confronta la revisione esatta con i [contratti registrati](../../src/home/stagePlan.js). [P119](http://127.0.0.1:5173/#home/decisions/P119/it) mantiene il codice della proposta su GPQA. [P112](http://127.0.0.1:5173/#home/decisions/P112/it) introduce H39 e H39.1, ciascuna con la variante di partenza e un controllo che impedisce la seconda chiusura. |
+| Quali prove sono state eseguite? | Sul Mac dell’operatore apri [Breve](http://127.0.0.1:5173/#home/ud-round-short/plan/it) o [Esteso](http://127.0.0.1:5173/#home/ud-round-long/plan/it). Verifica il giro salvato, il modello e i partecipanti in **Piano**, poi le righe valutate in **Domande e ragionamento**. L’orario programmato indica l’intenzione di avviare il giro. Senza ricevuta l’esito resta sconosciuto. |
+
+Segui la [guida ai gruppi GPQA](gruppi-gpqa.md) per preparare un altro giro. Solo l’operatore può autorizzare l’avvio. Le [candidature ai benchmark ufficiali](http://127.0.0.1:5173/#home/official/plan/it) richiedono una valutazione separata. La versione pubblica mostra il percorso senza accedere ai risultati privati.
+
 ## Contratto del Lab
 
 Scegli **Apri nel Lab** da qualsiasi ipotesi. Cerca per codice, titolo o formula e filtra per vista. **Scheda ipotesi** torna alla fonte. Il laboratorio legge i file pubblici e le proposte locali. Non carica il modello e non scrive nella coda.
@@ -17,15 +29,16 @@ Scegli **Apri nel Lab** da qualsiasi ipotesi. Cerca per codice, titolo o formula
 | [P001](http://127.0.0.1:5173/#lab/view/P001/it) e [P086](http://127.0.0.1:5173/#lab/view/P086/it) | Varia il costo di verifica per ricalcolare un limite teorico oppure escludi una traccia per controllare la copertura. Nessuna delle due viste misura un’accelerazione reale. |
 | [P115](http://127.0.0.1:5173/#lab/view/P115/it) | Esplora i dati di sviluppo. **Ripristina** recupera i parametri iniziali. **Vista ampia** apre lo stesso esperimento con i valori iniziali. |
 | [P116](http://127.0.0.1:5173/#lab/view/P116/it) | Confronta movimento, margine e suscettibilità prima di CLOSE su 13 repliche esatte e 6 nuove chiusure forzate. Il [punteggio di sviluppo](primo-passaggio.md) è calcolato offline sulle misure native. |
-| [P117](http://127.0.0.1:5173/#lab/view/P117/it) | Alterna recenza e concordanza dei segni dello stato. Esplora [controlli e costi simulati](memoria-interferenza.md) su sei tracce di sviluppo Unsloth. |
-| [P118](http://127.0.0.1:5173/#lab/view/P118/it) | Confronta le prime uscite con e senza moto ortogonale. Consulta [decisioni e criteri per riaprire le prove](convergenza.md). Mancano ancora i rami completi. |
+| [P117](http://127.0.0.1:5173/#lab/view/P117/it) | Alterna recenza e concordanza dei segni dello stato. Confronta il [replay su sei tracce](memoria-interferenza.md) con la [prova nativa](studio-nativo.md). Entrambe le sequenze speculative divergono da quella seriale all’indice 43. |
+| [P118](http://127.0.0.1:5173/#lab/view/P118/it) | Confronta le prime uscite con e senza moto ortogonale. Lo [studio nativo](studio-nativo.md) ha misurato 18 risposte naturali e 72 rami forzati su sei domande. Rimuovere il termine ha lasciato invariate tutte le 18 decisioni. |
+| [P119](http://127.0.0.1:5173/#lab/view/P119/it) | Segui il primo token diverso tra H16.3 e Originale. Il [replay retrospettivo](prima-divergenza.md) riutilizza le continuazioni registrate. Il risparmio di token esclude il costo della scelta del percorso. |
 | Schema del test | Segui il meccanismo, i controlli e i criteri di decisione. La vista segnala quali dati mancano. |
 
 **Ricalcola** rilegge le due fonti GPQA. Il lettore verifica dimensione del gruppo, limite di token, ordine delle domande e impronte delle due serie. Una riga mancante o diversa blocca il confronto. Il selettore dei tempi richiede zero pause e piena attività documentata per tutte le righe delle due varianti. I gruppi storici hanno limiti di 1.024 o 4.096 token per risposta. I risultati sono descrittivi. L’[indice dei supplementi](../../src/lab/supplements.json) aggiunge solo gruppi completi assenti dall’edizione. Controlla l’indice proposto con `node scripts/lab-supplements.mjs` e la corrispondenza con le fonti con `node --test src/lab/lab.test.js`. Conserva gli originali.
 
 ### Nuove ipotesi
 
-In [Home](http://127.0.0.1:5173/#home/propose/it) scegli **Nuova ipotesi** e completa **Riproduci nel Lab**. Questo modulo usa la versione 2 e richiede una [vista dichiarativa](../../src/lab/contract.js). Usa `{"version":1,"view":"protocol"}` per uno schema senza stime. Per uno scenario, questo esempio va nel campo `lab` della proposta.
+Apri [Home → Nuova proposta](http://127.0.0.1:5173/#home/propose/it), scegli **Nuova ipotesi** e completa **Riproduci nel Lab**. Questo modulo usa la versione 2 e richiede una [vista dichiarativa](../../src/lab/contract.js). Usa `{"version":1,"view":"protocol"}` per uno schema senza stime. Per uno scenario, questo esempio va nel campo `lab` della proposta.
 
 ```json
 {"version":1,"view":"coverage","metric":"emitted","baseline":1000,"prediction":850,"threshold":900}
@@ -33,7 +46,7 @@ In [Home](http://127.0.0.1:5173/#home/propose/it) scegli **Nuova ipotesi** e com
 
 Con quota modificata `x` fra 0 e 1, la media simulata è `(1 − x) × baseline + x × prediction`. Al 50% l’esempio dà 925, sopra il limite di 900 token. Si assume un effetto uniforme. Le medie per domanda di `reasoning`, `emitted` e `ms` hanno una soglia massima. Per la percentuale di corrette (`accuracy`, 0–100%) la soglia è minima. Lo scenario non verifica correttezza o velocità. Le stime sono numeriche. Per cambiarle crea una nuova revisione.
 
-L’[editor di formule GPQA](screening-gpqa.md) salva una revisione versione 3 con direzione, norma, obiettivo e schema del test. La revisione registra una proposta. Prima di attribuirle un effetto misurato verifica la prova privata corrispondente.
+L’[editor di formule GPQA](screening-gpqa.md) salva una revisione Compact di versione 3 con direzione, norma, obiettivo e schema del test. Entrambi gli editor salvano le bozze in locale. Per accedere a un giro di gruppo su Unsloth servono un’implementazione compatibile, controlli e revisione.
 
 Usa **Copia link alla vista** per conservare confronto, metrica e domanda oppure il valore del cursore. Un link locale richiede la stessa revisione. Per aprirlo su un altro browser, esporta prima il JSON e importalo in Home. Le proposte v1 e il registro D mantengono lo schema. Le voci D restano locali al browser. Le proposte di benchmark mantengono la versione 1. Il campo `lab` rifiuta link, script, percorsi del modello e opzioni eseguibili.
 

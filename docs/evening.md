@@ -1,10 +1,12 @@
 # Archived evening plan · 20:00–08:00 Europe/Rome
 
-[Current workflow](grouped-gpqa.md) · Short, selected Long and the 128K task pilot. The sequence below belongs to the earlier pilot. Follow the current workflow for new runs.
+[Italiano](it/serata.md) · [Overview](http://127.0.0.1:5173/#home/live/en) · [Decision rules](decisions.md) · [Operator setup](benchmarks.md)
 
-[Italiano](it/serata.md) · [Home](http://127.0.0.1:5173/#home/live/en) · [Decision rules](decisions.md) · [Operator setup](benchmarks.md)
+**Planning another evening?** Follow [Schedule a round](grouped-gpqa.md#schedule-a-round). Select the saved Short or Long revision and confirm its own start and pause times. Overview shows the date, time zone and status. Use **Manage** to change or cancel that start. A [reservation for official benchmarks](http://127.0.0.1:5173/#home/official/plan/en) records time for review only. The hours in this example are historical.
 
-**Two manual releases, one worker at a time.** Start by measuring Original on Coq. After that session exits and releases the lock, review the GPQA release separately. Short and Long run in sequence under one GPQA approval. Home displays the plan and can request a pause during a live session. It schedules nothing.
+## What this estimate covers
+
+The earlier plan called for **two manual releases, one worker at a time**. Original would run on Coq first. After that session exited and released the lock, a separate GPQA approval covered the seven P112 versions across Short and Long in sequence. The historical estimate excludes P119 supplements. New grouped runs count their own roster.
 
 | Study | Trials | Generated tokens per trial | Estimated elapsed time |
 | --- | ---: | ---: | ---: |
@@ -14,7 +16,7 @@
 
 This [planning example](../src/home/eveningPlan.js) totals **6 h 02 min**. Starting at 20:00 gives roughly 02:02 before preflight, reviews, interruptions and new overhead. Coq extrapolates from an exhausted 64K pilot including tools and grading. GPQA prices each trial at the observed time of its parent on that question. Use current local readings when available. Missing timings stay unknown.
 
-## Release checks
+## Release checks for the archived plans
 
 1. Confirm AC, at least 70% charge, at least 12 GiB free disk, readable memory pressure below critical and an available shared lock. Set the deadline to the Unix timestamp **in seconds** for the intended 08:00 in Rome. Check the calendar date and UTC offset. Reassess the remaining window before each release.
 2. **[Coq v8](../benchmark/ud_budget.py)** requires the v6 pilot paused or complete without holds, its handoff finished and its Original Coq receipt showing zero reward at 65,536 tokens. Inspect with `--deadline` and the chosen timestamp. Only after explicit approval, supply the returned receipt's `digest` via `--approve` with that same deadline. The supervisor rechecks the binding under lock and checks guest isolation and context before grading. The task watchdog is 30,500 s. The supervisor requests a pause 20 s before the deadline.

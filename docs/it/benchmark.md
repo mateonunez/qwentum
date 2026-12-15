@@ -1,18 +1,35 @@
 # Confrontare le versioni in Home
 
-[English](../benchmarks.md) · [Home](http://127.0.0.1:5173/#home/live/it) · [Formato del contratto](../../benchmark/CONTRACTS.md)
+[English](../benchmarks.md) · [Home](http://127.0.0.1:5173/#home/live/it) · [Giri attuali](gruppi-gpqa.md) · [Contratti precedenti v2–v8](../../benchmark/CONTRACTS.md)
 
 ## Trovare una prova
 
-Il [piano serale](serata.md) mostra le stime e l’ordine delle autorizzazioni. In [Decisioni](decisioni.md) trovi la ricerca, i motivi di una sospensione e i requisiti per un confronto su domande nuove.
+Da [Panoramica](http://127.0.0.1:5173/#home/live/it) puoi [gestire gli avvii programmati](gruppi-gpqa.md#programmare-un-giro). In [Decisioni](decisioni.md) trovi la ricerca, i motivi di una sospensione e i requisiti per un confronto su domande nuove.
 
-[Home](http://127.0.0.1:5173/#home/live/it) separa due decisioni. [Screening GPQA](http://127.0.0.1:5173/#home/ud-future/it) confronta le ipotesi su Breve ed Esteso. Il menu dei confronti permette di passare da Future alla selezione precedente e a Compact Q8. Ogni confronto conserva il proprio denominatore. I contatori indicano quante prove hanno ricevuto una valutazione. Dalla classifica puoi aprire una domanda e consultarne il ragionamento registrato.
+| Dove andare | Cosa verificare |
+| --- | --- |
+| [GPQA Breve](http://127.0.0.1:5173/#home/ud-round-short/plan/it) ed [Esteso](http://127.0.0.1:5173/#home/ud-round-long/plan/it) | Controlla giro salvato, versioni e controlli. Ogni avvio GPQA richiede un via dedicato. Dopo aver programmato un avvio, le modifiche alla selezione entrano in un giro separato. |
+| [Benchmark ufficiali](http://127.0.0.1:5173/#home/official/plan/it) | Esamina il pilota proposto, candida le varianti o prenota un orario. La prenotazione lascia libero il modello. |
+| [Archivio](http://127.0.0.1:5173/#archivio/it) | Consulta [Future](future-gpqa.md), le prove precedenti su Unsloth e Compact Q8. Ogni confronto conserva il proprio denominatore. |
+| [Strumenti → Piani locali](http://127.0.0.1:5173/#home/plans/it) | Modifica bozze separate. Il [percorso per le formule](screening-gpqa.md) usa Compact e il suo registro. |
 
-[Benchmark ufficiali](http://127.0.0.1:5173/#home/ud-tasks/it) raccoglie i compiti di matematica e coding. Scegli una suite per filtrare budget, ragionamento e risultati. Si tratta di campioni locali dei benchmark indicati. In **Strumenti** trovi le bozze modificabili sotto [Piani locali](http://127.0.0.1:5173/#home/plans/it). Aprire una pagina lascia ferme le prove.
+**Avvio programmato** registra una singola autorizzazione. Per verificare che la generazione sia iniziata, cerca una sessione attiva con progressi recenti. La **Classifica** usa le domande valutate in comune. In **Domande e ragionamento** puoi esaminare la risposta selezionata e la traccia locale. Una traccia assente lascia indeterminato l’esito finché manca una valutazione.
 
 ## Budget di Originale
 
-**Budget** confronta 64K, 128K e 256K token generati in totale per compito. L’agente locale usa un contesto di 16.384 token, con un massimo di 6.144 in ingresso e 8.192 generati per turno. Aumentare il totale permette di aggiungere turni. Il limite di un singolo turno può ancora interrompere il lavoro e parte dello storico può essere omessa. **Esamina turni** mostra le azioni e la traccia locale disponibile.
+Il [piano da 128K](../../benchmark/ud-official-128-v1.json) propone un compito su Originale per ciascuna suite fra Terminal-Bench 4.1, DeepSWE 1.1 e NL2Repo. Considera separatamente i limiti di contesto e di generazione.
+
+| Profilo | Finestra di contesto | Ingresso per turno | Uscita per turno | Token generati in tutti i turni per compito |
+| --- | ---: | ---: | ---: | ---: |
+| Pilota ufficiale proposto | 131.072 | 122.880 | 8.192 | 131.072 ciascuno |
+| [Pilota precedente](http://127.0.0.1:5173/#home/ud-tasks/it) | 16.384 | 6.144 | 8.192 | 65.536 / 65.536 / 131.072 nell’ordine delle suite |
+| [Prova precedente su Coq](../../benchmark/bench-ud-budget-v1.json) | 16.384 | 6.144 | 8.192 | 131.072 solo per Coq |
+
+Un contesto maggiore conserva più storico. Un budget maggiore permette di generare più token nell’arco di più turni. Il limite di **8.192** può ancora interrompere un’azione. Prima del pilota proposto occorre completare Esteso, esaminare risultati abbinati e scelte dell’operatore, verificare la memoria con il nuovo contesto, ricontrollare l’isolamento e ottenere il via. Consulta i [criteri per gli ufficiali](gruppi-gpqa.md#3-valuta-il-passaggio-agli-ufficiali). Un successo nel pilota misura la fattibilità locale sui soli compiti esaminati.
+
+### Leggere le stime dei budget precedenti
+
+**Budget** confronta 64K, 128K e 256K token generati in totale per compito. **Esamina turni** mostra le azioni e la traccia locale disponibile.
 
 Una cella misurata riporta tempo trascorso e punteggio. Calcoliamo la velocità solo per prove di Originale valutate che hanno esaurito il budget. Dividiamo il nuovo limite per la velocità complessiva, inclusi strumenti e verifica, per stimare il tempo necessario a usare tutti i token. La consegna può arrivare prima. I limiti locali sono 30.500 secondi per Terminal-Bench e 13.000 per DeepSWE. Se la stima li supera occorre riesaminare il tempo disponibile. Le misure mancanti restano sconosciute.
 
@@ -20,7 +37,7 @@ Il [confronto Coq a 128K](http://127.0.0.1:5173/#home/ud-tasks-128/it) usa un [p
 
 ## Prima prova su Originale
 
-Apri [Originale · 12 domande](http://127.0.0.1:5173/#home/baseline/it) o seleziona **original-12**. I piani Compact conservano il loro storico. Il [controllo locale](../../benchmark/bench-baseline-plan.json) usa le prime quattro domande di ciascuna delle categorie matematica, logica e Python della raccolta inglese, in ordine fisso. Il modello vede solo la domanda e le alternative mescolate. Per ogni domanda parte un nuovo processo con ragionamento alto, un solo turno, senza strumenti, fino a 1.024 token generati e 600 secondi inclusi i tempi di caricamento. Il massimo totale è di 12.288 token.
+Per una prima verifica su Unsloth apri [Originale · 12 domande](http://127.0.0.1:5173/#home/baseline/it) o seleziona **original-12**. I piani Compact conservano il loro storico. Il [controllo locale](../../benchmark/bench-baseline-plan.json) usa le prime quattro domande di ciascuna delle categorie matematica, logica e Python della raccolta inglese, in ordine fisso. Il modello vede solo la domanda e le alternative mescolate. Per ogni domanda parte un nuovo processo con ragionamento alto, un solo turno, senza strumenti, fino a 1.024 token generati e 600 secondi inclusi i tempi di caricamento. Il massimo totale è di 12.288 token.
 
 Una risposta valida richiede una sola chiusura del ragionamento, una lettera maiuscola A–D e un arresto naturale. Tieni separati risposte corrette, errori, formato non valido e limiti raggiunti. I tentativi interrotti entrano nel denominatore solo dopo la valutazione. **Ciclo più lungo** misura quanti token consecutivi di ragionamento ripetono esattamente uno schema di 1–16 token almeno otto volte. Zero esclude solo questo tipo di ciclo. Un dato assente resta vuoto. Esamina latenza del primo token, tempo attivo e tempo totale. Queste domande note aiutano a trovare problemi di configurazione. Per misurare la qualità su compiti difficili servono altre prove.
 
@@ -35,6 +52,8 @@ uv run --offline --no-project --python 3.12 --with numpy==2.5.5 --with tokenizer
 
 ## GPQA su Unsloth
 
+Per i nuovi giri segui la [guida ai gruppi GPQA](gruppi-gpqa.md). Il [piano iniziale di Breve](../../benchmark/bench-ud-round-v1.json) fissa gli ingressi e le versioni supportate. L’[esecutore dei gruppi](../../benchmark/ud_group.py) verifica ogni successiva revisione salvata rispetto a queste identità. Le serie precedenti descritte qui sotto forniscono lo storico. Il riuso di una misura lascia invariato il conteggio delle prove.
+
 [Originale](http://127.0.0.1:5173/#home/ud-gpqa/it) e [confronto a coppie](http://127.0.0.1:5173/#home/ud-study/it) conservano registri separati. Il [piano di Originale, revisione 2](../../benchmark/bench-ud-gpqa-fit.json) usa 31 strati su Metal, un microbatch di 128 e un contesto di 6.144 token. Le domande provengono da GPQA Extended e sono diverse nei due gruppi. Breve ne contiene 11 con un massimo di 1.024 token generati ciascuna. Esteso ne contiene 20 con un massimo di 4.096. Ogni versione usa gli stessi input, seme e regole di valutazione. Rispetto alle prove Compact sono cambiati anche il motore e il campionamento. Il confronto non isola l’effetto della quantizzazione.
 
 - **Controlla le ripetizioni.** Oltre al contatore di schemi brevi, il confronto cerca almeno tre copie esatte che coprano almeno 128 token di ragionamento, anche con periodi lunghi. Una scansione pulita può comunque lasciar passare lo stesso pensiero riformulato.
@@ -46,7 +65,7 @@ uv run --offline --no-project --python 3.12 --with numpy==2.5.5 --with tokenizer
 - **Escludi una domanda di sviluppo.** `python3.12 -B benchmark/ud_folds.py --development DIGEST` ricalibra le sequenze compatibili su cinque domande e misura la sesta. La concordanza confronta, a parità di domanda, la probabilità di chiusura nei punti con risposta forzata corretta ed errata. Un pareggio vale mezzo punto. La media comprende solo le domande con entrambi gli esiti. La verifica resta esplorativa perché le sei domande hanno orientato scelte precedenti.
 - **Valuta il passaggio alle prove successive.** Il [piano](../../benchmark/bench-ud-transfer-v1.json) richiede entrambi i gruppi completi per ogni candidato, zero corrette perse, nessuna nuova risposta errata o invalida e nessun ciclo lungo. In ciascun gruppo servono risparmi di almeno il 15% sia sui token di ragionamento sia sui token generati totali e del 10% sul tempo attivo. I tre compiti proposti costituiscono un pilot locale tratto dalle suite ufficiali. Prima dell’avvio occorre verificare contesto e isolamento e ottenere il via dell’operatore.
 
-### Sette varianti e pilot sui compiti
+### Selezione precedente di sette varianti e pilota sui compiti
 
 [Home](http://127.0.0.1:5173/#home/live/it) rimanda alla fase attiva. [Selezione GPQA](http://127.0.0.1:5173/#home/ud-all/it) conserva i 124 risultati verificati di Originale e H1–H3 con gli stessi indici. La [revisione 2](../../benchmark/bench-ud-series-v2.json) aggiunge 124 prove per H16.3 (equilibrio temporale), H37 (chiusura statica adattata), H16.2 (protezione del prompt) e H29 (margine robusto di chiusura). Ciascuna usa una diversa riga di chiusura Q6_K su Unsloth. In totale sono **248 prove**. Il primo confronto resta consultabile in [Archivio](http://127.0.0.1:5173/#archivio/it). Il carico della macchina può influire sui tempi delle diverse fasi.
 
@@ -54,17 +73,21 @@ L’[anteprima dei compiti](http://127.0.0.1:5173/#home/ud-tasks/it) mostra Orig
 
 ### Riprendere un pilot già pianificato
 
+Questi passaggi valgono soltanto per il precedente pilota v6. Una prenotazione nel piano ufficiale attuale non ha un processo da riprendere.
+
 Il [supervisore dei compiti](../../benchmark/ud_live_tasks.py) può ripetere una preparazione fallita prima della richiesta del primo processo o riprendere un pilot sospeso. Ricontrolla le tracce GPQA, la selezione, la versione dell’esecutore e il piano originali. Il [controllo in tempo reale](../../benchmark/transfer_sandbox_live.py) legge la pressione della memoria prima di ogni macchina isolata. Se la lettura manca o segnala pressione critica, l’avvio si ferma. Prima della valutazione devono riuscire le prove su tre macchine con dati sintetici e il controllo del contesto da 6.144 token.
 
 `python3.12 -B benchmark/ud_live_tasks.py --deadline UNIX_SECONDS` verifica le ricevute private senza avviare inferenze. Solo dopo l’autorizzazione dell’operatore, ripeti con la stessa scadenza assoluta e `--approve DIGEST` usando l’impronta restituita. Il supervisore ottiene il blocco esclusivo e salva la sessione precedente e le impronte dei due sorgenti in una ricevuta privata separata. Chiede la pausa 20 secondi prima della scadenza per consentire l’arresto del processo. Una nuova autorizzazione conserva i risultati valutati e può far ripartire un tentativo interrotto. Una pausa non assegna alcun punteggio.
 
 ## Confronti Compact
 
-Parti da [Screening GPQA](screening-gpqa.md) per confrontare i metodi e preparare una conferma indipendente. Torna qui per il piano del singolo compito.
+Le istruzioni di configurazione e avvio che seguono riguardano l’[editor Compact](http://127.0.0.1:5173/#home/plans/it). Le sue righe Q8 richiedono il motore originale. Per il confronto Q6_K su Unsloth segui la [guida ai gruppi GPQA](gruppi-gpqa.md).
 
 **Ipotesi incluse** indica le modifiche previste nella revisione corrente. **Solo Originale** significa che il piano misura il riferimento. Usa **Scegli ipotesi** e **Salva piano** per creare una revisione di confronto. Ogni ipotesi inclusa riceve le stesse prove e gli stessi budget di Originale.
 
 In **Configura piano** scegli prove, budget e versioni. Il browser conserva separatamente le revisioni. Esporta il piano in JSON per trasferirlo su un altro browser. L’importazione controlla l’impronta del piano, il catalogo delle prove e il registro delle versioni. L’impronta identifica il contenuto. L’avvio richiede un’autorizzazione separata.
+
+## Aggiungere un’ipotesi registrata
 
 In **Scegli ipotesi** apri **Aggiungi dal registro**, cerca un codice o un nome e seleziona la modifica. Puoi anche scegliere **Aggiungi alla bozza** dalla scheda di un’ipotesi compatibile, per esempio [H29](http://127.0.0.1:5173/#hypotheses/H29/it). Controlla il numero di prove e salva. Con i tre compiti del pilota, Originale, H29 e H31.4 danno nove prove. Aprire il link lascia invariato il piano salvato.
 

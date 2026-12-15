@@ -1,8 +1,10 @@
 # Protocollo Future archiviato · GPQA su Unsloth
 
-[Flusso attuale](gruppi-gpqa.md) · Breve, Esteso con selezione e pilota da 128K. Puoi riaprire P112 in [una nuova bozza di Breve](http://127.0.0.1:5173/#home/decisions/P112/it) conservando la vecchia coda.
+[English](../future-gpqa.md) · [Confronto Future archiviato](http://127.0.0.1:5173/#home/ud-future/it) · [Piano fissato](../../benchmark/bench-ud-future-v1.json) · [Osservazioni precedenti](../../benchmark/ud-future-screen-v1.json)
 
-[English](../future-gpqa.md) · [Home](http://127.0.0.1:5173/#home/ud-future/it) · [Piano fissato](../../benchmark/bench-ud-future-v1.json) · [Osservazioni precedenti](../../benchmark/ud-future-screen-v1.json)
+**Per una nuova prova**, apri [P112](http://127.0.0.1:5173/#home/decisions/P112/it) o [P119](http://127.0.0.1:5173/#home/decisions/P119/it) in Decisioni e scegli **Aggiungi al Breve**. Nei [giri di gruppo](gruppi-gpqa.md), P112 aggiunge H39 e H39.1 con le rispettive varianti di partenza e i controlli che bloccano la seconda chiusura. P119 occupa un posto tra le versioni accanto a Originale. Salva e rivedi ciascun gruppo separatamente.
+
+Le **217** prove qui descritte appartengono al piano storico P112. I suoi supplementi P119 conservano ricevute distinte. Un nuovo [gruppo Esteso](http://127.0.0.1:5173/#home/ud-round-long/plan/it) può includere direttamente P119. Per esempio, nove versioni compresa P119 su 20 domande danno **180** prove previste. Le 20 prove di P119 sono già incluse. Il conteggio dipende dal piano selezionato.
 
 ## Perché P112
 
@@ -43,6 +45,8 @@ P119 conserva le quattro risposte corrette di Originale, corregge un errore e re
 Il [replay](prima-divergenza.md) stima 9 corrette su 20 per P119 in Esteso. L’esecuzione nativa su domande già viste verifica la riproducibilità e misura il costo. Per la conferma servono gruppi nuovi, H16.2, H16.3 e un [controllo sullo stesso prefisso](../../research/screen/prefixMatched.js). Le domande in cui H16.3 e Originale differiscono per correttezza sono due in Breve e otto in Esteso. Sono limiti superiori. Il controllo richiede almeno tre domande con probabilità di scelta strettamente tra zero e uno, calcolata dalle due distribuzioni ordinate sullo stesso prefisso. Senza quelle distribuzioni la misura resta sconosciuta. [Decisioni](http://127.0.0.1:5173/#home/decisions/gpqa/it) separa il confronto nativo dalle simulazioni. Nessun trasferimento automatico.
 
 ## Controllo offline
+
+I comandi seguenti riguardano il protocollo archiviato. Per le revisioni di gruppo salvate consulta i [controlli attuali per l’operatore](gruppi-gpqa.md#controlli-operativi).
 
 Su un’installazione privata già predisposta, eseguire `python -B benchmark/ud_future.py` con le dipendenze dello studio. Aggiungere `--headers <directory>` per compilare prima il componente nativo con le intestazioni previste. Il controllo verifica i risultati storici, le righe iniziali e la proiezione su 3.019 stati registrati. Lascia libero il blocco di esecuzione e non inizializza il modello. La Home pubblica mostra il piano anche senza dati privati.
 

@@ -22,6 +22,7 @@ Keep installs and builds away from a checkout serving a timed experiment. Use a 
 ## What to include
 
 - **UI.** Test the English and Italian routes, keyboard navigation, narrow layouts and missing private data. Include a capture with public or synthetic inputs.
+- **Walkthroughs.** Keep the [English](docs/walkthrough.md) and [Italian](docs/it/guida-visiva.md) steps aligned with the controls. Use the static build for archived results. For scheduling examples use an isolated fixture with dispatch disabled, label simulated data in the capture and review the whole recording before sharing it.
 - **Method.** Describe one change, the signal available when deciding, the cheaper alternative and the observation that would disprove your claim. Include an offline check. The [proposal form](.github/ISSUE_TEMPLATE/hypothesis.md) gives an example structure.
 - **Experiment.** Separate development from evaluation. Identify the plan, model, runtime, question groups, baseline, control and budget. Report losses alongside gains, separate timeouts from wrong answers and charge verification to the candidate. A simulation estimates an effect. Only a measured run can establish its actual cost.
 - **Reports.** Preserve earlier IDs and frozen evidence. Use new revisions for changed settings. Check the [data boundaries](NOTICE.md) before adding a fixture or screenshot. Never attach a private cache, prompt, answer key or raw model output.

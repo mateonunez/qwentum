@@ -1,10 +1,12 @@
 # Piano serale archiviato · 20:00–08:00 Europe/Rome
 
-[Flusso attuale](gruppi-gpqa.md) · Breve, Esteso con selezione e pilota da 128K. La sequenza seguente riguarda il pilota precedente. Per i nuovi giri segui il flusso attuale.
+[English](../evening.md) · [Panoramica](http://127.0.0.1:5173/#home/live/it) · [Criteri di decisione](decisioni.md) · [Configurazione](benchmark.md)
 
-[English](../evening.md) · [Home](http://127.0.0.1:5173/#home/live/it) · [Criteri di decisione](decisioni.md) · [Configurazione](benchmark.md)
+**Vuoi pianificare una nuova serata?** Segui [Programmare un giro](gruppi-gpqa.md#programmare-un-giro). Seleziona la revisione salvata di Breve o Esteso e conferma i suoi orari di avvio e pausa. Panoramica mostra data, fuso orario e stato. Scegli **Gestisci** per modificare o annullare quell’avvio. Una [prenotazione per i benchmark ufficiali](http://127.0.0.1:5173/#home/official/plan/it) registra solo la finestra proposta per la revisione. Gli orari di questo esempio sono storici.
 
-**Due avvii manuali, un solo processo di prova alla volta.** Inizia misurando Originale su Coq. Quando la sessione termina e libera il blocco, valuta separatamente l’avvio di GPQA. Breve ed Esteso si susseguono con un’unica autorizzazione GPQA. Home mostra il piano e permette di chiedere una pausa durante una sessione attiva. Non programma avvii.
+## Cosa comprende la stima
+
+Il piano precedente prevedeva **due avvii manuali, un solo processo di prova alla volta**. Prima si misurava Originale su Coq. Terminata la sessione e liberato il blocco, un’autorizzazione GPQA separata copriva le sette versioni di P112 in sequenza su Breve ed Esteso. La stima storica esclude i supplementi P119. Per i nuovi giri conta la selezione di ciascun gruppo.
 
 | Studio | Prove | Token generati per prova | Durata stimata |
 | --- | ---: | ---: | ---: |
@@ -14,7 +16,7 @@
 
 Questo [esempio di pianificazione](../../src/home/eveningPlan.js) richiede **6 h 02 min**. Partendo alle 20:00 si arriverebbe alle 02:02 circa, esclusi controlli preliminari, revisioni, interruzioni e nuovi costi. Per Coq la stima deriva dal pilota che ha esaurito 64K, inclusi strumenti e verifica. Per GPQA si usa il tempo osservato sulla stessa domanda per la variante di partenza. Consulta le misure locali aggiornate quando disponibili. I tempi mancanti restano ignoti.
 
-## Controlli per l’avvio
+## Controlli per l’avvio dei piani archiviati
 
 1. Verifica alimentazione di rete, carica almeno al 70%, almeno 12 GiB liberi, pressione della memoria leggibile e sotto il livello critico, blocco condiviso disponibile. Imposta come scadenza il tempo Unix **in secondi** delle 08:00 previste a Roma. Controlla data e scarto rispetto a UTC. Rivaluta il tempo residuo prima di ogni avvio.
 2. **[Coq v8](../../benchmark/ud_budget.py)** richiede il pilota v6 in pausa o completato senza blocchi, passaggio di consegne concluso e ricevuta Coq di Originale con punteggio zero al limite di 65.536 token. Per l’ispezione usa `--deadline` con la scadenza scelta. Solo dopo l’autorizzazione esplicita, passa il `digest` della ricevuta ottenuta a `--approve` con la stessa scadenza. Il supervisore ricontrolla la ricevuta sotto blocco e verifica l’isolamento delle macchine virtuali e il contesto prima della prova. Il limite è 30.500 s. Il supervisore chiede la pausa 20 s prima della scadenza.

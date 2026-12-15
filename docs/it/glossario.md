@@ -6,6 +6,9 @@
 | --- | --- |
 | Laboratorio | Esperimenti nel browser su una porzione fissa di pesi BF16. Proiezione e inversione sono misure numeriche. |
 | Ultima | Il confronto su Qwen4 Compact, con piani, diagnostica e risultati. |
+| Giro | Selezione salvata per una fase, con controlli, evidenze, budget e ordine delle prove. Una nuova selezione conserva i giri precedenti. |
+| Avvio programmato | Autorizzazione locale per un solo avvio del giro GPQA nel minuto scelto. L’ora di pausa ne limita la durata. La sessione live mostra i progressi effettivi. |
+| Prenotazione | Finestra proposta per esaminare un benchmark ufficiale. Salvarla non autorizza l’esecuzione di una prova. |
 | Proposta · P | Idea con un meccanismo, un controllo e una condizione che la smentirebbe. Il costo previsto dipende dalle ipotesi dichiarate. |
 | Studio · R | Esperimento di ricerca archiviato. Il numero di esecuzione distingue un programma e il suo risultato. |
 | Metodo · H | Intervento o regola di decisione. Controlla nella scheda su quali prove è stato misurato. Anche i riferimenti come Original hanno una scheda. |

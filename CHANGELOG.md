@@ -6,7 +6,8 @@
 
 ### Lab and reports
 
-- [Decisions](docs/decisions.md) connects research notes, GPQA outcomes and paired validation on two disjoint sets of questions. The [evening plan](docs/evening.md) estimates remaining work from local measurements and keeps both launches manual.
+- The [visual tour](docs/walkthrough.md) and [Italian edition](docs/it/guida-visiva.md) include new screenshots and captioned recordings of the scheduling workflow.
+- [Decisions](docs/decisions.md) connects research notes, GPQA outcomes and paired validation on two disjoint sets of questions. The [earlier evening plan](docs/evening.md) remains available as a historical cost estimate.
 - [GPQA screening](docs/gpqa-screening.md) brings paired Short and Long evidence to Home. Select catalog methods and local revisions, import development measurements and prepare a separate validation on unseen questions.
 
 - Explore a weight transformation, inspect its BF16 rounding and compare it with the [local paired test](benchmark/README.md).
@@ -15,6 +16,8 @@
 
 ### Benchmark plans
 
+- [Overview](docs/grouped-gpqa.md#schedule-a-round) shows one-time GPQA starts and official reservations. Operators can review, move or cancel a scheduled window. Only approved GPQA rounds can start automatically.
+- Search rosters by proposal, variant or name. Review required controls and manual picks together. A revised roster leaves previously scheduled work intact.
 - [Build a new weight direction](docs/gpqa-screening.md#what-changes-in-the-model) from the original output rows in Home. Save a versioned prediction and review the decoded Q8 edit alongside a shuffled control before authorizing a local run.
 
 - Prepare, check, launch, pause and resume [local GPQA runs](docs/gpqa-screening.md) in Home. Compare registered Q8 edits or a reduced-strength variant against a baseline and control. Local results and traces stay separate from the public edition.

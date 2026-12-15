@@ -4,11 +4,14 @@
 
 ## One workspace for all three stages
 
-In **Plan** select the versions to include. **Questions & reasoning** pairs a trial with its local trace. **Ranking** uses shared questions and **Analysis** explains decisions. Before the run the plan opens first. Active runs open on questions, completed runs on ranking. **Choose versions** always returns to the editable plan.
+Start at [Overview](http://127.0.0.1:5173/#home/live/en). A fresh checkout previews Short, Long and the official task plan. For an example with recorded answers, open [H16.1 on E30](http://127.0.0.1:5173/#home/short/E30/H16.1/en) from the Compact archive. The steps below require the operator Mac.
+
+In **Plan** select the versions to include. **Questions & reasoning** pairs a trial with its local trace. **Ranking** uses shared questions and **Analysis** explains decisions. Before the run the plan opens first. Active runs open on questions, completed runs on ranking. **Choose versions** returns to the plan.
 
 | Goal | Action on the operator Mac |
 | --- | --- |
 | Test a registered proposal | Under [Decisions](http://127.0.0.1:5173/#home/decisions/P119/en) choose **Add to Short**. P119.v1 adds the first-divergence policy. P112.v1 adds H39 and H39.1. |
+| Review the roster | In **Plan**, search by code, name or proposal. Try `P112` to find H39 and H39.1. Filter by **Selected** to check the list. Locks identify Original and required controls. |
 | Repeat a panel | Open **Plan**, change the list or choose **New round** to repeat the same versions. Use **Save new round**. Use **Round** to read earlier measurements. |
 | Move a selection forward | Use **Add to Long** or **Nominate for official benchmarks** under the list. Review the additions. When all your picks are already included, the link opens the existing plan. You can also select registered methods directly on the destination page. |
 | Find earlier comparisons | The [Archive](http://127.0.0.1:5173/#archivio/en) retains older runs and the first confirmation decisions. The original links still work. |
@@ -17,9 +20,21 @@ A draft link carries only registry IDs. It adds them to the destination’s save
 
 The initial registry includes H1, H2, H3, H16.1, H16.2, H16.3, H16.5, H29, H37, H39, H39.1 and P119. Original stays fixed. New methods require a reviewed implementation, pinned identities, controls and matching web and worker checks. A research note, a Compact draft or an arbitrary file cannot provide code to this runner. The public site previews the workflow. Local edits require the verified private results.
 
+## Schedule a round
+
+1. On the operator Mac, open the saved [Short](http://127.0.0.1:5173/#home/ud-round-short/plan/en) or [Long](http://127.0.0.1:5173/#home/ud-round-long/plan/en) plan and choose **Schedule**. Review the revision, versions, controls, trial count and token cap.
+2. Set **Start** between one minute and 30 days ahead in the Mac’s time zone. Set **Pause by** within 24 hours of the start. If two GPQA windows overlap, **Use next free slot** proposes new times with the same duration. Check the times, tick the authorization box and choose **Confirm schedule**. Approval covers one start for that revision only.
+3. In [Overview](http://127.0.0.1:5173/#home/live/en), check **Scheduled start** and the displayed times. Open the revision and choose **Manage** → **Change times** or **Cancel schedule**. Confirm the change before the final 30 seconds. Cancellation preserves the plan and all results.
+
+Changing the roster creates a separate draft. To replace a scheduled group, save the new round, cancel the old start and authorize the new one. Each stage needs its own decision.
+
+The timer runs locally in the signed-in macOS session. Keep the Mac awake, plugged in and at least 70% charged at launch. The worker checks the approved plan, memory, free space and exclusive model lock again. If the start minute passes without dispatch, review the status in Home and choose a new time. There is no automatic retry.
+
+For [Official benchmarks](http://127.0.0.1:5173/#home/official/plan/en), choose **Reserve** → **Save reservation**. **Reservation only** records the proposed window. It leaves the model free. The 128K pilot and each nominee require [separate checks and approval](#3-review-before-transfer).
+
 ## 1. Screen new ideas together
 
-Use [Decisions → Proposals](http://127.0.0.1:5173/#home/decisions/research/en) to inspect predictions, controls and reasons for holding an idea. A proposal needs an executable intervention and a compatible comparator before it can earn a grade. Keep replay-only findings, diagnostic reads and retired variants visible. New proposals go into the next revision.
+Use [Decisions → Research and results](http://127.0.0.1:5173/#home/decisions/research/en) to inspect predictions, controls and reasons for holding an idea. A proposal needs an executable intervention and a compatible comparator before it can earn a grade. Keep replay-only findings, diagnostic reads and retired variants visible. New proposals go into the next revision.
 
 The first [Short](http://127.0.0.1:5173/#home/ud-round-short/r1/en) rotates Original, H16.1 and H16.5 across 11 questions, with 1,024 generated tokens each. The [frozen manifest](../benchmark/bench-ud-round-v1.json) binds the model, sampler, calibration, Q6_K rows and the exact older grade receipts. A missing result stays unknown. The question grid opens the local trace for the selected run.
 
@@ -35,7 +50,7 @@ The first [Short](http://127.0.0.1:5173/#home/ud-round-short/r1/en) rotates Orig
 
 ### Operator checks
 
-After saving GPQA, open **Check and start**. Review the reference, candidates and any required controls. **Variants and technical details** shows the settings and plan digest. Enter the local time at which the run must pause. Starting is manual. Check the group, then confirm and start the remaining trials explicitly. The check expires after two minutes and binds the plan, protocol, adapter, session and cutoff. No plan, clock or selection schedules the next stage.
+For an immediate GPQA start, open **Check and start**. Review the reference, candidates and required controls. **Variants and technical details** shows the settings and plan digest. Enter the local pause time, check the group and confirm the remaining trials. This check expires after two minutes and binds the plan, protocol, adapter, session and cutoff.
 
 Use the prepared Python environment on the operator Mac. The commands below inspect the plans without starting inference. Long inspection requires a completed Short. If missing, build the private readout once with the pinned header directory via `--headers`.
 
