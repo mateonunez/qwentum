@@ -30,6 +30,8 @@ Open the [Lab](http://127.0.0.1:4173/#lab/en), then the [H16.1 inspector](http:/
 
 This preview serves `dist/`. An in-progress report describes its state at capture. The private history, live token stream and local keys are unavailable. Selecting a panel or saving a proposal draft does not launch a job. Browser storage belongs to the origin, including the port. Export drafts you want to keep before clearing it.
 
+Use the theme button next to the language switch to choose Light, Dark (default) or System. The browser remembers the choice locally. The 3D canvas keeps a dark background for contrast.
+
 ## Edit the app
 
 Run `npm run dev -- --host 127.0.0.1 --port 5173 --strictPort` for hot reload. Start with the [local routes](../README.md#explore-the-experiments). The [route parser](../src/routes.js) preserves older bookmarks. The [Lab calculations](../src/physics.js), [Home comparisons](../src/home/model.js) and [catalog generator](../scripts/docs.mjs) can be checked independently.

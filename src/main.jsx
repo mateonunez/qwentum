@@ -41,6 +41,7 @@ const HypothesisLibrary = React.lazy(() => import('./library/Library.jsx'))
 const FutureLab = React.lazy(() => import('./FutureLab.jsx'))
 const Laboratory = React.lazy(() => import('./lab/Laboratory.jsx'))
 import './library/navigation.css'
+import Appearance from './theme/Appearance.jsx'
 const kinds = ['Simulazione', 'Ipotesi', 'Piano', 'Nota']
 const icons = [Waves, Lightbulb, FileText, BookOpen]
 const seeds = [
@@ -438,6 +439,7 @@ function App() {
             </a>
           </nav>
           <div className="right">
+            <Appearance t={t} />
             <a className="outline language" href={'#' + path + t('/en', '/it')}>
               {t('English', 'Italiano')}
             </a>

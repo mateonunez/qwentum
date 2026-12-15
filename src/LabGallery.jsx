@@ -352,14 +352,14 @@ function Chart({ chart, t, fmt }) {
           }}
         >
           {[20, 58, 96, 134, 172].map((y) => (
-            <path key={y} d={'M14 ' + y + 'h612'} stroke="#1b222d" />
+            <path key={y} d={'M14 ' + y + 'h612'} stroke="var(--edge)" />
           ))}
           <path d={'M14 ' + v(limit) + 'h612'} stroke="#8e98ab" strokeDasharray="4 5" />
-          {base && <polyline points={points(base)} fill="none" stroke="#bca5ff" strokeWidth="1.8" />}
+          {base && <polyline points={points(base)} fill="none" stroke="var(--violet)" strokeWidth="1.8" />}
           <polyline points={points(y)} fill="none" stroke="var(--lime)" strokeWidth="2" />
           {last < 40 && y.map((a, i) => <circle key={i} cx={x(i)} cy={v(a)} r="3" fill="var(--lime)" />)}
-          <path d={'M' + x(index) + ' 8V186'} stroke="#dee5f5" opacity=".56" />
-          <circle cx={x(index)} cy={v(y[index])} r="5" stroke="var(--lime)" strokeWidth="2" fill="#12151d" />
+          <path d={'M' + x(index) + ' 8V186'} stroke="var(--plot-ink)" opacity=".56" />
+          <circle cx={x(index)} cy={v(y[index])} r="5" stroke="var(--lime)" strokeWidth="2" fill="var(--panel)" />
         </svg>
         <input
           type="range"

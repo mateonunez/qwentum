@@ -142,7 +142,7 @@ export function Scenario({ record, t, lang, settings, share }) {
           />
           <path d={'M18 ' + y(start) + 'L542 ' + y(end)} stroke="var(--lime)" strokeWidth="3" />
           <path d={'M' + xy + ' 187V' + y(value)} stroke="var(--lime)" strokeDasharray="2 3" />
-          <circle cx={xy} cy={y(value)} r="6" fill="var(--lime)" stroke="#0a0c11" />
+          <circle cx={xy} cy={y(value)} r="6" fill="var(--lime)" stroke="var(--plot-bg)" />
           <text x="18" y={y(start) - 12}>
             {fmt(start)}
             {unit}

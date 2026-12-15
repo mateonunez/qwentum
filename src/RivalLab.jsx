@@ -277,7 +277,7 @@ function Margins({ t, fmt }) {
           aria-label={r.group + ' · ' + fmt(worst, 5) + ' / ' + fmt(best, 5)}
           viewBox="0 0 600 192"
         >
-          <rect x={300} y={5} width={296} height={147} rx={8} fill="#19271e" />
+          <rect x={300} y={5} width={296} height={147} rx={8} fill="var(--plot-positive)" />
           <line x1={300} x2={300} y1={5} y2={157} stroke="#adb9c8" />
           {[
             [worst, 49],
@@ -289,10 +289,10 @@ function Margins({ t, fmt }) {
                 x2={x(v)}
                 y1={y}
                 y2={y}
-                stroke={v > 0 ? 'var(--lime)' : '#ffc17d'}
+                stroke={v > 0 ? 'var(--lime)' : 'var(--plot-amber)'}
                 strokeWidth={4}
               />
-              <circle cx={x(v)} cy={y} r={6} fill={v > 0 ? 'var(--lime)' : '#ffc17d'} />
+              <circle cx={x(v)} cy={y} r={6} fill={v > 0 ? 'var(--lime)' : 'var(--plot-amber)'} />
               <text x={x(v)} y={y - 15} textAnchor={x(v) < 100 ? 'start' : x(v) > 500 ? 'end' : 'middle'}>
                 {fmt(v, 5)}
               </text>

@@ -66,15 +66,15 @@ function Wave({ lang: { t, fmt } }) {
           aria-label={t('Margini centrati e sovrapposti', 'Centered overlapping margins')}
         >
           <path d="M0 77 H500" stroke="#435268" strokeDasharray="4 5" />
-          {line(u, '#bdf982')}
-          {line(v, '#bca1ff')}
+          {line(u, 'var(--lime)')}
+          {line(v, 'var(--violet)')}
         </svg>
       ) : (
         <p>{trace ? t('Traccia non verificata', 'Unverified trace') : t('Caricamento…', 'Loading…')}</p>
       )}
       <p>
         <span style={{ color: 'var(--lime)' }}>{t('Margine', 'Margin')}</span> ·{' '}
-        <span style={{ color: '#bea4ff' }}>{t('Margine ritardato', 'Lagged margin')}</span> · {d.window} token
+        <span style={{ color: 'var(--violet)' }}>{t('Margine ritardato', 'Lagged margin')}</span> · {d.window} token
         {t('', 's')} {t('prima di', 'before')} {d.t}
       </p>
       <p>

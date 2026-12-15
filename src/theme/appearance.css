@@ -1,0 +1,78 @@
+:root {
+  --plot-bg: light-dark(#f4f6fa, #0a0c11);
+  --plot-ink: light-dark(#162237, #edf3ff);
+  --plot-positive: light-dark(#e5f4e7, #19271e);
+  --plot-cyan: light-dark(#006589, #55deff);
+  --plot-amber: light-dark(#904600, #ffc17d);
+  --plot-red: light-dark(#b23823, #ff8196);
+  --plot-pink: light-dark(#a22973, #f283b4);
+  --plot-gold: light-dark(#756100, #ffe05c);
+}
+:root[data-theme=light] {
+  color-scheme: light;
+  accent-color: var(--lime);
+}
+:root[data-theme=light] .brand img { filter: brightness(.43) saturate(2) hue-rotate(35deg); }
+:root[data-theme=light] :is(.hmPanel,.wsCard,.dbPaper,.dbSidebar) {
+  box-shadow: 0 2px 6px #22395706;
+}
+:root[data-theme=light] .view:has(canvas) {
+  color-scheme: dark;
+  color: #f1f3f8;
+}
+.bar .right .themeTrigger {
+  margin-right:-14px;
+  padding:0;
+  width:36px;
+  height:36px;
+  border-radius:10px;
+  color:inherit;
+  border:1px solid var(--edge);
+  background:var(--panel);
+}
+.bar .right .themeTrigger:is(:hover, :focus-visible) {
+  color:var(--lime);
+  border-color:currentColor;
+}
+#appearance {
+  position:fixed;
+  inset:auto;
+  width:180px;
+  margin:0;
+  padding:5px;
+  border:1px solid var(--edge);
+  border-radius:13px;
+  background:var(--panel);
+  color:inherit;
+  box-shadow:0 10px 32px light-dark(#15294724, #0006);
+}
+#appearance button {
+  width:100%;
+  min-height:40px;
+  padding-inline:11px;
+  justify-content:flex-start;
+  border-radius:8px;
+  color:inherit;
+  font-size:13px;
+  gap:10px;
+}
+#appearance button[aria-pressed=true] {
+  color:var(--lime);
+  background:color-mix(in srgb, currentColor 10%, transparent);
+}
+#appearance button:hover {background:color-mix(in srgb, currentColor 7%, transparent);}
+#appearance button:focus-visible {outline-offset:-2px;}
+#appearance button svg:nth-child(2) {margin-left:auto;width:16px;}
+@media (max-width:1100px) {
+  .bar .right:has(.themeTrigger) {gap:8px;}
+  .bar .right .themeTrigger {margin:0;}
+}
+@media (max-width:460px) {
+  .bar .right:has(.model) {gap:5px;}
+  .bar .right .model::before {display:none;}
+  .bar:has(.model) .brand {font-size:17px;}
+}
+@media (max-width:365px) {
+  .bar .right .language {padding-inline:7px;}
+  .bar:has(.model) .brand img {display:none;}
+}

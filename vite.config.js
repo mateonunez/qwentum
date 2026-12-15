@@ -1,3 +1,4 @@
+import { themeStyles } from './src/theme/palette.js'
 import { benchDashboard } from './server/benchDashboard.js'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -97,6 +98,7 @@ function localDashboard() {
 }
 
 export default defineConfig({
+  css: { postcss: { plugins: [themeStyles] } },
   plugins: [react(), localDashboard()],
   server: {
     // The dashboard polls atomic snapshots without reloading the laboratory.

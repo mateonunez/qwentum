@@ -4,7 +4,7 @@ import { timing, predict, change, matched } from './trajectory'
 import useReport from './useReport'
 import './trajectory.css'
 
-const palette = ['#70dfff', '#ad92ff', '#f9b578', '#f283b4', '#bdf982', '#ffe05c']
+const palette = ['var(--plot-cyan)', 'var(--violet)', 'var(--plot-amber)', 'var(--plot-pink)', 'var(--lime)', 'var(--plot-gold)']
 const itemName = (item) => (item.split === 'main' ? 'Main' : 'Diamond') + ' #' + item.id
 const number = (v, english) => (v > 0 ? '+' : '') + v.toFixed(3).replace('.', english ? '.' : ',')
 const phase = (v, t) => (v == null ? t('Originale', 'Original') : v + '°')
@@ -28,14 +28,14 @@ function Trace({ lines, t, title, fixed, cap }) {
           </text>
           <path
             d={'M36 ' + y(m) + 'h336'}
-            stroke={m ? '#343b47' : '#8592a7'}
+            stroke={m ? 'var(--edge)' : '#8592a7'}
             strokeDasharray={m ? '3 4' : undefined}
           />
         </g>
       ))}
       {[0, 256, 512, 768, 1024].map((v) => (
         <g key={v}>
-          <path d={'M' + x(v) + ' 19v150'} stroke="#ffffff0e" />
+          <path d={'M' + x(v) + ' 19v150'} stroke="var(--edge)" />
           <text x={x(v)} y="189" textAnchor="middle">
             {v}
           </text>
@@ -63,7 +63,7 @@ function Trace({ lines, t, title, fixed, cap }) {
                   cy={y(p.margin)}
                   r={l.predicted ? 2.3 : 3.1}
                   strokeWidth="1.3"
-                  fill={l.predicted ? '#12151d' : l.color}
+                  fill={l.predicted ? 'var(--panel)' : l.color}
                 />
               </g>
             ))}
@@ -231,10 +231,10 @@ function Comparison({ t, arms, labels, forecast }) {
 }
 
 const keyColors = {
-  earlier: '#74d7ff',
-  later: '#ffb473',
-  new: '#bdf982',
-  lost: '#ff8196',
+  earlier: 'var(--plot-cyan)',
+  later: 'var(--plot-amber)',
+  new: 'var(--lime)',
+  lost: 'var(--plot-red)',
   same: '#4f607b',
   none: '#292f3b',
 }
@@ -407,7 +407,7 @@ export default function Trajectories({ english }) {
     all.forEach((lines, j) =>
       lines.push({
         name: labels.at(-1),
-        color: '#edf3ff',
+        color: 'var(--plot-ink)',
         index: labels.length - 1,
         predicted: true,
         finished: true,
@@ -503,7 +503,7 @@ export default function Trajectories({ english }) {
           <button
             key={k}
             className={forecast && k === labels.length - 1 ? 'estimated' : ''}
-            style={{ '--ink': forecast && k === labels.length - 1 ? '#edf3ff' : palette[k] }}
+            style={{ '--ink': forecast && k === labels.length - 1 ? 'var(--plot-ink)' : palette[k] }}
             aria-pressed={!hidden.includes(k)}
             disabled={!(forecast && k === labels.length - 1) && !arms[k]}
             onClick={() => hide(hidden.includes(k) ? hidden.filter((x) => x !== k) : [...hidden, k])}

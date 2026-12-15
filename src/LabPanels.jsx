@@ -130,7 +130,7 @@ export function Params({ p, m, change, reset, help, english = true }) {
           <Field
             english={english}
             label={t('Colonna A', 'Column A')}
-            color="#55deff"
+            color="var(--plot-cyan)"
             max={511}
             value={p.a}
             skip={p.mode === 'mirror' ? undefined : p.b}
@@ -140,7 +140,7 @@ export function Params({ p, m, change, reset, help, english = true }) {
             <Field
               english={english}
               label={t('Colonna B', 'Column B')}
-              color="#ad8aff"
+              color="var(--violet)"
               max={511}
               value={p.b}
               skip={p.a}

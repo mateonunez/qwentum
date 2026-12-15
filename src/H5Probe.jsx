@@ -209,7 +209,7 @@ function StopTrace({ data, lang }) {
         <polyline
           points={trace.map((v, i) => x(i) + ',' + y(v)).join(' ')}
           fill="none"
-          stroke="#a8bdf7"
+          stroke="var(--plot-cyan)"
           strokeWidth="1.25"
           vectorEffect="non-scaling-stroke"
         />

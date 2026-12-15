@@ -15,7 +15,7 @@ import { changes, savings, stopSegments } from './futurePlane.js'
 import './future-lab.css'
 
 const { P101: priceData, P102: mix, P103: guard } = experiment
-const colors = ['var(--lime)', 'var(--violet)', '#ffc17d']
+const colors = ['var(--lime)', 'var(--violet)', 'var(--plot-amber)']
 function Plane({ t, caption, labels, ticks, xTitle, children, onPick }) {
   const x = (fraction) => 72 + fraction * 624
   return (
@@ -210,7 +210,7 @@ function Crossing({ t, fmt }) {
                 cx={x(pct / 100)}
                 cy={y(packed)}
                 r={6}
-                stroke="#10151b"
+                stroke="var(--plot-bg)"
                 strokeWidth="2"
                 fill={disagreement ? colors[2] : colors[0]}
               />

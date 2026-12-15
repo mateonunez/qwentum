@@ -30,6 +30,8 @@ Apri il [Laboratorio](http://127.0.0.1:4173/#lab/it) e poi [H16.1 sulla domanda 
 
 L’anteprima serve `dist/`. Lo stato «in esecuzione» può riferirsi al momento in cui è stato salvato il resoconto. Qui mancano lo storico privato, il flusso di token e le chiavi delle risposte. Il browser salva le bozze per origine, porta compresa. Esportale prima di cancellare i dati del sito.
 
+Dal pulsante del tema accanto alla lingua puoi scegliere Chiaro, Scuro (predefinito) o Sistema. Il browser ricorda la scelta in locale. Il grafico 3D mantiene uno sfondo scuro per il contrasto.
+
 ## Modificare l’app
 
 Con `npm run dev -- --host 127.0.0.1 --port 5173 --strictPort` l’app si aggiorna mentre modifichi i file. Parti dai [percorsi locali](../it.md#prima-visita). Puoi verificare separatamente i [calcoli](../../src/physics.js), i [confronti](../../src/home/model.js) e il [catalogo](../../scripts/docs.mjs).

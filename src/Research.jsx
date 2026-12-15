@@ -97,8 +97,8 @@ function Projection({ lang }) {
           <rect x={x(0)} width={x(16) - x(0)} height="148" fill="#bba7ff16" />
           <path d={'M0 ' + y(0) + 'H600'} stroke="#738099" strokeDasharray="4 5" />
           {curve(data, 'var(--lime)')}
-          {curve(raw.margins, '#ff9b83')}
-          <path d={'M' + x(at) + ' 0V148'} stroke="#ffffff70" strokeDasharray="3 4" />
+          {curve(raw.margins, 'var(--plot-red)')}
+          <path d={'M' + x(at) + ' 0V148'} stroke="var(--muted)" strokeDasharray="3 4" />
         </svg>
         <div className="rLegend">
           <span>t = {at}</span>

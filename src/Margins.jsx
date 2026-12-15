@@ -65,7 +65,7 @@ function Forecast({ f, runs, t, fmt }) {
               <polyline
                 key={i}
                 fill="none"
-                stroke={i ? '#bdf982' : '#55deff'}
+                stroke={i ? 'var(--lime)' : 'var(--plot-cyan)'}
                 strokeWidth="2"
                 vectorEffect="non-scaling-stroke"
                 points={v.map((a, j) => x(j) + ',' + y(a)).join(' ')}
@@ -76,7 +76,7 @@ function Forecast({ f, runs, t, fmt }) {
           {[c.rescue, c.safety].map((v, i) => (
             <i
               key={i}
-              style={{ left: x(phi) + '%', top: y(v[phi]) + '%', background: i ? '#bdf982' : '#55deff' }}
+              style={{ left: x(phi) + '%', top: y(v[phi]) + '%', background: i ? 'var(--lime)' : 'var(--plot-cyan)' }}
             />
           ))}
           <input

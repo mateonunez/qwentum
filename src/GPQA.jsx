@@ -41,7 +41,7 @@ function Sweep({ f, english, open, fmt }) {
             <path d="M0 50H100" stroke="#8591a5" strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />
             <polyline
               fill="none"
-              stroke="#55deff"
+              stroke="var(--plot-cyan)"
               strokeWidth="2"
               vectorEffect="non-scaling-stroke"
               points={curve.map((v, i) => x(i) + ',' + y(v)).join(' ')}

@@ -17,7 +17,7 @@ const maxBeta = 1.25
 const x = (b) => 42 + (432 * b) / maxBeta
 const y = (a) => 230 - 210 * a
 const coord = (e, b) => x(b) + ',' + y(boundary(e, b))
-const color = ['#bfa6ff', '#ffad8b', '#81ceff']
+const color = ['var(--violet)', 'var(--plot-amber)', 'var(--plot-cyan)']
 const signed = (fmt, v) => (v > 0 ? '+' : '') + fmt(v, 3)
 const stages = (t) => [
   ['H7.1', t('Vincoli in 2D', '2D constraints')],
@@ -82,7 +82,7 @@ function Plane({ lang, point, set }) {
             <g key={i}>
               <path
                 d={'M42 ' + y(i / 5) + ' H474 M' + x(i / 4) + ' 20 V230'}
-                stroke="#242b37"
+                stroke="var(--edge)"
                 strokeWidth="1"
               />
               <text x="32" y={y(i / 5) + 4} textAnchor="end">
@@ -125,7 +125,7 @@ function Plane({ lang, point, set }) {
             cx={x(b)}
             cy={y(a)}
             r="5.5"
-            stroke="#090b12"
+            stroke="var(--plot-bg)"
             fill={inBand && !third ? 'var(--lime)' : '#fff'}
           />
         </svg>
