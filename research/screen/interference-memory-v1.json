@@ -1,0 +1,835 @@
+{
+  "budget": [
+    {
+      "aligned": {
+        "checks": 1276,
+        "matched": 646,
+        "rejected": 1206,
+        "singles": 1049
+      },
+      "binary": {
+        "checks": 1221,
+        "matched": 700,
+        "rejected": 1142,
+        "singles": 1050
+      },
+      "minSuffix": 1,
+      "text": {
+        "checks": 1266,
+        "matched": 656,
+        "rejected": 1195,
+        "singles": 1049
+      }
+    },
+    {
+      "aligned": {
+        "checks": 456,
+        "matched": 470,
+        "rejected": 398,
+        "singles": 2045
+      },
+      "binary": {
+        "checks": 442,
+        "matched": 484,
+        "rejected": 378,
+        "singles": 2045
+      },
+      "minSuffix": 2,
+      "text": {
+        "checks": 452,
+        "matched": 474,
+        "rejected": 392,
+        "singles": 2045
+      }
+    },
+    {
+      "aligned": {
+        "checks": 144,
+        "matched": 257,
+        "rejected": 105,
+        "singles": 2570
+      },
+      "binary": {
+        "checks": 141,
+        "matched": 260,
+        "rejected": 100,
+        "singles": 2570
+      },
+      "minSuffix": 4,
+      "text": {
+        "checks": 143,
+        "matched": 258,
+        "rejected": 103,
+        "singles": 2570
+      }
+    },
+    {
+      "aligned": {
+        "checks": 49,
+        "matched": 106,
+        "rejected": 27,
+        "singles": 2816
+      },
+      "binary": {
+        "checks": 46,
+        "matched": 109,
+        "rejected": 23,
+        "singles": 2816
+      },
+      "minSuffix": 8,
+      "text": {
+        "checks": 49,
+        "matched": 106,
+        "rejected": 27,
+        "singles": 2816
+      }
+    }
+  ],
+  "controls": {
+    "ambiguous": {
+      "anchors": 889,
+      "policies": {
+        "aligned32": {
+          "exact": 44,
+          "gains": 15,
+          "losses": 12,
+          "matched": 443
+        },
+        "bag32": {
+          "exact": 38,
+          "gains": 11,
+          "losses": 14,
+          "matched": 438
+        },
+        "blockVote": {
+          "exact": 41,
+          "gains": 8,
+          "losses": 8,
+          "matched": 439
+        },
+        "cosine": {
+          "exact": 67,
+          "gains": 40,
+          "losses": 14,
+          "matched": 598
+        },
+        "nearestNorm": {
+          "exact": 40,
+          "gains": 17,
+          "losses": 18,
+          "matched": 432
+        },
+        "nextVote": {
+          "exact": 41,
+          "gains": 5,
+          "losses": 5,
+          "matched": 437
+        },
+        "recent": {
+          "exact": 41,
+          "gains": 0,
+          "losses": 0,
+          "matched": 449
+        },
+        "sign": {
+          "exact": 67,
+          "gains": 40,
+          "losses": 14,
+          "matched": 590
+        }
+      },
+      "reachable": 98
+    },
+    "beforeRepeated8": {
+      "anchors": 225,
+      "policies": {
+        "aligned32": {
+          "exact": 8,
+          "gains": 2,
+          "losses": 0,
+          "matched": 81
+        },
+        "bag32": {
+          "exact": 7,
+          "gains": 3,
+          "losses": 2,
+          "matched": 86
+        },
+        "blockVote": {
+          "exact": 5,
+          "gains": 0,
+          "losses": 1,
+          "matched": 68
+        },
+        "cosine": {
+          "exact": 9,
+          "gains": 5,
+          "losses": 2,
+          "matched": 109
+        },
+        "nearestNorm": {
+          "exact": 4,
+          "gains": 0,
+          "losses": 2,
+          "matched": 73
+        },
+        "nextVote": {
+          "exact": 5,
+          "gains": 0,
+          "losses": 1,
+          "matched": 74
+        },
+        "recent": {
+          "exact": 6,
+          "gains": 0,
+          "losses": 0,
+          "matched": 77
+        },
+        "sign": {
+          "exact": 11,
+          "gains": 7,
+          "losses": 2,
+          "matched": 110
+        }
+      },
+      "reachable": 13
+    },
+    "compressed": {
+      "bits": 256,
+      "maxExact": 71,
+      "meanExact": 64.03125,
+      "minExact": 56,
+      "subsets": 32
+    },
+    "cosineOnly": 3,
+    "lagged": {
+      "anchors": 879,
+      "policies": {
+        "lag0": {
+          "exact": 67,
+          "gains": 40,
+          "losses": 13,
+          "matched": 583
+        },
+        "lag1": {
+          "exact": 53,
+          "gains": 33,
+          "losses": 20,
+          "matched": 518
+        },
+        "lag2": {
+          "exact": 45,
+          "gains": 27,
+          "losses": 22,
+          "matched": 471
+        },
+        "lag4": {
+          "exact": 41,
+          "gains": 23,
+          "losses": 22,
+          "matched": 425
+        },
+        "lag8": {
+          "exact": 40,
+          "gains": 14,
+          "losses": 14,
+          "matched": 416
+        },
+        "recent": {
+          "exact": 40,
+          "gains": 0,
+          "losses": 0,
+          "matched": 437
+        }
+      },
+      "reachable": 97
+    },
+    "seed": 74112,
+    "shuffled": [
+      {
+        "affected": {
+          "changed": 889,
+          "shuffledExact": 33.875,
+          "signExact": 67
+        },
+        "ageBin": 0,
+        "atLeastSign": 0,
+        "maxExact": 44,
+        "meanExact": 33.875,
+        "minExact": 23
+      },
+      {
+        "affected": {
+          "changed": 351,
+          "shuffledExact": 14.7265625,
+          "signExact": 24
+        },
+        "ageBin": 32,
+        "atLeastSign": 0,
+        "maxExact": 66,
+        "meanExact": 57.7265625,
+        "minExact": 50
+      }
+    ],
+    "shuffles": 128,
+    "signNetByPrompt": [
+      5,
+      4,
+      2,
+      6,
+      10,
+      -1
+    ],
+    "signOnly": 3
+  },
+  "family": "interference-memory-v1",
+  "observations": "3058f3cd830bac1c5367508f22ca4f7b13d6c57d37fcbdcb6bfb8ae7430784e4",
+  "plan": "8cdd47c63760fee2a5220f4501e0fefa22d3dfaf8f61bbc29c4abfa0660d11a6",
+  "readout": {
+    "ambiguous": 889,
+    "anchors": 2947,
+    "eligible": 1919,
+    "novel": 2542,
+    "outsideSuffix": 2671,
+    "policies": {
+      "binary": {
+        "ambiguousFull": 67,
+        "attempts": 1221,
+        "full": 245,
+        "fullPerPrompt": [
+          31,
+          44,
+          7,
+          83,
+          61,
+          19
+        ],
+        "gainsVsBinary": 0,
+        "lossesVsBinary": 0,
+        "novelFull": 0,
+        "novelOffers": 0,
+        "offers": 1919,
+        "outsideSuffixFull": 0,
+        "prefix": 1810,
+        "rounds": 2249,
+        "roundsPerPrompt": [
+          391,
+          377,
+          369,
+          328,
+          370,
+          414
+        ]
+      },
+      "fallbackMean": {
+        "ambiguousFull": 67,
+        "attempts": 2203,
+        "full": 250,
+        "fullPerPrompt": [
+          32,
+          46,
+          7,
+          84,
+          62,
+          19
+        ],
+        "gainsVsBinary": 5,
+        "lossesVsBinary": 0,
+        "novelFull": 0,
+        "novelOffers": 0,
+        "offers": 2947,
+        "outsideSuffixFull": 5,
+        "prefix": 1886,
+        "rounds": 2203,
+        "roundsPerPrompt": [
+          385,
+          368,
+          361,
+          321,
+          361,
+          407
+        ]
+      },
+      "frequency": {
+        "ambiguousFull": 41,
+        "attempts": 1278,
+        "full": 219,
+        "fullPerPrompt": [
+          25,
+          38,
+          5,
+          74,
+          57,
+          20
+        ],
+        "gainsVsBinary": 14,
+        "lossesVsBinary": 40,
+        "novelFull": 0,
+        "novelOffers": 0,
+        "offers": 1919,
+        "outsideSuffixFull": 0,
+        "prefix": 1659,
+        "rounds": 2306,
+        "roundsPerPrompt": [
+          409,
+          384,
+          379,
+          337,
+          378,
+          419
+        ]
+      },
+      "globalBinary": {
+        "ambiguousFull": 54,
+        "attempts": 2286,
+        "full": 229,
+        "fullPerPrompt": [
+          21,
+          36,
+          5,
+          80,
+          68,
+          19
+        ],
+        "gainsVsBinary": 19,
+        "lossesVsBinary": 35,
+        "novelFull": 0,
+        "novelOffers": 0,
+        "offers": 2947,
+        "outsideSuffixFull": 19,
+        "prefix": 1696,
+        "rounds": 2286,
+        "roundsPerPrompt": [
+          400,
+          382,
+          382,
+          331,
+          375,
+          416
+        ]
+      },
+      "globalMean": {
+        "ambiguousFull": 46,
+        "attempts": 2290,
+        "full": 214,
+        "fullPerPrompt": [
+          22,
+          33,
+          3,
+          79,
+          61,
+          16
+        ],
+        "gainsVsBinary": 18,
+        "lossesVsBinary": 49,
+        "novelFull": 0,
+        "novelOffers": 0,
+        "offers": 2947,
+        "outsideSuffixFull": 17,
+        "prefix": 1631,
+        "rounds": 2290,
+        "roundsPerPrompt": [
+          398,
+          386,
+          383,
+          333,
+          374,
+          416
+        ]
+      },
+      "globalSum": {
+        "ambiguousFull": 39,
+        "attempts": 2465,
+        "full": 143,
+        "fullPerPrompt": [
+          14,
+          27,
+          7,
+          30,
+          50,
+          15
+        ],
+        "gainsVsBinary": 22,
+        "lossesVsBinary": 124,
+        "novelFull": 0,
+        "novelOffers": 0,
+        "offers": 2947,
+        "outsideSuffixFull": 18,
+        "prefix": 1019,
+        "rounds": 2465,
+        "roundsPerPrompt": [
+          425,
+          407,
+          396,
+          389,
+          409,
+          439
+        ]
+      },
+      "latest": {
+        "ambiguousFull": 41,
+        "attempts": 1266,
+        "full": 219,
+        "fullPerPrompt": [
+          26,
+          40,
+          5,
+          77,
+          51,
+          20
+        ],
+        "gainsVsBinary": 14,
+        "lossesVsBinary": 40,
+        "novelFull": 0,
+        "novelOffers": 0,
+        "offers": 1919,
+        "outsideSuffixFull": 0,
+        "prefix": 1669,
+        "rounds": 2294,
+        "roundsPerPrompt": [
+          406,
+          379,
+          377,
+          336,
+          377,
+          419
+        ]
+      },
+      "positionFrequency": {
+        "ambiguousFull": 35,
+        "attempts": 1277,
+        "full": 213,
+        "fullPerPrompt": [
+          24,
+          37,
+          5,
+          72,
+          56,
+          19
+        ],
+        "gainsVsBinary": 12,
+        "lossesVsBinary": 44,
+        "novelFull": 0,
+        "novelOffers": 274,
+        "offers": 1919,
+        "outsideSuffixFull": 0,
+        "prefix": 1644,
+        "rounds": 2305,
+        "roundsPerPrompt": [
+          406,
+          388,
+          377,
+          338,
+          378,
+          418
+        ]
+      },
+      "positionSum": {
+        "ambiguousFull": 42,
+        "attempts": 1250,
+        "full": 220,
+        "fullPerPrompt": [
+          26,
+          39,
+          6,
+          75,
+          57,
+          17
+        ],
+        "gainsVsBinary": 3,
+        "lossesVsBinary": 28,
+        "novelFull": 0,
+        "novelOffers": 260,
+        "offers": 1919,
+        "outsideSuffixFull": 0,
+        "prefix": 1707,
+        "rounds": 2278,
+        "roundsPerPrompt": [
+          395,
+          386,
+          373,
+          331,
+          373,
+          420
+        ]
+      },
+      "suffixMean": {
+        "ambiguousFull": 62,
+        "attempts": 1226,
+        "full": 240,
+        "fullPerPrompt": [
+          30,
+          44,
+          7,
+          81,
+          60,
+          18
+        ],
+        "gainsVsBinary": 0,
+        "lossesVsBinary": 5,
+        "novelFull": 0,
+        "novelOffers": 0,
+        "offers": 1919,
+        "outsideSuffixFull": 0,
+        "prefix": 1792,
+        "rounds": 2254,
+        "roundsPerPrompt": [
+          392,
+          378,
+          370,
+          329,
+          370,
+          415
+        ]
+      },
+      "suffixSum": {
+        "ambiguousFull": 62,
+        "attempts": 1237,
+        "full": 240,
+        "fullPerPrompt": [
+          29,
+          42,
+          7,
+          81,
+          62,
+          19
+        ],
+        "gainsVsBinary": 5,
+        "lossesVsBinary": 10,
+        "novelFull": 0,
+        "novelOffers": 0,
+        "offers": 1919,
+        "outsideSuffixFull": 0,
+        "prefix": 1778,
+        "rounds": 2265,
+        "roundsPerPrompt": [
+          396,
+          381,
+          371,
+          328,
+          373,
+          416
+        ]
+      }
+    },
+    "positionalNovelReach": 4
+  },
+  "replay": {
+    "ambiguous": {
+      "anchors": 889,
+      "binaryExact": 67,
+      "binaryMatched": 590,
+      "eligible": 889,
+      "gained": 40,
+      "lost": 14,
+      "textExact": 41,
+      "textMatched": 449
+    },
+    "coverage": {
+      "chainable": 13,
+      "longest": 22,
+      "novel": 2542,
+      "unrestrictedPairs": 111
+    },
+    "dimensions": 2048,
+    "early": {
+      "anchors": 2203,
+      "binaryExact": 172,
+      "binaryMatched": 1241,
+      "eligible": 1350,
+      "gained": 25,
+      "lost": 6,
+      "textExact": 153,
+      "textMatched": 1150
+    },
+    "ends": [
+      513,
+      513,
+      454,
+      513,
+      513,
+      513
+    ],
+    "example": {
+      "donors": [
+        {
+          "agreement": 1488,
+          "end": 44,
+          "matched": 0
+        },
+        {
+          "agreement": 1848,
+          "end": 59,
+          "matched": 4
+        },
+        {
+          "agreement": 1520,
+          "end": 105,
+          "matched": 0
+        }
+      ],
+      "end": 149,
+      "prompt": "D5",
+      "suffix": 13
+    },
+    "horizon": 4,
+    "late": {
+      "anchors": 744,
+      "binaryExact": 73,
+      "binaryMatched": 569,
+      "eligible": 569,
+      "gained": 15,
+      "lost": 8,
+      "textExact": 66,
+      "textMatched": 519
+    },
+    "nonOverlap": {
+      "binary": {
+        "attempts": 1221,
+        "fullRounds": 2271,
+        "histogram": [
+          886,
+          163,
+          58,
+          35,
+          79
+        ],
+        "rounds": 2249,
+        "singles": 1028,
+        "tail": 2,
+        "tailSingles": 22
+      },
+      "binaryPremiumAtUnitText": 0.036855036855036855,
+      "fullBinaryPremiumAtUnitText": 0.036036036036036036,
+      "fullPositions": 2971,
+      "fullSavedRounds": 44,
+      "fullSerialBreakEven": 1.5733005733005734,
+      "savedRounds": 45,
+      "serialBreakEven": 1.5716625716625716,
+      "text": {
+        "attempts": 1266,
+        "fullRounds": 2315,
+        "histogram": [
+          954,
+          148,
+          55,
+          38,
+          71
+        ],
+        "rounds": 2294,
+        "singles": 1028,
+        "tail": 3,
+        "tailSingles": 21
+      }
+    },
+    "overall": {
+      "anchors": 2947,
+      "binaryExact": 245,
+      "binaryMatched": 1810,
+      "eligible": 1919,
+      "gained": 40,
+      "lost": 14,
+      "textExact": 219,
+      "textMatched": 1669
+    },
+    "perPrompt": [
+      {
+        "anchors": 501,
+        "binaryExact": 31,
+        "binaryMatched": 265,
+        "binaryRounds": 391,
+        "binaryTail": 0,
+        "eligible": 329,
+        "gained": 5,
+        "lost": 0,
+        "prompt": "D1",
+        "textExact": 26,
+        "textMatched": 229,
+        "textRounds": 406,
+        "textTail": 0
+      },
+      {
+        "anchors": 501,
+        "binaryExact": 44,
+        "binaryMatched": 323,
+        "binaryRounds": 377,
+        "binaryTail": 2,
+        "eligible": 330,
+        "gained": 5,
+        "lost": 1,
+        "prompt": "D2",
+        "textExact": 40,
+        "textMatched": 306,
+        "textRounds": 379,
+        "textTail": 2
+      },
+      {
+        "anchors": 442,
+        "binaryExact": 7,
+        "binaryMatched": 135,
+        "binaryRounds": 369,
+        "binaryTail": 0,
+        "eligible": 258,
+        "gained": 3,
+        "lost": 1,
+        "prompt": "D3",
+        "textExact": 5,
+        "textMatched": 119,
+        "textRounds": 377,
+        "textTail": 0
+      },
+      {
+        "anchors": 501,
+        "binaryExact": 83,
+        "binaryMatched": 517,
+        "binaryRounds": 328,
+        "binaryTail": 0,
+        "eligible": 369,
+        "gained": 16,
+        "lost": 10,
+        "prompt": "D4",
+        "textExact": 77,
+        "textMatched": 494,
+        "textRounds": 336,
+        "textTail": 1
+      },
+      {
+        "anchors": 501,
+        "binaryExact": 61,
+        "binaryMatched": 383,
+        "binaryRounds": 370,
+        "binaryTail": 0,
+        "eligible": 321,
+        "gained": 10,
+        "lost": 0,
+        "prompt": "D5",
+        "textExact": 51,
+        "textMatched": 341,
+        "textRounds": 377,
+        "textTail": 0
+      },
+      {
+        "anchors": 501,
+        "binaryExact": 19,
+        "binaryMatched": 187,
+        "binaryRounds": 414,
+        "binaryTail": 0,
+        "eligible": 312,
+        "gained": 1,
+        "lost": 2,
+        "prompt": "D6",
+        "textExact": 20,
+        "textMatched": 180,
+        "textRounds": 419,
+        "textTail": 0
+      }
+    ]
+  },
+  "sources": {
+    "interference_controls.py": "451955cef779c3f58da6b25763cabfce39015b46b3f0a30a77306f1beca757d9",
+    "interference_memory.py": "5f239510d2d0539a080ead094981333825fd1841f06657818bf24ee24c4bde80",
+    "interference_readout.py": "91b2b654ce6da3241ec0a925c4700ab73449e43071050706aae4df5413255155",
+    "interference_study.py": "892c7b45be59e6a9cbff3142092d7cb651c036c75a44d92cb05b2dfaf8526f93"
+  },
+  "split": "development"
+}

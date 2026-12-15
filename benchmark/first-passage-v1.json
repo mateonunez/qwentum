@@ -1,0 +1,91 @@
+{
+  "revision": "P116.v1",
+  "family": "first-passage-susceptibility-v1",
+  "split": "development",
+  "parents": [
+    "H37",
+    "H16.3",
+    "P112"
+  ],
+  "primary": "Rank next-step correctness flips within each question by current pre-CLOSE susceptibility. Valid adjacent pairs only, no interpolation.",
+  "epsilon": 0.000001,
+  "controls": [
+    "motion",
+    "inverseGap",
+    "constant"
+  ],
+  "decision": "Require three informative questions in one lane and higher mean within-question concordance than each control even when omitting any one informative question. Otherwise hold for sparse data or drop on failure. No promotion.",
+  "decoder": "Qwen4 Compact, Original matrix and Q8 head, greedy High. Replay each shared prefix, force one CLOSE, then suppress CLOSE. Match all anchor hashes and grades before probing interiors.",
+  "sources": {
+    "public/dimension-short-queue.json": "8537156800b234c998ad35d0c937d5dc6dcfd5df16f04a69a5487980441ef0d1",
+    "public/dimension-gpqa-focus-v1.json": "bddb67a3ee8266f5ea5fe48dabd8bf241dfd7b6fb76de1d053fc94e1739686ac",
+    "public/dimension-gpqa-temporal-v1.json": "8bdb82ee41feafeba6bede4e355b6d293e85bb65807c14efb8c17d0b8061a5c9",
+    "public/dimension-gpqa-temporal-v2.json": "5be98bb6d03d09e63bb6558faa89d7932d6d56a0485f9d08b751d7a404870985",
+    "public/dimension-gpqa-temporal-v3.json": "57f921dfa5f429ff037fea5a1720eedce0acb8ab4a3d037f84166ace07acd84f",
+    "benchmark/unified-plan.json": "a1951da038a4cc2f24c0e0c9e404f314b86a4eb598e0b4c768143dc9c3a7e1f2",
+    "benchmark/unified-budget.json": "56ce52eb3a0fed2156ab06d2f416674f0360e8e1a8dca3e74d6bb56507095e0e"
+  },
+  "windows": [
+    {
+      "lane": "short",
+      "question": 30,
+      "start": 237,
+      "anchors": [
+        "H16.3",
+        "H31"
+      ]
+    },
+    {
+      "lane": "long",
+      "question": 44,
+      "start": 789,
+      "anchors": [
+        "H16.5",
+        null,
+        null,
+        "H38.2"
+      ]
+    },
+    {
+      "lane": "long",
+      "question": 49,
+      "start": 241,
+      "anchors": [
+        "H16.3",
+        null,
+        null,
+        "H37"
+      ]
+    },
+    {
+      "lane": "long",
+      "question": 70,
+      "start": 590,
+      "anchors": [
+        "H16.2",
+        null,
+        "H31.4",
+        "H37"
+      ]
+    },
+    {
+      "lane": "long",
+      "question": 91,
+      "start": 113,
+      "anchors": [
+        "H31.4",
+        "H37"
+      ]
+    },
+    {
+      "lane": "long",
+      "question": 94,
+      "start": 408,
+      "anchors": [
+        "H16.3",
+        null,
+        "H16.4"
+      ]
+    }
+  ]
+}
