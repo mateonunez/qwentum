@@ -1,0 +1,300 @@
+{
+  "source": "2818dee3df34a586d82d0d7c45376dfc06790f80cbbe1c04d02726efe6a3526d",
+  "protocol": "e06d160baab937397969256900f08499db5509289780ac75c108947e07fc2b6b",
+  "grades": "bcfecde9c1c350113663b4c66f0604c0f1406a248dacb7b449e9053341fee4f9",
+  "policy": "48a98abf305876582ca31f647bbf81f77bbeba1c0bb3996b81ece494a222556f",
+  "arms": [
+    "Original"
+  ],
+  "panels": {
+    "H1": [
+      {
+        "suite": "gpqa-short",
+        "matched": 11,
+        "expected": 11,
+        "decision": "hold",
+        "lost": 0,
+        "newWrong": 0,
+        "newInvalid": 0,
+        "newUnfinished": 0,
+        "longLoops": 0,
+        "shortPatterns": 0,
+        "reasoningSavings": 0.2609443402126329,
+        "tokenSavings": 0.2596917328351238,
+        "activeSavings": -0.2506219981775861,
+        "failed": [
+          "activeSavings"
+        ]
+      },
+      {
+        "suite": "gpqa-long",
+        "matched": 20,
+        "expected": 20,
+        "decision": "hold",
+        "lost": 2,
+        "newWrong": 1,
+        "newInvalid": 2,
+        "newUnfinished": 0,
+        "longLoops": 0,
+        "shortPatterns": 0,
+        "reasoningSavings": 0.16197738627399416,
+        "tokenSavings": 0.160735664092999,
+        "activeSavings": 0.03231359128655209,
+        "failed": [
+          "lost",
+          "newWrong",
+          "newInvalid",
+          "activeSavings"
+        ]
+      }
+    ],
+    "H2": [
+      {
+        "suite": "gpqa-short",
+        "matched": 11,
+        "expected": 11,
+        "decision": "hold",
+        "lost": 0,
+        "newWrong": 0,
+        "newInvalid": 0,
+        "newUnfinished": 0,
+        "longLoops": 0,
+        "shortPatterns": 0,
+        "reasoningSavings": 0.26125703564727953,
+        "tokenSavings": 0.2600031138097463,
+        "activeSavings": -0.2126505283650757,
+        "failed": [
+          "activeSavings"
+        ]
+      },
+      {
+        "suite": "gpqa-long",
+        "matched": 20,
+        "expected": 20,
+        "decision": "hold",
+        "lost": 1,
+        "newWrong": 2,
+        "newInvalid": 1,
+        "newUnfinished": 0,
+        "longLoops": 0,
+        "shortPatterns": 0,
+        "reasoningSavings": 0.2305723551582084,
+        "tokenSavings": 0.23069315520083278,
+        "activeSavings": 0.15954672063019282,
+        "failed": [
+          "lost",
+          "newWrong",
+          "newInvalid"
+        ]
+      }
+    ],
+    "H3": [
+      {
+        "suite": "gpqa-short",
+        "matched": 11,
+        "expected": 11,
+        "decision": "hold",
+        "lost": 0,
+        "newWrong": 0,
+        "newInvalid": 0,
+        "newUnfinished": 0,
+        "longLoops": 0,
+        "shortPatterns": 0,
+        "reasoningSavings": 0.26125703564727953,
+        "tokenSavings": 0.2600031138097463,
+        "activeSavings": -0.16681106420077563,
+        "failed": [
+          "activeSavings"
+        ]
+      },
+      {
+        "suite": "gpqa-long",
+        "matched": 20,
+        "expected": 20,
+        "decision": "hold",
+        "lost": 2,
+        "newWrong": 2,
+        "newInvalid": 2,
+        "newUnfinished": 0,
+        "longLoops": 0,
+        "shortPatterns": 0,
+        "reasoningSavings": 0.22743448154965373,
+        "tokenSavings": 0.22215667563112695,
+        "activeSavings": 0.13986593091518806,
+        "failed": [
+          "lost",
+          "newWrong",
+          "newInvalid"
+        ]
+      }
+    ],
+    "H16.3": [
+      {
+        "suite": "gpqa-short",
+        "matched": 11,
+        "expected": 11,
+        "decision": "hold",
+        "lost": 0,
+        "newWrong": 3,
+        "newInvalid": 1,
+        "newUnfinished": 0,
+        "longLoops": 0,
+        "shortPatterns": 0,
+        "reasoningSavings": 0.5548780487804879,
+        "tokenSavings": 0.5299704188074108,
+        "activeSavings": -0.07948227431710131,
+        "failed": [
+          "newWrong",
+          "newInvalid",
+          "activeSavings"
+        ]
+      },
+      {
+        "suite": "gpqa-long",
+        "matched": 20,
+        "expected": 20,
+        "decision": "hold",
+        "lost": 3,
+        "newWrong": 8,
+        "newInvalid": 2,
+        "newUnfinished": 0,
+        "longLoops": 0,
+        "shortPatterns": 0,
+        "reasoningSavings": 0.8142343763695328,
+        "tokenSavings": 0.8069922789971371,
+        "activeSavings": 0.7702252704819701,
+        "failed": [
+          "lost",
+          "newWrong",
+          "newInvalid"
+        ]
+      }
+    ],
+    "H37": [
+      {
+        "suite": "gpqa-short",
+        "matched": 11,
+        "expected": 11,
+        "decision": "hold",
+        "lost": 1,
+        "newWrong": 3,
+        "newInvalid": 2,
+        "newUnfinished": 0,
+        "longLoops": 0,
+        "shortPatterns": 0,
+        "reasoningSavings": 0.4943714821763602,
+        "tokenSavings": 0.47361046240074733,
+        "activeSavings": -0.20014738630045503,
+        "failed": [
+          "lost",
+          "newWrong",
+          "newInvalid",
+          "activeSavings"
+        ]
+      },
+      {
+        "suite": "gpqa-long",
+        "matched": 20,
+        "expected": 20,
+        "decision": "hold",
+        "lost": 3,
+        "newWrong": 6,
+        "newInvalid": 3,
+        "newUnfinished": 0,
+        "longLoops": 0,
+        "shortPatterns": 0,
+        "reasoningSavings": 0.7278464370234026,
+        "tokenSavings": 0.7164743645354386,
+        "activeSavings": 0.696105118063707,
+        "failed": [
+          "lost",
+          "newWrong",
+          "newInvalid"
+        ]
+      }
+    ],
+    "H16.2": [
+      {
+        "suite": "gpqa-short",
+        "matched": 11,
+        "expected": 11,
+        "decision": "hold",
+        "lost": 0,
+        "newWrong": 3,
+        "newInvalid": 1,
+        "newUnfinished": 0,
+        "longLoops": 0,
+        "shortPatterns": 0,
+        "reasoningSavings": 0.5026579111944965,
+        "tokenSavings": 0.4835746535886657,
+        "activeSavings": -0.10172007412010564,
+        "failed": [
+          "newWrong",
+          "newInvalid",
+          "activeSavings"
+        ]
+      },
+      {
+        "suite": "gpqa-long",
+        "matched": 20,
+        "expected": 20,
+        "decision": "hold",
+        "lost": 0,
+        "newWrong": 5,
+        "newInvalid": 3,
+        "newUnfinished": 0,
+        "longLoops": 0,
+        "shortPatterns": 0,
+        "reasoningSavings": 0.6779559996493996,
+        "tokenSavings": 0.6720916110002603,
+        "activeSavings": 0.6481406757243231,
+        "failed": [
+          "newWrong",
+          "newInvalid"
+        ]
+      }
+    ],
+    "H29": [
+      {
+        "suite": "gpqa-short",
+        "matched": 11,
+        "expected": 11,
+        "decision": "hold",
+        "lost": 0,
+        "newWrong": 3,
+        "newInvalid": 0,
+        "newUnfinished": 0,
+        "longLoops": 0,
+        "shortPatterns": 0,
+        "reasoningSavings": 0.5858348968105065,
+        "tokenSavings": 0.5821267320566713,
+        "activeSavings": -0.02536074254964804,
+        "failed": [
+          "newWrong",
+          "activeSavings"
+        ]
+      },
+      {
+        "suite": "gpqa-long",
+        "matched": 20,
+        "expected": 20,
+        "decision": "hold",
+        "lost": 2,
+        "newWrong": 7,
+        "newInvalid": 2,
+        "newUnfinished": 0,
+        "longLoops": 0,
+        "shortPatterns": 0,
+        "reasoningSavings": 0.7422210535542115,
+        "tokenSavings": 0.7411468725600763,
+        "activeSavings": 0.7134204928028252,
+        "failed": [
+          "lost",
+          "newWrong",
+          "newInvalid"
+        ]
+      }
+    ]
+  },
+  "digest": "dd73757483034fda6620e1b252d4ebfa44caefa9702ad3b6858597fff4eb2610"
+}
