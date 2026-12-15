@@ -1,15 +1,21 @@
 # From a proposal to a benchmark
 
-[Italiano](it/decisioni.md) · [Home → Decisions](http://127.0.0.1:5173/#home/decisions/en) · [Evening plan](evening.md) · [Agent contract](../research/SCOUT.md)
+[Current workflow](grouped-gpqa.md) · Short, selected Long and the 128K task pilot. Prior plans remain available.
+
+[Italiano](it/decisioni.md) · [Home → Decisions](http://127.0.0.1:5173/#home/decisions/en) · [Archived evening plan](evening.md) · [Agent contract](../research/SCOUT.md)
 
 **Start with the decision that would change your next experiment.** Does a method fix a wrong answer, avoid an invalid response, save work or reproduce the same output faster? Each claim needs its own control. The plan stays fixed when a new idea arrives.
 
 ## Research and screening
 
 1. **Research.** Search by code, name, mechanism or source. Filter by origin and status. A research agent supplies a bilingual note with a prediction, cost, control and falsifier. The reviewer binds a decision to that exact revision. Only a development decision opens a prefilled draft. Keep a proposal, a replay and a registered hypothesis distinct. [Local instructions](../research/SCOUT.md).
-2. **GPQA results.** Inspect the [paired decision](http://127.0.0.1:5173/#home/decisions/gpqa/en) for both panels. The [previous selection](../benchmark/ud-selection-v2.json) covers Original and seven variants. None cleared all [transfer criteria](../benchmark/bench-ud-transfer-v1.json) on both panels. H16.2 preserved correct answers but introduced three new wrong answers on Short and five on Long. A higher total can hide regressions.
-3. **Next screen.** [P112](future-gpqa.md) compares H39 and H39.1 with their respective parents H37 and H29, masking controls and Original. Seven configurations across 11 Short and 20 Long questions give 217 trials. Wait for all 217. Compare restored formatting on the **same invalid parent answers** with masking. Require at least two recoveries, a strict advantage over masking and no lost parent correct answers. A readable wrong answer still counts as wrong.
-4. **Review for replication.** Look for at least two explicit wrong-to-correct changes against the parent and at most 10% extra active time on each panel. Home also checks for loops, lost correct answers and new wrong, invalid or unfinished answers against all three comparisons. A format-only result stays isolated. This [interpretation](../src/home/screenReview.js) leaves the sealed run and grading unchanged.
+2. Open **Add to Short** on an admitted contract. On [Short, Long and official plans](grouped-gpqa.md), check the latest paired evidence for each version, change the roster and save a new round. A manual addition stays visible. Selecting a version never grants execution or confirmation.
+
+## Earlier comparisons in the Archive
+
+1. **GPQA results.** Inspect the [paired decision](http://127.0.0.1:5173/#home/decisions/gpqa/en) for both panels. The [previous selection](../benchmark/ud-selection-v2.json) covers Original and seven variants. None cleared all [transfer criteria](../benchmark/bench-ud-transfer-v1.json) on both panels. H16.2 preserved correct answers but introduced three new wrong answers on Short and five on Long. A higher total can hide regressions.
+2. **P112 design.** [P112](future-gpqa.md) compares H39 and H39.1 with their respective parents H37 and H29, masking controls and Original. Seven configurations across 11 Short and 20 Long questions give 217 trials. The original P112 analysis needs all 217. Its pending trials do not block a separately reviewed group. Compare restored formatting on the **same invalid parent answers** with masking. Require at least two recoveries, a strict advantage over masking and no lost parent correct answers. A readable wrong answer still counts as wrong.
+3. **Review for replication.** Look for at least two explicit wrong-to-correct changes against the parent and at most 10% extra active time on each panel. Home also checks for loops, lost correct answers and new wrong, invalid or unfinished answers against all three comparisons. A format-only result stays isolated. This [interpretation](../src/home/screenReview.js) leaves the sealed run and grading unchanged.
 
 ## Independent confirmation
 

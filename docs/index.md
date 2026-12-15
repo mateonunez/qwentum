@@ -4,15 +4,17 @@
 
 | I want to… | Start here |
 | --- | --- |
-| Decide which ideas need another test | [Decisions](decisions.md) · [Evening plan](evening.md) · [Research agent handoff](../research/SCOUT.md) |
+| Edit a roster, repeat a panel or nominate a method | [Grouped GPQA and the 128K plan](grouped-gpqa.md) · [Short](http://127.0.0.1:5173/#home/ud-round-short/plan/en) · [Long](http://127.0.0.1:5173/#home/ud-round-long/plan/en) |
+| Decide which ideas need another test | [Decisions](decisions.md) · [Archived evening plan](evening.md) · [Research agent handoff](../research/SCOUT.md) |
 | Reproduce a hypothesis visually | [Lab](http://127.0.0.1:5173/#lab/en) · [Reading a graph and saving a revision](HYPOTHESES.md#lab-contract) |
 | Inspect how one token changes a forced answer | [P116 protocol and results](../research/screen/FIRST-PASSAGE.md) · [Interactive Lab](http://127.0.0.1:5173/#lab/view/P116/en) |
 | Read the measured native results | [Sampler sensitivity, P118 exits and P117 sequence checks](../research/screen/NATIVE-STUDY.md) |
-| Find a run | [Overview](http://127.0.0.1:5173/#home/live/en) · [GPQA screening](http://127.0.0.1:5173/#home/ud-future/en) · [Official benchmarks](http://127.0.0.1:5173/#home/ud-tasks/en) |
+| Find a run | [Overview](http://127.0.0.1:5173/#home/live/en) · [GPQA screening](http://127.0.0.1:5173/#home/ud-round/en) · [Archive](http://127.0.0.1:5173/#archivio/en) · [Official benchmarks](http://127.0.0.1:5173/#home/official/en) |
 | Estimate the cost of a larger budget | [Original at 64K, 128K and 256K](benchmarks.md#budget-for-original) |
 | Review the Future GPQA comparison | [P112 on H37 and H29, controls and P106](future-gpqa.md) · [Home](http://127.0.0.1:5173/#home/ud-future/en) |
 | Choose a continuation when text repeats | [P117 · Interference Memory](../research/screen/INTERFERENCE-MEMORY.md) · [Lab](http://127.0.0.1:5173/#lab/future/P117/en) · [Separate audit of forced answers](../research/screen/UD-DRAW-AUDIT.md) |
 | Decide whether to stop reasoning early | [P118 · Semantic Convergence](../research/screen/SEMANTIC-CONVERGENCE.md) · [First decisions, H2 and calibration](http://127.0.0.1:5173/#lab/future/P118/en) |
+| Compare the first differing token | [P119 · First Divergence](../research/screen/FIRST-DIVERGENCE.md) · [Interactive replay](http://127.0.0.1:5173/#lab/view/P119/en) |
 | Draft a comparison without running a model | [Local plans](http://127.0.0.1:5173/#home/plans/en) · [Add a registered edit](benchmarks.md#add-a-registered-hypothesis) |
 | Screen a new or measured hypothesis | [GPQA screening](gpqa-screening.md) · [New hypothesis](http://127.0.0.1:5173/#home/gpqa/create/en) · [New variant](http://127.0.0.1:5173/#home/gpqa/new/en) · [Live](http://127.0.0.1:5173/#home/gpqa/runs/en) · [Compare H37](http://127.0.0.1:5173/#home/gpqa/H37/en) |
 | Trace a paper to a proposal | [Research and sources](http://127.0.0.1:5173/#hypotheses/research/en) · [Worked example](benchmarks.md#from-a-paper-to-a-proposal) |

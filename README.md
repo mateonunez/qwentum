@@ -40,16 +40,18 @@ On a [prepared operator Mac](docs/gpqa-screening.md), **Check plan** rebuilds th
 
 ## Plan a comparison
 
-[Home → Decisions](http://127.0.0.1:5173/#home/decisions/en) follows an idea from its source to a paired test. See [how to reject, isolate or replicate a result](docs/decisions.md) and [what can run in one evening](docs/evening.md). The browser can review evidence without starting inference.
+[Home](http://127.0.0.1:5173/#home/live/en) shows the next decision. [Short](http://127.0.0.1:5173/#home/ud-round-short/plan/en), [Long](http://127.0.0.1:5173/#home/ud-round-long/plan/en) and [official benchmarks](http://127.0.0.1:5173/#home/official/plan/en) share one layout. Choose versions in **Plan**, inspect **Questions & reasoning**, then check **Ranking** and **Analysis**.
+
+On a prepared Mac, open [Decisions](http://127.0.0.1:5173/#home/decisions/P119/en) and choose **Add to Short** for a reviewed contract. Change the picks or carry them forward. A plus marks a manual exception. Saving preserves prior measurements. GPQA requires a separate launch confirmation. Official picks are nominations for review. See the [operator guide](docs/grouped-gpqa.md) and [decision criteria](docs/decisions.md).
 
 | Goal | Start here | Available with a fresh checkout |
 | --- | --- | --- |
 | Understand an edit | [Lab](http://127.0.0.1:5173/#lab/weights/en) | Inspect a BF16 weight slice, change the angle and phase, save a browser experiment. |
-| Design a GPQA experiment | [New hypothesis](http://127.0.0.1:5173/#home/gpqa/create/en) or [New variant](http://127.0.0.1:5173/#home/gpqa/new/en) | Create a direction from the original output rows or scale a registered edit. Preview the panel sizes and token budgets. |
-| Screen a candidate | [GPQA screening](http://127.0.0.1:5173/#home/ud-future/en) | Switch between the Future comparison and the previous selection. Check Short and Long separately. |
-| Check the budget | [Official benchmarks](http://127.0.0.1:5173/#home/ud-tasks/en) | Inspect Original on one task per suite. Compare measured time, projected time and the local deadline. |
+| Design a Compact GPQA experiment | [New hypothesis](http://127.0.0.1:5173/#home/gpqa/create/en) or [New variant](http://127.0.0.1:5173/#home/gpqa/new/en) | Create a direction from the original output rows or scale a registered edit. Preview the panel sizes and token budgets. |
+| Screen a candidate | [GPQA screening](http://127.0.0.1:5173/#home/ud-round-short/en) | Preview the Short group and the rules for adding previous winners and exceptions to Long. |
+| Check the budget | [Official benchmarks](http://127.0.0.1:5173/#home/official/en) | Inspect the 128K window, the separate task budget and the checks required before transfer. |
 | Audit a result | [Compact Q8 results](http://127.0.0.1:5173/#home/gpqa/en) and [catalog](public/docs/README.md) | Compare paired answers, corrections, recoveries, losses and cost. |
-| Plan transfer | [Local plans](http://127.0.0.1:5173/#home/plans/en) | Choose compatible methods, check budgets and save revisions. |
+| Review earlier transfer plans | [Local plans](http://127.0.0.1:5173/#home/plans/en) | Choose compatible methods, check budgets and save revisions. |
 
 The [Unsloth UD-IQ3_XXS protocol](docs/benchmarks.md#check-original-first) on Apple Silicon supports a [12-question local check](http://127.0.0.1:5173/#home/baseline/en) and a separate [GPQA Original run](http://127.0.0.1:5173/#home/ud-gpqa/en). Open the [paired comparison](http://127.0.0.1:5173/#home/ud-study/en) for H1, H2 and H3 and the [guide](docs/benchmarks.md#gpqa-on-unsloth) for loop checks and transfer criteria. The older GPQA and Compact experiments require their original runtime and private inputs. The [small BF16 extract](NOTICE.md#model-extract) supports browser experiments. The lab runs classical computations. In one [347° experiment](benchmark/README.md), 4,086 weights changed while all 48 generated sequences stayed identical.
 

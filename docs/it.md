@@ -4,15 +4,17 @@
 
 | Voglio… | Da dove parto |
 | --- | --- |
-| Decidere quali idee meritano un altro test | [Decisioni](it/decisioni.md) · [Piano serale](it/serata.md) · [Contratto per gli agenti](../research/SCOUT.md) |
+| Cambiare la selezione, ripetere una prova o proporre un metodo | [Gruppi GPQA e piano 128K](it/gruppi-gpqa.md) · [Breve](http://127.0.0.1:5173/#home/ud-round-short/plan/it) · [Esteso](http://127.0.0.1:5173/#home/ud-round-long/plan/it) |
+| Decidere quali idee meritano un altro test | [Decisioni](it/decisioni.md) · [Piano serale archiviato](it/serata.md) · [Contratto per gli agenti](../research/SCOUT.md) |
 | Riprodurre il grafico di un’ipotesi | [Laboratorio](http://127.0.0.1:5173/#lab/it) · [Leggere un grafico e salvare una revisione](it/ipotesi.md#contratto-del-lab) |
 | Capire quando un token cambia la risposta | [P116 · Protocollo e risultati](it/primo-passaggio.md) · [Laboratorio](http://127.0.0.1:5173/#lab/view/P116/it) |
 | Leggere i risultati nativi | [Sensibilità al campionamento, uscite P118 e sequenze P117](it/studio-nativo.md) |
-| Trovare una prova | [Panoramica](http://127.0.0.1:5173/#home/live/it) · [Screening GPQA](http://127.0.0.1:5173/#home/ud-future/it) · [Benchmark ufficiali](http://127.0.0.1:5173/#home/ud-tasks/it) |
+| Trovare una prova | [Panoramica](http://127.0.0.1:5173/#home/live/it) · [Screening GPQA](http://127.0.0.1:5173/#home/ud-round/it) · [Archivio](http://127.0.0.1:5173/#archivio/it) · [Benchmark ufficiali](http://127.0.0.1:5173/#home/official/it) |
 | Stimare il costo di un budget maggiore | [Originale a 64K, 128K e 256K](it/benchmark.md#budget-di-originale) |
 | Esaminare il confronto Future su GPQA | [P112 su H37 e H29, controlli e P106](it/future-gpqa.md) · [Home](http://127.0.0.1:5173/#home/ud-future/it) |
 | Scegliere come proseguire quando il testo si ripete | [P117 · Memoria per interferenza](it/memoria-interferenza.md) · [Lab](http://127.0.0.1:5173/#lab/future/P117/it) · [Analisi separata delle risposte forzate](it/estrazioni-ud.md) |
 | Capire quando conviene concludere il ragionamento | [P118 · Convergenza semantica](it/convergenza.md) · [Prime decisioni, H2 e calibrazione](http://127.0.0.1:5173/#lab/future/P118/it) |
+| Confrontare il primo token diverso | [P119 · Prima divergenza](it/prima-divergenza.md) · [Replay interattivo](http://127.0.0.1:5173/#lab/view/P119/it) |
 | Preparare un confronto senza avviare un modello | [Piani locali](http://127.0.0.1:5173/#home/plans/it) · [Scegliere le ipotesi](it/benchmark.md) |
 | Valutare un’ipotesi nuova o già misurata | [Screening GPQA](it/screening-gpqa.md) · [Nuova ipotesi](http://127.0.0.1:5173/#home/gpqa/create/it) · [Nuova variante](http://127.0.0.1:5173/#home/gpqa/new/it) · [Live](http://127.0.0.1:5173/#home/gpqa/runs/it) · [Confronta H37](http://127.0.0.1:5173/#home/gpqa/H37/it) |
 | Passare da uno studio a una proposta | [Ricerca e fonti](http://127.0.0.1:5173/#hypotheses/research/it) · [Esempio](it/benchmark.md#da-uno-studio-a-una-proposta) |

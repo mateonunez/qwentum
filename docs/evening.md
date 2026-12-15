@@ -1,4 +1,6 @@
-# Evening plan · 20:00–08:00 Europe/Rome
+# Archived evening plan · 20:00–08:00 Europe/Rome
+
+[Current workflow](grouped-gpqa.md) · Short, selected Long and the 128K task pilot. The sequence below belongs to the earlier pilot. Follow the current workflow for new runs.
 
 [Italiano](it/serata.md) · [Home](http://127.0.0.1:5173/#home/live/en) · [Decision rules](decisions.md) · [Operator setup](benchmarks.md)
 

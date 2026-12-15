@@ -1,15 +1,21 @@
 # Dalla proposta al benchmark
 
-[English](../decisions.md) · [Home → Decisioni](http://127.0.0.1:5173/#home/decisions/it) · [Piano serale](serata.md) · [Contratto per gli agenti](../../research/SCOUT.md)
+[Flusso attuale](gruppi-gpqa.md) · Breve, Esteso con selezione e pilota da 128K. I piani precedenti restano consultabili.
+
+[English](../decisions.md) · [Home → Decisioni](http://127.0.0.1:5173/#home/decisions/it) · [Piano serale archiviato](serata.md) · [Contratto per gli agenti](../../research/SCOUT.md)
 
 **Parti dalla decisione che cambierebbe la prossima prova.** Il metodo corregge una risposta errata, evita un formato invalido, riduce il lavoro o riproduce la stessa sequenza più velocemente? Ogni obiettivo richiede un controllo adatto. Quando arriva una nuova idea il piano in corso resta invariato.
 
 ## Ricerca e screening
 
 1. **Ricerca.** Cerca per codice, nome, meccanismo o fonte. Filtra per origine e stato. Un agente propone una scheda bilingue con previsione, costo, controllo e criterio di scarto. Chi la esamina lega una decisione a quella revisione. Solo il passaggio a sviluppo permette di aprire una bozza precompilata. Tieni distinti proposta, simulazione su tracce e ipotesi registrata. [Istruzioni locali](../../research/SCOUT.md).
-2. **Esiti GPQA.** Esamina il [confronto abbinato](http://127.0.0.1:5173/#home/decisions/gpqa/it) per entrambi i gruppi. La [selezione precedente](../../benchmark/ud-selection-v2.json) copre Originale e sette varianti. Nessuna ha superato tutti i [criteri di trasferimento](../../benchmark/bench-ud-transfer-v1.json) in entrambi i gruppi. H16.2 ha conservato le corrette, ma ha introdotto tre nuove errate su Breve e cinque su Esteso. Il totale può nascondere regressioni.
-3. **Prossima prova.** [P112](future-gpqa.md) confronta H39 e H39.1 con le rispettive varianti di partenza H37 e H29, il blocco della seconda chiusura e Originale. Sette configurazioni su 11 domande di Breve e 20 di Esteso danno 217 prove. Attendi tutti gli esiti. Confronta il recupero del formato sulle **stesse risposte inizialmente invalide**. Servono almeno due recuperi, un vantaggio sul semplice blocco e zero corrette perse rispetto alla variante di partenza. Un’errata leggibile resta errata.
-4. **Valutazione per la replica.** Cerca almeno due errori espliciti corretti rispetto alla variante di partenza e al massimo il 10% di tempo attivo aggiuntivo per gruppo. Home controlla anche cicli, corrette perse e nuove risposte errate, invalide o incomplete in tutti e tre i confronti. Un miglioramento limitato al formato resta isolato. Questa [lettura](../../src/home/screenReview.js) conserva esecuzione e valutazioni originali.
+2. Scegli **Aggiungi al Breve** su un contratto ammesso. Nei [piani di Breve, Esteso e ufficiali](gruppi-gpqa.md) puoi consultare l’ultimo confronto per versione, cambiare la lista e salvare un nuovo giro. Le aggiunte manuali restano visibili. Selezione, conferma scientifica e avvio sono decisioni separate.
+
+## Confronti precedenti in Archivio
+
+1. **Esiti GPQA.** Esamina il [confronto abbinato](http://127.0.0.1:5173/#home/decisions/gpqa/it) per entrambi i gruppi. La [selezione precedente](../../benchmark/ud-selection-v2.json) copre Originale e sette varianti. Nessuna ha superato tutti i [criteri di trasferimento](../../benchmark/bench-ud-transfer-v1.json) in entrambi i gruppi. H16.2 ha conservato le corrette, ma ha introdotto tre nuove errate su Breve e cinque su Esteso. Il totale può nascondere regressioni.
+2. **Protocollo P112.** [P112](future-gpqa.md) confronta H39 e H39.1 con le rispettive varianti di partenza H37 e H29, il blocco della seconda chiusura e Originale. Sette configurazioni su 11 domande di Breve e 20 di Esteso danno 217 prove. L’analisi originale di P112 richiede tutte le 217 prove. Le prove in attesa lasciano libero il passaggio a un gruppo approvato separatamente. Confronta il recupero del formato sulle **stesse risposte inizialmente invalide**. Servono almeno due recuperi, un vantaggio sul semplice blocco e zero corrette perse rispetto alla variante di partenza. Un’errata leggibile resta errata.
+3. **Valutazione per la replica.** Cerca almeno due errori espliciti corretti rispetto alla variante di partenza e al massimo il 10% di tempo attivo aggiuntivo per gruppo. Home controlla anche cicli, corrette perse e nuove risposte errate, invalide o incomplete in tutti e tre i confronti. Un miglioramento limitato al formato resta isolato. Questa [lettura](../../src/home/screenReview.js) conserva esecuzione e valutazioni originali.
 
 ## Conferma indipendente
 

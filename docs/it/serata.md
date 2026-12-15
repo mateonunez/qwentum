@@ -1,4 +1,6 @@
-# Piano serale · 20:00–08:00 Europe/Rome
+# Piano serale archiviato · 20:00–08:00 Europe/Rome
+
+[Flusso attuale](gruppi-gpqa.md) · Breve, Esteso con selezione e pilota da 128K. La sequenza seguente riguarda il pilota precedente. Per i nuovi giri segui il flusso attuale.
 
 [English](../evening.md) · [Home](http://127.0.0.1:5173/#home/live/it) · [Criteri di decisione](decisioni.md) · [Configurazione](benchmark.md)
 

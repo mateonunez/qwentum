@@ -1,0 +1,54 @@
+# Da GPQA Breve alla prova sui benchmark ufficiali
+
+[English](../grouped-gpqa.md) · [Panoramica](http://127.0.0.1:5173/#home/live/it) · [Ambiente locale](benchmark.md) · [Metodi](metodi.md)
+
+## Un’unica interfaccia per le tre fasi
+
+In **Piano** scegli le versioni da includere. **Domande e ragionamento** affianca ogni prova alla traccia locale. **Classifica** usa le domande comuni e **Analisi** spiega le decisioni. Prima dell’avvio si apre il piano. Durante l’esecuzione si aprono le domande e a fine prova la classifica. **Scegli versioni** riporta sempre al piano modificabile.
+
+| Obiettivo | Azione sul Mac |
+| --- | --- |
+| Provare una proposta registrata | In [Decisioni](http://127.0.0.1:5173/#home/decisions/P119/it) scegli **Aggiungi al Breve**. P119.v1 aggiunge la regola di prima divergenza. P112.v1 aggiunge H39 e H39.1. |
+| Ripetere una prova | Apri **Piano**, modifica la lista oppure scegli **Nuovo giro** per ripetere le stesse versioni. Usa **Salva nuovo giro**. Il menu **Giro** riapre le misure precedenti. |
+| Portare avanti una selezione | Sotto la lista scegli **Aggiungi a Esteso** o **Proponi per gli ufficiali**. Rivedi la bozza risultante. Puoi anche scegliere direttamente nella fase di destinazione qualsiasi metodo registrato. Il segno + identifica un’eccezione alla regola al momento della selezione. |
+| Ritrovare i confronti precedenti | L’[Archivio](http://127.0.0.1:5173/#archivio/it) conserva i vecchi confronti e le prime decisioni di conferma. I collegamenti originali restano validi. |
+
+Il collegamento a una bozza contiene solo codici del registro. Li aggiunge alla lista salvata nella destinazione. Se la pagina di partenza ha modifiche in sospeso, passa le scelte senza salvare quelle modifiche. Il salvataggio spetta all’operatore. Le misure in corso o concluse restano intatte. Ogni giro aggiuntivo ha una nuova impronta, un ordine delle prove e un riferimento alle evidenze della selezione. Home legge l’ultimo confronto completo e abbinato per candidato e fase. Tentativi parziali e confronti precedenti restano separati. In caso di conflitto aggiorna la pagina.
+
+Il registro iniziale comprende H1, H2, H3, H16.1, H16.2, H16.3, H16.5, H29, H37, H39, H39.1 e P119. Originale resta fisso. Un nuovo metodo richiede implementazione verificata, identità fissate, controlli e verifiche coerenti tra interfaccia ed esecutore. Una nota di ricerca, una bozza Compact o un file arbitrario non possono fornire codice all’esecutore. Il sito pubblico offre un’anteprima. Le modifiche locali richiedono le ricevute private verificate.
+
+## 1. Valuta insieme le nuove idee
+
+In [Decisioni → Proposte](http://127.0.0.1:5173/#home/decisions/research/it) trovi previsioni, controlli e motivi per accantonare una proposta. Per ricevere un punteggio serve un metodo eseguibile con un confronto compatibile. Le simulazioni, le letture diagnostiche e gli esiti negativi restano consultabili. Le idee che arrivano durante il test entrano nella revisione successiva.
+
+Il primo [Breve](http://127.0.0.1:5173/#home/ud-round-short/r1/it) alterna Originale, H16.1 e H16.5 sulle stesse 11 domande con 1.024 token generati per prova. Il [piano fissato](../../benchmark/bench-ud-round-v1.json) identifica modello, campionamento, calibrazione, righe Q6_K e ricevute dei risultati precedenti. Una misura assente resta sconosciuta. La griglia apre la traccia locale della prova selezionata.
+
+**P106.v2** è una verifica separata in **Analisi** nel primo Breve. Serve una risposta diretta e completa di Originale con una sola chiusura naturale, un’alternativa e spazio per il controllo. La regola della quarta alternativa si confronta con la seconda opzione finale. Ognuna legge le due opzioni in entrambi gli ordini e cambia scelta solo con due margini positivi. Se il rivale coincide con la seconda opzione si usa quest’ultima. Registriamo a parte il costo di quattro letture senza riuso e del caricamento. Correzioni e perdite riguardano le sole risposte idonee. Risposte generate e classifica restano invariate. La [simulazione P106](rivale-storico.md) conserva le sue misure.
+
+## 2. Crea un solo gruppo Esteso
+
+[Esteso → Piano](http://127.0.0.1:5173/#home/ud-round-long/plan/it) confronta ogni metodo con l’Originale della propria sessione, inclusi [il confronto precedente](http://127.0.0.1:5173/#home/ud-all/it) e [Future con P119](http://127.0.0.1:5173/#home/ud-future-short/it). Ogni misura riutilizzata conta una volta. La colonna Esteso precedente resta separata dalle nuove prove. La durata storica somma solo le versioni selezionate con un gruppo precedente completo. I tempi mancanti sono indicati a parte.
+
+- Entrano di default i confronti completi con almeno una corretta netta in più, tutte le corrette conservate, nessuna nuova risposta errata o invalida e controlli superati sui cicli. Teniamo separata la correzione di un errore dal recupero di una risposta incompleta o invalida.
+- Puoi aggiungere o rimuovere metodi registrati. Il segno + indica un’eccezione. H39 e H39.1 portano con sé la variante di partenza e il controllo che maschera la seconda chiusura. **Solo qualificate** ripristina la regola e **Salva selezione** memorizza la scelta sul Mac. Se cambia la selezione in un’altra finestra occorre aggiornarla.
+- [Esteso](http://127.0.0.1:5173/#home/ud-round-long/it) usa 20 domande diverse con 4.096 token per versione. Prima serve completare il primo Breve. I giri successivi aggiungono evidenze e conservano la ricevuta iniziale. All’avvio il processo ricontrolla i risultati precedenti e le nuove ricevute, poi fissa il gruppo. L’approvazione vale per quella specifica impronta. I vecchi piani P112 e P119 restano separati.
+
+### Controlli operativi
+
+Dopo il salvataggio di GPQA, **Verifica e avvia** apre il riepilogo. Imposta la scadenza in ora locale. Controlla il gruppo esatto, poi conferma e avvia esplicitamente le prove rimanenti. La verifica scade dopo due minuti ed è legata a piano, protocollo, adattatore, sessione e scadenza. La fase successiva resta in attesa di una nuova decisione.
+
+Con l’ambiente Python già predisposto sul Mac, i comandi seguenti controllano il piano senza avviare il modello. Il controllo di Esteso richiede Breve completo. Se manca il lettore locale, compilalo una volta passando la cartella degli header verificati con `--headers`.
+
+```sh
+python3 -B benchmark/ud_round.py --panel short
+python3 -B benchmark/ud_group.py --panel long --revision 1
+python3 -B benchmark/ud_official_context.py
+```
+
+Per un secondo Breve salvato, usa `python3 -B benchmark/ud_group.py --panel short --revision 2`. Usa lo stesso programma per ispezione e avvio. Solo con autorizzazione esplicita per il gruppo scelto, passa il valore `approval` a `--approve` e una scadenza Unix futura in secondi a `--deadline`. Controlla la sessione prima di riprendere. Usa `--resume-session` con l’identificativo precedente solo per interruzioni recuperabili. Mantieni il blocco esclusivo e i controlli su alimentazione, batteria, spazio, memoria e cicli. Una pausa resta senza punteggio. Il salvataggio della selezione non avvia il modello.
+
+## 3. Valuta il passaggio agli ufficiali
+
+In [Benchmark ufficiali](http://127.0.0.1:5173/#home/official/it) verifica entrambi i gruppi. Le [soglie di revisione](../../benchmark/bench-ud-transfer-v1.json) richiedono corrette conservate, nessuna nuova risposta errata o invalida, nessun ciclo lungo e risparmi minimi del 15% sul ragionamento, 15% sui token emessi e 10% sul tempo attivo in ciascun gruppo. Apri una versione per confrontare i due gruppi. L’ammissione a Esteso e il superamento delle soglie di efficienza per il trasferimento sono decisioni distinte. Un risparmio negativo indica un costo maggiore. Esamina separatamente risposte incomplete e tempo trascorso. Usa **Piano** per salvare le candidature sul Mac, incluse le scelte manuali. **Solo qualificate** seleziona chi supera le soglie in entrambi i gruppi. **Analisi** mostra i costi abbinati. Queste candidature servono solo alla pianificazione. Se cambiano le misure serve una nuova revisione. Anche le aggiunte manuali richiedono verifica e autorizzazione. Le domande sono già note. Prima di trasferire un metodo servono validazione su domande distinte, replica indipendente, compatibilità con risposte aperte e approvazione.
+
+Il [nuovo profilo](../../benchmark/ud-official-128-v1.json) parte da Originale su un compito selezionato per suite. La finestra del modello contiene 131.072 token, fino a 122.880 in ingresso e 8.192 in uscita per turno. Il budget separato è di 131.072 token generati su tutti i turni di ciascun compito. [La preparazione locale](../../benchmark/ud_official_context.py) accetta `--headers` per compilare e verificare la versione senza avviare prove. Una simulazione di 16 turni con 122.880 token in ingresso per turno verifica il conteggio del budget senza eseguire il modello o i compiti. Prima dell’avvio occorre validare la memoria al nuovo contesto, l’isolamento, il processo completo, i tempi massimi e il verificatore. Il pilota precedente su Coq conserva il contesto da 16.384. Un singolo compito non misura la suite intera.
