@@ -4,6 +4,7 @@ set -eu
 cd "$(dirname "$0")/.."
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 
+python3 -B -m unittest research.screen.test_fresh_pool
 python3 -B research/replay.py --check
 python3 -B -m unittest research.screen.test_ceilings research.screen.test_future research.screen.test_future_weights \
   research.screen.test_historical_rival research.screen.test_stability \
