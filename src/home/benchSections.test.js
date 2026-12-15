@@ -6,7 +6,7 @@ import { defaultPanel, overviewReport, screeningLink, screeningRuns, sectionOf, 
 import future from '../../benchmark/bench-ud-future-v1.json' with { type: 'json' }
 import full from '../../benchmark/bench-ud-series-v2.json' with { type: 'json' }
 
-test('Two workspaces preserve all five GPQA bookmarks and task links in both languages', () => {
+test('Two workspaces preserve all historical GPQA bookmarks and the group and task links in both languages', () => {
   for (const language of ['en', 'it']) {
     const t = (it, en) => language === 'it' ? it : en
     const check = (page, area) => {
@@ -17,7 +17,7 @@ test('Two workspaces preserve all five GPQA bookmarks and task links in both lan
     for (const [area, page] of Object.entries(sections)) check(page, area)
     for (const suffix of ['128', 'terminal', 'deepswe', 'nl2repo']) check('ud-tasks-' + suffix, 'official')
     const choices = screeningRuns(t)
-    assert.equal(choices.length, 5)
+    assert.equal(choices.length, 6)
     for (const [page] of choices)
       for (const suite of [undefined, 'gpqa-short', 'gpqa-long'])
         check(screeningLink(page, suite), 'screening')
@@ -31,6 +31,8 @@ test('Future and prior GPQA never pool results or count an absent observation as
   const prepared = overviewReport(future, snapshot, true)
   assert.deepEqual(prepared.panels.map(r => [r.done, r.total]), [[0,77], [0,140]])
   assert.equal(prepared.total, 217)
+  const paused = overviewReport(future, {loaded:true,feed:{digest:future.digest,state:'paused',rows:[]}}, true)
+  assert.deepEqual(paused.panels.map(p => p.state), ['paused','pending'])
   assert.equal(overviewReport(full, snapshot, true).total, 248)
   for (const status of [{}, {error: true}, {loaded:true, feed:{ digest:full.digest, state:'running' }},
     {loaded:true, feed:{digest:future.digest,state:'stale'}}]) {
@@ -57,7 +59,10 @@ test('A graded cutoff counts toward progress. Paused and active trials keep thei
   assert.equal(r.active, false)
   assert.equal(show('running').active, true)
   assert.equal(show('running').panels[2].state, 'running')
-  assert.equal(defaultPanel('running', 2), 'reasoning')
+  for (const state of ['running', 'preparing', 'power']) {
+    assert.equal(defaultPanel(state, 0), 'questions')
+    assert.equal(defaultPanel(state, 2), 'questions')
+  }
   assert.equal(defaultPanel('paused', 2), 'questions')
   assert.equal(defaultPanel('planned', 0), 'plan')
   assert.equal(defaultPanel('complete', 248), 'ranking')

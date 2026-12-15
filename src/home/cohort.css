@@ -1,0 +1,181 @@
+.crPane,.crProbe{border:1px solid var(--edge);border-radius:14px;background:var(--panel);min-width:0}
+.crPane a,.crProbe a{color:var(--lime)}
+.crPane small,.crProbe small,.crPane .crNote{font-size:12px;color:var(--muted);line-height:1.55}
+.crPane,.crProbe{padding:clamp(16px,1.65vw,24px);margin-bottom:16px}
+.crHead,.crHead :is(h2,h3),.crPane a,.crProbe a,.crLinks a,.crActions,.crActions label,.crProbeList,.crLinks{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.crHead{justify-content:space-between}
+.crHead :is(h2,h3){margin:0;font-size:18px;line-height:1.4;letter-spacing:-.035em;font-weight:600}
+.crHead :is(h2,h3) svg{color:var(--lime);width:18px}
+.crPane a,.crProbe a,.crLinks a{display:inline-flex;font-size:13px;font-weight:550;text-decoration:none}
+.crPane a:hover,.crProbe a:hover,.crLinks a:hover{color:var(--lime);text-decoration:underline}
+:is(.crPane,.crProbe,.crLinks) a svg{width:14px;height:14px}
+.crPane p,.crProbe p{margin:9px 0 14px;max-width:96ch;color:var(--soft);font-size:13px;line-height:1.6}
+.crCount{font:500 12px/1.4 var(--mono);color:var(--lilac);background:color-mix(in srgb,currentColor 8%,transparent);padding:5px 9px;border-radius:6px}
+.crRows{margin:12px 0}
+.crRows>div{display:grid;grid-template-columns:minmax(76px,auto) 1fr auto;align-items:center;gap:10px;color:var(--soft);padding:12px 0;border-top:1px solid var(--edge);font-size:13px}
+.crRows b{color:var(--plot-ink);font:500 13px var(--mono)}
+.crRows b:last-child{justify-self:end}
+.crProbe{background:var(--surface);padding-block:16px}
+.crProbe .crHead h3 svg{color:var(--lilac)}
+.crProbeList{gap:8px 26px;color:var(--soft);margin:12px 0;font-size:13px}
+.crProbeList b{color:var(--plot-ink);margin-left:7px;font:550 13px var(--mono)}
+.crLinks{padding:3px;gap:4px;background:var(--surface);border:1px solid var(--edge);border-radius:11px}
+.crLinks a{color:var(--soft);padding:8px 12px;border-radius:8px}
+.crLinks a[aria-current]{color:var(--lime);background:color-mix(in srgb,currentColor 9%,transparent)}
+.crActions{border-top:1px solid var(--edge);padding-top:14px}
+.crActions label{margin-right:auto;flex-wrap:nowrap}
+.crActions label svg{width:16px;color:var(--soft)}
+.crActions select{color:inherit;background:var(--panel);border:1px solid var(--edge);padding:7px 12px;border-radius:8px;font-size:13px}
+.crScroll{overflow:auto;max-height:68vh;scroll-padding-top:42px}
+.crTable{width:100%;border-spacing:0;border-collapse:separate;white-space:nowrap;font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+.crTable :is(th,td){padding:10px;border-bottom:1px solid var(--edge);line-height:1.4}
+.crTable thead th{font-weight:550;color:var(--soft);font-size:12px;background:var(--panel);position:sticky;top:0;z-index:2}
+.crTable :is(th,td):first-child{width:55px;text-align:center;position:sticky;left:0;background:var(--panel)}
+.crTable :is(th,td):nth-child(2){position:sticky;left:55px;text-align:left;background:var(--panel)}
+.crTable thead :is(th:first-child,th:nth-child(2)){z-index:3}
+.crTable :is(th,td):last-child{text-align:left;padding-left:22px}
+.crTable small{display:block;font-weight:400;line-height:1.35;white-space:normal}
+.crTable a{color:var(--plot-ink);font:550 13px var(--mono)}
+.crTable input{accent-color:var(--lime);width:17px;height:17px;margin:4px;cursor:pointer}
+.crTable input:disabled{cursor:default}
+.crTable td[data-pass=true]{color:var(--lime)}
+.crTable tbody tr[data-picked=true]>*{background:color-mix(in srgb,var(--lime) 4%,var(--panel))}
+.crTable tbody tr:is(:focus-within,:hover)>*{background:color-mix(in srgb,var(--lilac) 8%,var(--panel))}
+
+@media(max-width:1250px){.crTable th:first-child{min-width:55px}}
+@media(max-width:820px){
+  .crTable :is(td,th){padding-inline:7px}
+  .crTable :is(td,th):nth-child(2){max-width:118px}
+  .crLinks a{padding:9px 13px;font-size:13px}
+  .crActions .hmBtn{font-size:12px}.crRows>div{grid-template-columns:auto 1fr;gap:5px 8px}
+  .crRows>div span{grid-row:2;grid-column:span 2;font-size:12px}
+  .crTable input{width:21px;height:21px}
+  .crHead :is(h2,h3){font-size:17px}
+}
+
+.crReference{display:flex;align-items:center;gap:8px 18px;font-size:12px;line-height:1.55;color:var(--soft);flex-wrap:wrap}
+.crReference b{font:500 13px var(--mono);color:var(--plot-ink)}
+.crReference span{white-space:nowrap}
+.crTable th:first-child,.crTable td:first-child{box-sizing:border-box;width:60px;min-width:60px}
+.crTable :is(th,td):nth-child(2){left:60px;box-shadow:1px 0 var(--edge)}
+.crTable td[data-pass=false]{color:var(--soft)}
+.crTable input:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+@media(max-width:580px){
+  .crReference{gap:4px 12px}
+  .crReference>b{order:-2}
+  .crReference>span:last-child{order:-1}
+  .crReference>span:nth-child(2){flex-basis:auto}
+  .crRoster .crReference:has(span:nth-child(4))>span:last-child{flex-basis:50%}
+  .crRoster .crReference span b{margin-left:3px}
+}
+
+
+.crFold{border-top:1px solid var(--edge);font-size:14px;padding-block:6px}
+.crFold summary{padding:10px 0;cursor:pointer;font-weight:550;line-height:1.55}
+.crFold summary:hover,.crFold summary::marker{color:var(--lime)}
+.crFold>div{padding-block:10px}
+.crFold>div>div{display:flex;gap:6px 12px;flex-wrap:wrap}
+.crFold>div a{font-size:12px;padding:7px 8px;border-radius:6px;background:var(--plot-bg)}
+.crFold>div p{margin-block:4px 10px}
+
+.crCosts{border-block-start:1px solid var(--edge)}
+.crCosts summary{display:grid;grid-template-columns:1.15fr 1fr 1fr 18px;align-items:center;gap:12px;list-style:none;padding:13px 10px;cursor:pointer;font-size:13px;color:var(--soft)}
+.crCosts summary::-webkit-details-marker{display:none}
+.crCosts summary:hover,.crCosts[open] summary{background:color-mix(in srgb,var(--lilac) 6%,var(--panel))}
+.crCosts summary:focus-visible{outline:2px solid var(--lilac);outline-offset:-2px}
+.crCosts summary svg{width:16px;justify-self:end}
+.crCosts[open] summary svg{transform:rotate(180deg)}
+.crCosts b,.crCosts td{font:500 13px var(--mono);color:var(--plot-ink)}
+.crCosts summary small{display:block;margin-top:3px;line-height:1.35}
+.crCosts [data-clear=true]{color:var(--lime)}
+.crCosts table{width:100%;border-collapse:collapse;table-layout:fixed;margin:6px 0 16px}
+.crCosts th,.crCosts td{padding:7px 10px;text-align:right}
+.crCosts th{color:var(--soft);font-size:13px;font-weight:450}
+.crCosts th:first-child{text-align:left;width:48%}
+.crCosts th small{display:inline-block;font:500 12px var(--mono)}
+.crCosts tr:nth-child(odd) td,.crCosts tbody tr:nth-child(odd) th{background:var(--plot-bg)}
+@media(max-width:620px){
+  .crCosts summary{grid-template-columns:1fr 1fr;gap:10px;padding-inline:5px}
+  .crCosts summary span:first-child{grid-area:1/1/2/-1;padding-right:24px}
+  .crCosts summary span:first-child small{display:inline;margin-left:10px}
+  .crCosts summary svg{grid-column:2;grid-row:1}
+  .crCosts td,.crCosts th{padding:8px 4px;font-size:12px}
+}
+
+.crTable tbody td:last-child{white-space:normal;min-width:120px}
+@media(min-width:821px){.crPane .crReference{margin-bottom:8px}}
+
+.crTable .crChanges{color:var(--soft);font-size:12px}
+.crChanges summary{color:inherit;cursor:pointer;font-size:13px;font-weight:550;min-height:26px;line-height:1.55;padding-block:4px}
+.crChanges summary:hover{text-decoration:underline}
+.crChanges summary[data-result="passed"]{color:var(--lime)}
+.crChanges summary[data-result="pending"]{color:var(--lilac)}
+.crChanges div{padding-block:3px;white-space:nowrap}
+.crChanges code{color:var(--plot-ink);font:500 12px var(--mono);margin-right:4px}
+.crTable td:last-child{width:26%;min-width:220px}
+.crTable th:nth-child(2){min-width:116px}
+@media(max-width:580px){.crTable :is(td,th):last-child{padding-left:12px;min-width:155px}.crChanges div{white-space:normal}}
+
+/* A narrow viewport cannot fit frozen identity columns and the full question changes. */
+@media(max-width:680px){
+  .crTable{display:block;white-space:normal}
+  .crTable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .crTable tbody{display:grid;gap:8px}
+  .crTable tbody tr{
+    display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center;
+    padding:10px;border:1px solid var(--edge);border-radius:11px;background:var(--panel)
+  }
+  .crTable tbody tr[data-picked=true]{background:color-mix(in srgb,var(--lime) 5%,var(--panel))}
+  .crTable tbody tr:focus-within{border-color:var(--lilac)}
+  .crTable tbody tr>:is(th,td):nth-child(n){
+    position:static;box-shadow:none;background:none;min-width:0;max-width:none;width:auto;
+    padding:5px 2px;border:0;text-align:left;grid-column:span 3
+  }
+  .crTable tbody tr>td:first-child:nth-child(n){grid-column:span 2}
+  .crTable tbody tr>th:nth-child(2){grid-column:span 7}
+  .crTable tbody tr>td:nth-child(3){text-align:right}
+  .crTable tbody tr>td:last-child:nth-child(n){grid-column:1/-1;border-top:1px solid var(--edge);padding:7px 0 0;margin-top:3px}
+  .crTable td[data-title]::before{display:block;color:var(--muted);font-size:11px;content:attr(data-title);overflow-wrap:anywhere}
+  .crTable input{width:23px;height:23px}
+  .crTable .crChanges summary{padding:7px 0}
+}
+.crBack { display:inline-flex;gap:8px;align-items:center;color:var(--soft);padding:9px 0;text-decoration:none;font-size:14px; }
+.crBack svg { width:16px; }
+.crBack:hover { color:var(--lime); }
+.crHead+.crReference { margin-top:16px; }
+.crTable sup { font:600 14px var(--mono);color:var(--lilac);vertical-align:baseline; }
+.crRules, .dbMethod { margin-top:9px; }
+.crRules>summary, .dbMethod>summary {
+  color:var(--soft);cursor:pointer;padding:12px 0;font-weight:550;font-size:13px;line-height:1.6;
+}
+.crRules>summary:hover, .dbMethod>summary:hover, .crRules>summary::marker, .dbMethod>summary::marker { color:var(--lime); }
+.crRules>summary svg { vertical-align:middle;width:16px;height:16px;margin:0 7px; }
+.crRules[open] { padding-bottom:10px; }
+.crRules[open]>.crReference { margin:9px 0; }
+.crRules+.crActions { padding-top:16px; }
+.dbMethod { border-top:1px solid var(--edge); }
+.dbMethod>a { display:inline-flex;align-items:center;gap:7px;color:var(--lime);font-size:14px; }
+.dbMethod>a svg { width:15px; }
+
+.crDeadline{display:grid;gap:8px;margin:16px 0;font-weight:600}
+.crDeadline input{width:min(100%,330px);min-height:44px;background:var(--surface);color:var(--plot-ink);border:1px solid var(--edge);border-radius:8px;padding:8px 12px;font:inherit}
+.crBump{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;padding-top:16px;border-top:1px solid var(--edge)}
+.crBump .hmBtn{flex-shrink:0;white-space:normal;text-align:center}
+.crBump small{color:var(--muted);font-size:13px;line-height:1.55}
+.bxTop .crTests{margin-left:auto}
+.hmHome .bxTop .crTests+button:last-child{margin-left:0}
+@media(max-width:680px){
+  .crBump{align-items:stretch;flex-direction:column;gap:10px}
+  .crBump .hmBtn{justify-content:center;min-height:42px}
+  .hmHome .bxTop .crTests:has(+button){margin-left:auto;justify-content:center;min-width:37px}
+  .hmHome .bxTop .crTests:has(+button) span{display:none}
+  .hmHome .bxTop .crTests+button:last-child{margin-left:0}
+  .crLinks a{padding:9px 10px}
+  .crRoster .crActions{gap:6px}
+  .crRoster .crActions label{gap:4px}
+  .crRoster .crActions select{padding-inline:7px}
+  .crRoster .crRules+.crActions{padding-top:10px}
+  .crRoster .crActions .hmBtn{padding-inline:9px}
+  .crRoster .crNote{margin:8px 0 10px}
+  .crActions .hmBtn{min-height:42px}
+}

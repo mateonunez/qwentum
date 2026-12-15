@@ -58,3 +58,15 @@ test('live snapshots can be out of step, final rows require exact totals', () =>
   assert.equal(read({ trace: null }).state, 'loading')
   assert.equal(read({ row: { turns: 0 } }).state, 'waiting')
 })
+
+test('switching cells while a request is in flight never shows the previous trial', () => {
+  const selected = { ...row, index: 4, tag: 'selected' }
+  const live = { ...feed, current: selected, state: 'running' }
+  const show = (trace) => read({ row: selected, feed: live, trace })
+  assert.deepEqual(show(null), { state: 'loading', items: [], flags: [] })
+  assert.deepEqual(show({ data }), { state: 'syncing', items: [], flags: [] })
+  assert.deepEqual(show({ error: true }), { state: 'unavailable', items: [], flags: [] })
+  const fresh = { ...data, index: selected.index, tag: selected.tag }
+  assert.equal(show({ data: fresh }).state, 'ready')
+  assert.equal(read({ row: selected, trace: { data } }).state, 'unavailable')
+})

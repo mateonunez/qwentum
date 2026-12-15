@@ -60,6 +60,9 @@
 .dbMain .dbNext {margin:16px 0 0;}
 .dbSection p {margin:10px 0 0;}
 .dbSection p b {color:#e1e9fa;}
+.dbRouting .dbSaving {margin-top:5px;font-size:12px;justify-content:space-between;}
+.dbRouting .dbSaving b {font:500 12px var(--mono);}
+.dbRouting .hmLine {flex-wrap:wrap;}
 .dbSection summary {cursor:pointer;margin-top:14px;font-weight:550;}
 .dbSection code {display:block;margin-top:8px;font-size:12px;overflow-wrap:anywhere;}
 .dbArms {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0;}

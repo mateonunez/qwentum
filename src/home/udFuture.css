@@ -37,6 +37,12 @@
 .ufPairs { scroll-margin-top:70px; }
 .ufPairs h2 { color:var(--ink,#edf2fb); margin-bottom:10px; }
 .ufPairs .udScroll { margin-block:8px; }
+.ufSupplement { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; }
+.ufSupplement .ufIntro,.ufStatus,.wsViews:has(button:nth-child(6)) { flex-wrap:wrap; }
+.ufSupplement .ufIntro h2 { margin:0 auto 0 0; }
+.ufSupplement .ufIntro .hmBtn { min-height:40px; }
+.ufStatus { display:flex; align-items:center; gap:6px 16px; color:var(--soft); font:12px/1.6 var(--mono); }
+.ufStatus b:first-child { color:var(--lime); }
 @container(max-width:670px) {
   .ufIntro {flex-wrap:wrap;}
   .ufIntro a {font-size:11px;}

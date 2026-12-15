@@ -17,6 +17,10 @@
 .evPlan header strong {margin-left:auto;color:#e3ddfe;}
 .evPlan header strong[data-late=true], .evSteps [data-state=held] small {color:#ffd18d;}
 .evSteps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 6px;}
+.evSteps:has(>a:nth-child(4)) {grid-template-columns:repeat(4,minmax(0,1fr));}
+@container(min-width:711px) and (max-width:980px) {
+  .evSteps:has(>a:nth-child(4)) {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
 .evSteps a {display:grid;gap:5px;text-decoration:none;padding:10px 13px;border-radius:9px;background:#0d1017;border:1px solid #29303d;}
 .evSteps a:hover,.evSteps a:focus-visible {border-color:#69788f;background:#191e2a;}
 .evSteps a:first-child em {color:var(--lilac);}
@@ -35,7 +39,7 @@
 .evPlan p {color:var(--soft);line-height:1.55;margin-bottom:6px;}
 .evPlan footer a:hover,.evPlan summary:hover {color:white;}
 @container(max-width:710px) {
-  .evSteps {grid-template-columns:1fr;gap:5px;}
+  .evSteps,.evSteps:has(>a:nth-child(4)) {grid-template-columns:1fr;gap:5px;}
   .evSteps a {grid-template-columns:1fr auto;gap:3px 6px;padding:9px 10px;align-items:center;}
   .evSteps svg {display:none;}
   .evSteps small {grid-area:1/2/3/3;max-width:13ch;text-align:right;}

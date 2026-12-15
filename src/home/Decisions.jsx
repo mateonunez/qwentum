@@ -4,10 +4,8 @@ import {
   ArrowRight,
   ArrowUpRight,
   ChevronRight,
-  ClipboardCheck,
   FileText,
   FlaskConical,
-  Plus,
   RefreshCw,
   Search,
   ShieldCheck,
@@ -15,9 +13,11 @@ import {
 } from 'lucide-react'
 import { localRead } from '../unifiedView.js'
 import { futureLink } from '../../research/screen/futureProposals.js'
-import { WorkspaceNav } from './BenchNavigation.jsx'
+import { ArchiveLink, WorkspaceNav } from './BenchNavigation.jsx'
 import { readProposals } from './intake.js'
 import { decisionBoard, reviewStates, visibleIdeas } from './decisionBoard.js'
+import { admitted, addLink } from './stagePlan.js'
+import { HistoricalReserve } from './Cohort.jsx'
 import ScreenReview from './ScreenReview.jsx'
 import ReviewConfirmation from './ReviewConfirmation.jsx'
 import './decisions.css'
@@ -59,6 +59,7 @@ function useInbox() {
 
 function Paper({ item: p, parent, onParent, t }) {
   const lang = t('it', 'en')
+  const intake = addLink('short', admitted(p), lang)
   const sources = {
     agent: t('Agente di ricerca', 'Research agent'),
     local: t('Questo browser', 'This browser'),
@@ -98,10 +99,18 @@ function Paper({ item: p, parent, onParent, t }) {
             )}
         </p>
       </div>
+      {p.diagnostic && <p><b>{p.diagnostic}</b> · {t('Le nuove verifiche su Originale sono una misura separata. Il risultato della proposta iniziale resta invariato.',
+        'The new checks on Original are separate. The original proposal keeps its recorded decision.')}</p>}
       <div className="dbActions">
+        {p.diagnostic && <a className="hmBtn bxPrimary" href={'#home/ud-round-short/analysis/' + lang}>
+          {t('Vedi diagnostica','View diagnostic')} <ArrowRight />
+        </a>}
+        {intake && <a className="hmBtn bxPrimary" href={intake}>
+          {t('Aggiungi al Breve','Add to Short')} <ArrowRight />
+        </a>}
         {p.state === 'screen' && (
-          <a className="hmBtn bxPrimary" href={'#home/decisions/gpqa/' + lang}>
-            {t('Verifica lo screening', 'Review screen')} <ArrowRight />
+          <a className="hmBtn" href={'#home/ud-future-short/' + lang}>
+            {t('Screening precedente', 'Prior screening')} <ArrowRight />
           </a>
         )}
         {p.lab && (
@@ -120,6 +129,10 @@ function Paper({ item: p, parent, onParent, t }) {
             {t('Vedi origine', 'See parent')} · {p.parents[0]} <ArrowRight />
           </a>
         )}
+      </div>
+      <details className="dbMethod" key={p.id}>
+        <summary>{t('Metodo e fonti','Method and sources')}</summary>
+        <div className="dbActions">
         {p.origin !== 'agent' && (
           <a className="hmBtn" href={'#home/propose/' + p.id + '/' + lang}>
             {p.origin === 'local'
@@ -161,6 +174,7 @@ function Paper({ item: p, parent, onParent, t }) {
           {t('Scheda completa', 'Full record')} <ArrowRight />
         </a>
       )}
+      </details>
     </article>
   )
 }
@@ -241,6 +255,7 @@ function Research({ lang: { t }, selected, notes }) {
               }}
             >
               <option value="">{t('Tutte le proposte', 'All proposals')}</option>
+              <option value="future">Future-Weight Programming · {list.filter(p => p.lab).length}</option>
               {[
                 [t('Origine', 'Origin'), origins, 'origin'],
                 [t('Stato', 'Status'), states, 'state'],
@@ -356,6 +371,18 @@ export default function Decisions({ lang, selected }) {
   const { t } = lang
   const page = ['gpqa', 'confirmation'].includes(selected) ? selected : 'research'
   const notes = useInbox()
+  if (page === 'gpqa') return <div className="hmHome bxHome wsHome">
+    <WorkspaceNav section="archive" t={t} />
+    <div className="hmMain wsOverview dbMain">
+      <ArchiveLink t={t} />
+      <div className="wsWelcome"><div>
+        <h1>{t('GPQA · Analisi precedenti','GPQA · Prior analyses')}</h1>
+        <p>{t('Risultati dei gruppi precedenti alla selezione attuale.', 'Results from the groups that preceded the current selection.')}</p>
+      </div></div>
+      <ScreenReview lang={lang} notes={notes.inbox?.items} />
+      <HistoricalReserve t={t} />
+    </div>
+  </div>
   return (
     <div className="hmHome bxHome wsHome">
       <WorkspaceNav section="decisions" t={t} />
@@ -363,22 +390,16 @@ export default function Decisions({ lang, selected }) {
         <div className="wsWelcome">
           <div>
             <h1>{t('Decisioni', 'Decisions')}</h1>
-            <p>
-              {t(
-                'Dalla proposta alla replica. Ogni avvio richiede il tuo via.',
-                'From proposal to replication. Each launch requires your approval.',
-              )}
-            </p>
+            <p>{t('Esamina le proposte e le prove necessarie per confermarle.',
+              'Review proposals and the evidence needed to confirm them.')}</p>
           </div>
-          <a className="hmBtn" href={'#home/propose' + t('/it', '/en')}>
-            <Plus />
-            {t('Nuova proposta', 'New proposal')}
+          <a className="hmBtn" href={'#home/ud-round-long' + t('/it','/en')}>
+            {t('Selezione Esteso','Long selection')} <ArrowRight />
           </a>
         </div>
         <div role="navigation" aria-label={t('Fasi della ricerca', 'Research stages')} className="dbTabs">
           {[
-            [Telescope, 'research', t('Ricerca', 'Research')],
-            [ClipboardCheck, 'gpqa', t('Esiti GPQA', 'GPQA results')],
+            [Telescope, 'research', t('Proposte', 'Proposals')],
             [ShieldCheck, 'confirmation', t('Conferma', 'Confirmation')],
           ].map(([Icon, key, name]) => (
             <a
@@ -391,9 +412,7 @@ export default function Decisions({ lang, selected }) {
             </a>
           ))}
         </div>
-        {page === 'gpqa' ? (
-          <ScreenReview lang={lang} />
-        ) : page === 'confirmation' ? (
+        {page === 'confirmation' ? (
           <>
             {notes.inbox?.poolError && (
               <p role="alert" className="dbAlert">
@@ -403,7 +422,7 @@ export default function Decisions({ lang, selected }) {
             <ReviewConfirmation lang={lang} pool={notes.inbox?.pool} />
           </>
         ) : (
-          <Research lang={lang} selected={selected} notes={notes} />
+          <Research lang={lang} selected={selected === 'research' ? null : selected} notes={notes} />
         )}
       </div>
     </div>

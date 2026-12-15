@@ -7,9 +7,10 @@ import { localRead } from '../unifiedView.js'
 import { seal, taskDraft, validate } from './contracts.js'
 import './udCampaign.css'
 
-export function useCampaign() {
+export function useCampaign(enabled = true) {
   const [record, set] = useState(null)
   useEffect(() => {
+    if (!enabled) return
     const request = new AbortController()
     const preview = seal(taskDraft())
     let timer
@@ -33,8 +34,8 @@ export function useCampaign() {
     }
     read()
     return () => { request.abort(); clearTimeout(timer) }
-  }, [])
-  return record
+  }, [enabled])
+  return enabled ? record : {}
 }
 
 export function campaignPlan(record, section, saved) {

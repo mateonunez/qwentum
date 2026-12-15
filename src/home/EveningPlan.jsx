@@ -24,6 +24,7 @@ export default function EveningPlan({ lang: { t, fmt }, ...observations }) {
     coq: t('Coq · Originale', 'Coq · Original'),
     short: t('GPQA Breve', 'GPQA Short'),
     long: t('GPQA Esteso', 'GPQA Long'),
+    p119: t('P119 · Esteso', 'P119 · Long'),
     deepswe: 'DeepSWE',
     nl2repo: 'NL2Repo',
     final: t('Confronto finale', 'Final comparison'),
@@ -31,6 +32,7 @@ export default function EveningPlan({ lang: { t, fmt }, ...observations }) {
   const state = {
     approval: t('Serve il via', 'Approval needed'),
     short: t('Dopo Breve', 'After Short'),
+    long: t('Dopo Esteso · serve il via', 'After Long · approval needed'),
     power: t('Verifica alimentazione', 'Check power'),
     active: t('In corso', 'Running'),
     complete: t('Completato', 'Complete'),
@@ -52,7 +54,7 @@ export default function EveningPlan({ lang: { t, fmt }, ...observations }) {
         <span>
           {plan.start} – {plan.end} · {t('Roma', 'Rome')}
         </span>
-        <small>{t('Avvio manuale · due autorizzazioni', 'Manual start · two approvals')}</small>
+        <small>{t('Avvio manuale per ogni piano', 'Manual start for each plan')}</small>
         <strong data-late={plan.fits === false}>
           {plan.seconds == null
             ? t('Stima non disponibile', 'Estimate unavailable')
@@ -86,10 +88,14 @@ export default function EveningPlan({ lang: { t, fmt }, ...observations }) {
           </summary>
           <p>
             {t(
-              'Scenario a esecuzione singola. Coq e GPQA richiedono due via separati. Breve ed Esteso usano lo stesso piano. Nessuna partenza programmata.',
-              'One run at a time. Coq and GPQA need separate approvals. Short and Long share a plan. No scheduled launch.',
+              'Una prova alla volta. Coq, il gruppo GPQA principale e P119 richiedono autorizzazioni distinte. Nessuna partenza programmata.',
+              'One run at a time. Coq, the primary GPQA panel and P119 require separate approvals. No scheduled launch.',
             )}
           </p>
+          {plan.steps.some(s => s.id === 'p119') && <p>{t(
+            'Per P119 scegliamo, domanda per domanda, il maggiore dei tempi storici di Originale e H16.3. Il costo della scelta resta da misurare.',
+            'For P119 we use the slower recorded time of Original and H16.3 for each question. Routing overhead is still unmeasured.',
+          )}</p>}
           <p>
             {t(
               'Coq usa il ritmo osservato a 64K. Per GPQA usiamo la durata della stessa domanda sulla variante di origine. Stime escluse preparazione, pause, attese e nuovi costi.',

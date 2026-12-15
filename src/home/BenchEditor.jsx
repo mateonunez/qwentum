@@ -10,6 +10,7 @@ import {
   Pause,
   AlertTriangle,
 } from 'lucide-react'
+import { stageRows } from './stagePlan.js'
 import { caps, contexts, turnCaps, jobs, heldTask, seal, validate, contractError } from './contracts.js'
 import { arm, shortCap, suiteKind, planDraft, updateSuite, participants } from './benchWorkspace.js'
 import VariantPicker from './VariantPicker.jsx'
@@ -354,10 +355,11 @@ export function Tests({ selected, plan, lang: { t, fmt }, close, names }) {
           <p>{metal.model} · {metal.runtime} · {metal.decoding}</p>
         )}
         {plan.version >= 5
-          ? plan.variants.map((id) => (
+          ? (plan.version === 9 ? [plan.reference, plan.edited] : plan.variants).map((id) => (
             <p key={id}>
               <b>{id}</b> · {names[id]} · {plan.afterClose && t('Riga iniziale ', 'Initial row ')}
-              Q6_K <code>{plan.closeRows[id].slice(0,12)}</code>
+              {id === 'P119' ? t('Scelta fra Originale e H16.3 alla prima divergenza','Route between Original and H16.3 at first divergence')
+                : <>Q6_K <code>{(plan.closeRows?.[id] ?? stageRows[id]).slice(0,12)}</code></>}
               {plan.afterClose && <> · {{
                 keep: t('Punteggio invariato', 'Unchanged score'),
                 mask: t('Blocca ulteriori chiusure', 'Block further closes'),
@@ -441,6 +443,9 @@ export function Review({ lang: { t, fmt }, plan, feed, pause, close, refresh, na
     return () => clearTimeout(reset)
   }, [checked])
   const [session] = useState(feed?.session)
+  const grouped = plan.version === 10 || plan.version === 11
+  const [until, deadline] = useState('')
+  const end = Math.floor(new Date(until).getTime() / 1000)
   const list = jobs(plan)
   async function send() {
     set(true)
@@ -448,9 +453,9 @@ export function Review({ lang: { t, fmt }, plan, feed, pause, close, refresh, na
     try {
       if (pause) await action('pause', { digest: plan.digest, session })
       else if (checked?.ready && confirmed)
-        await action('start', { ticket: checked.ticket, approve: plan.digest })
+        await action('start', { ticket: checked.ticket, approve: plan.digest, ...(grouped && {deadline:checked.deadline}) })
       else {
-        report(await action('check', { plan }))
+        report(grouped ? await action('groups/check',{ digest:plan.digest,deadline:end }) : await action('check', { plan }))
         return
       }
       refresh(pause)
@@ -486,14 +491,14 @@ export function Review({ lang: { t, fmt }, plan, feed, pause, close, refresh, na
       <div className="bxBody">
         <h3>
           {plan.id} · r{plan.revision} ·{' '}
-          {plan.mode === 'pilot'
+          {plan.version === 9 ? 'P119 · ' + names.P119 : plan.mode === 'pilot'
             ? t('Solo Originale', 'Original only')
             : t('Confronto con Originale', 'Comparison with Original')}
         </h3>
-        {plan.version === 4 && <p>{metal.model} · {metal.runtime} · {metal.decoding}</p>}
-        {participants(plan).included.map((id) => (
+        {plan.version >= 4 && <p>{metal.model} · {metal.runtime} · {metal.decoding}</p>}
+        {plan.version !== 9 && participants(plan).included.map((id) => (
           <p key={id}>
-            <b>{id}</b> · {names[id]} · {eligibility(id, t)}
+            <b>{id}</b> · {names[id]}{!grouped && ' · ' + eligibility(id, t)}
           </p>
         ))}
         {plan.lanes.map((l) => (
@@ -515,7 +520,7 @@ export function Review({ lang: { t, fmt }, plan, feed, pause, close, refresh, na
         <p>
           {list.length} {t('prove', 'trials')} · {fmt(list.reduce((n, j) => n + j.cap, 0))}{' '}
           {t('token generati al massimo', 'generated tokens maximum')} · {t('Per turno', 'Per turn')}{' '}
-          {fmt(plan.context)} in / {fmt(plan.turnCap)} out
+          {fmt(plan.context)} {grouped ? t('contesto','context') : 'in'} / {fmt(plan.turnCap)} out
         </p>
         <p>
           {t(
@@ -547,6 +552,11 @@ export function Review({ lang: { t, fmt }, plan, feed, pause, close, refresh, na
                     'Counts only. Reasoning text is disabled.',
                   )}
             </p>
+            {grouped && <label className="crDeadline">
+              {t('Pausa entro · ora locale','Pause by · local time')}
+              <input type="datetime-local" value={until} required disabled={busy || ready}
+                onChange={event => deadline(event.target.value)} />
+            </label>}
             {checked && (
               <div role="status" className="bxCheck">
                 <h3>
@@ -583,7 +593,7 @@ export function Review({ lang: { t, fmt }, plan, feed, pause, close, refresh, na
           <button
             className="hmBtn bxPrimary"
             onClick={send}
-            disabled={busy || (ready && !confirmed) || !import.meta.env.DEV}
+            disabled={busy || (ready && !confirmed) || (grouped && !pause && !(end > Date.now()/1000)) || !import.meta.env.DEV}
           >
             {busy ? (
               '…'

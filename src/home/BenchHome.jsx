@@ -13,9 +13,16 @@ import {
 import ResourceStrip from '../ResourceStrip'
 import Reasoning from './BenchReasoning.jsx'
 import { useRun } from './useRun.js'
+import { BatchAnalysis, BatchLinks, cohortNames, Selection } from './Cohort.jsx'
+import { currentPanel, shortPlan } from './cohort.js'
+import { archivedWorkspace } from '../routes.js'
+import { useCohort } from './useCohort.js'
+import { OfficialChecks, OfficialReview } from './OfficialStage.jsx'
+import { additions, overviewBoard, stageOf } from './stagePlan.js'
+import { useStage } from './useStage.js'
 import BenchOverview from './BenchOverview.jsx'
 import OfficialBudget from './OfficialBudget.jsx'
-import { WorkspaceNav, ScreenSelector, TaskSelector } from './BenchNavigation.jsx'
+import { ArchiveLink, WorkspaceNav, ScreenSelector, TaskSelector } from './BenchNavigation.jsx'
 import { defaultPanel, laneState, sectionOf } from './benchSections.js'
 import { suiteLabel } from '../transfer.js'
 import { locale } from '../Confirmation'
@@ -31,6 +38,10 @@ import { useCampaign, campaignPlan, Development } from './UdCampaign'
 import campaign from '../../benchmark/bench-ud-series-v2.json' with { type: 'json' }
 import UdStudy, { ChoiceReview } from './UdStudy'
 import { FuturePlan, FuturePairs } from './UdFuture.jsx'
+import divergence from '../../benchmark/bench-ud-divergence-v1.json' with { type: 'json' }
+import Divergence from './Divergence.jsx'
+import divergenceLong from '../../benchmark/bench-ud-divergence-long-v1.json' with { type: 'json' }
+import { useDivergence } from './useDivergence.js'
 import series from '../../benchmark/bench-ud-series-v1.json' with { type: 'json' }
 import udGpqa from '../../benchmark/bench-ud-gpqa-fit.json' with { type: 'json' }
 import baseline from '../../benchmark/bench-baseline-plan.json' with { type: 'json' }
@@ -117,10 +128,10 @@ function Schedule({ lang: { t, fmt }, jobs, plan, source, feed, onPick, selected
           return (
             <button
               key={j.index}
-              aria-current={j.index === selected.index ? 'step' : undefined}
+              aria-current={j.index === selected.index && j.variant === selected.variant ? 'step' : undefined}
               onClick={() => {
                 onPick(j)
-                if (visit) visit(row?.turns ? 'reasoning' : 'questions')
+                if (visit) visit('questions')
                 else jump('home-reasoning')
               }}
             >
@@ -160,7 +171,8 @@ function Schedule({ lang: { t, fmt }, jobs, plan, source, feed, onPick, selected
           {plan.lanes[0].suite === 'terminal' &&
             t('Una prova alla volta in ambiente isolato.', 'One trial at a time in an isolated environment.')}
         </p>
-        {plan.lanes[0].suite.startsWith('gpqa-') ? (
+        {plan.planningOnly ? <p>{t('In attesa della verifica del profilo a 128K sul Mac.',
+          'The 128K profile still needs validation on this Mac.')}</p> : plan.lanes[0].suite.startsWith('gpqa-') ? (
           <p>{t(
             'Risposta singola A–D dopo una chiusura naturale. Un ciclo breve di almeno 256 token mette in pausa dopo il voto. I due gruppi sono distinti.',
             'One A–D answer after a natural close. A short cycle spanning at least 256 tokens pauses the run after grading. Panels are disjoint.',
@@ -184,7 +196,7 @@ function Schedule({ lang: { t, fmt }, jobs, plan, source, feed, onPick, selected
           )}
         </p>
         </>}
-        <p className="bxHash">SHA-256 · {plan.digest}</p>
+        {plan.digest && <p className="bxHash">SHA-256 · {plan.digest}</p>}
         {feed?.protocol && (
           <p className="bxHash">
             {t('Protocollo', 'Protocol')} · {feed.protocol}
@@ -206,7 +218,7 @@ function Participants({ plan, names, t, edit, ideas }) {
             </a>
           ))}
         </div>
-        <span className="bxAvailable">{plan.version === 8 ? t('Un solo compito, 131.072 token totali. Le altre suite e varianti restano fuori dal piano.',
+        <span className="bxAvailable">{plan.version === 10 ? plan.lanes[0].ids.length + t(' domande · ',' questions · ') + plan.variants.length + t(' versioni · ordine a rotazione', ' versions · rotating order') : plan.version === 8 ? t('Un solo compito, 131.072 token totali. Le altre suite e varianti restano fuori dal piano.',
             'One task, 131,072 tokens total. All other suites and variants stay outside this plan.') :
           plan.version === 6 ? t('Prima misuriamo Originale. La scelta delle varianti richiede una revisione separata.',
             'Measure Original first. Variant selection requires a separate review.') :
@@ -267,7 +279,19 @@ function Participants({ plan, names, t, edit, ideas }) {
   )
 }
 
-function Board({ plan, plans, save, lang, section, blocked, queue }) {
+function StageBoard({ board, stage, ...props }) {
+  const [, , part, proposal] = props.section.split('/')
+  const incoming = part === 'add' ? additions(proposal) : []
+  const requested = /^r[1-9]\d*$/.test(part) ? Number(part.slice(1)) : null
+  const roster = useStage(board, stage, requested, incoming, props.lang.t)
+  if (part === 'add' && !incoming.length) return <p role="alert">{props.lang.t(
+    'Contratto non registrato. Rivedi le versioni disponibili.', 'Unregistered contract. Review the available versions.')}</p>
+  if (roster.missing && roster.state === 'saved') return <p role="status">{props.lang.t('Aggiornamento…','Refreshing…')}</p>
+  if (roster.missing) return <p role="alert">{props.lang.t('Giro non disponibile su questo Mac.','Round unavailable on this Mac.')}</p>
+  return <Board {...props} plan={roster.plan} roster={roster} />
+}
+
+function Board({ plan, plans, save, lang, section, blocked, queue, roster }) {
   const { t, fmt } = lang
   const [dialog, open] = useState(null)
   const [, page, seedId] = section.split('/')
@@ -275,18 +299,25 @@ function Board({ plan, plans, save, lang, section, blocked, queue }) {
   const fromLink = page === 'propose' || page === 'compare'
   const modal = fromLink ? (page === 'propose' ? 'intake' : 'plan') : dialog
   const [pin, pick] = useState(null)
-  const [panel, showPanel] = useState(null)
+  const [panel, showPanel] = useState(roster && seedId === 'add' ? 'plan' : roster && ['analysis','questions','ranking','plan'].includes(seedId) ? seedId : null)
+  const official = roster?.stage === 'official'
+  const preview = !plan.digest || plan.planningOnly
+  const [suite, filterSuite] = useState(null)
+  const archived = archivedWorkspace(section)
   const linked = plan.digest === campaign.digest && !queue.extended && !!queue.state
   const source = linked ? series : plan
-  const { feed, error, loaded, failed, pending, other, gpqaWorker, installation, refresh, request } = useRun(source)
+  const run = useRun(preview ? null : source)
+  const { feed, loaded, failed, pending, other, gpqaWorker, installation, refresh, request } = run
+  const error = run.error || roster?.board.error
   const list = useMemo(() => jobs(plan), [plan])
   const future = plan.version === 7
-  const study = plan.version === 5 || future
+  const grouped = !!roster && !official
+  const study = plan.version === 5 || future || grouped
   const followup = plan.version === 8
-  const tasks = plan.version === 6 || followup
+  const tasks = plan.version === 6 || followup || official
   const locked = study || tasks
   const ud = plan.version >= 4
-  const gpqaHome = future ? 'ud-future' : study ? (plan.revision === 2 ? 'ud-all' : 'ud-study') : followup ? 'ud-tasks-128' : tasks ? 'ud-tasks' : 'ud-gpqa'
+  const gpqaHome = grouped ? 'ud-round' : future ? 'ud-future' : study ? (plan.revision === 2 ? 'ud-all' : 'ud-study') : followup ? 'ud-tasks-128' : tasks ? 'ud-tasks' : 'ud-gpqa'
   const laneLink = (suite) => locked ? gpqaHome + '-' + suite.replace('gpqa-', '') : suite
   const gpqa = plan.lanes[0].suite.startsWith('gpqa-')
   const basic = plan.lanes[0].suite === 'baseline'
@@ -296,16 +327,33 @@ function Board({ plan, plans, save, lang, section, blocked, queue }) {
   )]
   const names = locked ? {
     ...armNames(t),
+    ...(roster && cohortNames(t)),
     Original: 'UD-IQ3_XXS', H1: t('Contrasto','Contrast'),
     H2: t('Amplificazione','Amplification'), H3: t('Miscela','Blend'),
     ...(future && {
+      P119: t('Prima divergenza', 'First divergence'),
       H39: t('Ripristino dopo H37', 'Restore after H37'),
       'H39.1': t('Ripristino dopo H29', 'Restore after H29'),
-      'H37-M': t('H37 · blocco seconda chiusura', 'H37 · mask second close'),
-      'H29-M': t('H29 · blocco seconda chiusura', 'H29 · mask second close'),
+      'H37-M': t('Blocco su H37', 'Mask on H37'),
+      'H29-M': t('Blocco su H29', 'Mask on H29'),
     }),
   } : ud ? { Original: 'UD-IQ3_XXS' } : armNames(t)
-  const scope = page !== 'baseline' && plan.lanes.find((l) => laneLink(l.suite) === page)?.suite
+  const scope = official ? suite : page !== 'baseline' && plan.lanes.find((l) => laneLink(l.suite) === page)?.suite
+  const { short, long, supplements } = useDivergence(future, feed)
+  const longPanel = scope === 'gpqa-long' || (!scope && (long.feed || long.error))
+  const extra = longPanel ? long : short
+  const extraPlan = longPanel ? divergenceLong : divergence
+  const extraFeed = extra.feed
+  const withSupplement = future && (!longPanel || !!extraFeed || !!extra.error)
+  const included = supplements.filter(s => !scope || s.suite === scope)
+  const integrated = included.some(s => s.plan === extraPlan)
+  const added = included.reduce((n,s) => n + s.cells.length, 0)
+  const addedTotal = supplements.reduce((n,s) => n + s.cells.length, 0)
+  const queued = withSupplement && !longPanel && !extraFeed && !error && !extra.error &&
+    feed?.supplement?.plan === divergence.digest && feed.state !== 'stale'
+  const extraActive = ['running', 'power', 'preparing'].includes(extraFeed?.state)
+  const extraLabel = extraFeed ? (extraActive ? 'Live · ' : '') + extraFeed.rows.length + '/' + extraPlan.lanes[0].ids.length
+    : queued ? t('In coda','Queued') : null
   const link = (s) => '#home/' + s + t('/it', '/en')
   const go = (s) => {
     pick(null)
@@ -317,35 +365,50 @@ function Board({ plan, plans, save, lang, section, blocked, queue }) {
   const graded = feed?.rows ?? []
   const last = subset.filter((j) => graded.some((r) => r.index === j.index)).at(-1)
   const held = subset.find((j) => feed?.holds.some((r) => r.index === j.index))
-  const selected =
-    subset.find((j) => j.index === pin) ?? current ?? held ?? last ?? progress.next?.job ?? subset[0]
+  const pinnedJobs = included.find(s => s.variant === pin?.variant && s.suite === pin.suite)?.jobs ?? subset
+  const selected = pinnedJobs.find((j) => j.index === pin?.index && j.variant === pin.variant && j.suite === pin.suite && j.id === pin.id) ??
+    current ?? held ?? last ?? progress.next?.job ?? subset[0]
   const onPick = (job) => {
-    pick(job.index)
-    if (scope && scope !== job.suite) window.location.hash = link(laneLink(job.suite))
+    pick(job)
+    if (scope && scope !== job.suite) {
+      if (official) filterSuite(job.suite)
+      else window.location.hash = link(laneLink(job.suite))
+    }
   }
   const onFollow = () => {
-    if (focused) showPanel('reasoning')
-    if (page === 'baseline') pick(null)
-    else go(focused ? gpqaHome : 'plans')
+    if (focused) {
+      showPanel('questions')
+      if (scope && !current && !roster) go(gpqaHome)
+      else pick(null)
+    } else if (page === 'baseline') pick(null)
+    else go('plans')
   }
   const live = ['running', 'power', 'preparing', 'checking'].includes(feed?.state)
-  const title = future ? t('Future · Dopo la prima chiusura','Future · After the first close')
+  const releasable = grouped && !preview && roster.board.valid && !roster.edit &&
+    (plan.version === 11 || roster.stage === 'long') &&
+    (roster.stage !== 'long' || roster.board.short?.state === 'complete') &&
+    (!feed || ['paused','pressure','storage','watchdog'].includes(feed.state))
+  const title = official ? t('Benchmark ufficiali','Official benchmarks')
+    : grouped ? (roster.stage === 'short' ? t('GPQA Breve','GPQA Short') : t('GPQA Esteso','GPQA Long')) : added ? t('Future · Screening GPQA','Future · GPQA screening')
+    : future ? t('Future · Dopo la prima chiusura','Future · After the first close')
     : followup ? t('Coq · Originale a 128K', 'Coq · Original at 128K')
     : tasks ? t('Matematica e coding','Math and coding')
     : study ? (plan.revision === 1 ? t('Primo confronto','First comparison') : t('Selezione GPQA','GPQA selection'))
     : gpqa ? t('Originale · GPQA', 'Original · GPQA')
     : basic ? t('Originale · 12 domande', 'Original · 12 questions')
     : scope ? suiteLabel(scope, t) : t('Piano e live', 'Plan and live')
-  const checking = import.meta.env.DEV && !loaded && !error
+  const checking = !preview && import.meta.env.DEV && !loaded && !error
   const status = linked && feed?.state === 'complete' ? 'preparing' : error
     ? 'unavailable'
     : checking
       ? 'checking'
       : (feed?.state ?? (pending ? 'preparing' : 'planned'))
-  const follow = feed?.state === 'running' && feed.current && (pin != null || scope) ? onFollow : null
+  const following = pin == null && (!scope || !!current)
+  const follow = feed?.state === 'running' && feed.current && !following ? onFollow : null
   const laneStatus = laneState(progress, status)
   const budget = plan.version === 6
-  const activePanel = panel ?? (budget && !live && (!scope || laneStatus === 'complete') ? 'budget'
+  const activePanel = integrated && (panel === 'supplement' || (!panel && !pin && (!live || scope))) ? 'ranking'
+    : panel ?? (pin != null ? 'questions' : extraActive ? 'supplement' : budget && !live && (!scope || laneStatus === 'complete') ? 'budget'
     : defaultPanel(scope ? laneStatus : status, progress.done))
   const visit = focused ? (target) => {
     showPanel(target)
@@ -360,19 +423,22 @@ function Board({ plan, plans, save, lang, section, blocked, queue }) {
   const missingResults = feed ? null : checking ? t('Caricamento…', 'Loading…')
     : error ? runStatus('unavailable', t)
     : focused && !import.meta.env.DEV ? t('Anteprima · senza dati locali', 'Preview · no local results')
-    : null
+    : official ? t('Piano in revisione','Plan under review')
+    : preview ? t('Prova pianificata','Planned trial') : null
   const shared = {
     lang,
     plan,
-    jobs: scope && (study || plan.variants.length === 1) && plan.lanes.every((l) => l.caps.length === 1) ? subset : list,
+    supplements,
+    jobs: scope && (roster || study || plan.variants.length === 1) && plan.lanes.every((l) => l.caps.length === 1) ? subset : list,
     feed,
     selected,
     onPick,
     onFollow,
-    following: !scope && pin == null,
+    following,
     visit,
     names,
   }
+  const reader = included.find(s => s.variant === selected.variant && s.suite === selected.suite)
   const close = () => {
     open(null)
     if (fromLink) window.location.replace(link('live'))
@@ -394,7 +460,7 @@ function Board({ plan, plans, save, lang, section, blocked, queue }) {
   }
   return (
     <div className={'hmHome bxHome wsHome' + (locked ? ' udCampaign' : '') + (focused ? ' wsFocused' : '')}>
-      <WorkspaceNav t={t} section={sectionOf(page)} gpqaWorker={gpqaWorker} />
+      <WorkspaceNav t={t} section={archived ? 'archive' : sectionOf(page)} gpqaWorker={gpqaWorker} />
       <div className="hmMain">
         {screening ? (<>
           <div className="bxTop"><ScreenSelector t={t} run="gpqa" go={go} /></div>
@@ -403,7 +469,18 @@ function Board({ plan, plans, save, lang, section, blocked, queue }) {
           </Suspense>
         </>) : <>
         <div className="bxTop">
-          {gpqa ? <ScreenSelector t={t} run={gpqaHome} scope={scope} go={go} /> :
+          {archived && <ArchiveLink t={t} />}
+          {roster ? <>
+            {grouped && <BatchLinks lang={lang} long={roster.stage === 'long'} />}
+            {roster.groups.length > 0 && <select aria-label={t('Giro','Round')} value={roster.revision}
+              disabled={!!roster.edit} onChange={event => roster.navigate(Number(event.target.value))}>
+              {[1,...roster.groups.map(g => g.plan.revision)].map(n =>
+                <option key={n} value={n}>{t('Giro ','Round ') + n}</option>)}
+            </select>}
+            {activePanel !== 'plan' && <button className="hmBtn" onClick={() => visit('plan')}>
+              <SlidersHorizontal />{roster.edit ? t('Modifiche da salvare','Unsaved changes') : t('Scegli versioni','Choose versions')}
+            </button>}
+          </> : gpqa ? <ScreenSelector t={t} run={gpqaHome} scope={scope} go={go} /> :
             tasks ? <TaskSelector t={t} followup={followup} go={go} /> :
             choices.length > 1 ? (
             <select
@@ -436,7 +513,9 @@ function Board({ plan, plans, save, lang, section, blocked, queue }) {
               <Plus /> {t('Apri pilota Unsloth', 'Open Unsloth pilot')}
             </button>
           )}
-          {import.meta.env.DEV && feed?.state !== 'complete' && (!locked || live) ? (
+          {roster && <button className="hmBtn crTests" onClick={tests} title={t('Vedi i test','View tests')}
+            aria-label={t('Vedi i test','View tests')}><CalendarDays /><span>{t('Vedi i test','View tests')}</span></button>}
+          {import.meta.env.DEV && feed?.state !== 'complete' && (!locked || live || releasable) ? (
             <button
               className="hmBtn bxPrimary"
               disabled={unavailable || !loaded || !!request || (!live && pending)}
@@ -455,7 +534,7 @@ function Board({ plan, plans, save, lang, section, blocked, queue }) {
                       ? t('Verifica e riprendi', 'Check and resume')
                       : t('Verifica e avvia', 'Check and start')}
             </button>
-          ) : (
+          ) : !roster && (
             <button className="hmBtn" onClick={() => open('tests')}>
               <CalendarDays />
               {t('Vedi i test', 'View tests')}
@@ -465,7 +544,7 @@ function Board({ plan, plans, save, lang, section, blocked, queue }) {
         {study && !future && linked && queue.state === 'waiting' && <p className="hmEmpty">
           {t('Le prime 124 prove sono condivise con il primo confronto.', 'The first 124 trials are shared with the first comparison.')}
         </p>}
-        {locked && !future && ['stale','review','unavailable'].includes(queue.state) && <p role="alert">
+        {locked && !grouped && !future && ['stale','review','unavailable'].includes(queue.state) && <p role="alert">
           {t('Verifica lo stato della coda prima di proseguire.', 'Review the queue status before continuing.')}
         </p>}
         {ud && installation && !installation.staged && (
@@ -532,13 +611,23 @@ function Board({ plan, plans, save, lang, section, blocked, queue }) {
           lang={lang}
           title={title}
           workspace={focused ? { activePanel, visit, status: scope ? laneStatus : status,
-            analysis: future || study || (gpqa && feed?.state === 'complete'), pilot: focused && plan.variants.length === 1,
+            analysis: !!roster || future || study || (gpqa && feed?.state === 'complete'), pilot: !roster && focused && plan.variants.length === 1,
             budget: budget && <OfficialBudget {...shared} scope={scope} />,
+            supplement: withSupplement && !integrated && {
+              id: 'P119',
+              label: extraLabel ? 'P119 · ' + extraLabel : 'P119',
+              content: <Divergence lang={lang} plan={extraPlan} record={extra} parent={feed} queued={queued} />,
+            },
           } : null}
           kicker={ud ? 'QWEN4 UD-IQ3_XXS  /  HIGH' : undefined}
           subtitle={
-            future ? t('H39 e H39.1 ripristinano il punteggio di chiusura originale. Il confronto include cinque controlli.',
-              'H39 and H39.1 restore the original stop score. The comparison includes five controls.')
+            official ? t('Matematica e coding · Originale per primo · Contesto richiesto ', 'Math and coding · Original first · Requested context ') + fmt(plan.context)
+            : grouped ? plan.lanes[0].ids.length + t(' domande · ', ' questions · ') +
+              fmt(plan.turnCap) + t(' token a risposta', ' tokens per answer') + (plan === shortPlan ? t(' · P106 in Analisi', ' · P106 in Analysis') : '')
+            : added ? t('P112 e P119 · Le classifiche confrontano le versioni sulle stesse domande e allo stesso budget.',
+              'P112 and P119 · Rankings compare versions on the same questions and token budget.')
+            : future ? t('H39 e H39.1 con cinque controlli.', 'H39 and H39.1 with five controls.') +
+              (withSupplement ? t(' P119 ha 11 prove separate su Breve.', ' P119 has 11 separate Short trials.') : '')
             : followup ? t('Terminal-Bench 4.1 · Stesso compito e stesso profilo del pilota a 64K. Ripartiamo da zero con un budget doppio.',
                 'Terminal-Bench 4.1 · Same task and profile as the 64K pilot. A fresh attempt with twice the total allowance.')
             : tasks ? (queue.assigned
@@ -560,26 +649,30 @@ function Board({ plan, plans, save, lang, section, blocked, queue }) {
             : t('Confronto esplorativo · stesse prove e stessi budget', 'Exploratory comparison · matched tasks and budgets')
           }
           status={
+            roster?.edit ? t('Bozza','Draft') : official ? t('Da validare','Unverified')
+              : grouped && !roster.board.valid && !error ? t('Anteprima','Preview') :
+            grouped && status === 'planned' && import.meta.env.DEV && roster.board.valid ? t('In attesa del via','Awaiting approval') :
             scope && laneStatus === 'partial'
               ? t('Parziale', 'Partial')
               : (future || followup) && status === 'planned' && import.meta.env.DEV
                 ? t('In attesa del via','Awaiting approval') : runStatus(scope ? laneStatus : status, t)
           }
           live={live && status === 'running' && (!scope || !!current)}
-          count={checking || (error && !feed) || (focused && !import.meta.env.DEV) ? null : progress.done}
-          total={subset.length}
+          planned={preview}
+          count={preview || checking || (error && !feed) || (focused && !import.meta.env.DEV) ? null : progress.done + added}
+          total={roster?.stage === 'long' && !roster.board.valid && preview ? null : subset.length + added}
           caption={
             <>
-              <span>{t('Prove valutate', 'Graded trials')}</span>
+              <span>{preview ? t('Prove previste','Planned trials') : t('Prove valutate', 'Graded trials')}</span>
               <span>
-                {scope
-                  ? t('Piano', 'Plan') +
+                {scope && !grouped
+                  ? (addedTotal ? t('Totale', 'Total') : t('Piano', 'Plan')) +
                     ' · ' +
-                    (checking || (error && !feed) || (focused && !import.meta.env.DEV) ? '—' : graded.length) +
+                    (checking || (error && !feed) || (focused && !import.meta.env.DEV) ? '—' : graded.length + addedTotal) +
                     '/' +
-                    list.length
+                    (list.length + addedTotal)
                   : feed?.updated
-                    ? new Date(feed.updated).toLocaleTimeString(t('it-IT', 'en-GB'))
+                    ? new Date(Math.max(feed.updated, ...included.map(s => s.feed.updated))).toLocaleTimeString(t('it-IT', 'en-GB'))
                     : t('Intero piano', 'Whole plan')}
               </span>
             </>
@@ -588,6 +681,8 @@ function Board({ plan, plans, save, lang, section, blocked, queue }) {
             <>
               <Workline
                 focused={focused}
+                supplements={supplements}
+                onFollow={onFollow}
                 status={status}
                 visit={visit}
                 lang={lang}
@@ -595,9 +690,12 @@ function Board({ plan, plans, save, lang, section, blocked, queue }) {
                 jobs={list}
                 feed={feed}
                 scope={scope}
-                go={(target) => go(focused ? (target === 'live' ? gpqaHome : laneLink(target)) : target === 'live' ? 'plans' : target)}
+                go={(target) => {
+                  if (official) { pick(null); filterSuite(target === 'live' ? null : target) }
+                  else go(focused ? (target === 'live' ? gpqaHome : laneLink(target)) : target === 'live' ? 'plans' : target)
+                }}
                 onPick={onPick}
-                unavailable={checking || error || feed?.state === 'stale' || (focused && !import.meta.env.DEV)}
+                unavailable={preview || checking || error || feed?.state === 'stale' || (focused && !import.meta.env.DEV)}
               />
               {!focused && <Participants plan={plan} names={names} t={t}
                 edit={basic ? tests : () => open('plan')} ideas={() => open('ideas')} />}
@@ -605,7 +703,8 @@ function Board({ plan, plans, save, lang, section, blocked, queue }) {
           }
           resources={
             import.meta.env.DEV ? (
-              <ResourceStrip lang={lang} pilot={{ current: feed?.state === 'running' ? feed.current : null, context: gpqa && (study || plan.revision === 2) ? 6144 : ud ? metal.window : plan.context + plan.turnCap }} />
+              <ResourceStrip lang={lang} pilot={{ current: extraFeed?.state === 'running' ? extraFeed.current :
+                feed?.state === 'running' ? feed.current : null, context: roster ? plan.context : gpqa && (study || plan.revision === 2) ? 6144 : ud ? metal.window : plan.context + plan.turnCap }} />
             ) : (
               <p className="hmEmpty">
                 {t(
@@ -617,7 +716,7 @@ function Board({ plan, plans, save, lang, section, blocked, queue }) {
           }
           follow={follow}
           viewTests={!focused && import.meta.env.DEV ? tests : undefined}
-          reasoning={
+          reasoning={!focused &&
             <Reasoning
               {...shared}
               plan={source}
@@ -627,18 +726,25 @@ function Board({ plan, plans, save, lang, section, blocked, queue }) {
               tests={tests}
             />
           }
-          questions={<RunQuestions {...shared} missingResults={missingResults} />}
+          questions={<RunQuestions {...shared} missingResults={missingResults}
+            tracePlan={focused ? source : null} tests={tests} />}
           ranking={<RunRanking {...shared} missingResults={missingResults} />}
           analysis={<>
+            {included.map(s => <Divergence key={s.suite} plan={s.plan} lang={lang}
+              record={s.plan === divergence ? short : long} parent={feed} integrated />)}
             {gpqa && <OriginalHealth cells={progress.cells.filter(c => c.job.variant === 'Original')} t={t} fmt={fmt} />}
-            {study && scope && !future && <p className="hmEmpty">{t('La selezione tiene conto di entrambi i gruppi.', 'Selection considers both panels.')}</p>}
-            {future ? <FuturePairs lang={lang} feed={feed} scope={scope} /> :
+            {study && scope && !future && !grouped && <p className="hmEmpty">{t('La selezione tiene conto di entrambi i gruppi.', 'Selection considers both panels.')}</p>}
+            {official ? <OfficialReview roster={roster} {...{t,fmt}} /> :
+              grouped ? <BatchAnalysis lang={lang} plan={plan} feed={feed} /> : future ? <FuturePairs lang={lang} feed={feed} scope={scope} /> :
               study ? <UdStudy lang={lang} feed={feed} planVersion={plan} /> :
               <div className="udStudy"><ChoiceReview original lang={lang} /></div>}
-            {study && queue.research && <Development t={t} progress={queue.research} />}
+            {study && !grouped && queue.research && <Development t={t} progress={queue.research} />}
           </>}
           plan={<>
-            {future ? <FuturePlan t={t} /> :
+            {roster ? <>
+              <Selection {...{roster,lang}} />
+              {official && <OfficialChecks roster={roster} {...{t,fmt}} />}
+            </> : future ? <FuturePlan t={t} supplements={included} visit={visit} scope={scope} /> :
               focused && <Participants plan={plan} names={names} t={t} edit={tests} />}
             <Schedule
               key={plan.digest + '-' + (scope || 'all')}
@@ -653,9 +759,9 @@ function Board({ plan, plans, save, lang, section, blocked, queue }) {
         </>}
       </div>
       {modal === 'tests' ? (
-        <Tests {...shared} close={close} />
+        <Tests key={source.digest ?? source.variants.join()} {...shared} {...(reader && { plan: reader.plan, feed: reader.feed, jobs: reader.jobs })} close={close} />
       ) : modal === 'review' || modal === 'pause' ? (
-        <Review {...shared} plan={source} close={close} refresh={refresh} pause={modal === 'pause'} />
+        <Review key={source.digest} {...shared} plan={source} close={close} refresh={refresh} pause={modal === 'pause'} />
       ) : modal ? (
         <Editor
           key={section}
@@ -674,7 +780,16 @@ function Board({ plan, plans, save, lang, section, blocked, queue }) {
 
 export default function BenchHome({ section, english }) {
   const lang = locale(english)
-  const queue = useCampaign()
+  const queue = useCampaign(archivedWorkspace(section))
+  const landing = section === 'home/ud-round'
+  const stage = stageOf(section.split('/')[1])
+  const board = useCohort(landing || !!stage)
+  useEffect(() => {
+    if (landing && !board.loading) {
+      // Resolve only the navigation entry. Keep an explicit Short page pinned on completion.
+      window.location.replace('#home/ud-round-' + currentPanel(overviewBoard(board)) + (english ? '/en' : '/it'))
+    }
+  }, [landing, board.loading, english, board.frozen, board.long, board.valid, board.short?.state, board.groups])
   const [repo, set] = useState(null)
   const [blocked, block] = useState(false)
   const [problem, conflict] = useState(false)
@@ -713,14 +828,19 @@ export default function BenchHome({ section, english }) {
     }
     set(updated)
   }
-  if (!queue) return <p role="status">…</p>
+  if (landing || !queue) return <p role="status">…</p>
   if (section === 'home/live') return <>
     <UltimaTips key={section} />
-    <BenchOverview lang={lang} queue={queue} saved={planForSection(repo, 'home/live')} blocked={blocked} />
+    <BenchOverview lang={lang} saved={planForSection(repo, 'home/live')} blocked={blocked} />
   </>
   if (section.split('/')[1] === 'decisions') return <Suspense fallback={<p role="status">…</p>}>
     <Decisions lang={lang} selected={section.split('/')[2]} />
   </Suspense>
+  if (stage) return <>
+    <UltimaTips key={section} />
+    {board.loading ? <p role="status">{lang.t('Caricamento…','Loading…')}</p>
+      : <StageBoard key={section} {...{stage,board,section,queue,lang,save}} plans={repo.plans} blocked={blocked || problem} />}
+  </>
   const plan = campaignPlan(queue, section, planForSection(repo, section))
   if (!plan) return <p role="alert">{lang.t('Piano locale non disponibile','Local plan unavailable')}</p>
   return (
@@ -738,7 +858,7 @@ export default function BenchHome({ section, english }) {
         section={section}
         queue={queue}
         lang={lang}
-        key={plan.digest}
+        key={plan.digest + (section.endsWith('/analysis') ? '-analysis' : '')}
         plan={plan}
         plans={repo.plans}
         save={save}

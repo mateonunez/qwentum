@@ -7,7 +7,8 @@ import { futurePairs } from './futurePairs.js'
 import './udFuture.css'
 
 const { historical, development } = evidence
-const priorities = ['P112', 'P106', 'P118', 'P116', 'P103', 'P111', 'P117']
+const priorities = ['P112', 'P119', 'P106', 'P118', 'P116', 'P103', 'P111', 'P117']
+  .filter(id => futureTrials.some(trial => trial.id === id))
 
 export function futureHref(id, t) {
   return plan.afterClose[id] === 'keep'
@@ -16,6 +17,8 @@ export function futureHref(id, t) {
 
 function Selection({ t }) {
   const reasons = {
+    P119: t('11 prove su Breve e 20 su Esteso. Ogni gruppo entra in classifica dopo aver verificato la scelta e la sequenza completa.',
+      '11 Short and 20 Long trials. Each panel joins the ranking after checking the decision and the full sequence.'),
     P112: t('Due prove. Ripristiniamo il punteggio originale dopo la prima chiusura.',
       'Two tests. Restore the original close score after the first stop.'),
     P106: t('Solo osservazione. L’alternativa suggerita copre la soluzione insieme alla scelta originale?',
@@ -34,7 +37,7 @@ function Selection({ t }) {
       'The sequence diverges at index 43. Restore parity with serial decoding first.'),
   }
   return <details>
-    <summary><FlaskConical />{t('7 priorità di ricerca su ', '7 research priorities from ')}
+    <summary><FlaskConical />{priorities.length}{t(' priorità di ricerca su ', ' research priorities from ')}
       {futureTrials.length} {t('proposte', 'proposals')}<ChevronDown /></summary>
     {priorities.map(id => {
       const trial = futureTrials.find(r => r.id === id)
@@ -48,7 +51,7 @@ function Selection({ t }) {
   </details>
 }
 
-export function FuturePlan({ t }) {
+export function FuturePlan({ t, supplements, scope, visit }) {
   const language = t('it','en')
   return <section className="udStudy ufBrief" aria-labelledby="uf-title">
     <div className="ufIntro">
@@ -72,6 +75,17 @@ export function FuturePlan({ t }) {
           })}</div>
         </div>)}
     </div>
+    <div className="ufIntro">
+      <a href={futureLink('P119', language)}>P119 · {t('Prima divergenza','First divergence')} <ArrowUpRight /></a>
+      <span>{t('Scelta fra Originale e H16.3', 'Choice between Original and H16.3')}</span>
+      {supplements.length > 0 && <button type="button" className="hmBtn" onClick={() => visit('analysis')}>
+        {t('Esamina le prove','Review trials')} <ArrowUpRight />
+      </button>}
+    </div>
+    {scope !== 'gpqa-short' && !supplements.some(s => s.suite === 'gpqa-long') && <p>
+      {t('P119 su Esteso richiede un via separato dopo le 140 prove del piano principale. Le 20 prove a 4.096 token entrano in classifica a gruppo completo.',
+         'P119 on Long requires separate approval after the 140 primary trials. Its 20 trials at 4,096 tokens join the ranking once the panel is complete.')}
+    </p>}
     <details>
       <summary>{t('Perché H37 e H29?', 'Why H37 and H29?')}<ChevronDown /></summary>
       <p>{t('Tra le risposte non valide del precedente GPQA Esteso, quelle con più chiusure erano',

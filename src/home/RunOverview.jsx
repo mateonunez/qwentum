@@ -41,7 +41,7 @@ export function OriginalHealth({ cells, t, fmt }) {
   )
 }
 
-export function Workline({ lang: { t, fmt }, plan, jobs, feed, scope, go, unavailable, onPick, focused, visit, status }) {
+export function Workline({ lang: { t, fmt }, plan, jobs, feed, scope, go, unavailable, onPick, onFollow, focused, visit, status, supplements = [] }) {
   const all = scheduleSummary(scope ? jobs.filter(j => j.suite === scope) : jobs, feed)
   const focus = all.focus
   const id = focus?.job
@@ -61,7 +61,8 @@ export function Workline({ lang: { t, fmt }, plan, jobs, feed, scope, go, unavai
             const x = scheduleSummary(jobs.filter(j => j.suite === suite), feed)
             const state = laneState(x, status)
             const label = gpqa ? suiteKind(suite,t) : suiteLabel(suite,t)
-            const count = (unavailable ? '—' : x.done) + '/' + x.total
+            const added = supplements.find(s => s.suite === suite)?.cells.length ?? 0
+            const count = (unavailable ? '—' : x.done + added) + '/' + (x.total + added)
             return <button type="button" key={suite} aria-pressed={scope === suite}
               aria-label={label + ' · ' + caps.map(n => fmt(n)).join(' / ') + ' tok · ' + count}
               onClick={() => go(suite)}>
@@ -83,13 +84,17 @@ export function Workline({ lang: { t, fmt }, plan, jobs, feed, scope, go, unavai
           })}
         </div>}
         {id && !unavailable && <div className="wsNext">
-          <button type="button" onClick={() => { onPick(id); visit(focus.row?.turns ? 'reasoning' : 'questions') }}>
+          <button type="button" onClick={() => {
+            if (live) onFollow()
+            else onPick(id)
+            visit('questions')
+          }}>
             {live ? <Activity /> : <ArrowUpRight />}
             <strong>{isHeld && status === 'paused' ? t('In pausa','Paused') :
               status === 'planned' ? t('Prima prova','First trial') : label}</strong>
             {suiteLabel(id.suite,t)} · {arm(id.variant,t)} · {gpqa ? id.id : t('Compito ', 'Task ') + id.id}
           </button>
-          <span>{plan.variants.length} {plan.variants.length === 1 ? t('versione','version') : t('versioni','versions')}</span>
+          <span>{plan.variants.length + Number(supplements.some(s => s.suite === id.suite))} {plan.variants.length === 1 ? t('versione','version') : t('versioni','versions')}</span>
         </div>}
       </div>
     )

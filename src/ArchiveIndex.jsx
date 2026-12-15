@@ -8,11 +8,13 @@ function reportGroups(t) {
       title: 'Qwen4 · Unsloth UD-IQ3_XXS',
       Icon: ChartColumn,
       entries: [
+        ['home/decisions/gpqa', t('GPQA · Analisi precedenti', 'GPQA · Prior analyses'), t('Esiti abbinati e varianti storiche', 'Paired outcomes and historical variants')],
+        ['home/ud-future-short', 'GPQA · Future', 'P112 / H39 · H39.1 · P119'],
         ['home/ud-gpqa', t('GPQA · Originale', 'GPQA · Original'), t('11 brevi e 20 estese · dati locali', '11 short and 20 long · local records')],
         ['home/ud-study', 'GPQA · H1 / H2 / H3', t('Primo confronto · 31 domande', 'First comparison · 31 questions')],
-        ['home/ud-all', t('GPQA · Tutte le varianti', 'GPQA · All variants'), 'H1–H3 · H16.2 · H16.3 · H29 · H37'],
+        ['home/ud-all', t('GPQA · Selezione di 7 varianti', 'GPQA · Seven selected variants'), 'H1–H3 · H16.2 · H16.3 · H29 · H37'],
         ['home/ud-tasks', t('Pilot · Matematica e coding', 'Pilot · Math and coding'), 'Terminal-Bench 4.1 · DeepSWE 1.1 · NL2Repo'],
-        ['home/plans', t('Altri piani locali', 'Other local plans'), t('Revisioni salvate nel browser', 'Saved browser revisions')],
+        ['home/ud-tasks-128', 'Coq · Terminal-Bench 4.1', t('Budget 128K · contesto 16K', '128K budget · 16K context')],
       ],
     },
     {

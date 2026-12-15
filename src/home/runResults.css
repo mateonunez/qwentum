@@ -3,6 +3,25 @@
   color: var(--soft);
   font-size: 12px;
 }
+.hmHome .rrSupplement {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  background: color-mix(in srgb, var(--lime) 6%, transparent);
+  border-radius: 9px;
+  color: var(--soft);
+  font-size: 13px;
+}
+.hmHome .rrSupplement b { color: var(--lime); font: 600 13px var(--mono); }
+.hmHome .rrSupplement span { margin-right: auto; }
+.hmHome .rrSupplement .hmBtn { font-size: 12px; min-height: 36px; }
+@container (max-width: 650px) {
+  .hmHome .rrSupplement span { flex-basis: 100%; }
+  .hmHome .rrSupplement .hmBtn { flex-grow: 1; min-height: 42px; }
+}
 .hmHome .rrSplit {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(340px, 36%, 450px);
@@ -241,6 +260,8 @@
 .hmHome .rrRanking {
   scroll-padding: 42px 6px 6px 210px;
 }
+.hmHome .hmRanking .rrRanking[data-panel=true] { max-height: none; }
+.hmHome .rrRanking[data-panel=true] tbody :is(td,th) { padding-block: 6px; }
 .hmHome .rrRanking[data-compact=true] th button em {
   max-width: none;
   white-space: normal;
@@ -258,4 +279,238 @@
   .hmHome .rrRanking { scroll-padding-left: 135px; }
   .hmHome .rrGrid th:first-child { min-width: 86px; }
   .hmHome .rrGrid:has(th:nth-child(6)) td button { min-width: 38px; }
+}
+
+/* The selected trial owns one reader. Keep its track independent of trace length. */
+.hmHome .rrReading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  grid-template-areas: 'matrix reader' 'facts reader';
+  grid-template-rows: auto 1fr;
+  gap: 14px 18px;
+}
+.rrReading .rrBoard {
+  grid-area: matrix;
+  container: questions / inline-size;
+}
+.rrReading .rrSelection { grid-area: facts; }
+.rrReading #home-reasoning {
+  grid-area: reader;
+  min-width: 0;
+  display: flex;
+  align-self: stretch;
+  scroll-margin-top: 68px;
+}
+.hmHome .rrReading .bxReason {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  border-color: var(--edge);
+}
+.hmHome .rrReading .bxSession {
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1;
+  align-items: stretch;
+  padding: 14px 16px;
+  gap: 12px;
+}
+.rrReading .bxTraceBody {
+  display: flex;
+  flex-direction: column;
+}
+.hmHome .rrReading .bxTraceBody pre {
+  flex: 1 1 220px;
+  min-height: 180px;
+  max-height: none;
+  margin: 12px 0;
+  line-height: 1.62;
+  font-size: 14px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  scrollbar-gutter: stable;
+}
+.hmHome .rrReading .bxReason > header {
+  padding: 10px 12px 10px 16px;
+  gap: 8px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--edge);
+}
+.rrReading .hmState[data-outcome=running] {
+  color: var(--lilac);
+  background: color-mix(in srgb, currentColor 11%, transparent);
+}
+.rrReading .hmState[data-outcome=solved] { background: var(--plot-positive); color: var(--lime); }
+.rrReading .hmState[data-outcome=failed] {
+  color: var(--plot-red);
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.rrReading .hmState:is([data-outcome=invalid], [data-outcome=limit], [data-outcome=held]) {
+  color: var(--plot-amber);
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.rrReading .bxQuestionNav, .bxQuestionNav > div, .bxQuestionNav button, .bxExpand {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.rrReading .bxQuestionNav {
+  padding: 12px 16px 0;
+  background: #0d1017;
+  gap: 12px;
+}
+.bxQuestionNav .bxArm { min-width: 0; overflow-wrap: anywhere; color: var(--soft); line-height: 1.55; }
+.bxQuestionNav b, .bxTraceNav .bxTokenCount b { color: var(--plot-ink); font: 500 13px var(--mono); }
+.bxQuestionNav > div {
+  border-radius: 8px;
+  border: 1px solid var(--edge);
+  background: var(--panel);
+  gap: 0;
+  min-width: 0;
+  max-width: 58%;
+}
+.bxQuestionNav button, .bxExpand {
+  color: var(--soft);
+  justify-content: center;
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: 7px;
+}
+.bxQuestionNav .bxTask {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--plot-ink);
+  padding: 4px 8px;
+}
+.bxQuestionNav button:not(.bxTask), .bxExpand { flex: none; }
+.bxQuestionNav button:not(:disabled):hover, .bxExpand:hover {
+  color: var(--lime);
+  background: color-mix(in srgb, var(--lime) 8%, transparent);
+}
+.bxQuestionNav button:disabled { opacity: .4; }
+.bxQuestionNav svg, .bxExpand svg { width: 16px; height: 16px; flex: none; }
+.hmHome .rrReading:has(.bxReason[data-expanded]) {
+  grid-template-areas: 'reader';
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto;
+}
+.rrReading:has(.bxReason[data-expanded]) :is(.rrBoard, .rrSelection) { display: none; }
+.hmHome .rrReading .bxReason[data-expanded] .bxTraceBody pre {
+  flex-basis: clamp(320px, 59dvh, 850px);
+  width: min(100%, 90ch);
+  align-self: center;
+}
+.rrReading .rrIdentity { margin: 4px 0 12px; }
+.rrReading .rrOutcome { margin: 0; }
+.rrReading .rrLimits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 12px;
+  color: var(--soft);
+  border-top: 1px solid var(--edge);
+  padding-top: 12px;
+}
+.rrReading .rrLimits b { font: 500 12px var(--mono); color: var(--plot-ink); white-space: nowrap; }
+.rrReading .bxEmptyTrace { background: #0d1017; }
+.rrQuestions .rrFollow[aria-pressed=false] { color: var(--lilac); border-color: currentColor; }
+.rrQuestions .rrFollow svg { width: 15px; height: 15px; }
+.hmHome .rrReading .rrGrid { max-height: 340px; }
+.hmHome .rrReading .rrGrid th:first-child { min-width: 76px; width: 76px; }
+.hmHome .rrReading .rrGrid th > span { padding: 3px 2px; }
+.hmHome .rrGrid th .rrPrefix { display: inline; padding: 0; color: inherit; }
+.hmHome .rrReading .rrGrid td button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+}
+.hmHome .rrReading .rrGrid[data-gpqa] td button { min-width: 31px; }
+.hmHome .rrReading .rrGrid[data-gpqa=gpqa-long] th .rrPrefix { display: none; }
+.hmHome .rrReading .rrGrid[data-gpqa=gpqa-long] td { padding-inline: 1px; }
+.hmHome .rrReading .rrGrid[data-gpqa=gpqa-long] td button { min-width: 22px; padding: 0; }
+.hmHome .rrReading .rrGrid[data-gpqa=gpqa-long] td button[aria-pressed=true] {
+  box-shadow: inset 0 0 0 2px var(--lime);
+}
+.hmHome .rrQuestions :is(.rrGrid, .hmLegend) svg { width: 15px; height: 15px; stroke-width: 2.5; }
+.hmHome .rrQuestions .hmLegend svg { width: 13px; height: 13px; }
+.hmHome .rrReading .rrGrid tr.on th > span, .hmHome .rrReading .rrGrid th.on > span {
+  font-weight: 550;
+  background: color-mix(in srgb, var(--lime) 10%, transparent);
+  border-radius: 5px;
+}
+.hmHome .rrReading .rrGrid td button:focus-visible { outline: 2px solid var(--plot-ink); outline-offset: -3px; }
+.hmHome .rrReading .rrGrid table { width: 100%; }
+.hmHome .rrReading .rrFacts {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-top: 1px solid var(--edge);
+  padding-top: 12px;
+}
+.hmHome .rrReading .rrSelection dl {
+  flex: 1;
+  min-width: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0;
+  border: 0;
+  gap: 12px 6px;
+}
+.hmHome .rrReading .qlDial {
+  --ql-accent: var(--lilac);
+  width: 92px;
+  flex: none;
+}
+.hmHome .rrReading .qlDial svg { display: block; }
+.hmHome .rrReading .qlDial b { font-size: 16px; }
+.hmHome .rrReading .qlDial small { font-size: 10px; }
+@container (max-width: 945px) {
+  .hmHome .rrReading {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'matrix' 'reader' 'facts';
+    grid-template-rows: auto;
+  }
+  .hmHome .rrReading .rrList { max-height: 258px; }
+  .hmHome .rrReading .rrSelection dl { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@container (max-width: 760px) {
+  .hmHome .rrReading .rrSelection dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hmHome .rrReading :is(.bxSession, .bxReason > header) { padding: 10px 12px; }
+  .hmHome .rrReading .bxQuestionNav { padding: 10px 12px 0; }
+  .hmHome .rrReading .bxQuestionNav button { min-height: 36px; }
+}
+@container (max-width: 425px) {
+  .hmHome .rrReading .bxTraceBody pre { padding: 10px 12px; font-size: 13px; }
+}
+@container questions (max-width: 500px) {
+  .hmHome .rrReading .rrGrid[data-gpqa] { scroll-padding-left: 68px; }
+  .hmHome .rrReading .rrGrid[data-gpqa] th:first-child { width: 66px; min-width: 66px; padding-inline: 1px; }
+  .hmHome .rrReading .rrGrid[data-gpqa] th { font-size: 11px; }
+  .hmHome .rrReading .rrGrid[data-gpqa] th .rrPrefix { display: none; }
+  .hmHome .rrReading .rrGrid[data-gpqa] td { padding: 2px 1px; }
+  .hmHome .rrReading .rrGrid[data-gpqa] td button {
+    min-width: 22px;
+    padding: 0;
+  }
+  .hmHome .rrReading .rrGrid td button[aria-pressed=true] {
+    box-shadow: inset 0 0 0 2px var(--lime);
+  }
+}
+@container (max-width: 510px) {
+  .hmHome .rrReading .rrSelection dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hmHome .rrReading .qlDial { width: 76px; }
+  .hmHome .rrReading .bxQuestionNav { flex-wrap: wrap; gap: 8px; }
+  .rrReading .bxQuestionNav > div { max-width: 100%; }
+  .rrReading .bxQuestionNav .bxArm { flex: 1 0 112px; }
+  .hmHome .rrReading .bxReason > header { gap: 5px; }
+  .rrReading .bxReason .hmState { max-width: calc(100% - 170px); letter-spacing: normal; }
+  .rrReading .bxTraceLocal { font-size: 11px; }
+}
+@container (max-width: 370px) {
+  .hmHome .rrReading .bxReason > header h2 svg { display: none; }
+  .rrReading .bxReason .hmState { max-width: calc(100% - 148px); }
+  .hmHome .rrReading .rrFacts { gap: 7px; }
+  .hmHome .rrReading .qlDial { width: 68px; }
 }

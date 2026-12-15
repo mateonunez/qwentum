@@ -69,7 +69,7 @@ export default function OfficialBudget({ plan, feed, onPick, visit, scope, lang 
   const rows = budgetReadings(plan, feed, scope)
   const followup = useRun((!scope || scope === 'terminal') && plan.digest === pilot.source ? pilot : null)
   const [next] = budgetReadings(pilot, followup.feed)
-  const inspect = job => { onPick(job); visit('reasoning') }
+  const inspect = job => { onPick(job); visit('questions') }
   return <section className="hmPanel obBudget">
     <div className="hmLine">
       <h2><Gauge />{t('Budget di Originale', 'Original budget')}</h2>

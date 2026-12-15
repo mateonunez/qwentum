@@ -1,9 +1,13 @@
 import { useRef, useState } from 'react'
 import {
-  Activity, ArrowUpRight, ChevronDown, FlaskConical, GitPullRequest, LayoutDashboard,
-  LibraryBig, Menu, Plus, Radar, SlidersHorizontal, Trophy, X,
+  Activity, ArrowLeft, ChevronDown, FlaskConical, GitPullRequest, LayoutDashboard,
+  Menu, Plus, Radar, SlidersHorizontal, Trophy, X,
 } from 'lucide-react'
 import { screeningLink, screeningRuns, sections } from './benchSections.js'
+
+export function ArchiveLink({ t }) {
+  return <a className="crBack" href={'#archivio' + t('/it','/en')}><ArrowLeft />{t('Archivio', 'Archive')}</a>
+}
 
 export function TaskSelector({ t, followup, go }) {
   return (
@@ -14,7 +18,7 @@ export function TaskSelector({ t, followup, go }) {
         <select aria-label={t('Confronto ufficiale', 'Official comparison')}
           value={followup ? 'ud-tasks-128' : 'ud-tasks'} onChange={event => go(event.target.value)}>
           <option value="ud-tasks">{t('Pilota · 3 suite', 'Pilot · 3 suites')}</option>
-          <option value="ud-tasks-128">{t('Coq · Originale 128K', 'Coq · Original 128K')}</option>
+          <option value="ud-tasks-128">{t('Coq · Budget 128K, contesto 16K', 'Coq · 128K budget, 16K context')}</option>
         </select>
         <ChevronDown />
       </span>
@@ -66,7 +70,6 @@ export function WorkspaceNav({ t, section, gpqaWorker }) {
         </a>
         <a href={href('gpqa/create')}><FlaskConical />{t('Nuova ipotesi', 'New hypothesis')}</a>
         <a href={href('propose')}><Plus />{t('Nuova proposta', 'New proposal')}</a>
-        <a href={'#hypotheses/research' + t('/it','/en')}><LibraryBig />{t('Studi e fonti','Papers & sources')}<ArrowUpRight /></a>
         {gpqaWorker && <a className="wsFollowing" href={href('gpqa/runs-' + gpqaWorker)}><Activity />Compact · Live</a>}
       </nav>
     </aside>

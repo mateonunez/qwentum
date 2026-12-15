@@ -1,10 +1,12 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { Activity, ArrowUpRight, ChevronRight, Grid2X2, Search } from 'lucide-react'
+import { Activity, ArrowUpRight, Check, ChevronRight, Grid2X2, Search, X } from 'lucide-react'
 import { suiteLabel } from '../transfer.js'
 import { duration } from '../unifiedView.js'
 import { tasks } from './budgetResults.js'
-import { runMatrix, runStandings } from './runResults.js'
+import { questionNeighbors, runMatrix, runStandings } from './runResults.js'
 import { jump, RankingSection } from './RunBoard'
+import Reasoning from './BenchReasoning.jsx'
+import { Dial } from '../ReasoningLive'
 import { pairedScores, taskReferences } from './pairedScores.js'
 import { arm } from './benchWorkspace.js'
 import './runResults.css'
@@ -23,9 +25,9 @@ const rate = (r) => (r?.active > 0 && Number.isFinite(r.generated) ? r.generated
 const title = (suite, id) => tasks.find((q) => q.suite === suite && id === q.id)?.label ?? id
 const tip = (label, help) => ({ 'data-u-tip': label, 'aria-description': help })
 
-function grades(t, missingResults) {
+function grades(t, missingResults, gpqa) {
   return {
-    solved: ['✓', 'g0', t('Risolta', 'Solved')],
+    solved: ['✓', 'g0', gpqa ? t('Corretta', 'Correct') : t('Risolta', 'Solved')],
     partial: ['◐', 'rrPartial', t('Parziale', 'Partial')],
     failed: ['×', 'g1', t('Errata', 'Wrong')],
     limit: ['…', 'g2', t('Limite token', 'Token limit')],
@@ -38,6 +40,13 @@ function grades(t, missingResults) {
     held: ['Ⅱ', 'g3', t('Sospesa', 'On hold')],
     pending: [missingResults ? '—' : '·', 'g4', missingResults ?? t('In attesa', 'Pending')],
   }
+}
+
+function Mark({ state, mark }) {
+  if (state === 'solved') return <Check aria-hidden="true" />
+  if (state === 'failed') return <X aria-hidden="true" />
+  if (state === 'running') return <Activity aria-hidden="true" />
+  return mark
 }
 
 function outcome(cell, states, t) {
@@ -263,7 +272,8 @@ function TaskReference({ pair, states, lang: { t, fmt }, onPick }) {
   )
 }
 
-function Selection({ cell, states, lang: { t, fmt }, names, onPick, plan, references, visit }) {
+function Selection({ cell, states, lang, names, onPick, plan, references, tracePlan }) {
+  const { t, fmt } = lang
   const { job, row, state, graded } = cell
   const labels = fields(t)
   const { id, variant, cap } = job
@@ -275,17 +285,30 @@ function Selection({ cell, states, lang: { t, fmt }, names, onPick, plan, refere
     ['active', duration(row?.active)],
     ['wall', duration(row?.wall)],
   ]
+  const gpqa = job.suite.startsWith('gpqa-')
+  const measured = !tracePlan || [row?.generated, row?.turns, row?.active, row?.wall].some(Number.isFinite)
+  const status = (
+    <div className="rrOutcome">
+      <b className={states[state][1]}>{outcome(cell, states, t)}</b>
+      {graded && !gpqa && <strong>{percent(fmt, row.reward)}</strong>}
+      {graded && Number.isFinite(row?.passed) && Number.isFinite(row.expected) && (
+        <span>
+          {row.passed}/{row.expected} {t('test superati', 'tests passed')}
+        </span>
+      )}
+    </div>
+  )
   return (
     <div className="rrSelection">
       <div className="hmLine">
-        <strong>{id}</strong>
-        {row && (state !== 'held' || row.turns > 0) && (
+        <strong>{id} <span>·</span> {arm(variant, t)}</strong>
+        {tracePlan && status}
+        {!tracePlan && row && (state !== 'held' || row.turns > 0) && (
           <button
             className="hmBtn"
             onClick={() => {
               onPick(job)
-              if (visit) visit('reasoning')
-              else jump('home-reasoning')
+              jump('home-reasoning')
             }}
           >
             {plan.capture === false ? t('Turni', 'Turns') : t('Ragionamento', 'Reasoning')}
@@ -294,27 +317,35 @@ function Selection({ cell, states, lang: { t, fmt }, names, onPick, plan, refere
         )}
       </div>
       <div className="rrIdentity">
-        {[arm(variant, t), names?.[variant], fmt(cap) + t(' token', ' tokens')].filter(Boolean).join(' · ')}
-      </div>
-      <div className="rrOutcome">
-        <b className={states[state][1]}>{outcome(cell, states, t)}</b>
-        {graded && <strong>{percent(fmt, row.reward)}</strong>}
-        {graded && Number.isFinite(row.passed) && Number.isFinite(row.expected) && (
-          <span>
-            {row.passed}/{row.expected} {t('test superati', 'tests passed')}
-          </span>
+        {[names?.[variant], measured && fmt(cap) + t(' token', ' tokens')].filter(Boolean).join(' · ')}
+        {graded && row.route && Number.isSafeInteger(row.decisionIndex) && (
+          <div>{t('Percorso scelto', 'Selected path')} · <b>{arm(row.route,t)}</b> · {t('token n. ', 'token #')}{fmt(row.decisionIndex + 1)}</div>
         )}
       </div>
-      <dl>
-        {facts.map(([key, value]) => (
-          <div key={key}>
-            <dt>
-              <Metric field={labels[key]} />
-            </dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
+      {!tracePlan && status}
+      {measured ? (
+        <div className="rrFacts">
+          {tracePlan && (
+            <Dial frame={Number.isFinite(row?.generated) ? { count: row.generated, budget: cap } : null}
+              lang={lang} label={labels.generated[0]} />
+          )}
+          <dl>
+            {facts.map(([key, value]) => (
+              <div key={key}>
+                <dt>
+                  <Metric field={labels[key]} />
+                </dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ) : (
+        <div className="rrLimits">
+          <span>{t('Contesto', 'Context')} <b>{number(fmt, tracePlan.context)} tok</b></span>
+          <span>{t('Limite di generazione', 'Generation limit')} <b>{fmt(cap)} tok</b></span>
+        </div>
+      )}
       {references.map((pair) => (
         <TaskReference
           key={pair.ref.job.index}
@@ -336,14 +367,22 @@ function useSelection(index, count) {
     const item = active.current
     if (!item) return
     const list = item.closest('.hmScroll')
-    const view = list.getBoundingClientRect()
-    const header = list.querySelector('thead th')?.getBoundingClientRect()
-    const top = header?.bottom ?? view.top
-    const bounds = item.getBoundingClientRect()
-    if (bounds.bottom > view.bottom) list.scrollTop += bounds.bottom - view.bottom
-    else if (bounds.top < top) list.scrollTop -= top - bounds.top
-    if (bounds.right > view.right) list.scrollLeft += bounds.right - view.right
-    else if (header && bounds.left < header.right) list.scrollLeft -= header.right - bounds.left
+    // Re-align on return from the expanded reader, including picks made while hidden.
+    function reveal() {
+      const view = list.getBoundingClientRect()
+      if (!view.width) return
+      const header = list.querySelector('thead th')?.getBoundingClientRect()
+      const top = header?.bottom ?? view.top
+      const bounds = item.getBoundingClientRect()
+      if (bounds.bottom > view.bottom) list.scrollTop += bounds.bottom - view.bottom
+      else if (bounds.top < top) list.scrollTop -= top - bounds.top
+      if (bounds.right > view.right) list.scrollLeft += bounds.right - view.right
+      else if (header && bounds.left < header.right) list.scrollLeft -= header.right - bounds.left
+    }
+    reveal()
+    const observer = new ResizeObserver(reveal)
+    observer.observe(list)
+    return () => observer.disconnect()
   }, [index, count])
   return active
 }
@@ -384,8 +423,9 @@ function PilotList({ matrix: { cells, current }, states, lang: { t, fmt }, onPic
 }
 
 function Matrix({ matrix: { lane, groups, current }, states, lang: { t, fmt }, onPick, names }) {
+  const gpqa = lane.suite.startsWith('gpqa-')
   const frame = useRef(null)
-  const selected = useSelection(current.job.index, groups.length)
+  const selected = useSelection(current.job.variant + '/' + current.job.index, groups.length)
   function move(event, i, j) {
     const target = {
       ArrowRight: [i, j + 1],
@@ -411,14 +451,19 @@ function Matrix({ matrix: { lane, groups, current }, states, lang: { t, fmt }, o
   const solo = groups.every((g) => g.variant === current.job.variant)
   const visible = groups.some((g) => g.byId.get(current.job.id) === current)
   return (
-    <div ref={frame} className="hmScroll rrGrid">
-      <table className="hmCells" aria-label={suiteLabel(lane.suite, t)}>
+    <div ref={frame} className="hmScroll rrGrid" data-gpqa={gpqa ? lane.suite : undefined}>
+      <table className="hmCells" aria-label={suiteLabel(lane.suite, t)}
+        aria-description={t('Usa le frecce per selezionare una prova.', 'Use the arrow keys to select a trial.')}>
         <thead>
           <tr>
             <th scope="col">{solo && multiple ? 'Budget' : t('Versione', 'Version')}</th>
             {lane.ids.map((id) => (
               <th key={id} scope="col" className={current.job.id === id ? 'on' : ''}>
-                <span {...tip(title(lane.suite, id), id)}>{title(lane.suite, id)}</span>
+                <span {...tip(title(lane.suite, id), id)}>
+                  {gpqa && /^E\d+$/.test(id)
+                    ? <><span className="rrPrefix">E</span>{id.slice(1)}</>
+                    : title(lane.suite, id)}
+                </span>
               </th>
             ))}
           </tr>
@@ -454,6 +499,7 @@ function Matrix({ matrix: { lane, groups, current }, states, lang: { t, fmt }, o
                     <td key={id}>
                       <button
                         {...tip(heading, detail)}
+                        data-u-preview=""
                         ref={pressed ? selected : null}
                         tabIndex={pressed || (!visible && i === 0 && j === 0) ? 0 : -1}
                         aria-pressed={pressed}
@@ -462,7 +508,7 @@ function Matrix({ matrix: { lane, groups, current }, states, lang: { t, fmt }, o
                         onKeyDown={(e) => move(e, i, j)}
                         className={color}
                       >
-                        {mark}
+                        <Mark state={state} mark={mark} />
                         {cell.graded && row.end !== 'submitted' && row.end !== state && (
                           <small>{states[row.end][0]}</small>
                         )}
@@ -491,14 +537,18 @@ export function RunQuestions(props) {
   const matrix = runMatrix(props)
   if (!matrix?.current) return null
   const { groups, current, overview, cells } = matrix
-  const states = grades(t, props.missingResults)
+  const states = grades(t, props.missingResults, current.job.suite.startsWith('gpqa-'))
   const used = new Set(cells.flatMap((c) => (c.graded ? [c.state, c.row.end] : [c.state])))
   const matches = (g) =>
     [g.variant, names?.[g.variant], g.cap].join(' ').toLowerCase().includes(filter.query.trim().toLowerCase())
   // An external pick (ranking or plan) must reveal its row even after a search.
-  const query = filter.index === current.job.index || matches(current.job) ? filter.query : ''
-  const search = (query) => setFilter({ query, index: current.job.index })
+  const key = current.job.variant + '/' + current.job.index
+  const query = filter.key === key || matches(current.job) ? filter.query : ''
+  const search = (query) => setFilter({ query, key })
+  const reader = matrix.supplement?.variant === current.job.variant ? matrix.supplement : null
   const visible = query ? groups.filter(matches) : groups
+  const stay = t('Resta su questa prova', 'Stay on this trial')
+  const followLabel = following ? t('Live attivo', 'Following live') : t('Torna al live', 'Return to live')
   return (
     <section className="hmPanel hmQuestions rrQuestions" id="home-questions">
       <div className="hmLine">
@@ -528,41 +578,54 @@ export function RunQuestions(props) {
           )}
           {feed?.current && feed.state === 'running' && onFollow && (
             <button
-              className="hmBtn"
+              className="hmBtn rrFollow"
               aria-pressed={following}
+              title={following ? stay : followLabel}
+              aria-description={following ? stay : undefined}
               onClick={() => {
+                if (following) return props.onPick(current.job)
                 search('')
                 onFollow()
               }}
             >
               <Activity />
-              {t('Segui live', 'Follow live')}
+              {followLabel}
             </button>
           )}
         </div>
       </div>
-      <div className="rrSplit">
-        {overview ? (
-          <PilotList {...props} matrix={matrix} states={states} />
-        ) : (
-          <div className="rrBoard">
-            {visible.length ? (
-              <Matrix {...props} matrix={{ ...matrix, groups: visible }} states={states} />
-            ) : (
-              <button className="hmBtn" onClick={() => search('')}>
-                {t('Nessuna versione. Reimposta ricerca', 'No versions. Clear search')}
-              </button>
-            )}
-            <div className="hmLegend">
-              {Object.entries(states)
-                .filter(([id]) => used.has(id))
-                .map(([id, [mark, color, label]]) => (
-                  <span key={id}>
-                    <b className={color}>{mark}</b>
-                    {label}
-                  </span>
-                ))}
-            </div>
+      <div className={'rrSplit' + (props.tracePlan ? ' rrReading' : '')}>
+        <div className="rrBoard">
+          {overview ? (
+            <PilotList {...props} matrix={matrix} states={states} />
+          ) : (
+            <>
+              {visible.length ? (
+                <Matrix {...props} matrix={{ ...matrix, groups: visible }} states={states} />
+              ) : (
+                <button className="hmBtn" onClick={() => search('')}>
+                  {t('Nessuna versione. Reimposta ricerca', 'No versions. Clear search')}
+                </button>
+              )}
+              <div className="hmLegend">
+                {Object.entries(states)
+                  .filter(([id]) => used.has(id))
+                  .map(([id, [mark, color, label]]) => (
+                    <span key={id}>
+                      <b className={color}><Mark state={id} mark={mark} /></b>
+                      {label}
+                    </span>
+                  ))}
+              </div>
+            </>
+          )}
+        </div>
+        {props.tracePlan && (
+          <div id="home-reasoning">
+            <Reasoning lang={props.lang} neighbors={questionNeighbors(matrix)} onPick={props.onPick}
+              label={outcome(current, states, t)}
+              plan={reader?.plan ?? props.tracePlan} feed={reader?.feed ?? feed} selected={current.job} cell={current}
+              following={following} names={names} tests={props.tests} missingResults={props.missingResults} />
           </div>
         )}
         <Selection {...props} states={states} cell={current} references={taskReferences(matrix)} />
@@ -628,16 +691,26 @@ export function RunRanking(props) {
   const fieldsByKey = fields(t)
   const paired = !overview && rows.length > 1
   const graded = rows.some((r) => r.graded)
-  const cols = !graded && !details ? ['graded'] : [
+  const gpqa = paired && lane.suite.startsWith('gpqa-')
+  if (gpqa) Object.assign(fieldsByKey, {
+    solved: [t('Corrette','Correct'), t('Risposte corrette rispetto a tutte le domande confrontate.', 'Correct answers out of all compared questions.')],
+    score: [t('Accuratezza','Accuracy'), t('Quota di risposte corrette. Lo scarto è in punti percentuali rispetto a Originale.', 'Share of correct answers. The difference is in percentage points vs Original.')],
+    failed: [t('Errate','Wrong'), t('Risposte valide che scelgono una lettera errata.', 'Valid answers choosing the wrong option.')],
+    invalid: [t('Non valide','Invalid'), t('Risposte che non rispettano il formato richiesto.', 'Answers that fail the required format.')],
+    cutoffs: [t('Incomplete','Unfinished'), t('Prove che esauriscono il budget prima di concludere.', 'Trials that use the full budget before finishing.')],
+  })
+  const cols = !graded && !details ? ['graded'] : gpqa && !details && shared === lane.ids.length ? [
+    'solved', 'score', 'gains', 'losses', 'failed', 'invalid', 'cutoffs', 'generated', 'active', 'efficiency',
+  ] : [
     'graded',
     'score',
     ...(paired && details ? ['sensitivity'] : []),
     'solved',
     ...(paired ? ['gains', 'losses'] : []),
-    ...(paired && details ? ['corrections', 'recovered', 'completed'] : []),
+    ...(paired && details ? ['corrections', 'recovered', ...(gpqa ? [] : ['completed'])] : []),
     ...(paired || details ? ['failed', 'invalid'] : []),
     'cutoffs',
-    ...(details ? ['limit', 'timeout', 'prefill', 'turns'] : []),
+    ...(details && !gpqa ? ['limit', 'timeout', 'prefill', 'turns'] : []),
     ...(paired ? ['efficiency'] : []),
     'reasoning',
     'generated',
@@ -649,6 +722,7 @@ export function RunRanking(props) {
   const choices = byBudget ? plan.variants : lane.caps
   const describe = (g) => (overview ? suiteLabel(g.suite, t) : byBudget ? fmt(g.cap) : arm(g.variant, t))
   const baseline = rows.find((r) => r.baseline)
+  const added = matrix.supplement && rows.find(r => r.group.variant === matrix.supplement.variant)
   function metric(r, key) {
     if (props.missingResults && !r.graded) return '—'
     const pair = evidence.get(r.group.key)
@@ -754,6 +828,24 @@ export function RunRanking(props) {
           {metrics}
         </button>
       </div>
+      {added && baseline && shared > 0 && (
+        <div className="rrSupplement">
+          <b>{added.group.variant} · {added.solved}/{shared}</b>
+          <span>{t('Sessione nativa abbinata · tempi indicativi', 'Matched native session · descriptive timing')}</span>
+          {evidence.get(added.group.key)?.changes.gains.map(id => (
+            <button type="button" className="hmBtn" key={id} onClick={() => {
+              onPick(added.group.byId.get(id).job)
+              props.visit('questions')
+            }}>
+              {id} · {baseline.group.byId.get(id).state === 'failed' ? t('Errore corretto','Wrong → correct') : t('Recuperata','Recovered')}
+              <ChevronRight />
+            </button>
+          ))}
+          <button type="button" className="hmBtn" onClick={() => props.visit('analysis')}>
+            {t('Vedi analisi', 'View analysis')} <ArrowUpRight />
+          </button>
+        </div>
+      )}
       {paired && details && shared > 0 && (
         <p className="rrSensitivity">
           {t(
@@ -762,7 +854,7 @@ export function RunRanking(props) {
           )}
         </p>
       )}
-      <div className="hmScroll rrRanking" data-compact={!graded && !details}>
+      <div className="hmScroll rrRanking" data-compact={!graded && !details} data-panel={gpqa && rows.length <= 8}>
         <table
           aria-label={
             (overview ? job.variant : suiteLabel(lane.suite, t)) + ' · ' + t('Classifica', 'Ranking')
@@ -841,10 +933,13 @@ export function RunRanking(props) {
             )}
           </p>
           <p>
-            {t(
+            {gpqa ? t('Le risposte errate, non valide e incomplete restano nel denominatore.',
+              'Wrong, invalid and unfinished answers stay in the denominator.') : t(
               'Un file salvato al limite può superare la verifica. Sotto token e tempi, i valori negativi indicano risparmio. L’efficienza pesa il tempo attivo al 50%, il ragionamento e i token totali al 25% ciascuno. I pareggi condividono la posizione.',
               'Saved files may pass even at a cutoff. Negative changes under tokens and times show savings. Efficiency weights active time at 50%, reasoning and total tokens at 25% each. Ties share the same rank.',
             )}
+            {gpqa && ' ' + t('L’efficienza combina i risparmi di tempo attivo (50%), ragionamento (25%) e token totali (25%). Tempi di sessioni diverse possono sciogliere un pareggio senza indicare un vantaggio replicabile.',
+              'Efficiency combines savings in active time (50%), reasoning (25%) and total tokens (25%). Timing across sessions can break a tie without showing a repeatable advantage.')}
           </p>
         </details>
       )}

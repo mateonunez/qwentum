@@ -26,7 +26,7 @@ import { defaults, exportMatrix, loadWeights, measure, names, source, tensor, sh
 import Scene from './Scene'
 import { Params, Results, Guide } from './LabPanels'
 import ArchiveIndex from './ArchiveIndex'
-import { routeFor } from './routes'
+import { archivedWorkspace, isBenchHome, routeFor } from './routes'
 import './benchmark.css'
 import './research.css'
 import '@fontsource-variable/inter'
@@ -326,7 +326,8 @@ function App() {
   const english = section.endsWith('/en')
   const path = section.replace(/\/(en|it)$/, '')
   const home = path.startsWith('home/')
-  const activeHome = /^home\/(gpqa(?:\/[\w.+°-]+)?|live|baseline|ud-gpqa|plans|ud-(?:study|all|future)(?:-short|-long)?|ud-tasks(?:-terminal|-deepswe|-nl2repo|-128)?|gpqa-short|gpqa-long|terminal|deepswe|nl2repo|compare\/[\w.+-]+|(?:decisions|propose)(?:\/[\w.+-]+)?)$/.test(path)
+  const bench = isBenchHome(path)
+  const activeHome = bench && !archivedWorkspace(path)
   const ultima = path.startsWith('ultima/')
   const library = path.split('/')[0] === 'hypotheses'
   const t = (it, en) => (english ? en : it)
@@ -546,7 +547,7 @@ function App() {
           </React.Suspense>
         ) : home || ultima ? (
           <React.Suspense fallback={<p role="status">{t('Caricamento…', 'Loading…')}</p>}>
-            {activeHome ? <BenchHome section={path} english={english} /> : <UltimaHome section={path} english={english} />}
+            {bench ? <BenchHome section={path} english={english} /> : <UltimaHome section={path} english={english} />}
           </React.Suspense>
         ) : path.startsWith('archivio/') ? (
           <React.Suspense fallback={<p role="status">{t('Caricamento…', 'Loading…')}</p>}>

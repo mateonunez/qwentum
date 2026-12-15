@@ -7,6 +7,7 @@ import {
   CalendarDays,
   Gauge,
   ChartNoAxesColumn,
+  GitFork,
 } from 'lucide-react'
 
 export const jump = (id) => document.getElementById(id)?.scrollIntoView({ block: 'start' })
@@ -20,6 +21,7 @@ export default function RunBoard({
   status,
   live,
   count,
+  planned,
   total,
   caption,
   participants,
@@ -53,9 +55,9 @@ export default function RunBoard({
         <div className="hmProgress">
           <div>
             <b>
-              {count == null ? '—' : fmt(count)} <span>/ {fmt(total)}</span>
+              {planned ? (total == null ? '—' : fmt(total)) : <>{count == null ? '—' : fmt(count)} <span>/ {fmt(total)}</span></>}
             </b>
-            <small>{count != null && total ? fmt((count / total) * 100, 1) + '%' : '—'}</small>
+            {!planned && <small>{count != null && total ? fmt((count / total) * 100, 1) + '%' : '—'}</small>}
           </div>
           {count != null ? (
             <progress value={count} max={total} aria-label={t('Valutate', 'Graded')} />
@@ -68,7 +70,7 @@ export default function RunBoard({
       {participants}
       {resources}
       {workspace ? (
-        <WorkspaceViews {...{ t, follow, plan, reasoning, questions, ranking, analysis, workspace }} />
+        <WorkspaceViews {...{ t, follow, plan, questions, ranking, analysis, workspace }} />
       ) : <>
       <div className="hmToolbar">
         {follow && (
@@ -119,29 +121,35 @@ export default function RunBoard({
   )
 }
 
-function WorkspaceViews({ t, follow, plan, reasoning, questions, ranking, analysis, workspace }) {
+function WorkspaceViews({ t, follow, plan, questions, ranking, analysis, workspace }) {
   const { activePanel, visit, pilot } = workspace
   const views = [
     ...(workspace.budget ? [['budget', Gauge, 'Budget', workspace.budget]] : []),
     ['plan', CalendarDays, t('Piano', 'Plan'), plan],
-    ['reasoning', AudioLines, t('Ragionamento', 'Reasoning'), reasoning],
-    ['questions', ListChecks, t('Domande', 'Questions'), questions],
+    ['questions', ListChecks, t('Domande e ragionamento', 'Questions & reasoning'), questions],
     ['ranking', Trophy, pilot ? t('Risultati', 'Results') : t('Classifica', 'Ranking'), ranking],
     ...(workspace.analysis ? [['analysis', ChartNoAxesColumn, t('Analisi', 'Analysis'), analysis]] : []),
+    ...(workspace.supplement ? [['supplement', GitFork, workspace.supplement.label, workspace.supplement.content]] : []),
   ]
   const [selected, ,label, contents] = views.find(([id]) => id === activePanel) ?? views[0]
   return <>
     <div id="ws-views" className="wsViews" role="group" aria-label={t('Vista del confronto', 'Comparison view')}>
-      {views.map(([id, Icon, text]) => <button key={id} type="button" aria-pressed={id === selected}
-        aria-controls="ws-content" onClick={() => visit(id)}>
-        <Icon />{text}
-      </button>)}
-      {follow && <button className="wsFollowing" type="button" onClick={follow}>
+      {views.map(([id, Icon, text]) => {
+        const short = id === 'supplement' ? workspace.supplement.id : id === 'questions' ? t('Domande', 'Questions') : null
+        return <button key={id} type="button" aria-pressed={id === selected}
+          aria-controls="ws-content" aria-label={text} onClick={() => visit(id)}>
+          <Icon />
+          {short ? <span className={'wsLabel wsLabel-' + id}>
+            <span className="wsFullName">{text}</span><span className="wsShortName">{short}</span>
+          </span> : text}
+        </button>
+      })}
+      {follow && selected !== 'questions' && <button className="wsFollowing" type="button" onClick={follow}>
         <Activity />{t('Segui live', 'Follow live')}
       </button>}
     </div>
     <div id="ws-content" role="region" aria-label={label} className="wsContent">
-      <div id={selected === 'plan' || selected === 'reasoning' ? 'home-' + selected : undefined}>
+      <div id={selected === 'plan' ? 'home-plan' : undefined}>
         {contents}
       </div>
     </div>

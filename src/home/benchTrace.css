@@ -102,6 +102,24 @@
 .bxTraceBody pre {
   overflow-anchor: none;
 }
+.bxEmptyTrace {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  min-height: 164px;
+  padding: 24px;
+  text-align: center;
+  color: var(--soft);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.bxEmptyTrace > svg { width: 26px; height: 26px; color: var(--lilac); }
+.bxEmptyTrace p { max-width: 36ch; margin: 0; }
+.bxEmptyTrace b { color: var(--plot-ink); font-weight: 550; }
+.bxEmptyTrace button svg { width: 15px; height: 15px; }
 @container (max-width:385px) {
   .bxTraceSwitch {
     flex-basis: 100%;

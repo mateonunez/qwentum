@@ -5,8 +5,12 @@ import {
   LockKeyhole,
   ChevronLeft,
   ChevronRight,
+  Clock3,
   Flag,
   ArrowDownToLine,
+  Expand,
+  Shrink,
+  RefreshCw,
 } from 'lucide-react'
 import { Dial } from '../ReasoningLive'
 import { duration } from '../unifiedView.js'
@@ -15,7 +19,7 @@ import { arm, runStatus } from './benchWorkspace.js'
 import { readTrace, nextFlag } from './benchTrace.js'
 import './benchTrace.css'
 
-function TurnReader({ lang: { t, fmt }, plan, feed, row, active, trace }) {
+function TurnReader({ lang: { t, fmt }, plan, feed, row, active, trace, single, followingTrial, stay, retry }) {
   const [turn, pin] = useState(null)
   const paper = useRef(null)
   const { items, flags, state } = readTrace({ plan, feed, row, trace })
@@ -32,6 +36,13 @@ function TurnReader({ lang: { t, fmt }, plan, feed, row, active, trace }) {
   const following = active && turn == null
   const flagged = nextFlag(flags, pos)
   const turnLabel = t('Turno', 'Turn')
+  function selectTurn(index) {
+    pin(index)
+    if (followingTrial && index != null) stay()
+  }
+  useEffect(() => {
+    if (followingTrial) pin(null)
+  }, [followingTrial])
   useEffect(() => {
     const el = paper.current
     if (el) el.scrollTop = 0
@@ -40,34 +51,46 @@ function TurnReader({ lang: { t, fmt }, plan, feed, row, active, trace }) {
     const el = paper.current
     if (el && following) el.scrollTop = el.scrollHeight
   }, [following, pos, entry?.text])
-  const empty = !plan.capture
-    ? t('Testo disattivato nel piano.', 'Text capture is off for this plan.')
-    : state === 'unavailable'
-      ? t('Traccia non disponibile per questa prova.', 'Trace unavailable for this trial.')
-      : state === 'loading'
-        ? t('Caricamento della traccia…', 'Loading trace…')
-        : entry && entry.action !== 'generating'
-          ? t('Nessun testo di ragionamento in questo turno.', 'No reasoning text this turn.')
-          : t('In attesa del testo…', 'Waiting for text…')
+  // Expanding or restoring the grid reflows the text without a new token.
+  const showText = !!entry?.text
+  useEffect(() => {
+    const el = paper.current
+    if (!el || !following) return
+    const observer = new ResizeObserver(() => { el.scrollTop = el.scrollHeight })
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [following, showText])
+  function emptyMessage() {
+    if (!plan.capture) return t('Testo disattivato nel piano.', 'Text capture is off for this plan.')
+    if (state === 'unavailable') return t('Traccia non disponibile per questa prova.', 'Trace unavailable for this trial.')
+    if (state === 'syncing') return t('Sincronizzazione con la prova in corso…', 'Syncing with the running trial…')
+    if (state === 'loading') return t('Caricamento della traccia…', 'Loading trace…')
+    if (entry && entry.action !== 'generating')
+      return t('Nessun testo di ragionamento in questo turno.', 'No reasoning text this turn.')
+    if (!active) return t('Nessuna traccia disponibile.', 'No trace available.')
+    return row.phase === 'starting'
+      ? t('Preparazione del modello…', 'Preparing the model…')
+      : t('In attesa dei primi token…', 'Waiting for the first tokens…')
+  }
 
   return (
     <>
       <div className="bxTraceNav">
         {entry && (
           <>
-            <div className="bxTraceSwitch">
+            {!single && <div className="bxTraceSwitch">
               <button
                 type="button"
                 aria-label={t('Turno precedente', 'Previous turn')}
                 disabled={pos === 0}
-                onClick={() => pin(pos - 1)}
+                onClick={() => selectTurn(pos - 1)}
               >
                 <ChevronLeft />
               </button>
               <select
                 aria-label={turnLabel}
                 value={turn == null || turn >= items.length ? 'latest' : pos}
-                onChange={(e) => pin(e.target.value === 'latest' ? null : +e.target.value)}
+                onChange={(e) => selectTurn(e.target.value === 'latest' ? null : +e.target.value)}
               >
                 <option value="latest">
                   {active ? t('Segui', 'Follow') : t('Ultimo', 'Latest')} · {items.length} ·{' '}
@@ -84,18 +107,22 @@ function TurnReader({ lang: { t, fmt }, plan, feed, row, active, trace }) {
                 type="button"
                 aria-label={t('Turno successivo', 'Next turn')}
                 disabled={pos === items.length - 1}
-                onClick={() => pin(pos + 1)}
+                onClick={() => selectTurn(pos + 1)}
               >
                 <ChevronRight />
               </button>
-            </div>
+            </div>}
+            {single && <span className="bxTokenCount">
+              <b>{fmt(entry.reasoning)}</b> {t('token di ragionamento', 'reasoning tokens')}
+              {entry.first != null && <> · {t('Primo token', 'First token')} {fmt(entry.first * 1000, 0)} ms</>}
+            </span>}
             {active && turn != null && (
               <button className="bxTraceFollow" onClick={() => pin(null)}>
                 <ArrowDownToLine />
-                {t('Segui', 'Follow')}
+                {t('Ultimo testo', 'Latest text')}
               </button>
             )}
-            {flagged != null && (
+            {!single && flagged != null && (
               <button
                 className="bxTraceAlert"
                 disabled={flags.length === 1 && entry.flag}
@@ -112,7 +139,7 @@ function TurnReader({ lang: { t, fmt }, plan, feed, row, active, trace }) {
                   'Limite, azione non valida o contesto ridotto. Vai al prossimo turno segnalato.',
                   'Cap, invalid action or reduced context. Jump to the next flagged turn.',
                 )}
-                onClick={() => pin(flagged)}
+                onClick={() => selectTurn(flagged)}
               >
                 <Flag />
                 {t('Da esaminare', 'Review')} · {flags.length}
@@ -126,7 +153,7 @@ function TurnReader({ lang: { t, fmt }, plan, feed, row, active, trace }) {
           {t('Solo locale', 'Local only')}
         </span>
       </div>
-      {entry && (
+      {entry && !single && (
         <div className="bxTraceMeta">
           <strong>
             {turnLabel} {pos + 1}/{items.length}
@@ -163,37 +190,79 @@ function TurnReader({ lang: { t, fmt }, plan, feed, row, active, trace }) {
           )}
         </div>
       )}
-      {state === 'syncing' && (
+      {state === 'syncing' && entry && (
         <small className="bxWarning">
           {t('Traccia e contatori in sincronizzazione…', 'Trace and counters are syncing…')}
         </small>
       )}
-      <pre
+      {entry?.text ? <pre
         ref={paper}
         tabIndex={0}
-        lang={entry?.text ? 'en' : undefined}
+        lang="en"
         aria-label={t('Testo del ragionamento', 'Reasoning text')}
         onScroll={(event) => {
           const el = event.currentTarget
-          if (following && el.scrollTop + el.clientHeight + 20 < el.scrollHeight) pin(pos)
+          if (following && el.scrollTop + el.clientHeight + 20 < el.scrollHeight) {
+            selectTurn(pos)
+          }
         }}
       >
-        {entry?.text || empty}
-      </pre>
+        {entry.text}
+      </pre> : (
+        <div className="bxEmptyTrace" role="status">
+          <AudioLines aria-hidden="true" />
+          <p>{emptyMessage()}</p>
+          {state === 'unavailable' && plan.capture &&
+            <button type="button" className="hmBtn" onClick={retry}><RefreshCw />{t('Riprova', 'Retry')}</button>}
+        </div>
+      )}
     </>
   )
 }
 
-export default function Reasoning({ lang, plan, feed, selected, names, tests }) {
+function QuestionNav({ t, selected, names, tests, neighbors: { previous, next }, onPick }) {
+  const browse = previous || next
+  const name = names[selected.variant]
+  return (
+    <div className="bxQuestionNav">
+      <div role="group" aria-label={t('Sfoglia domande', 'Browse questions')}>
+        {browse && (
+          <button type="button" disabled={!previous} onClick={() => onPick(previous)}
+            aria-label={t('Domanda precedente', 'Previous question')}>
+            <ChevronLeft />
+          </button>
+        )}
+        <button type="button" className="bxTask" onClick={tests}
+          aria-label={t('Apri prova', 'Open trial') + ' · ' + selected.id} aria-haspopup="dialog">
+          {selected.id}<ArrowUpRight />
+        </button>
+        {browse && (
+          <button type="button" disabled={!next} onClick={() => onPick(next)}
+            aria-label={t('Domanda successiva', 'Next question')}>
+            <ChevronRight />
+          </button>
+        )}
+      </div>
+      <span className="bxArm"><b>{arm(selected.variant, t)}</b>{name && ' · ' + name}</span>
+    </div>
+  )
+}
+
+export default function Reasoning({
+  lang, plan, feed, selected, names, tests, cell, label, missingResults, neighbors, onPick, following,
+}) {
   const { t, fmt } = lang
-  const gpqa = plan.version >= 5 && selected.suite.startsWith('gpqa-')
-  const live = feed?.current?.index === selected.index
-  const row = live ? feed.current : feed?.rows.find((r) => r.index === selected.index)
-  const hold = feed?.holds.find((r) => r.index === selected.index)
+  const [revision, retry] = useState(0)
+  const [expanded, expand] = useState(false)
+  const gpqa = selected.suite.startsWith('gpqa-')
+  // In the combined view the matrix has already matched the complete job identity.
+  const live = cell ? !!feed?.current && cell.row === feed.current : feed?.current?.index === selected.index
+  const row = cell ? cell.row : live ? feed.current : feed?.rows.find((r) => r.index === selected.index)
+  const hold = cell ? cell.state === 'held' : feed?.holds.find((r) => r.index === selected.index)
   const active = live && feed.state === 'running'
   const trace = useLocal(
     row?.turns ? 'bench/' + plan.digest + '/turns/' + selected.index : null,
-    live ? feed.updated : row?.tag,
+    (live ? feed.updated : row?.tag) + '-' + revision,
   )
   const phase = {
     starting: t('Preparazione', 'Preparing'),
@@ -214,52 +283,65 @@ export default function Reasoning({ lang, plan, feed, selected, names, tests }) 
     correct: t('Corretta', 'Correct'), wrong: t('Errata', 'Wrong'),
     unfinished: t('Incompleta', 'Unfinished'), invalid: t('Formato', 'Invalid format'),
   }[row?.gpqaStatus]
+  const badge = active ? 'Live · ' + (phase[row.phase] ?? runStatus(feed.state, t))
+    : live ? runStatus(feed.state, t)
+    : cell ? label
+    : feed?.state === 'stale' ? runStatus(feed.state, t)
+    : row ? t('Valutata', 'Graded') + ' · ' + (status ?? end[row.end])
+    : hold ? t('Sospesa', 'On hold') : t('In attesa', 'Pending')
+  const waiting = missingResults ?? (hold
+    ? t('Prova sospesa per un problema tecnico. Esclusa dalla classifica.', 'Technical hold. Excluded from the ranking.')
+    : cell?.state === 'unverified'
+      ? t('La prova richiede una verifica dei dati.', 'The trial record needs verification.')
+      : feed?.state === 'stale'
+        ? t('Aggiornamenti interrotti. Nessun turno live disponibile.', 'Updates paused. No live turn available.')
+        : plan.capture
+          ? t('Il ragionamento apparirà qui ai primi token. Il testo resta su questo Mac.',
+              'Reasoning will appear here with the first tokens. The text stays on this Mac.')
+          : t('Registrazione disattivata. Saranno visibili solo le metriche.', 'Capture is off. Only metrics will appear here.'))
   const metric = (n, d = 0) => (Number.isFinite(n) ? fmt(n, d) : '—')
+  const remaining = Number.isFinite(row?.generated) ? metric(selected.cap - row.generated) : '—'
+  const expandLabel = expanded ? t('Mostra griglia', 'Show grid') : t('Espandi ragionamento', 'Expand reasoning')
   return (
-    <section className={'qLive bxReason' + (row && !live ? ' closed' : '')}>
+    <section className={'qLive bxReason' + (row && !live ? ' closed' : '')}
+      data-expanded={expanded || undefined} aria-label={t('Ragionamento', 'Reasoning') + ' · ' + selected.id + ' · ' + arm(selected.variant, t)}
+      onKeyDown={e => { if (expanded && e.key === 'Escape') expand(false) }}>
       <header>
         <h2>
           <AudioLines />
           {t('Ragionamento', 'Reasoning')}
         </h2>
-        <span className="bxArm">
-          {arm(selected.variant, t)} · {names[selected.variant]}
+        {!cell && <span className="bxArm">{arm(selected.variant, t)} · {names[selected.variant]}</span>}
+        {!cell && <button className="bxTask" onClick={tests}>{selected.id}<ArrowUpRight /></button>}
+        <span className={'hmState' + (active ? ' ok' : '')} data-outcome={cell?.state}>
+          {badge}
         </span>
-        <button className="bxTask" onClick={tests}>
-          {selected.id}
-          <ArrowUpRight />
-        </button>
-        <span className={'hmState' + (active ? ' ok' : '')}>
-          {active
-            ? 'Live · ' + (phase[row.phase] ?? runStatus(feed.state, t))
-            : live || feed?.state === 'stale'
-              ? runStatus(feed.state, t)
-              : row
-                ? t('Valutata', 'Graded') + ' · ' + (status ?? end[row.end])
-                : hold
-                  ? t('Sospesa', 'On hold')
-                  : t('In attesa', 'Pending')}
-        </span>
+        {cell && <button type="button" className="bxExpand" onClick={() => expand(!expanded)}
+          aria-expanded={expanded} aria-label={expandLabel} title={expandLabel}>
+          {expanded ? <Shrink /> : <Expand />}
+        </button>}
       </header>
+      {cell && <QuestionNav {...{ t, selected, names, tests, neighbors, onPick }} />}
       {row ? (
         <div className="bxSession">
-          <div className="bxTraceBudget">
+          {!cell && <div className="bxTraceBudget">
             <Dial
               frame={row.generated == null ? null : { count: row.generated, budget: selected.cap }}
               lang={lang}
               label={t('Generati', 'Generated')}
             />
             <span>
-              {t('Token residui', 'Tokens left')} <b>{metric(selected.cap - row.generated)}</b>
+              {t('Token residui', 'Tokens left')} <b>{remaining}</b>
             </span>
-          </div>
+          </div>}
           <div className="bxTraceBody">
-            <TurnReader key={plan.digest + '-' + row.tag} {...{ lang, plan, feed, row, active, trace }} />
+            <TurnReader key={plan.digest + '-' + selected.index + '-' + row.tag} {...{ lang, plan, feed, row, active, trace }}
+              single={cell && gpqa} followingTrial={following} stay={() => onPick(selected)} retry={() => retry(n => n + 1)} />
             <div className="bxStats">
-              <strong>{t('Prova', 'Trial')}</strong>
-              <span>
+              {!cell && <strong>{t('Prova', 'Trial')}</strong>}
+              {!cell && <span>
                 {t('Ragionamento', 'Reasoning')} <b>{metric(row.reasoning)}</b>
-              </span>
+              </span>}
               {Number.isInteger(row.repeatTokens) && (
                 <span title={t('Sequenza esatta ripetuta almeno 8 volte con periodo da 1 a 16 token.',
                   'Exact pattern repeated at least 8 times with a period of 1–16 tokens.')}>
@@ -275,23 +357,32 @@ export default function Reasoning({ lang, plan, feed, selected, names, tests }) 
               <span>
                 {t('Ingressi', 'Input')} <b>{metric(row.inputs)}</b>
               </span>
-              <span>
+              {cell && <span>
+                {t('Token residui', 'Tokens left')} <b>{remaining}</b>
+              </span>}
+              {!cell && <span>
                 <b>{metric(row.active > 0 ? row.generated / row.active : null, 1)}</b> tok/s
-              </span>
-              <span>
+              </span>}
+              {!cell && <span>
                 {t('Modello', 'Model')} <b>{duration(row.active)}</b>
-              </span>
-              <span>
+              </span>}
+              {!gpqa && <span>
                 {t('Strumenti', 'Tools')} <b>{duration(row.toolSeconds)}</b>
-              </span>
-              <span>
+              </span>}
+              {!gpqa && <span>
                 {t('Verifica', 'Grading')} <b>{duration(row.verifySeconds)}</b>
-              </span>
-              <span>
+              </span>}
+              {!cell && <span>
                 {t('Totale', 'Total')} <b>{duration(row.wall)}</b>
-              </span>
+              </span>}
             </div>
           </div>
+        </div>
+      ) : cell ? (
+        <div className="bxEmptyTrace" role="status">
+          <Clock3 aria-hidden="true" />
+          <b>{selected.id} · {arm(selected.variant, t)}</b>
+          <p>{waiting}</p>
         </div>
       ) : (
         <div className="bxStandby">
@@ -321,25 +412,7 @@ export default function Reasoning({ lang, plan, feed, selected, names, tests }) 
           </div>}
           <p>
             <LockKeyhole />
-            {hold
-              ? t(
-                  'Prova sospesa per un problema tecnico. Esclusa dalla classifica.',
-                  'Technical hold. Excluded from the ranking.',
-                )
-              : feed?.state === 'stale'
-                ? t(
-                    'Aggiornamenti interrotti. Nessun turno live disponibile.',
-                    'Updates paused. No live turn available.',
-                  )
-                : plan.capture
-                  ? t(
-                      'Il testo apparirà qui durante la prova. Resta su questo Mac.',
-                      'Reasoning appears here during the trial and stays on this Mac.',
-                    )
-                  : t(
-                      'Registrazione disattivata. Saranno visibili solo le metriche.',
-                      'Capture is off. Only metrics will appear here.',
-                    )}
+            {waiting}
           </p>
         </div>
       )}
