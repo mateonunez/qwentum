@@ -2,6 +2,62 @@
 
 [Italiano](it/benchmark.md) · [Home](http://127.0.0.1:5173/#home/live/en) · [Contract format](../benchmark/CONTRACTS.md)
 
+## Find a run
+
+[Home](http://127.0.0.1:5173/#home/live/en) separates two decisions. [GPQA screening](http://127.0.0.1:5173/#home/ud-future/en) compares hypotheses on Short and Long. Use the comparison menu for Future, the previous selection and Compact Q8. Each run keeps its own denominator. The counters show how many trials received a grade. Open the ranking, then a question and its recorded reasoning to investigate a result.
+
+[Official benchmarks](http://127.0.0.1:5173/#home/ud-tasks/en) groups the math and coding tasks. Choose a suite to filter the budget, reasoning and results. These are local samples of the named benchmarks. [Local plans](http://127.0.0.1:5173/#home/plans/en) under **Tools** keeps editable drafts separate. Opening a page never starts a run.
+
+## Budget for Original
+
+**Budget** compares 64K, 128K and 256K cumulative generated tokens per task. The local agent has a 16,384-token context with up to 6,144 input tokens and 8,192 generated tokens per turn. More total output allows additional turns. A capped turn can still interrupt work and older context may be omitted. **Inspect turns** shows tool calls and the available local trace.
+
+A measured cell gives elapsed time and score. Only a graded Original attempt that exhausted its allowance supplies a rate. Divide the new cap by that end-to-end rate, including tools and grading, to estimate the time to use every token. A submission can arrive earlier. The local time limits are 30,500 seconds for Terminal-Bench and 13,000 for DeepSWE. An estimate above a limit needs a separate time review. A missing measurement stays unknown.
+
+The [Coq 128K comparison](http://127.0.0.1:5173/#home/ud-tasks-128/en) is a [separate single-task plan](../benchmark/bench-ud-budget-v1.json) for Original. It starts fresh with the remaining budget visible in the prompt. The previous pilot keeps its own receipts and pause state. Review the [operator checks](../benchmark/CONTRACTS.md#original-budget-trial) before release. Consider 256K only if work is progressing and time allows. Look for the smallest cap with a verified success and repeat on other tasks before transferring GPQA candidates.
+
+## Check Original first
+
+Open [Original · 12 questions](http://127.0.0.1:5173/#home/baseline/en) or select **original-12**. Saved Compact plans keep their own history. The [local check](../benchmark/bench-baseline-plan.json) takes the first four math, logic and Python items in each category of the existing English bank, in a fixed order. The model sees only the prompt and shuffled choices. Each question starts a fresh process, with high reasoning effort, one turn, no tools, at most 1,024 generated tokens and a 600-second timeout including load. The total ceiling is 12,288 tokens.
+
+A valid answer requires one reasoning close, one uppercase letter A–D and a natural stop. Report correct, wrong, invalid and budget-limited outcomes separately. Interrupted attempts stay out of the denominator until graded. **Longest loop** counts the longest span of reasoning tokens repeating an exact pattern of 1–16 tokens at least eight times. A span of zero rules out only this particular pattern. A missing measurement stays blank. Check time to first token, active time and total time before interpreting speed. This familiar small set can expose a broken setup. It cannot certify reasoning quality on difficult tasks.
+
+On a prepared Apple Silicon operator Mac with the local benchmark lock, Clang and Python 3.12, run the following from the repository root. The first command downloads and verifies the [two Unsloth files](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/3260a77d6f04ad2a5b227b1915b6a1d148140fad/UD-IQ3_XXS), the compatible Qwen tokenizer and [llama.cpp b13267](https://github.com/ggml-org/llama.cpp/releases/tag/b13267). Reserve about 39 GiB including the 12 GiB free-space floor. The second command checks the installation without starting inference.
+
+```sh
+python3.12 -B benchmark/prepare_metal.py
+uv run --offline --no-project --python 3.12 --with numpy==2.5.5 --with tokenizers==0.23.3 python -B benchmark/bench_runner.py --plan benchmark/bench-baseline-plan.json --check
+```
+
+**Check and start** requires a separate confirmation. The operator can review the first 12 outcomes before selecting **unsloth-01**, a separate Coq trial with a total budget of 65,536 tokens. Its context fits up to 6,144 input tokens and 8,192 new tokens per turn in a 16,384-token window. The [runtime settings](../benchmark/bench-ud-v1.json) follow the [Unsloth guide](https://unsloth.ai/docs/models/qwen4) for on-demand CPU access to the embedding table. Temperature is 1, top-k 20 and top-p 0.95. The seed starts at 74112 for each question and increases by one each turn. The switch changes weights, runtime and decoding together. Isolate each factor before attributing a change in repetition. New Q6_K edits require their own calibration and approval.
+
+## GPQA on Unsloth
+
+[Original](http://127.0.0.1:5173/#home/ud-gpqa/en) and [the paired comparison](http://127.0.0.1:5173/#home/ud-study/en) have separate receipts. The [Original plan, revision 2](../benchmark/bench-ud-gpqa-fit.json) places 31 layers on Metal, with a microbatch of 128 and a 6,144-token context. Its two panels use distinct questions from GPQA Extended. Short has 11 items capped at 1,024 generated tokens each. Long has 20 capped at 4,096. Use the same input, seed and strict grading for each version. Prior Compact measurements also changed the runtime and sampling policy. A difference across these runs cannot isolate the effect of quantization.
+
+- **Check for loops.** In addition to the short pattern counter, the comparison checks for at least three exact copies spanning at least 128 reasoning tokens, including longer periods. A clean scan can still miss a model paraphrasing the same thought.
+- **Compare answers.** The [first Q6_K comparison](../benchmark/bench-ud-series-v1.json) references the 31 verified Original results and schedules up to 93 new answers. H1 contrasts the closing and opening rows. H2 matches H1’s norm by scaling the original closing row. H3 blends the two decoded edits equally. A blank cell has no grade. Compare costs only on paired questions.
+- **Read the development screen separately.** Six different development questions provide fixed prefixes. Support counts positions where the reasoning close survives the top-20 and top-p 0.95 filters. Early probability estimates the chance of a close within 80 positions along those fixed prefixes. The model could follow a different path in generation. A forced read, a duplicate row or an unavailable mechanism earns no GPQA score.
+- **Check forced sampling.** The [r1 draw audit](../research/screen/UD-DRAW-AUDIT.md) identifies 35 supported fixed prefixes out of 36. Every forced branch restarts the same random stream. This limits conclusions about the calibration of H16.2, H16.3, H29 and H37. Keep their naturally generated GPQA outcomes separate.
+- **Check expression separately.** After Original completes, `python3.12 -B benchmark/ud_choice.py` looks for an isolated leading answer on its own line after one natural reasoning close. Add `--paired` after the comparison starts. Optionally add `--dashboard DIGEST` using the development digest to save a private count-only snapshot under **Choice and format**. The reviewed counts can lag the live run. The diagnostic flags later explicit conflicting answers and leaves ambiguous cases unresolved. It never changes grades or selection. The rule was proposed after seeing invalid answers and needs independent replication.
+- **Check the challenger before the verifier.** `python3.12 -B benchmark/ud_selectors.py --development DIGEST` replays the candidate-selection step of H33.1, H33.3, H33.4, H33-Top2 and H36 on six forced stops per development prompt. It reports how many incorrect choices had the correct challenger and how many correct ones faced a challenge. These observations share fixed prefixes and a fitted H36 threshold. No verified switch or saved time is inferred.
+- **Leave out a development question.** `python3.12 -B benchmark/ud_folds.py --development DIGEST` refits each supported schedule on five prompts and measures the sixth. Concordance compares stopping probabilities at forced-correct and forced-wrong checkpoints within a prompt. A tie counts as half. Average only prompts with both outcomes. The diagnostic remains exploratory because the six questions have informed past designs.
+- **Review transfer.** The [task plan](../benchmark/bench-ud-transfer-v1.json) requires both panels to be complete for each candidate, with no correct answers lost, no new wrong or invalid answers and no long loops. Required savings on each panel are at least 15% in both reasoning and total generated tokens and 10% in active time. The three proposed tasks are a local pilot drawn from official suites. Release requires a separate context and isolation check and operator approval.
+
+### Seven variants and the task pilot
+
+[Home](http://127.0.0.1:5173/#home/live/en) links to the active stage. [GPQA selection](http://127.0.0.1:5173/#home/ud-all/en) keeps the 124 verified Original and H1–H3 records at their original indices. [Revision 2](../benchmark/bench-ud-series-v2.json) adds 124 new trials for H16.3 (temporal balance), H37 (adaptive static stop), H16.2 (prompt protection) and H29 (robust stop margin). Each uses a distinct Q6_K closing row on Unsloth. The combined denominator is **248**. The first stage remains available in [Archive](http://127.0.0.1:5173/#archivio/en). Later timing measurements can reflect a different machine load.
+
+[Task preview](http://127.0.0.1:5173/#home/ud-tasks/en) shows Original until every GPQA receipt is checked. An operator can approve a single handoff tied to a specific running session, the suite above and its selection rules. The scheduler waits for completion and an exclusive lock. A pause, a changed session, a failed safety check or a detected long loop stops progression. The separate pilot runs Original and the variants that meet every threshold on **both** panels. With no qualifiers it runs Original alone. Its three tasks cover one item each from Terminal-Bench 4.1, DeepSWE 1.1 and NL2Repo, with cumulative budgets of 65,536, 65,536 and 131,072 generated tokens. These local trials cannot establish a full suite score.
+
+### Recover a scheduled task pilot
+
+The [task supervisor](../benchmark/ud_live_tasks.py) can reopen a failed preflight before any worker was requested, or resume a suspended pilot. It checks the original GPQA traces, decision, worker release and task plan again. The [live preflight](../benchmark/transfer_sandbox_live.py) reads current host pressure before each isolated guest. An unavailable or critical reading blocks the launch. The three synthetic guests and the 6,144-token context check must pass before grading.
+
+`python3.12 -B benchmark/ud_live_tasks.py --deadline UNIX_SECONDS` inspects the private receipts without running inference. Only after operator approval, repeat with the same absolute deadline and `--approve DIGEST` using the returned supervisor digest. The supervisor acquires the shared lock and records the previous session and both source hashes in a separate private receipt. It requests a pause 20 seconds before the deadline to allow worker shutdown. A subsequent approval preserves graded jobs and may restart an interrupted attempt. A pause is never a grade.
+
+## Compact comparisons
+
 Start with [GPQA screening](gpqa-screening.md) to compare methods and prepare an independent review. Return here for a task-specific plan.
 
 **Included hypotheses** shows the edits in this revision. **Original only** means the plan measures the baseline. Use **Choose hypotheses** and **Save plan** to create a comparison revision. Every included edit gets the same tasks and budgets as Original.
@@ -18,11 +74,11 @@ In **Choose hypotheses** open **Add from registry**, search by code or name and 
 
 H37 and H16.3 are the initial candidates. H29, H31.4, H16.1, H16.2, H25.3-E, H25.3-L, H31 and H31.1 are experimental options. Each has a registered static Q8 row. H33.1 is visible for GPQA comparisons only. Checking two A–D answers in both orders requires a different protocol for tasks that produce files.
 
-New revisions use the [v3 registry](../benchmark/bench-registry-v1.json). Existing v2 revisions keep their original selections and digests. Eligibility is independent of performance on new tasks. Saving never starts a run.
+New Compact revisions use the [v3 registry](../benchmark/bench-registry-v1.json). Existing v2 revisions keep their original selections and digests. Eligibility is independent of performance on new tasks. Saving never starts a run.
 
 ## From a paper to a proposal
 
-1. Open **Ideas & evidence** in Home. Choose two methods alongside Original and select Short or Long. The table combines descriptions from the [public edition](../public/docs/catalog.json) with archived GPQA results including later supplements. Each comparison uses the same questions within that panel. A dash means unavailable or inapplicable.
+1. Open **Ideas & evidence** under **Local plans**. Choose two methods alongside Original and select Short or Long. The table combines descriptions from the [public edition](../public/docs/catalog.json) with archived GPQA results including later supplements. Each comparison uses the same questions within that panel. A dash means unavailable or inapplicable.
 2. On [H37](http://127.0.0.1:5173/#hypotheses/H37/en), compare GPQA Long with Original. The six additional correct answers were recoveries from missing or invalid answers. No explicitly wrong answer became correct. Ten new wrong answers also appeared. Check these counts before judging the token savings.
 3. In [Research and sources](http://127.0.0.1:5173/#hypotheses/research/stratedit/en), search by title, author or exact ID. [StratEdit](https://arxiv.org/abs/2612.04220) motivates testing changes to stopping behavior. Qwentum measures its own single-row intervention separately. **Export list** downloads the filtered reading notes as Markdown. Dates refer to the first arXiv submission.
 4. **Draft from this source** carries the paper URL into a new idea. **Draft a local proposal** on a catalog record also carries the parent and editable suggestions. For example, [P103](http://127.0.0.1:5173/#home/propose/P103/en) inherits the P103.v1 reference H37, control and prediction. Check the proposed change, state a measurable threshold and specify a result that would refute it before saving.

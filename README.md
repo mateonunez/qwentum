@@ -26,7 +26,7 @@ The links below open the local app on port 5173. Keep the development server on 
 
 Can a model stop reasoning sooner and still keep every answer it got right? Give the idea a name and a prediction, then check it against a control.
 
-1. Open [Home → GPQA screening → New hypothesis](http://127.0.0.1:5173/#home/gpqa/create/en). Name it **Orthogonal close**.
+1. Open [Home → Tools → New hypothesis](http://127.0.0.1:5173/#home/gpqa/create/en). Name it **Orthogonal close**.
 2. Select **Projection** to enter `perp(O - E, C)`. Keep the edit norm at `0.120` and the goal **Save time and tokens**.
 3. Choose **Save and prepare**. Inspect the three versions and 93 planned generations. This saves a local revision and leaves the model idle.
 
@@ -44,14 +44,16 @@ On a [prepared operator Mac](docs/gpqa-screening.md), **Check plan** rebuilds th
 | --- | --- | --- |
 | Understand an edit | [Lab](http://127.0.0.1:5173/#lab/weights/en) | Inspect a BF16 weight slice, change the angle and phase, save a browser experiment. |
 | Design a GPQA experiment | [New hypothesis](http://127.0.0.1:5173/#home/gpqa/create/en) or [New variant](http://127.0.0.1:5173/#home/gpqa/new/en) | Create a direction from the original output rows or scale a registered edit. Preview the panel sizes and token budgets. |
-| Audit a result | [GPQA screening](http://127.0.0.1:5173/#home/gpqa/en) and [catalog](public/docs/README.md) | Compare paired answers, corrections, recoveries, losses and cost. |
-| Plan transfer | [Plan and live](http://127.0.0.1:5173/#home/live/en) | Choose compatible methods, check budgets and save revisions. |
+| Screen a candidate | [GPQA screening](http://127.0.0.1:5173/#home/ud-future/en) | Switch between the Future comparison and the previous selection. Check Short and Long separately. |
+| Check the budget | [Official benchmarks](http://127.0.0.1:5173/#home/ud-tasks/en) | Inspect Original on one task per suite. Compare measured time, projected time and the local deadline. |
+| Audit a result | [Compact Q8 results](http://127.0.0.1:5173/#home/gpqa/en) and [catalog](public/docs/README.md) | Compare paired answers, corrections, recoveries, losses and cost. |
+| Plan transfer | [Local plans](http://127.0.0.1:5173/#home/plans/en) | Choose compatible methods, check budgets and save revisions. |
 
-Fresh inference requires a separate Qwen4 Compact model, pinned runtime and private task data. The [small BF16 extract](NOTICE.md#model-extract) supports browser experiments. The lab runs classical computations. In one [347° experiment](benchmark/README.md), 4,086 weights changed while all 48 generated sequences stayed identical.
+The [Unsloth UD-IQ3_XXS protocol](docs/benchmarks.md#check-original-first) on Apple Silicon supports a [12-question local check](http://127.0.0.1:5173/#home/baseline/en) and a separate [GPQA Original run](http://127.0.0.1:5173/#home/ud-gpqa/en). Open the [paired comparison](http://127.0.0.1:5173/#home/ud-study/en) for H1, H2 and H3 and the [guide](docs/benchmarks.md#gpqa-on-unsloth) for loop checks and transfer criteria. The older GPQA and Compact experiments require their original runtime and private inputs. The [small BF16 extract](NOTICE.md#model-extract) supports browser experiments. The lab runs classical computations. In one [347° experiment](benchmark/README.md), 4,086 weights changed while all 48 generated sequences stayed identical.
 
 **GPQA Short and Long use different questions.** The panels contain 11 and 20 selected questions. Their results are exploratory. Testing another idea on the same questions cannot establish independent replication.
 
-The [transfer pilot](docs/benchmarks.md) starts with Original on one Coq proof, one DeepSWE issue and one NL2Repo project. Adding [H29](public/docs/cards/method/H29.md) and [H31.4](public/docs/cards/method/H31.4.md) yields nine planned trials. The pilot measures local feasibility. The [registry](benchmark/bench-registry-v1.json) records compatibility, and each target task needs separate evidence.
+The [Compact transfer pilot](docs/benchmarks.md) starts with Original on one Coq proof, one DeepSWE issue and one NL2Repo project. Adding [H29](public/docs/cards/method/H29.md) and [H31.4](public/docs/cards/method/H31.4.md) yields nine planned trials. The pilot measures local feasibility. The [registry](benchmark/bench-registry-v1.json) records compatibility, and each target task needs separate evidence.
 
 ## Read a result in one minute
 
@@ -72,7 +74,7 @@ Open the archived [GPQA Short → E30 → H16.1](http://127.0.0.1:5173/#home/sho
 
 | Open locally | What you can do |
 | --- | --- |
-| [Home](http://127.0.0.1:5173/#home/live/en) | Choose benchmarks and edits, review the trial order and follow a local run. |
+| [Home](http://127.0.0.1:5173/#home/live/en) | Check screening and official task progress separately. Follow a local run or manage plans. |
 | [Proposals](http://127.0.0.1:5173/#home/propose/en) | Define the control and a result that would rule out your idea. |
 | [Hypotheses](http://127.0.0.1:5173/#hypotheses/en) | Search bilingual cards by ID or name. Open the source, evidence and limits. |
 | [Ultima](http://127.0.0.1:5173/#ultima/tests/en) | Inspect benchmark membership, token limits, scoring and the order of the tests. |

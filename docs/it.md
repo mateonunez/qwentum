@@ -5,7 +5,14 @@
 | Voglio… | Da dove parto |
 | --- | --- |
 | Riprodurre il grafico di un’ipotesi | [Laboratorio](http://127.0.0.1:5173/#lab/it) · [Leggere un grafico e salvare una revisione](it/ipotesi.md#contratto-del-lab) |
-| Preparare un confronto senza avviare un modello | [Piano e live](http://127.0.0.1:5173/#home/live/it) · [Scegliere le ipotesi](it/benchmark.md) |
+| Capire quando un token cambia la risposta | [P116 · Protocollo e risultati](it/primo-passaggio.md) · [Laboratorio](http://127.0.0.1:5173/#lab/view/P116/it) |
+| Leggere i risultati nativi | [Sensibilità al campionamento, uscite P118 e sequenze P117](it/studio-nativo.md) |
+| Trovare una prova | [Panoramica](http://127.0.0.1:5173/#home/live/it) · [Screening GPQA](http://127.0.0.1:5173/#home/ud-future/it) · [Benchmark ufficiali](http://127.0.0.1:5173/#home/ud-tasks/it) |
+| Stimare il costo di un budget maggiore | [Originale a 64K, 128K e 256K](it/benchmark.md#budget-di-originale) |
+| Esaminare il confronto Future su GPQA | [P112 su H37 e H29, controlli e P106](it/future-gpqa.md) · [Home](http://127.0.0.1:5173/#home/ud-future/it) |
+| Scegliere come proseguire quando il testo si ripete | [P117 · Memoria per interferenza](it/memoria-interferenza.md) · [Lab](http://127.0.0.1:5173/#lab/future/P117/it) · [Analisi separata delle risposte forzate](it/estrazioni-ud.md) |
+| Capire quando conviene concludere il ragionamento | [P118 · Convergenza semantica](it/convergenza.md) · [Prime decisioni, H2 e calibrazione](http://127.0.0.1:5173/#lab/future/P118/it) |
+| Preparare un confronto senza avviare un modello | [Piani locali](http://127.0.0.1:5173/#home/plans/it) · [Scegliere le ipotesi](it/benchmark.md) |
 | Valutare un’ipotesi nuova o già misurata | [Screening GPQA](it/screening-gpqa.md) · [Nuova ipotesi](http://127.0.0.1:5173/#home/gpqa/create/it) · [Nuova variante](http://127.0.0.1:5173/#home/gpqa/new/it) · [Live](http://127.0.0.1:5173/#home/gpqa/runs/it) · [Confronta H37](http://127.0.0.1:5173/#home/gpqa/H37/it) |
 | Passare da uno studio a una proposta | [Ricerca e fonti](http://127.0.0.1:5173/#hypotheses/research/it) · [Esempio](it/benchmark.md#da-uno-studio-a-una-proposta) |
 | Preparare una prova locale e interpretare la classifica | [Home e piani di confronto](it/benchmark.md) · [Contratti](../benchmark/CONTRACTS.md) |
@@ -39,7 +46,9 @@ Le prove Breve ed Esteso usano domande diverse. Per isolare l’effetto del budg
 
 ## Riprodurre un confronto
 
-**Prima di una prova**, esamina il [pilota con tre compiti](../benchmark/bench-tonight-v2.json). Un browser nuovo parte con il solo Originale. Prova ad [aggiungere H29 alla bozza](http://127.0.0.1:5173/#home/compare/H29/it) e poi H31.4 dal registro. Con i compiti e i budget iniziali ottieni nove prove. Esporta il piano salvato in JSON e importalo in un altro profilo del browser per controllare impronta e ordine. Il [registro v3](../benchmark/bench-registry-v1.json) comprende Originale e dieci modifiche compatibili. La sola scheda di catalogo non abilita l’esecuzione di un metodo.
+Per un primo controllo locale apri [Originale · 12 domande](http://127.0.0.1:5173/#home/baseline/it). Segui la [procedura per Apple Silicon](it/benchmark.md#prima-prova-su-originale) per preparare il riferimento Unsloth. I risultati restano separati.
+
+**Per confrontare le varianti Compact**, seleziona il [pilota con tre compiti](../benchmark/bench-tonight-v2.json) nel menu dei piani. Prova ad [aggiungere H29 alla bozza](http://127.0.0.1:5173/#home/compare/H29/it) e poi H31.4 dal registro. Con i compiti e i budget iniziali ottieni nove prove. Esporta il piano salvato in JSON e importalo in un altro profilo del browser per controllare impronta e ordine. Il [registro v3](../benchmark/bench-registry-v1.json) comprende Originale e dieci modifiche compatibili. La sola scheda di catalogo non abilita l’esecuzione di un metodo.
 
 **Dopo una prova**, annota revisione del software, impronta del piano, protocollo di esecuzione, ID del compito, variante, budget e riferimento. Distingui il motivo dell’arresto dal punteggio. Un file salvato prima della scadenza può superare i test. Se la verifica non produce un voto valido, il dato rimane assente. Confronta soltanto compiti comuni nelle stesse condizioni. Una prova per benchmark serve a verificarne la fattibilità. Per confermare un miglioramento servono nuovi compiti.
 

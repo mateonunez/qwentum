@@ -5,7 +5,14 @@
 | I want to… | Start here |
 | --- | --- |
 | Reproduce a hypothesis visually | [Lab](http://127.0.0.1:5173/#lab/en) · [Reading a graph and saving a revision](HYPOTHESES.md#lab-contract) |
-| Draft a comparison without running a model | [Plan and live](http://127.0.0.1:5173/#home/live/en) · [Add a registered edit](benchmarks.md#add-a-registered-hypothesis) |
+| Inspect how one token changes a forced answer | [P116 protocol and results](../research/screen/FIRST-PASSAGE.md) · [Interactive Lab](http://127.0.0.1:5173/#lab/view/P116/en) |
+| Read the measured native results | [Sampler sensitivity, P118 exits and P117 sequence checks](../research/screen/NATIVE-STUDY.md) |
+| Find a run | [Overview](http://127.0.0.1:5173/#home/live/en) · [GPQA screening](http://127.0.0.1:5173/#home/ud-future/en) · [Official benchmarks](http://127.0.0.1:5173/#home/ud-tasks/en) |
+| Estimate the cost of a larger budget | [Original at 64K, 128K and 256K](benchmarks.md#budget-for-original) |
+| Review the Future GPQA comparison | [P112 on H37 and H29, controls and P106](future-gpqa.md) · [Home](http://127.0.0.1:5173/#home/ud-future/en) |
+| Choose a continuation when text repeats | [P117 · Interference Memory](../research/screen/INTERFERENCE-MEMORY.md) · [Lab](http://127.0.0.1:5173/#lab/future/P117/en) · [Separate audit of forced answers](../research/screen/UD-DRAW-AUDIT.md) |
+| Decide whether to stop reasoning early | [P118 · Semantic Convergence](../research/screen/SEMANTIC-CONVERGENCE.md) · [First decisions, H2 and calibration](http://127.0.0.1:5173/#lab/future/P118/en) |
+| Draft a comparison without running a model | [Local plans](http://127.0.0.1:5173/#home/plans/en) · [Add a registered edit](benchmarks.md#add-a-registered-hypothesis) |
 | Screen a new or measured hypothesis | [GPQA screening](gpqa-screening.md) · [New hypothesis](http://127.0.0.1:5173/#home/gpqa/create/en) · [New variant](http://127.0.0.1:5173/#home/gpqa/new/en) · [Live](http://127.0.0.1:5173/#home/gpqa/runs/en) · [Compare H37](http://127.0.0.1:5173/#home/gpqa/H37/en) |
 | Trace a paper to a proposal | [Research and sources](http://127.0.0.1:5173/#hypotheses/research/en) · [Worked example](benchmarks.md#from-a-paper-to-a-proposal) |
 | Set up a local trial and interpret the ranking | [Home and benchmark plans](benchmarks.md) · [Plan schema and registry](../benchmark/CONTRACTS.md) |
@@ -27,7 +34,9 @@
 
 ## Reproduce a comparison
 
-**Before a run**, inspect [the three-task pilot](../benchmark/bench-tonight-v2.json). A new browser starts with Original. Try [adding H29 to the draft](http://127.0.0.1:5173/#home/compare/H29/en) and then H31.4 from the registry. With the default tasks and budgets the result is nine trials. Export the saved JSON and import it into another browser profile to check the plan digest and order. The [v3 registry](../benchmark/bench-registry-v1.json) lists Original and ten compatible edits. A catalog card alone cannot place a method in a run.
+For a first local check, open [Original · 12 questions](http://127.0.0.1:5173/#home/baseline/en). Follow the [Apple Silicon setup](benchmarks.md#check-original-first) to prepare the Unsloth baseline. It has a separate run identity.
+
+**For Compact comparisons**, select the [three-task pilot](../benchmark/bench-tonight-v2.json) in the plan menu. Try [adding H29 to the draft](http://127.0.0.1:5173/#home/compare/H29/en) and then H31.4 from the registry. With the default tasks and budgets the result is nine trials. Export the saved JSON and import it into another browser profile to check the plan digest and order. The [v3 registry](../benchmark/bench-registry-v1.json) lists Original and ten compatible edits. A catalog card alone cannot place a method in a run.
 
 **After a run**, record the software revision, plan digest, runtime protocol, task ID, variant, budget and reference. Keep the stop reason separate from the grade. A file saved before a timeout can pass tests. If verification fails to produce a valid grade, the result stays missing. Compare only shared tasks under the same conditions. A single task per suite tests feasibility. Confirm any apparent improvement on fresh tasks.
 
