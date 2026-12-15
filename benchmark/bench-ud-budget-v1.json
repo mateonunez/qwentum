@@ -1,0 +1,30 @@
+{
+  "version": 8,
+  "id": "ud-original-budget-01",
+  "revision": 1,
+  "mode": "pilot",
+  "variants": [
+    "Original"
+  ],
+  "capture": true,
+  "context": 6144,
+  "turnCap": 8192,
+  "lanes": [
+    {
+      "suite": "terminal",
+      "ids": [
+        "coq-block-bound"
+      ],
+      "caps": [
+        131072
+      ]
+    }
+  ],
+  "registry": "cdf78e0fa660225a74490c2bd95dbe1a4b78928081186ce6c757fc1e77ae7a5c",
+  "source": "fb89da682e98c06a44f82d1f524a382195ab11ebd35ffa3b779574b8fa9a471e",
+  "policy": "48a98abf305876582ca31f647bbf81f77bbeba1c0bb3996b81ece494a222556f",
+  "closeRows": {
+    "Original": "7aa9e06e6ec73d3c5e1a63fa143bb01e44fc794e08c3e7d4020c91ebf22a3c3c"
+  },
+  "digest": "69f33d291ca3e7af6543a5333565fd0ab489c0e59a4f7829094e15b705b18bac"
+}
