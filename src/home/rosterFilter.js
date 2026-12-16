@@ -20,8 +20,8 @@ export function matchesVersion(id, name, query, stage) {
 }
 
 // Compare the complete groups so the preview includes automatic controls exactly once.
-export function rosterChanges(stage, initial, variants) {
-  const previous = stageRoster(stage, initial)
+export function rosterChanges(stage, initial, variants, version) {
+  const previous = stageRoster(stage, initial, version)
   return {
     added: variants.filter(id => !previous.includes(id)),
     removed: previous.filter(id => !variants.includes(id)),

@@ -2,6 +2,7 @@ import target from '../../benchmark/ud-official-128-v1.json' with { type: 'json'
 import route from '../../benchmark/bench-ud-divergence-v1.json' with { type: 'json' }
 import prior from '../../benchmark/bench-ud-series-v2.json' with { type: 'json' }
 import future from '../../benchmark/bench-ud-future-v1.json' with { type: 'json' }
+import census from '../../benchmark/ud-day-zero-v1.json' with { type: 'json' }
 import { choices, emptyDraft, longLane, roster, shortPlan } from './cohort.js'
 
 export const stagePaths = { short: 'ud-round-short', long: 'ud-round-long', official: 'official' }
@@ -12,7 +13,8 @@ export const stageOf = page => Object.keys(stagePaths).find(stage => stagePaths[
 export const stageRows = { ...prior.closeRows, ...future.closeRows, ...shortPlan.closeRows }
 export const requiresAdapter = id => id === 'P119' || Object.hasOwn(future.candidates,id)
 export const members = variants => choices.filter(id => variants.includes(id))
-export const requiredParent = (id, selected) => Object.entries(future.candidates)
+export const requiredParent = (id, selected, version) =>
+  (version === 12 && id === route.edited && selected.includes('P119')) || Object.entries(future.candidates)
   .some(([candidate,parent]) => selected.includes(candidate) && parent === id)
 
 // Links only seed an editable list. Only exact, executable revisions are admitted.
@@ -61,9 +63,10 @@ export function newPicks(picked, existing) {
   return members(picked).filter(id => !existing.includes(id))
 }
 
-export function stageRoster(stage, picked) {
+export function stageRoster(stage, picked, version) {
   if (!Object.hasOwn(stagePaths,stage) || !Array.isArray(picked) ||
     JSON.stringify(members(picked)) !== JSON.stringify(picked)) throw Error('Invalid roster')
+  if (version === 12 && picked.includes('P119')) picked = members([...picked,route.edited])
   return stage === 'official' ? ['Original', ...picked] : roster([], { ...emptyDraft, include:picked })
 }
 
@@ -80,8 +83,17 @@ export function stageSource(stage) {
 }
 
 // Preview and saved revisions use the same job projection. A preview has no digest or release.
-export function stageDraft(stage, revision, picked, qualified, evidence) {
-  const variants = stageRoster(stage,picked)
+export function stageDraft(stage, revision, picked, qualified, evidence, requiresShort) {
+  const reset = requiresShort !== undefined
+  const version = reset ? 12 : 11
+  const variants = stageRoster(stage,picked,version)
+  if (reset) {
+    const linked = requiresShort && Object.keys(requiresShort).sort().join() === 'digest,revision' &&
+      Number.isInteger(requiresShort.revision) && requiresShort.revision >= 2 && requiresShort.revision <= 9999 &&
+      typeof requiresShort.digest === 'string' && /^[a-f0-9]{64}$/.test(requiresShort.digest)
+    if (revision < 2 || !(stage === 'short' && requiresShort === null || stage === 'long' && linked))
+      throw Error('Invalid Day Zero prerequisite')
+  }
   if (!Number.isSafeInteger(revision) || revision < 1 || revision > 9999 ||
     typeof evidence !== 'string' || !/^[a-f0-9]{64}$/.test(evidence) ||
     !Array.isArray(qualified) || JSON.stringify(members(qualified)) !== JSON.stringify(qualified) ||
@@ -89,7 +101,7 @@ export function stageDraft(stage, revision, picked, qualified, evidence) {
   const official = stage === 'official'
   const lanes = official ? target.lanes : stage === 'short' ? shortPlan.lanes : [longLane]
   return {
-    version:11, id:'ud-group-' + stage, stage, revision, source:stageSource(stage), evidence,
+    version, id:'ud-group-' + stage, stage, revision, source:stageSource(stage), evidence,
     mode:variants.length === 1 ? 'pilot' : 'comparison', variants, picked, qualified,
     capture:true, context:official ? target.modelContext : shortPlan.context,
     turnCap:official ? target.turnCap : lanes[0].caps[0], lanes,
@@ -97,8 +109,34 @@ export function stageDraft(stage, revision, picked, qualified, evidence) {
     closeRows:Object.fromEntries(variants.filter(id => id !== 'P119').map(id => [id,stageRows[id]])),
     ...(official ? { requires:target.requires, inputLimit:target.inputLimit, planningOnly:true } :
       { execution:shortPlan.execution, split:shortPlan.split }),
+    ...(reset && { cycle:'metal37-v1', requiresShort, execution:{...shortPlan.execution,gpuLayers:37} }),
     autoStart:false, autoTransfer:false,
   }
+}
+
+// The public copy is a reproducible plan preview, never a worker receipt or a schedule.
+export function dayZeroPlans() {
+  const {revision,picked,evidence} = census
+  return ['short','long'].map(stage => ({
+    ...stageDraft(stage,revision,picked,[],evidence,stage === 'short' ? null : {revision,digest:census.short}),
+    digest:census[stage],
+  }))
+}
+
+export function prerequisite(board, stage) {
+  const short = revisionChoices(board,'short').findLast(g => g.plan.version === 12)?.plan
+  if (stage === 'official' || short?.version !== 12) return undefined
+  return stage === 'short' ? null : {revision:short.revision,digest:short.digest}
+}
+
+export function stageReady(board, plan) {
+  if (plan.version !== 12) return prerequisite(board,'short') === undefined &&
+    (plan.lanes[0].suite !== 'gpqa-long' || board.short?.state === 'complete')
+  if (plan.stage === 'short') return true
+  const parent = revisionChoices(board,'short').find(({plan:p}) => p.version === 12 &&
+    p.digest === plan.requiresShort.digest && p.revision === plan.requiresShort.revision)
+  return parent?.report?.state === 'complete' && parent.report.digest === parent.plan.digest &&
+    parent.report.done === rosterBreakdown(parent.plan).trials && !parent.report.current && !parent.report.held
 }
 
 export function eligible(stage, board) {
@@ -111,21 +149,27 @@ export function revisionChoices(board, stage) {
 
 // One latest complete paired result per ID. Earlier receipts stay reachable under their own rounds.
 export function currentEvidence(board) {
-  if (!board.repeats?.length) return board
-  const latest = [...board.repeats].sort((a,b) => a.revision - b.revision)
+  const dayZero = prerequisite(board,'short') === null
+  if (!dayZero && !board.repeats?.length) return board
+  const latest = (board.repeats ?? []).filter(r => !dayZero || r.version === 12)
+    .sort((a,b) => a.revision - b.revision)
   const byId = board.byId.map(item => {
-    const row = { ...item }
+    const row = dayZero ? { id:item.id, group:'current', result:null, history:null, measured:null } : { ...item }
     for (const {stage,revision,results} of latest) {
       const result = results[item.id]
       if (!result?.complete) continue
       if (stage === 'short') Object.assign(row,{ result, shortRevision:revision })
       if (stage === 'long') Object.assign(row,{ measured:result, longRevision:revision })
     }
-    row.review = !!(row.result?.transfer && !row.result.awaitingGroup && row.measured?.transfer &&
+    const paired = !dayZero || revisionChoices(board,'long').some(({plan}) =>
+      plan.revision === row.longRevision && plan.requiresShort?.revision === row.shortRevision)
+    row.review = !!(paired && row.result?.transfer && !row.result.awaitingGroup && row.measured?.transfer &&
       (row.longRevision || board.long?.state === 'complete' && board.frozen?.variants.includes(row.id)))
     return row
   })
   return { ...board, byId,
+    ...(dayZero && {dayZero, reference:{},baseline:latest.filter(r => r.stage === 'short').at(-1)?.reference ?? null,
+      nomination:null}),
     winners:byId.filter(r => r.result?.qualified).map(r => r.id),
     review:byId.filter(r => r.review).map(r => r.id),
   }
@@ -147,7 +191,7 @@ export function overviewBoard(source) {
   const official = currentGroup(board,'official')
   return {
     ...board, short:short.report, long:long.report,
-    frozen:long.plan?.version === 11 ? long.plan : board.frozen,
+    frozen:long.plan?.version >= 11 ? long.plan : board.frozen,
     variants:long.plan?.variants ?? board.variants,
     breakdown:rosterBreakdown(long.plan ?? {
       variants:board.variants, winners:board.winners, selection:board.draft, lanes:[longLane],

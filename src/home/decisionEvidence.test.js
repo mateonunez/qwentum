@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { decisionBoard, visibleIdeas } from './decisionBoard.js'
 import { decisionActivity } from './decisionEvidence.js'
 import { selectionBoard } from './cohort.js'
-import { admitted, stageDraft } from './stagePlan.js'
+import { admitted, dayZeroPlans, stageDraft } from './stagePlan.js'
 
 const en = (_,text) => text
 const it = text => text
@@ -93,4 +93,13 @@ test('New agent notes surface for review, then keep the bound decision and never
   assert.deepEqual(review.parents,['P119.v1'])
   assert.equal(review.evidence,undefined)
   assert.deepEqual(admitted(review),[])
+})
+
+test('Day Zero reports Short first even with a full Long roster and old wins', () => {
+  const board = {...sample(),groups:dayZeroPlans().map(plan => ({plan}))}
+  const e = read(board)
+  assert.equal(e.stage,'short')
+  assert.ok(e.rows.every(([label]) => !label.includes('r1')))
+  assert.ok(!JSON.stringify(e).includes('6/11'))
+  assert.match(read(board,'P112',it).label,/Breve/)
 })

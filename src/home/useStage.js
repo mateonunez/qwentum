@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import { shortPlan } from './cohort.js'
 import target from '../../benchmark/ud-official-128-v1.json' with { type: 'json' }
-import { asSelection, currentEvidence, currentGroup, eligible, members, newPicks, revisionChoices, rosterBreakdown, stageDraft, stagePaths, stageSource } from './stagePlan.js'
+import { asSelection, currentEvidence, currentGroup, eligible, members, newPicks, prerequisite, revisionChoices, rosterBreakdown, stageDraft, stagePaths, stageSource } from './stagePlan.js'
 
 export function useStage(original, stage, requested, incoming, t) {
   const [state, report] = useState('')
   const [opened, select] = useState(null)
-  const board = currentEvidence(original)
+  const active = currentEvidence(original)
+  const board = (opened ?? requested) === 1 && stage !== 'official' && active.archive
+    ? {...active,...active.archive} : active
   const groups = revisionChoices(board,stage)
   const latest = groups.at(-1)?.plan.revision ?? 1
   const revision = opened ?? requested ?? currentGroup(board,stage).plan?.revision ?? 1
@@ -33,10 +35,11 @@ export function useStage(original, stage, requested, incoming, t) {
   const [timing,setTiming] = useState({busy:false})
   const conflict = edit && (edit.key !== key || edit.slot !== slot)
   const working = state === 'saving' || timing.busy
-  const enabled = board.valid && !!board.revisionKey && !working && !conflict && (slot || latest < 9999)
+  const archived = board.dayZero && stage !== 'official' && base?.version !== 12
+  const enabled = !archived && board.valid && !!board.revisionKey && !working && !conflict && (slot || latest < 9999)
   const ready = base ?? (stage === 'long' && revision === 1 ? original.readyLong : null)
   const plan = !edit && ready ? ready : stageDraft(stage, edit && !slot ? latest + 1 : revision,
-    picked, candidates.filter(id => picked.includes(id)), key)
+    picked, candidates.filter(id => picked.includes(id)), key, archived ? undefined : prerequisite(board,stage))
   // Official r1 reserves time for the fixed Original pilot only. A changed
   // roster must be saved independently before it can have a time of its own.
   const schedulePlan = !edit && stage === 'official' && revision === 1 && !picked.length
@@ -80,9 +83,9 @@ export function useStage(original, stage, requested, incoming, t) {
     } catch { report('error') }
   }
   return {
-    stage,board,enabled,edit,working,conflict,plan,candidates,toggle,update,cancel,save,
+    stage,board,enabled,archived,edit,working,conflict,plan,candidates,toggle,update,cancel,save,
     schedule:edit ? protectedSlot && bound : schedule,schedulePlan,reschedule,timing,
-    revision,groups,slot,state,picked,initial,missing:revision !== 1 && !saved,
+    revision,groups,slot,state,picked,initial,missing:archived && !base || revision !== 1 && !saved,
     navigate(n) {
       window.location.hash = '#home/' + stagePaths[stage] + '/r' + n + t('/it','/en')
       select(null)

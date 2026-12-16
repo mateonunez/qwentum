@@ -462,3 +462,27 @@ test('Saved stage revisions are local, exclusive and independent of a release', 
   assert.equal(groupRelease(base,short.digest).session,'session')
   assert.deepEqual(calls,[])
 })
+
+test('Day Zero rejects stale Long authorization and preserves placement on edits', async t => {
+  const { dayZeroPlans, currentEvidence } = await import('../src/home/stagePlan.js')
+  const root = await mkdtemp(join(tmpdir(),'qw-day-zero-'))
+  t.after(() => rm(root,{recursive:true,force:true}))
+  const dir = join(root,'.bench-cache','ud-study-v1','groups-v1')
+  await mkdir(dir,{recursive:true,mode:0o700})
+  const [short,long] = dayZeroPlans()
+  await writeFile(join(dir,'long-2.json'),JSON.stringify(long),{mode:0o600})
+  await assert.rejects(roundView(root))
+  await writeFile(join(dir,'short-2.json'),JSON.stringify(short),{mode:0o600})
+  const board = {...await roundView(root),valid:true,short:{state:'complete'}}
+  assert.equal(groupRelease(board,short.digest).jobs,165)
+  assert.throws(() => groupRelease(board,long.digest,{future:true}))
+  board.groups.find(g => g.plan.digest === short.digest).report = {digest:short.digest,state:'complete',done:165}
+  assert.equal(groupRelease(board,long.digest).jobs,300)
+  const next = await publishGroup(root,{stage:'short',picked:['P119'],evidence:board.revisionKey},board)
+  assert.equal(next.execution.gpuLayers,37)
+  assert.deepEqual(next.variants,['Original','P119','H16.3'])
+  const revised = currentEvidence({...await roundView(root),valid:true})
+  const edited = await publishGroup(root,{stage:'long',picked:['P119'],evidence:revised.revisionKey},revised)
+  assert.deepEqual(edited.requiresShort,{revision:3,digest:next.digest})
+  assert.deepEqual(edited.qualified,[])
+})

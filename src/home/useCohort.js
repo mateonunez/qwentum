@@ -1,10 +1,14 @@
 import { useEffect, useState } from 'react'
 import { localRead } from '../unifiedView.js'
 import { fresh } from './benchWorkspace.js'
+import { dayZeroPlans } from './stagePlan.js'
 import { validate } from './contracts.js'
-import { emptyDraft, selectionBoard, validDraft } from './cohort.js'
+import archive from '../../benchmark/gpqa-archive-v1.json' with { type: 'json' }
+import { emptyDraft, longDraft, selectionBoard, validDraft } from './cohort.js'
 
-const preview = { ...selectionBoard({}), valid: false, preview: true }
+const {winners,selection,shortGrades,digest} = archive.firstLong
+const preview = { ...selectionBoard({}), frozen:{...longDraft(winners,selection,shortGrades),digest},
+  groups:dayZeroPlans().map(plan => ({plan})), valid:false, preview:true }
 
 export function useCohort(enabled = true, overview = false) {
   const [record, setRecord] = useState(null)

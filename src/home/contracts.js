@@ -1,6 +1,6 @@
 import { shortPlan, longDraft } from './cohort.js'
 import { stageDraft } from './stagePlan.js'
-// Home v2–v11. This module compiles plans, with no scheduler or inference side effects.
+// Home v2–v12. This module compiles plans, with no scheduler or inference side effects.
 import officialProfile from '../../benchmark/ud-official-128-v1.json' with { type: 'json' }
 import divergence from '../../benchmark/bench-ud-divergence-v1.json' with { type: 'json' }
 import divergenceLong from '../../benchmark/bench-ud-divergence-long-v1.json' with { type: 'json' }
@@ -75,10 +75,10 @@ export function taskDraft(arms = ['Original']) {
 }
 
 function shape(plan) {
-  if (plan?.version === 11) {
+  if ([11,12].includes(plan?.version)) {
     const {digest: _, ...draft} = plan
     check(plan.revision > 1 && (plan.stage === 'official' || plan.picked?.length > 0) || !plan.digest, 'Invalid stage revision')
-    const expected = stageDraft(plan.stage,plan.revision,plan.picked,plan.qualified,plan.evidence)
+    const expected = stageDraft(plan.stage,plan.revision,plan.picked,plan.qualified,plan.evidence,plan.version === 12 ? plan.requiresShort : undefined)
     check(JSON.stringify(canonical(draft)) === JSON.stringify(canonical(expected)), 'Invalid stage revision')
     return
   }
@@ -219,7 +219,7 @@ async function digest(value) {
 }
 
 async function verifyRegistry(version) {
-  if (version === 11) {
+  if ([11,12].includes(version)) {
     await validate(shortPlan)
     const {digest: pin, ...profile} = officialProfile
     check(pin === 'fac1cccc6b167dfd67632afacad4875718dd44c03823df44a51c4c07e9e53425' &&
@@ -285,7 +285,7 @@ export async function seal(draft) {
   const plan = structuredClone(draft)
   shape(plan)
   if (Object.hasOwn(plan, 'digest')) return validate(plan)
-  if (plan.version === 11) check(plan.revision > 1 && (plan.stage === 'official' || plan.picked.length > 0), 'Invalid stage revision')
+  if ([11,12].includes(plan.version)) check(plan.revision > 1 && (plan.stage === 'official' || plan.picked.length > 0), 'Invalid stage revision')
   await verifyRegistry(plan.version)
   return { ...plan, digest: await digest(plan) }
 }

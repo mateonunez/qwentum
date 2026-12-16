@@ -19,7 +19,7 @@ import { currentPanel, shortPlan } from './cohort.js'
 import { archivedWorkspace } from '../routes.js'
 import { useCohort } from './useCohort.js'
 import { OfficialChecks, OfficialReview } from './OfficialStage.jsx'
-import { additions, overviewBoard, stageOf } from './stagePlan.js'
+import { additions, overviewBoard, stageOf, stageReady } from './stagePlan.js'
 import { useStage } from './useStage.js'
 import BenchOverview from './BenchOverview.jsx'
 import OfficialBudget from './OfficialBudget.jsx'
@@ -305,7 +305,7 @@ function Board({ plan, plans, save, lang, section, blocked, queue, roster }) {
   const official = roster?.stage === 'official'
   const preview = !plan.digest || plan.planningOnly
   const [suite, filterSuite] = useState(null)
-  const archived = archivedWorkspace(section)
+  const archived = roster?.archived || archivedWorkspace(section)
   const linked = plan.digest === campaign.digest && !queue.extended && !!queue.state
   const source = linked ? series : plan
   const run = useRun(preview ? null : source)
@@ -387,8 +387,7 @@ function Board({ plan, plans, save, lang, section, blocked, queue, roster }) {
   }
   const live = ['running', 'power', 'preparing', 'checking'].includes(feed?.state)
   const schedulable = grouped && !preview && roster.board.valid && !roster.edit &&
-    (plan.version === 11 || roster.stage === 'long') &&
-    (roster.stage !== 'long' || roster.board.short?.state === 'complete') &&
+    (plan.version >= 11 || roster.stage === 'long') && stageReady(roster.board,plan) &&
     (!feed || ['paused','pressure','storage','watchdog'].includes(feed.state))
   const schedule = roster?.schedule
   const releasable = schedulable && !roster.board.scheduleError && !roster.timing.busy &&
@@ -480,9 +479,10 @@ function Board({ plan, plans, save, lang, section, blocked, queue, roster }) {
             {roster.groups.length > 0 && <select aria-label={t('Giro','Round')} value={roster.revision}
               disabled={!!roster.edit} onChange={event => roster.navigate(Number(event.target.value))}>
               {[1,...roster.groups.map(g => g.plan.revision)].map(n =>
-                <option key={n} value={n}>{t('Giro ','Round ') + n}</option>)}
+                <option key={n} value={n}>{grouped && roster.board.dayZero && n === 1
+                  ? t('Archivio · 31 strati','Archive · 31 layers') : t('Giro ','Round ') + n}</option>)}
             </select>}
-            {activePanel !== 'plan' && <button className="hmBtn" onClick={() => {
+            {!roster.archived && activePanel !== 'plan' && <button className="hmBtn" onClick={() => {
               if (!roster.edit && roster.enabled && feed?.state === 'complete') roster.update(roster.picked,true)
               visit('plan')
             }}>
@@ -628,7 +628,9 @@ function Board({ plan, plans, save, lang, section, blocked, queue, roster }) {
               content: <Divergence lang={lang} plan={extraPlan} record={extra} parent={feed} queued={queued} />,
             },
           } : null}
-          kicker={ud ? 'QWEN4 UD-IQ3_XXS  /  HIGH' : undefined}
+          kicker={plan.version === 12 ? t('GIORNO ZERO','DAY ZERO') + '  /  UD-IQ3_XXS  /  METAL 37/42'
+            : roster?.archived ? t('ARCHIVIO','ARCHIVE') + '  /  UD-IQ3_XXS  /  METAL 31/42'
+            : ud ? 'QWEN4 UD-IQ3_XXS  /  HIGH' : undefined}
           subtitle={
             official ? t('Matematica e coding · Originale per primo · Contesto richiesto ', 'Math and coding · Original first · Requested context ') + fmt(plan.context)
             : grouped ? plan.lanes[0].ids.length + t(' domande · ', ' questions · ') +
@@ -661,6 +663,8 @@ function Board({ plan, plans, save, lang, section, blocked, queue, roster }) {
             roster?.edit ? t('Bozza','Draft') : schedule && !live && !error && !feed ? slotLabel(schedule,official,t) :
             official ? t('Da validare','Unverified')
               : grouped && !roster.board.valid && !error ? t('Anteprima','Preview') :
+            plan.requiresShort && plan.version === 12 && status === 'planned' && !stageReady(roster.board,plan)
+              ? t('In attesa di Breve','Waiting for Short') + ' r' + plan.requiresShort.revision :
             grouped && status === 'planned' && import.meta.env.DEV && roster.board.valid ? t('In attesa del via','Awaiting approval') :
             scope && laneStatus === 'partial'
               ? t('Parziale', 'Partial')

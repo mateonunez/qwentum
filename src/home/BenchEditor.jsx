@@ -439,6 +439,7 @@ export function GroupReview({ plan, names, t, fmt }) {
       <span className="crCount">{fmt(breakdown.trials)} {t('prove','trials')}</span>
     </div>
     <p>{plan.variants.length} {t('versioni','versions')} × {panel.ids.length} {t('domande','questions')} · {fmt(cap)} {t('token a risposta','tokens per answer')}</p>
+    {plan.version === 12 && <p>{t('Giorno zero','Day Zero')} · Metal 37/42 · {t('Seme','Seed')} {plan.seed}</p>}
     <dl className="crReviewList">
       {rosterGroups(breakdown,t).map(([label,ids]) =>
         <div key={label}><dt>{label}</dt><dd>{ids.join(' · ')}</dd></div>)}
@@ -519,7 +520,7 @@ export function Review({ lang: { t, fmt }, plan, feed, pause, close, refresh, na
     return () => clearTimeout(reset)
   }, [checked])
   const [session] = useState(feed?.session)
-  const grouped = plan.version === 10 || plan.version === 11
+  const grouped = [10,11,12].includes(plan.version)
   const [until, deadline] = useState('')
   const end = Math.floor(new Date(until).getTime() / 1000)
   async function send() {

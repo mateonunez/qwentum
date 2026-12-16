@@ -22,7 +22,7 @@ import { execFile, spawn } from 'node:child_process'
 import { promisify } from 'node:util'
 import { checkedEdits, checkedHashes, gpqaHistory, gpqaSnapshot, gpqaTrace } from './gpqaReport.js'
 import { runJobs, validateRun } from '../src/home/gpqaRun.js'
-import { currentEvidence, eligible, revisionChoices, stageDraft, stagePaths, stageSource } from '../src/home/stagePlan.js'
+import { currentEvidence, eligible, prerequisite, revisionChoices, stageDraft, stagePaths, stageReady, stageSource } from '../src/home/stagePlan.js'
 import { jobs, seal, validate } from '../src/home/contracts.js'
 
 const sha = /^[a-f0-9]{64}$/
@@ -222,7 +222,7 @@ async function scanCompleted(dir, plan, live, row) {
     if (repeatCache.size >= 4096) repeatCache.clear()
     const scan = { repeatScan: longRepeat(tokenIds, row.reasoning) }
     if (plan.digest === future.digest) scan.closes = tokenIds.filter(id => id === 248069).length
-    if (plan.version === 9 || ([10,11].includes(plan.version) && row.variant === 'P119')) {
+    if (plan.version === 9 || ([10,11,12].includes(plan.version) && row.variant === 'P119')) {
       const result = await optional(join(dir, String(row.index), 'result.json'))
       check(result?.tag === row.tag && result.protocol === live.protocol && result.turnsHash &&
         result.gpqaStatus === row.gpqaStatus && result.generated === row.generated &&
@@ -434,7 +434,7 @@ export async function roundView(root) {
     nomination = file ?? { evidence, candidates: [] }
   }
   const status = live => live && ({ state: live.state, session: live.session, current: live.current, done: live.rows.length,
-    updated: live.updated, diagnostic: live.diagnostic, digest: live.digest })
+    updated: live.updated, diagnostic: live.diagnostic, digest: live.digest, held: !!live.holds.length })
   const readyLong = valid && !frozen && short?.state === 'complete' && !short.holds.length &&
     !short.current && board.variants.length > 1 ? await seal(longDraft(board.winners,draft,short.gradeDigest)) : null
   const groups = [], repeats = []
@@ -444,19 +444,27 @@ export async function roundView(root) {
   for (const file of files.filter(f => /^(short|long|official)-[1-9]\d{0,3}\.json$/.test(f))
     .sort((a,b) => a.length - b.length || a.localeCompare(b))) {
     const plan = await validate(await optional(join(dir,file)))
-    check(plan.version === 11 && file === groupFile(plan))
+    check([11,12].includes(plan.version) && file === groupFile(plan))
     const { live } = plan.planningOnly ? {} : await snapshot(root,plan.digest)
     groups.push({ plan, report:status(live) })
     grades.push(plan.digest, live?.state === 'complete' ? live.gradeDigest : null)
     if (live?.state === 'complete' && !live.current && !live.holds.length) {
       const results = Object.fromEntries(plan.picked.map(id => [id,comparePanel(live.rows,id,plan.lanes[0])]))
       check(Object.values(results).every(r => r?.complete))
-      repeats.push({stage:plan.stage,revision:plan.revision,results})
+      repeats.push({stage:plan.stage,revision:plan.revision,results,version:plan.version,
+        reference:comparePanel(live.rows,'Original',plan.lanes[0])})
     }
   }
+  for (const {plan} of groups) if (plan.requiresShort) {
+    check(groups.some(({plan:p}) => p.stage === 'short' && p.version === 12 &&
+      p.revision === plan.requiresShort.revision && p.digest === plan.requiresShort.digest))
+  }
   const revisionKey = createHash('sha256').update(JSON.stringify([shortPlan.digest,target.digest,draft,grades])).digest('hex')
-  return { ...board, groups, repeats, readyLong, revisionKey, nomination, short: status(short), long: status(long), valid,
-    measured: !!selection || !!parent }
+  const view = { ...board, groups, repeats, readyLong, revisionKey, nomination, short:status(short), long:status(long),
+    valid, measured:!!selection || !!parent }
+  if (prerequisite(view,'short') !== null) return view
+  const {byId, reference, baseline, winners, review} = board
+  return { ...currentEvidence(view), archive:{byId, reference, baseline, winners, review} }
 }
 
 const groupFile = plan => plan.stage + '-' + plan.revision + '.json'
@@ -473,7 +481,7 @@ export async function publishGroup(root, data, board) {
   check(board.valid && evidence === board.revisionKey && Array.isArray(picked) && (stage === 'official' || picked.length))
   const n = (revisionChoices(board,stage).at(-1)?.plan.revision ?? 1) + 1
   const qualified = eligible(stage,board).filter(id => picked.includes(id))
-  const plan = await seal(stageDraft(stage,n,picked,qualified,evidence))
+  const plan = await seal(stageDraft(stage,n,picked,qualified,evidence,prerequisite(board,stage)))
   check(plan.source === stageSource(stage))
   const dir = join(rounds(root),'groups-v1')
   await mkdir(dir,{recursive:true,mode:0o700})
@@ -488,12 +496,12 @@ export async function publishGroup(root, data, board) {
 async function snapshot(root, digest) {
   check(typeof digest === 'string' && sha.test(digest))
   const candidate = await optional(join(rounds(root),'runs',digest,'plan.json'))
-  if (candidate?.version === 11) {
+  if ([11,12].includes(candidate?.version)) {
     const item = await validate(candidate)
     check(!item.planningOnly && item.digest === digest &&
       (await validate(await optional(join(rounds(root),'groups-v1',groupFile(item))))).digest === digest)
   }
-  const local = candidate?.version === 11 || [series.digest, campaign.digest, future.digest, budget.digest, divergence.digest, divergenceLong.digest, shortPlan.digest].includes(digest) ||
+  const local = [11,12].includes(candidate?.version) || [series.digest, campaign.digest, future.digest, budget.digest, divergence.digest, divergenceLong.digest, shortPlan.digest].includes(digest) ||
     (await optional(join(rounds(root), 'round-long-v1.json')))?.digest === digest ||
     (await optional(join(root, '.bench-cache', 'ud-study-v1', 'tasks.json')))?.digest === digest
   const dir = local
@@ -508,7 +516,7 @@ async function snapshot(root, digest) {
   check(plan.digest === digest && (await json(join(dir, 'protocol.json'))).digest === raw.protocol)
   check(local === (plan.version >= 5))
   const live = checkedReport(plan, raw)
-  if ([10,11].includes(plan.version) || Object.values(shortPlan.sources).includes(digest)) live.gradeDigest = gradeDigest(raw.rows)
+  if ([10,11,12].includes(plan.version) || Object.values(shortPlan.sources).includes(digest)) live.gradeDigest = gradeDigest(raw.rows)
   if (digest === shortPlan.digest) live.diagnostic = await pairSummary(dir, live).catch(() => null)
   if (plan.version === 9) {
     const ref = await optional(join(dir, 'parent.json'))
@@ -615,7 +623,7 @@ export function groupRelease(board, digest, {future = false} = {}) {
   const report = item ? item.report : board.long
   check(plan && plan.digest === digest && !plan.planningOnly && plan.lanes.length === 1 &&
     ['gpqa-short','gpqa-long'].includes(plan.lanes[0].suite))
-  if (plan.lanes[0].suite === 'gpqa-long') check(board.short?.state === 'complete')
+  check(stageReady(board,plan))
   check(!report || ['paused','pressure','storage','watchdog'].includes(report.state))
   // Read-only preparation of a later revision may happen while a different
   // group runs. Dispatch always calls this again with the strict default.

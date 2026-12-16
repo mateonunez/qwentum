@@ -60,6 +60,8 @@ function Sequence({ board, source, lang: { t, fmt } }) {
     const cap = fmt(lane.caps[0])
     if (current) return arm(current.variant,t) + ' · ' + current.id + ' · ' + report.done + '/' + total + t(' valutate',' graded')
     if (report) return report.done + '/' + total + t(' prove valutate · ',' trials graded · ') + cap + ' tok'
+    if (board.dayZero && valid)
+      return '0/' + total + t(' prove · ',' trials · ') + lane.ids.length + t(' domande · ',' questions · ') + cap + ' tok'
     return lane.ids.length + t(' domande · ',' questions · ') + cap + t(' token per risposta',' tokens per answer')
   }
   const action = report => active(report) ? t('Segui live','Follow live')
@@ -67,13 +69,13 @@ function Sequence({ board, source, lang: { t, fmt } }) {
   const complete = long?.state === 'complete'
   return <ol className="wsSequence" aria-label={t('Fasi del confronto','Comparison stages')}>
     <Step t={t} windows={stageWindows(source,'short')} icon={Clock3} name={t('GPQA Breve','GPQA Short')} href={href('ud-round-short')}
-      state={status(short,t('Pianificato','Planned'))} current={stage === 'short'} complete={short?.state === 'complete'}
+      state={status(short,board.dayZero ? t('In attesa del via','Awaiting approval') : t('Pianificato','Planned'))} current={stage === 'short'} complete={short?.state === 'complete'}
       detail={detail(short,shortPlan.lanes[0],board.totalShort)} action={action(short)} />
     <Step t={t} windows={stageWindows(source,'long')} icon={Layers} name={t('GPQA Esteso','GPQA Long')} href={href('ud-round-long')}
       state={status(long,board.frozen && !board.frozen.stage ? t('Selezione chiusa','Roster locked')
-        : stage === 'short' ? t('In selezione','Selecting') : t('In attesa del via','Awaiting approval'))}
+        : stage === 'short' ? board.dayZero ? t('Dopo Breve','After Short') : t('In selezione','Selecting') : t('In attesa del via','Awaiting approval'))}
       current={stage === 'long'} complete={complete}
-      detail={!long && valid ? variants.length + t(' versioni × ',' versions × ') + panelSizes.long +
+      detail={!long && valid && !board.dayZero ? variants.length + t(' versioni × ',' versions × ') + panelSizes.long +
         t(' domande · ',' questions · ') + fmt(trials) + t(' prove',' trials') : detail(long,longLane,trials)}
       action={!long && valid ? t('Rivedi selezione','Review roster') : action(long)}>
       {stage === 'long' && valid && <span className="wsGroup">
@@ -102,7 +104,7 @@ export default function BenchOverview({ lang, saved, blocked }) {
     <WorkspaceNav t={t} section="overview" gpqaWorker={local.gpqaWorker} />
     <div className="hmMain wsOverview wsDashboard">
       <div className="wsWelcome"><h1>{t('Panoramica','Overview')}</h1>
-        <p>Qwen4 · Unsloth UD-IQ3_XXS <span>/</span> llama.cpp · Metal</p>
+        <p>Qwen4 · Unsloth UD-IQ3_XXS <span>/</span> llama.cpp · Metal{board.dayZero && <> 37/42 <span>/</span> {t('Giorno zero','Day Zero')}</>}</p>
       </div>
       {blocked && <p role="alert">{t('Archivio locale non leggibile. Salvataggio e avvio bloccati.',
         'Local storage unavailable. Saving and starting are disabled.')}</p>}

@@ -1,11 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import archive from '../../benchmark/gpqa-archive-v1.json' with { type: 'json' }
+import replay from '../../benchmark/ud-replay-v1.json' with { type: 'json' }
 import { archivedWorkspace, routeFor } from '../routes.js'
 import { choices, currentPanel, emptyDraft, longDraft, selectionBoard, shortPlan } from './cohort.js'
 import { jobs, seal, validate } from './contracts.js'
 import { decisionBoard } from './decisionBoard.js'
 import { resultSummary } from './runReport.js'
-import { additions, admitted, addLink, currentEvidence, currentGroup, eligible, members,
+import { additions, admitted, addLink, currentEvidence, currentGroup, dayZeroPlans, eligible, members, prerequisite, stageReady,
   newPicks, overviewBoard, requiredParent, rosterBreakdown, rosterGroups, stageDraft, stagePaths, stageRoster, stageRows } from './stagePlan.js'
 
 const evidence = 'a'.repeat(64)
@@ -132,4 +134,82 @@ test('Forwarding adds only absent candidates and never nominates implicit contro
   assert.deepEqual(promoted,['H16.1','H39'])
   assert.equal(addLink('official',promoted,'en'),'#home/official/add/H16.1,H39/en')
   assert.equal(addLink('long',newPicks(picked,next.variants),'it'),null)
+})
+
+test('Day Zero resets grades and qualification while retaining both matched 37-layer plans', async () => {
+  const [short,long] = await Promise.all(dayZeroPlans().map(validate))
+  assert.deepEqual(short.variants,shortPlan.longOrder)
+  assert.deepEqual(short.picked,choices)
+  assert.deepEqual(long.variants,short.variants)
+  assert.deepEqual(long.requiresShort,{revision:2,digest:short.digest})
+  assert.deepEqual(short.execution,{...shortPlan.execution,gpuLayers:37})
+  assert.deepEqual(short.execution,long.execution)
+  const later = {complete:true,transfer:true,qualified:true}
+  const board = {...selectionBoard({}), valid:true, short:{state:'complete'}, long:{state:'complete'},
+    nomination:{candidates:['H1']}, groups:[{plan:short},{plan:long}],
+    repeats:[{stage:'short',revision:1,version:11,results:{H1:later}}]}
+  const current = overviewBoard(board)
+  assert.equal(currentPanel(current),'short')
+  assert.equal(current.totalShort,165)
+  assert.equal(current.breakdown.trials,300)
+  assert.deepEqual(current.winners,[])
+  assert.deepEqual(current.review,[])
+  assert.equal(current.nomination,null)
+  assert.ok(current.byId.every(row => !row.result && !row.history && !row.measured))
+  assert.equal(stageReady(board,short),true)
+  assert.equal(stageReady(board,long),false)
+  assert.equal(stageReady(board,shortPlan),false)
+  assert.deepEqual(prerequisite(board,'long'),long.requiresShort)
+  assert.equal(prerequisite(board,'official'),undefined)
+  const report = {state:'complete',done:165,digest:short.digest}
+  for (const bad of [{done:164},{digest:'a'.repeat(64)},{held:true},{state:'paused'}]) {
+    board.groups[0].report = {...report,...bad}
+    assert.equal(stageReady(board,long),false)
+  }
+  board.groups[0].report = report
+  assert.ok(stageReady(board,long))
+  board.repeats.push(...[short,long].map(plan => ({stage:plan.stage,revision:plan.revision,version:plan.version,
+    results:{H1:later}})))
+  assert.deepEqual(currentEvidence(board).review,['H1'])
+  board.repeats.push({stage:'short',revision:3,version:12,results:{H1:later}})
+  assert.deepEqual(currentEvidence(board).review,[])
+  for (const plan of [short,long]) {
+    const list = jobs(plan)
+    assert.equal(list.length,plan === short ? 165 : 300)
+    assert.equal(new Set(list.map(j => j.variant + ':' + j.id)).size,list.length)
+    assert.equal(list[15].variant,'P119')
+    assert.equal(plan.autoStart || plan.autoTransfer,false)
+    const file = await resultSummary(plan,{digest:plan.digest,protocol:evidence,state:'running',updated:1,
+      rows:[{...list[0],generated:32,reasoning:30,gpqaStatus:'wrong',end:'submitted',reward:0}]})
+    assert.equal(file.gpuLayers,37)
+    assert.equal(file.contextWindow,6144)
+    assert.deepEqual(file.requiresShort,plan.requiresShort)
+    const {digest,...draft} = plan
+    for (const invalid of [{execution:shortPlan.execution},{version:11},{autoStart:true},{cycle:'other'}])
+      await assert.rejects(seal({...draft,...invalid}))
+  }
+  const route = stageDraft('short',3,['P119'],[],evidence,null)
+  assert.deepEqual(route.variants,['Original','P119','H16.3'])
+  assert.ok(requiredParent('H16.3',route.variants,12))
+  assert.throws(() => stageDraft('long',3,['P119'],[],evidence,null))
+  assert.throws(() => stageDraft('official',3,['P119'],[],evidence,null))
+})
+
+test('The archive distinguishes repeats, missing cells and the partial Compact Long arm', async () => {
+  const {winners,selection,shortGrades,digest} = archive.firstLong
+  const first = await validate({...longDraft(winners,selection,shortGrades),digest})
+  const rows = Object.entries(archive.coverage)
+  assert.deepEqual(new Set(Object.keys(archive.coverage)),new Set([...shortPlan.longOrder,...replay.roster]))
+  assert.deepEqual(rows.filter(([,v]) => v.ud31Short).map(([id]) => id),shortPlan.longOrder)
+  assert.equal(archive.coverage['H4-D'].compactLong,2)
+  assert.equal(archive.coverage.P119.compactShort,undefined)
+  assert.equal(archive.coverage.H39.ud31Long,undefined)
+  for (const [k,total] of Object.entries({compactShort:737,compactLong:862,ud31Short:209,ud31Long:340,ud37Long:60}))
+    assert.equal(rows.reduce((n,[,v]) => n+(v[k] ?? 0),0),total)
+  for (const r of archive.placementComparison) {
+    assert.ok(first.variants.includes(r.id))
+    assert.equal(r.correct+r.wrong+r.invalid+r.unfinished,first.lanes[0].ids.length)
+  }
+  assert.equal(new Set(archive.udSources.map(s => s.plan)).size,6)
+  assert.equal(archive.udSources.reduce((n,r) => n+r.count,0),609)
 })

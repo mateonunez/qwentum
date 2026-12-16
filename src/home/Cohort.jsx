@@ -5,7 +5,7 @@ import { futureLink } from '../../research/screen/futureProposals.js'
 import { arm } from './benchWorkspace.js'
 import { choices, priorWork, shortDecision, shortPlan } from './cohort.js'
 import { matchesVersion, proposalFor, rosterChanges } from './rosterFilter.js'
-import { addLink, currentGroup, newPicks, requiredParent, requiresAdapter, rosterBreakdown, stagePaths } from './stagePlan.js'
+import { addLink, currentGroup, newPicks, requiredParent, requiresAdapter, rosterBreakdown, stagePaths, stageReady } from './stagePlan.js'
 import './cohort.css'
 
 const go = (t, path) => '#home/' + path + t('/it','/en')
@@ -83,7 +83,7 @@ function Lineup({ roster, controls, names, t, searchBox }) {
   const official = stage === 'official'
   return <div className="crLineup" role="group" aria-label={t('Versioni incluse','Selected versions')}>
     {plan.variants.map(id => {
-      const fixed = id === 'Original' || controls.includes(id) || (!official && requiredParent(id,plan.variants))
+      const fixed = id === 'Original' || controls.includes(id) || (!official && requiredParent(id,plan.variants,plan.version))
       const label = arm(id,t)
       const info = label + ' · ' + names[id]
       if (fixed || !enabled) {
@@ -111,7 +111,7 @@ function RosterNotice({ roster, missing, t }) {
   if (!board.valid) message = t('Servono le ricevute locali per modificare la selezione.', 'Local receipts are required to edit this roster.')
   else if (state === 'saved') message = t('Salvato sul Mac. Nessuna prova avviata.','Saved on this Mac. No trials launched.')
   else if (edit) {
-    const { added, removed } = rosterChanges(stage,roster.initial,plan.variants)
+    const { added, removed } = rosterChanges(stage,roster.initial,plan.variants,plan.version)
     return <p className="crNote crDelta" role="status">
       <b>{t('Bozza','Draft')} r{plan.revision}</b>
       {!!added.length && <span>{t('Aggiunte','Added')} <b>{added.join(', ')}</b></span>}
@@ -125,6 +125,13 @@ function RosterNotice({ roster, missing, t }) {
   }
   else if (schedule) message = t('Le modifiche creano una bozza separata. Il giro programmato resta invariato.',
     'Edits create a separate draft. The scheduled round stays unchanged.')
+  else if (roster.archived) message = t('Giro archiviato. Le misure a 31 strati restano separate dal Giorno zero.',
+    'Archived round. The 31-layer measurements remain separate from Day Zero.')
+  else if (plan.version === 12 && !stageReady(board,plan)) message =
+    t('Prima completa Breve r','Complete Short r') + plan.requiresShort.revision +
+    t(' a 37 strati. Esteso richiederà un avvio separato.', ' at 37 layers first. Long requires a separate launch.')
+  else if (plan.version === 12) message = t('Confronto a 37 strati. I punteggi compaiono solo dopo la verifica di ogni giro completo.',
+    '37-layer comparison. Scores appear once each complete round has been verified.')
   else if (stage === 'short') message = t('Seleziona le versioni per un nuovo giro. I punteggi riportano le prove precedenti.', 'Choose versions for a new round. Scores reflect prior trials.')
   else if (stage === 'official') message = t('Il pilot parte da Originale. Le candidature richiedono una verifica separata.', 'The pilot starts with Original. Nominations need a separate check.')
   return message ? <p className="crNote" role="status">{message}</p> : null
@@ -163,6 +170,7 @@ export function Selection({ roster, lang: { t, fmt } }) {
   })
   // Keep the original display order during editing so a toggle never moves its own row.
   rows.sort((a,b) => Number(roster.initial.includes(b.id)) - Number(roster.initial.includes(a.id)))
+  const showLong = official || board.dayZero && !roster.archived
   const { unknown, seconds } = priorWork(board, selected)
   const references = [board.reference.selection,board.reference.future,board.baseline]
   const consistent = references.every(r => r?.pairs === shortPlan.lanes[0].ids.length && r.ok === references[0]?.ok)
@@ -188,15 +196,15 @@ export function Selection({ roster, lang: { t, fmt } }) {
       {board.valid && <div className="crReference">
         <b>{arm('Original',t)}</b>
         <span>{t('Riferimento fisso','Fixed reference')}</span>
-        {consistent && <span>{t('Breve','Short')} <b>{score(board.baseline)}</b></span>}
-        {!official && <span>{t('Esteso precedente','Prior Long')} <b>{score(board.reference.priorLong)}</b></span>}
+        {(consistent || showLong) && <span>{t('Breve','Short')} <b>{score(board.baseline)}</b></span>}
+        {!showLong && <span>{t('Esteso precedente','Prior Long')} <b>{score(board.reference.priorLong)}</b></span>}
         {controls.length > 0 && <span>{t('Controlli automatici','Automatic controls')} <b>{controls.join(', ')}</b></span>}
       </div>}
       {official ? <p>{t('Originale misura il budget. Per candidare una variante servono entrambi i gruppi, la revisione dei costi e una conferma. Puoi proporre eccezioni.',
         'Original measures the budget. Nominate variants after both panels, cost review and confirmation. You can propose exceptions.')}</p> :
       <p>{t('Per qualificarsi serve almeno una risposta corretta in più di Originale sullo stesso Breve, conservando tutte le sue corrette e senza nuove errate, invalide o ripetizioni lunghe. Puoi includere eccezioni.',
         'To qualify, a version must beat its matched Short reference by at least one correct answer, retain all correct answers and add no wrong, invalid or looping answers. You can include exceptions.')}</p>}
-      {board.valid && !consistent && <p>{t('Originale per gruppo','Original by group')} · {t('Breve precedente ','Prior Short ')}{score(board.reference.selection)} · Future {score(board.reference.future)} · {t('Nuovo Breve ','New Short ')}{score(board.baseline)}</p>}
+      {board.valid && !showLong && !consistent && <p>{t('Originale per gruppo','Original by group')} · {t('Breve precedente ','Prior Short ')}{score(board.reference.selection)} · Future {score(board.reference.future)} · {t('Nuovo Breve ','New Short ')}{score(board.baseline)}</p>}
       {!official && <p>{t('Apri un esito per vedere le domande cambiate. Risolti indica gli errori corretti. Recuperi conta le risposte incomplete o invalide diventate corrette.',
         'Expand a decision to see changed questions. Fixes correct a wrong answer. Recoveries resolve an unfinished or invalid answer.')}</p>}
       {board.valid && !official && seconds != null && <p>{t('Esteso precedente','Prior Long')} · {selected.length - unknown.length}/{selected.length} {t('versioni','versions')} · {
@@ -224,7 +232,7 @@ export function Selection({ roster, lang: { t, fmt } }) {
           <option value="pending">{t('Da completare','Incomplete')}</option>
         </>}
       </select>
-      {board.valid && (candidates.length > 0 || roster.picked.length > 0) &&
+      {board.valid && !roster.archived && (candidates.length > 0 || roster.picked.length > 0) &&
       <button className="hmBtn" disabled={!enabled || roster.picked.join() === candidates.join()}
         onClick={() => { resetFilters(); update(candidates) }}>
         {!candidates.length ? t('Azzera varianti','Clear variants') : t('Usa solo qualificate','Use qualified only')}
@@ -233,7 +241,7 @@ export function Selection({ roster, lang: { t, fmt } }) {
         <button className="hmBtn" disabled={working} onClick={cancel}>{t('Annulla','Cancel')}</button>
         <button className="hmBtn bxPrimary" onClick={save} disabled={!enabled || missing}>
           <Check />{working ? t('Salvataggio…','Saving…') : slot ? t('Salva selezione','Save selection') : t('Salva nuovo giro','Save new round')}</button>
-      </div> : board.valid && !slot && <button className="hmBtn" disabled={!enabled} onClick={() => update(roster.picked,true)}>
+      </div> : board.valid && !slot && !roster.archived && <button className="hmBtn" disabled={!enabled} onClick={() => update(roster.picked,true)}>
         {t('Nuovo giro','New round')}</button>}
     </div>
     <RosterNotice {...{roster,missing,t}} />
@@ -241,12 +249,12 @@ export function Selection({ roster, lang: { t, fmt } }) {
       <table className="crTable"><thead><tr>
         <th>{t('Includi','Include')}</th><th>{t('Versione','Version')}</th><th>{t('Breve','Short')}</th>
         <th>{t('Token Breve','Short tokens')}</th>
-        <th>{official ? t('Esteso','Long') : t('Esteso prec.','Prior Long')}</th><th>{official ? t('Revisione','Review') : t('Esito Breve','Short decision')}</th>
+        <th>{showLong ? t('Esteso','Long') : t('Esteso prec.','Prior Long')}</th><th>{official ? t('Revisione','Review') : t('Esito Breve','Short decision')}</th>
       </tr></thead><tbody>
       {rows.map(r => {
         const { id, result: s } = r
         const picked = selected.includes(id)
-        const dependency = !official && requiredParent(id,selected)
+        const dependency = !official && requiredParent(id,selected,plan.version)
         const proposal = proposalFor(id)
         const link = proposal ? futureLink(proposal.id,t('it','en')) : '#hypotheses/' + id + t('/it','/en')
         return <tr key={id} data-picked={picked}>
@@ -257,7 +265,7 @@ export function Selection({ roster, lang: { t, fmt } }) {
             <small>{names[id]}{proposal && ' · ' + proposal.revision}</small></th>
           <td data-title={t('Breve','Short')}><b>{score(s)}</b>{r.shortRevision ? <small>r{r.shortRevision}</small> : s && !s.complete && <small>{t('Parziale','Partial')}</small>}</td>
           <td data-title={t('Token','Tokens')}>{s?.tokens != null ? fmt(s.tokens) : '—'}</td>
-          <td data-title={official ? t('Esteso','Long') : t('Est. prec.','Prior Long')}>{score(official ? r.measured : r.history)}
+          <td data-title={showLong ? t('Esteso','Long') : t('Est. prec.','Prior Long')}>{score(showLong ? r.measured : r.history)}
             {official && (r.longRevision ? <small>r{r.longRevision}</small> : registeredLong.includes(id) && !r.measured && <small>{t('Nel piano','Planned')}</small>)}</td>
           <td data-pass={official ? !!r.review : !!s?.qualified}>{dependency && <small>{t('Controllo necessario','Required control')}</small>}
             {official && requiresAdapter(id) && <small>{t('Serve adattatore','Needs adapter')}</small>}

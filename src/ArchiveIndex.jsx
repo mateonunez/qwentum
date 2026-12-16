@@ -1,5 +1,6 @@
 import { ArrowRight, BookOpen, ChartColumn, FlaskConical, Search, Waves } from 'lucide-react'
 import useTabPreference from './useTabPreference'
+import census from '../benchmark/gpqa-archive-v1.json' with { type: 'json' }
 import './archive-index.css'
 
 function reportGroups(t) {
@@ -8,6 +9,8 @@ function reportGroups(t) {
       title: 'Qwen4 · Unsloth UD-IQ3_XXS',
       Icon: ChartColumn,
       entries: [
+        ['home/ud-round-short/r1', t('GPQA · Breve r1', 'GPQA · Short r1'), 'Metal 31/42 · Original · H16.1 · H16.5'],
+        ['home/ud-round-long/r1', t('GPQA · Esteso r1', 'GPQA · Long r1'), t('Metal 31/42 · 9 versioni', 'Metal 31/42 · 9 versions')],
         ['home/decisions/gpqa', t('GPQA · Analisi precedenti', 'GPQA · Prior analyses'), t('Esiti abbinati e varianti storiche', 'Paired outcomes and historical variants')],
         ['home/ud-future-short', 'GPQA · Future', 'P112 / H39 · H39.1 · P119'],
         ['home/ud-gpqa', t('GPQA · Originale', 'GPQA · Original'), t('11 brevi e 20 estese · dati locali', '11 short and 20 long · local records')],
@@ -146,6 +149,45 @@ function reportGroups(t) {
 
 const normalize = (text) => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').trim()
 
+function Census({ ids, t }) {
+  const short = t('Breve','Short'), long = t('Esteso','Long')
+  const version = t('Versione','Version')
+  const name = id => id === 'Original' ? t('Originale','Original') : id
+  const pilot = census.placementComparison.filter(row => ids.includes(row.id))
+  return <details className="archiveCensus panel">
+    <summary>GPQA · {t('Prima del Giorno zero','Before Day Zero')} · {ids.length} {ids.length === 1 ? t('versione','version') : t('versioni','versions')}</summary>
+    <p>{t('Risposte valutate al','Graded answers through')} {census.asOf}. {t(
+      'Le ripetizioni contano solo se generate di nuovo. Il trattino indica una misura assente. Cerca un codice per filtrare.',
+      'Only freshly generated repeats count. A dash means no measurement. Search by ID to filter.')}</p>
+    {pilot.length > 0 && <>
+      <div role="region" tabIndex={0} aria-label={t('Confronto Metal','Metal comparison')}>
+        <table>
+          <caption>{t('Esteso · 20 domande comuni a 31 e 37 strati','Long · 20 shared questions at 31 and 37 layers')}</caption>
+          <thead><tr>{[version,'Metal',t('Corrette','Correct'),t('Errate','Wrong'),t('Invalide','Invalid'),t('Incomplete','Unfinished')]
+            .map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
+          <tbody>{pilot.map(row => <tr key={row.id + row.layers}>
+            <th scope="row">{name(row.id)}</th><td>{row.layers}/42</td><td>{row.correct}</td>
+            <td>{row.wrong}</td><td>{row.invalid}</td><td>{row.unfinished}</td>
+          </tr>)}</tbody>
+        </table>
+      </div>
+      <p>{t('Il pilot a 37 strati resta separato. Nessun risultato entra nel nuovo giro.',
+        'The 37-layer pilot stays separate. No previous results count toward the new round.')}</p>
+    </>}
+    <div role="region" tabIndex={0} aria-label={t('Copertura GPQA','GPQA coverage')}>
+      <table>
+        <caption>{t('Copertura per modello e profilo','Coverage by model and profile')}</caption>
+        <thead><tr>{[version,'UD 31 · '+long,'UD 37 · '+long,'UD 31 · '+short,'Compact · '+short,'Compact · '+long]
+          .map(label => <th scope="col" key={label}>{label}</th>)}</tr></thead>
+        <tbody>{ids.map(id => <tr key={id}><th scope="row">{name(id)}</th>
+          {['ud31Long','ud37Long','ud31Short','compactShort','compactLong'].map(key =>
+            <td key={key}>{census.coverage[id][key] ?? '—'}</td>)}
+        </tr>)}</tbody>
+      </table>
+    </div>
+  </details>
+}
+
 export default function ArchiveIndex({ english, children }) {
   const t = (it, en) => (english ? en : it)
   const [library, choose] = useTabPreference('archive.library', false, (v) => typeof v === 'boolean')
@@ -153,6 +195,8 @@ export default function ArchiveIndex({ english, children }) {
   const groups = reportGroups(t)
   const total = groups.reduce((sum, group) => sum + group.entries.length, 0)
   const terms = normalize(query).split(/\s+/)
+  const ids = Object.keys(census.coverage).filter(id =>
+    terms.every(term => normalize('GPQA ' + id + (id === 'Original' ? ' Originale' : '')).includes(term)))
   const visible = groups
     .map(({ title, Icon, entries }) => ({
       title,
@@ -202,6 +246,7 @@ export default function ArchiveIndex({ english, children }) {
               'Each campaign keeps its own results, separate from the plan in Home.',
             )}
           </p>
+          {ids.length > 0 && <Census ids={ids} t={t} />}
           <div className="archiveGroups">
             {visible.map(({ title, Icon, entries }) => (
               <section key={title} className="panel">
@@ -227,7 +272,7 @@ export default function ArchiveIndex({ english, children }) {
               </section>
             ))}
           </div>
-          {!visible.length && (
+          {!visible.length && !ids.length && (
             <div className="archiveNone" role="status">
               {t('Nessun benchmark trovato.', 'No matching benchmarks.')}
               <button onClick={() => search('')}>{t('Mostra tutti', 'Show all')}</button>

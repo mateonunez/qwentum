@@ -99,3 +99,60 @@
     padding: 9px 2px;
   }
 }
+
+.archiveCensus.panel {
+  margin-top: 16px;
+  padding: 14px 18px;
+}
+.archiveCensus summary {
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+}
+.archiveCensus p {
+  margin: 12px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.archiveCensus [role="region"] {
+  max-height: 48vh;
+  overflow: auto;
+}
+.archiveCensus table {
+  width: 100%;
+  border-spacing: 0;
+  font: 13px var(--mono);
+  white-space: nowrap;
+}
+.archiveCensus :is(th,td) {
+  padding: 7px 10px;
+  text-align: right;
+  border-bottom: 1px solid var(--edge);
+}
+.archiveCensus caption,
+.archiveCensus thead th {
+  font-family: 'Inter Variable', sans-serif;
+  font-weight: 600;
+  color: var(--muted);
+}
+.archiveCensus caption,
+.archiveCensus th:first-child {
+  text-align: left;
+}
+.archiveCensus caption {
+  padding-block: 8px;
+}
+.archiveCensus thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--panel);
+}
+.archiveCensus th:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--panel);
+}
+.archiveCensus thead th:first-child {
+  z-index: 2;
+}

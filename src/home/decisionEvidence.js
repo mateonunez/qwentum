@@ -104,7 +104,7 @@ function gpqa(entries, board, t) {
     (manual.includes(id) ? t(' · Manuale',' · Manual') : t(' · Qualificata',' · Qualified'))).join(' / ')])
   if (nominations.length) rows.push([t('Candidature','Nominations'),nominations.join(', ')])
   const base = { rows, paired:true }
-  if (repeating.length && !included.length) return {
+  if (repeating.length && (!included.length || short.plan.version === 12)) return {
     ...base, stage:'short', label:t('Nuovo Breve','New Short'),
     next:t('Attendi il giro completo. Gli eventuali esiti precedenti restano separati.',
       'Wait for the round to finish. Earlier results stay separate.'),
