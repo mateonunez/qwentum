@@ -54,3 +54,81 @@ class EditableGroups(unittest.TestCase):
             with self.assertRaises(Exception):
                 group.prepare("short", 1)
             worker.assert_not_called()
+
+
+class DayZero(unittest.TestCase):
+    def test_matched_rotation_and_specializations(self):
+        import ud_metal37 as metal
+        short, long = group.day_zero()
+        self.assertEqual(long["requiresShort"], dict(revision=2, digest=short["digest"]))
+        self.assertEqual(short["variants"], long["variants"])
+        self.assertEqual(short["closeRows"], long["closeRows"])
+        for plan, cap, count in [(short, 1024, 165), (long, 4096, 300)]:
+            self.assertEqual(plan["execution"], dict(group.SHORT["execution"], gpuLayers=37))
+            self.assertFalse(plan["autoStart"] or plan["autoTransfer"] or plan["qualified"])
+            jobs = group.native.c.jobs(plan)
+            self.assertEqual(len(jobs), len({(j["variant"], j["id"]) for j in jobs}))
+            self.assertEqual((len(jobs), {j["cap"] for j in jobs}), (count, {cap}))
+            self.assertEqual(jobs[15]["variant"], "P119")
+            for arm in plan["variants"]:
+                command = metal.command(plan, arm, "model")
+                if arm == "P119":
+                    self.assertEqual(command, [metal.BUILD / plan["stage"], metal.future.ORIGINAL, "model"])
+                else:
+                    mode = "restore" if arm.startswith("H39") else "mask" if arm.endswith("-M") else "keep"
+                    self.assertEqual(command, [metal.BUILD / "standard", "model", metal.future.ORIGINAL, mode])
+        for code in metal.sources().values():
+            self.assertEqual(code.count(b"mp.n_gpu_layers = 37;"), 1)
+            self.assertNotIn(b"mp.n_gpu_layers = 31;", code)
+        self.assertIn(b"cap == 1024", metal.sources()["short"])
+        self.assertIn(b"cap == 4096", metal.sources()["long"])
+        gate = group.reviewed("short", 3, ["P119"], [], "a" * 64, version=12)
+        self.assertEqual(gate["variants"], ["Original", "P119", "H16.3"])
+        with self.assertRaises(Exception):
+            group.reviewed("long", 3, ["P119"], [], "a" * 64, version=12)
+
+    def test_private_preparation_has_no_launch_and_never_replaces_a_packet(self):
+        import ud_metal37 as metal
+        with TemporaryDirectory() as temp, patch.object(group, "GROUPS", Path(temp).resolve()/"groups"), \
+                patch.object(metal, "prepare"), patch.object(metal, "Round") as worker:
+            self.assertEqual(group.install_day_zero(), group.day_zero())
+            before = {p.name: p.stat().st_ino for p in group.GROUPS.iterdir()}
+            self.assertEqual(group.install_day_zero(), group.day_zero())
+            self.assertEqual(before, {p.name: p.stat().st_ino for p in group.GROUPS.iterdir()})
+            path = group.GROUPS / "short-2.json"
+            path.write_text("{}")
+            with self.assertRaises(Exception):
+                group.install_day_zero()
+            self.assertEqual(path.read_text(), "{}")
+            worker.assert_not_called()
+
+    def test_long_requires_its_exact_completed_short(self):
+        import ud_metal37 as metal
+        short, long = group.day_zero()
+        bank = {q: dict(cap=4096, ids=[1]) for q in long["lanes"][0]["ids"]}
+        with TemporaryDirectory() as temp, patch.object(metal, "release", return_value="protocol"), \
+                patch.object(group.native.c, "ROOT", Path(temp).resolve()), \
+                patch.object(group.native.c, "inputs", return_value=(None, bank)), \
+                patch.object(group.native, "weights", return_value={k:b"row" for k in long["closeRows"]}), \
+                patch.object(metal, "sha", return_value="fake"):
+            plan = dict(long, closeRows={k:"fake" for k in long["closeRows"]})
+            self.assertIsNone(metal.prepare(plan, short)[1])
+            for bad in [dict(short, version=11), dict(short, digest="f"*64), dict(short, stage="long")]:
+                with self.assertRaises(Exception):
+                    metal.prepare(plan, bad)
+            folder = group.native.c.ROOT / short["digest"]
+            folder.mkdir()
+            (folder/"live.json").write_text('{"state":"complete"}')
+            with self.assertRaises(Exception):
+                metal.prepare(plan, short)
+
+    def test_in_panel_parity_uses_observed_peers(self):
+        import ud_metal37 as metal
+        close = group.native.CLOSE
+        streams = {"P119":[5,close,7], "Original":[5,6,9], "H16.3":[5,close,7],
+                   "H39":[1,close,3], "H37":[1,close,4], "H37-M":[1,close,5]}
+        observation = [1,6,close,1]
+        metal.parity(streams, observation)
+        for arm, bad in [("P119",[5,close,8]), ("H37-M",[1,close,close]), ("H37",[1,2,close])]:
+            with self.assertRaises(Exception):
+                metal.parity({**streams,arm:bad}, observation)

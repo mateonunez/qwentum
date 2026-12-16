@@ -1,0 +1,22 @@
+{
+  "id": "metal37-v1",
+  "revision": 2,
+  "source": "3f74daa054ae6e823cf2c76de6a0d7f5760a44de56bc881b626754dab89c0058",
+  "picked": [
+    "P119",
+    "H1",
+    "H2",
+    "H3",
+    "H16.1",
+    "H16.5",
+    "H16.2",
+    "H16.3",
+    "H29",
+    "H39.1",
+    "H37",
+    "H39"
+  ],
+  "evidence": "2334c663a4641db6b2d86d3937bc788bc99f12bb60aef09d83ab27979578bfd7",
+  "short": "bb03b7c13ba9ab1d55c88df07e476b4fe17c1ddc7461a43c5e8c38bd4b690be7",
+  "long": "2d1b7477cb6261dc52896983f24de9c226af8ae2094f77ac695faf776726d971"
+}
