@@ -1,0 +1,279 @@
+{
+  "all": {
+    "groups": 5,
+    "informative": 10,
+    "minMacroLeadDroppingOne": {
+      "letters": -0.375,
+      "text": -0.5
+    },
+    "rank": {
+      "bridge": {
+        "credit": 5.0,
+        "macro": 0.5
+      },
+      "end": {
+        "credit": 4.0,
+        "macro": 0.4
+      },
+      "hellingerSquared": {
+        "credit": 8.0,
+        "macro": 0.8
+      },
+      "letters": {
+        "credit": 7.0,
+        "macro": 0.7
+      },
+      "middle": {
+        "credit": 5.0,
+        "macro": 0.5
+      },
+      "text": {
+        "credit": 7.0,
+        "macro": 0.7
+      }
+    }
+  },
+  "clock": 128,
+  "development": true,
+  "disagreements": 6,
+  "order": [
+    "correct",
+    "wrong",
+    "invalid",
+    "unfinished",
+    "emitted"
+  ],
+  "packets": "43996d1f16bf7e73e60d087abdec7bf56618ef527bbc7c8621ee8f3131e80aa4",
+  "pairs": 18,
+  "primary": {
+    "groups": 4,
+    "informative": 4,
+    "minMacroLeadDroppingOne": {
+      "letters": 0.0,
+      "text": 0.0
+    },
+    "rank": {
+      "bridge": {
+        "credit": 3.0,
+        "macro": 0.75
+      },
+      "end": {
+        "credit": 1.0,
+        "macro": 0.25
+      },
+      "hellingerSquared": {
+        "credit": 4.0,
+        "macro": 1.0
+      },
+      "letters": {
+        "credit": 2.0,
+        "macro": 0.5
+      },
+      "middle": {
+        "credit": 2.0,
+        "macro": 0.5
+      },
+      "text": {
+        "credit": 2.0,
+        "macro": 0.5
+      }
+    }
+  },
+  "revision": "volume-bridge.v1",
+  "rows": "f7c6b37e9372f2a92fc7ff4cdf2e1752cb5d91b6db3838df8d4dfd7f1b634670",
+  "study": "8cfa771e54e1ae2a7b5d9c8d2e754cc92c3a2b0e52fcea56bc2f9d210145620b",
+  "vsReverse": {
+    "bridge": {
+      "difference": [
+        0.0,
+        0.0,
+        -2.0,
+        2.0,
+        6662.0
+      ],
+      "differenceSame": [
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        3544.0
+      ],
+      "dropBest": [
+        -2.0,
+        -1.0
+      ],
+      "informative": 3,
+      "informativeQuestions": 2,
+      "pairs": 18,
+      "sameImmediate": 10,
+      "ties": 0,
+      "uniform": [
+        15.0,
+        11.0,
+        1.0,
+        9.0,
+        46847.0
+      ]
+    },
+    "end": {
+      "difference": [
+        -2.0,
+        0.0,
+        2.0,
+        0.0,
+        -4426.0
+      ],
+      "differenceSame": [
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        -1052.0
+      ],
+      "dropBest": [
+        -4.0,
+        -2.0
+      ],
+      "informative": 3,
+      "informativeQuestions": 2,
+      "pairs": 18,
+      "sameImmediate": 10,
+      "ties": 0,
+      "uniform": [
+        15.0,
+        11.0,
+        1.0,
+        9.0,
+        46847.0
+      ]
+    },
+    "hellingerSquared": {
+      "difference": [
+        6.0,
+        -2.0,
+        -2.0,
+        -2.0,
+        -7868.0
+      ],
+      "differenceSame": [
+        1.0,
+        0.0,
+        0.0,
+        -1.0,
+        -3910.0
+      ],
+      "dropBest": [
+        4.0,
+        0.0
+      ],
+      "informative": 3,
+      "informativeQuestions": 2,
+      "pairs": 18,
+      "sameImmediate": 10,
+      "ties": 0,
+      "uniform": [
+        15.0,
+        11.0,
+        1.0,
+        9.0,
+        46847.0
+      ]
+    },
+    "letters": {
+      "difference": [
+        4.0,
+        0.0,
+        0.0,
+        -4.0,
+        -9450.0
+      ],
+      "differenceSame": [
+        3.0,
+        0.0,
+        0.0,
+        -3.0,
+        -5928.0
+      ],
+      "dropBest": [
+        2.0,
+        1.0
+      ],
+      "informative": 3,
+      "informativeQuestions": 2,
+      "pairs": 18,
+      "sameImmediate": 10,
+      "ties": 0,
+      "uniform": [
+        15.0,
+        11.0,
+        1.0,
+        9.0,
+        46847.0
+      ]
+    },
+    "middle": {
+      "difference": [
+        0.0,
+        0.0,
+        2.0,
+        -2.0,
+        -2190.0
+      ],
+      "differenceSame": [
+        1.0,
+        0.0,
+        0.0,
+        -1.0,
+        1156.0
+      ],
+      "dropBest": [
+        -2.0,
+        -1.0
+      ],
+      "informative": 3,
+      "informativeQuestions": 2,
+      "pairs": 18,
+      "sameImmediate": 10,
+      "ties": 0,
+      "uniform": [
+        15.0,
+        11.0,
+        1.0,
+        9.0,
+        46847.0
+      ]
+    },
+    "text": {
+      "difference": [
+        4.0,
+        -2.0,
+        -2.0,
+        0.0,
+        354.0
+      ],
+      "differenceSame": [
+        1.0,
+        0.0,
+        0.0,
+        -1.0,
+        -3540.0
+      ],
+      "dropBest": [
+        2.0,
+        0.0
+      ],
+      "informative": 3,
+      "informativeQuestions": 2,
+      "pairs": 18,
+      "sameImmediate": 10,
+      "ties": 0,
+      "uniform": [
+        15.0,
+        11.0,
+        1.0,
+        9.0,
+        46847.0
+      ]
+    }
+  }
+}

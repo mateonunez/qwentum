@@ -1,0 +1,398 @@
+{
+  "branches": {
+    "correct": 28,
+    "invalid": 10,
+    "unfinished": 0,
+    "wrong": 34
+  },
+  "clocks": [
+    32,
+    64,
+    128,
+    256
+  ],
+  "clocksOnly": {
+    "128": {
+      "emitted": 2446,
+      "exits": 18,
+      "fixes": 1,
+      "grades": {
+        "correct": 9,
+        "invalid": 1,
+        "unfinished": 0,
+        "wrong": 8
+      },
+      "lost": 2,
+      "reasoning": 2304,
+      "recoveries": 4,
+      "wrongExits": 8
+    },
+    "256": {
+      "emitted": 4801,
+      "exits": 18,
+      "fixes": 1,
+      "grades": {
+        "correct": 8,
+        "invalid": 3,
+        "unfinished": 0,
+        "wrong": 7
+      },
+      "lost": 1,
+      "reasoning": 4608,
+      "recoveries": 2,
+      "wrongExits": 7
+    },
+    "32": {
+      "emitted": 1012,
+      "exits": 18,
+      "fixes": 0,
+      "grades": {
+        "correct": 5,
+        "invalid": 3,
+        "unfinished": 0,
+        "wrong": 10
+      },
+      "lost": 3,
+      "reasoning": 576,
+      "recoveries": 2,
+      "wrongExits": 10
+    },
+    "64": {
+      "emitted": 1878,
+      "exits": 18,
+      "fixes": 0,
+      "grades": {
+        "correct": 6,
+        "invalid": 3,
+        "unfinished": 0,
+        "wrong": 9
+      },
+      "lost": 3,
+      "reasoning": 1152,
+      "recoveries": 3,
+      "wrongExits": 9
+    }
+  },
+  "comparison": {
+    "dropBest": {
+      "robust": {
+        "average": 0.0,
+        "gap": -0.027777777777777773,
+        "vote": 0.0
+      },
+      "width3": {
+        "diameter": 0.0,
+        "gap": 0.0,
+        "margin": 0.0,
+        "meanDistance": 0.0,
+        "random": 0.0,
+        "rms": 0.0
+      }
+    },
+    "pairs": 18,
+    "questions": 4,
+    "scores": {
+      "average": {
+        "credit": 6.5,
+        "macro": 0.33333333333333337
+      },
+      "diameter": {
+        "credit": 6.5,
+        "macro": 0.3541666666666667
+      },
+      "full": {
+        "credit": 6.5,
+        "macro": 0.3541666666666667
+      },
+      "gap": {
+        "credit": 6.5,
+        "macro": 0.3541666666666667
+      },
+      "half": {
+        "credit": 6.5,
+        "macro": 0.3541666666666667
+      },
+      "margin": {
+        "credit": 6.5,
+        "macro": 0.3541666666666667
+      },
+      "meanDistance": {
+        "credit": 6.5,
+        "macro": 0.3541666666666667
+      },
+      "pca2": {
+        "credit": 6.5,
+        "macro": 0.3541666666666667
+      },
+      "random": {
+        "credit": 6.5,
+        "macro": 0.3541666666666667
+      },
+      "rms": {
+        "credit": 6.5,
+        "macro": 0.3541666666666667
+      },
+      "robust": {
+        "credit": 7.5,
+        "macro": 0.39583333333333337
+      },
+      "secondSeed": {
+        "credit": 6.5,
+        "macro": 0.3541666666666667
+      },
+      "vote": {
+        "credit": 6.5,
+        "macro": 0.33333333333333337
+      },
+      "width3": {
+        "credit": 6.5,
+        "macro": 0.3541666666666667
+      }
+    }
+  },
+  "development": true,
+  "directions": 8192,
+  "forcedOnlyUpper": 12,
+  "leaderVsReadable": 18,
+  "oracleWithFallback": {
+    "emitted": 21280,
+    "exits": 12,
+    "fixes": 2,
+    "grades": {
+      "correct": 13,
+      "invalid": 0,
+      "unfinished": 4,
+      "wrong": 1
+    },
+    "lost": 0,
+    "reasoning": 21218,
+    "recoveries": 5,
+    "wrongExits": 0
+  },
+  "oracleWithSharedPrefixes": {
+    "emitted": 21310,
+    "exits": 12,
+    "fixes": 2,
+    "grades": {
+      "correct": 13,
+      "invalid": 0,
+      "unfinished": 4,
+      "wrong": 1
+    },
+    "lost": 0,
+    "reasoning": 21250,
+    "recoveries": 5,
+    "wrongExits": 0
+  },
+  "packets": "43996d1f16bf7e73e60d087abdec7bf56618ef527bbc7c8621ee8f3131e80aa4",
+  "policies": {
+    "diameter": {
+      "emitted": 44401,
+      "exits": 0,
+      "fixes": 0,
+      "grades": {
+        "correct": 6,
+        "invalid": 0,
+        "unfinished": 9,
+        "wrong": 3
+      },
+      "lost": 0,
+      "reasoning": 44362,
+      "recoveries": 0,
+      "wrongExits": 0
+    },
+    "meanDistance": {
+      "emitted": 39801,
+      "exits": 2,
+      "fixes": 1,
+      "grades": {
+        "correct": 8,
+        "invalid": 0,
+        "unfinished": 8,
+        "wrong": 2
+      },
+      "lost": 0,
+      "reasoning": 39759,
+      "recoveries": 1,
+      "wrongExits": 0
+    },
+    "original": {
+      "emitted": 44401,
+      "exits": 0,
+      "fixes": 0,
+      "grades": {
+        "correct": 6,
+        "invalid": 0,
+        "unfinished": 9,
+        "wrong": 3
+      },
+      "lost": 0,
+      "reasoning": 44362,
+      "recoveries": 0,
+      "wrongExits": 0
+    },
+    "secondSeedChanges": 0,
+    "width3": {
+      "emitted": 44401,
+      "exits": 0,
+      "fixes": 0,
+      "grades": {
+        "correct": 6,
+        "invalid": 0,
+        "unfinished": 9,
+        "wrong": 3
+      },
+      "lost": 0,
+      "reasoning": 44362,
+      "recoveries": 0,
+      "wrongExits": 0
+    }
+  },
+  "postHoc": {
+    "correctEarlier": 1,
+    "correctLater": 1,
+    "cutoffCeilings": {
+      "average": {
+        "correct": 6,
+        "emitted": 44401,
+        "exits": 0
+      },
+      "diameter": {
+        "correct": 8,
+        "emitted": 39801,
+        "exits": 2
+      },
+      "full": {
+        "correct": 7,
+        "emitted": 40438,
+        "exits": 1
+      },
+      "gap": {
+        "correct": 7,
+        "emitted": 40438,
+        "exits": 1
+      },
+      "half": {
+        "correct": 7,
+        "emitted": 40438,
+        "exits": 1
+      },
+      "margin": {
+        "correct": 7,
+        "emitted": 40438,
+        "exits": 1
+      },
+      "meanDistance": {
+        "correct": 8,
+        "emitted": 39801,
+        "exits": 2
+      },
+      "pca2": {
+        "correct": 8,
+        "emitted": 39801,
+        "exits": 2
+      },
+      "random": {
+        "correct": 7,
+        "emitted": 40438,
+        "exits": 1
+      },
+      "rms": {
+        "correct": 8,
+        "emitted": 39801,
+        "exits": 2
+      },
+      "robust": {
+        "correct": 6,
+        "emitted": 44401,
+        "exits": 0
+      },
+      "secondSeed": {
+        "correct": 8,
+        "emitted": 39801,
+        "exits": 2
+      },
+      "vote": {
+        "correct": 6,
+        "emitted": 44401,
+        "exits": 0
+      },
+      "width3": {
+        "correct": 8,
+        "emitted": 39801,
+        "exits": 2
+      }
+    },
+    "gapSameClock": {
+      "emitted": 36473,
+      "exits": 2,
+      "fixes": 0,
+      "grades": {
+        "correct": 7,
+        "invalid": 0,
+        "unfinished": 7,
+        "wrong": 4
+      },
+      "lost": 0,
+      "pathsChanged": 2,
+      "reasoning": 36426,
+      "recoveries": 1,
+      "wrongExits": 1
+    },
+    "gapSameClockAndQuestion": {
+      "emitted": 39801,
+      "exits": 2,
+      "fixes": 1,
+      "grades": {
+        "correct": 8,
+        "invalid": 0,
+        "unfinished": 8,
+        "wrong": 2
+      },
+      "lost": 0,
+      "pathsChanged": 0,
+      "reasoning": 39759,
+      "recoveries": 1,
+      "wrongExits": 0
+    },
+    "groups": 2,
+    "projectedLeaderKey": 0,
+    "thresholds": {
+      "0.95": {
+        "emitted": 35966,
+        "exits": 3,
+        "fixes": 1,
+        "grades": {
+          "correct": 8,
+          "invalid": 0,
+          "unfinished": 7,
+          "wrong": 3
+        },
+        "lost": 0,
+        "reasoning": 35919,
+        "recoveries": 1,
+        "wrongExits": 1
+      },
+      "1.05": {
+        "emitted": 40438,
+        "exits": 1,
+        "fixes": 0,
+        "grades": {
+          "correct": 7,
+          "invalid": 0,
+          "unfinished": 8,
+          "wrong": 3
+        },
+        "lost": 0,
+        "reasoning": 40394,
+        "recoveries": 1,
+        "wrongExits": 0
+      }
+    }
+  },
+  "projectedLeaderKey": 14,
+  "readable": 62,
+  "revision": "answer-width.v1",
+  "seed": 517350,
+  "study": "8cfa771e54e1ae2a7b5d9c8d2e754cc92c3a2b0e52fcea56bc2f9d210145620b"
+}

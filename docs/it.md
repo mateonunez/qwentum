@@ -51,6 +51,8 @@ npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 | Capire quando un token cambia la risposta | [P116 · Protocollo e risultati](it/primo-passaggio.md) · [Laboratorio](http://127.0.0.1:5173/#lab/view/P116/it) |
 | Scegliere come proseguire quando il testo si ripete | [P117 · Memoria per interferenza](it/memoria-interferenza.md) · [Lab](http://127.0.0.1:5173/#lab/future/P117/it) · [Analisi separata delle risposte forzate](it/estrazioni-ud.md) |
 | Capire quando conviene concludere il ragionamento | [P118 · Convergenza semantica](it/convergenza.md) · [Prime decisioni, H2 e calibrazione](http://127.0.0.1:5173/#lab/future/P118/it) |
+| Distinguere una correzione da un cambio di risposta | [Analisi sui dati di sviluppo e controlli](../research/screen/REPAIR-DIRECTION.md#italiano) · [Fonti](../research/screen/REPAIR-REFERENCES.md#italiano) |
+| Capire quando conviene continuare a ragionare | [Geometria dei prefissi, chiusura e campionamento di P119](../research/screen/PREFIX-STUDIES.md#italiano) · [Sensibilità ai blocchi](../research/screen/FUTURE-MATH.md#italiano) |
 | Confrontare il primo token diverso | [P119 · Prima divergenza](it/prima-divergenza.md) · [Replay interattivo](http://127.0.0.1:5173/#lab/view/P119/it) |
 | Leggere i risultati nativi | [Sensibilità al campionamento, uscite P118 e sequenze P117](it/studio-nativo.md) |
 

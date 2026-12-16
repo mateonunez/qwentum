@@ -51,6 +51,8 @@ npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 | Inspect how one token changes a forced answer | [P116 protocol and results](../research/screen/FIRST-PASSAGE.md) · [Interactive Lab](http://127.0.0.1:5173/#lab/view/P116/en) |
 | Choose a continuation when text repeats | [P117 · Interference Memory](../research/screen/INTERFERENCE-MEMORY.md) · [Lab](http://127.0.0.1:5173/#lab/future/P117/en) · [Separate audit of forced answers](../research/screen/UD-DRAW-AUDIT.md) |
 | Decide whether to stop reasoning early | [P118 · Semantic Convergence](../research/screen/SEMANTIC-CONVERGENCE.md) · [First decisions, H2 and calibration](http://127.0.0.1:5173/#lab/future/P118/en) |
+| Distinguish a correction from a change of answer | [Development replay and controls](../research/screen/REPAIR-DIRECTION.md) · [Research context](../research/screen/REPAIR-REFERENCES.md) |
+| Decide whether more reasoning helps | [Prefix geometry, stopping and the P119 sampler](../research/screen/PREFIX-STUDIES.md) · [Block sensitivity](../research/screen/FUTURE-MATH.md) |
 | Compare the first differing token | [P119 · First Divergence](../research/screen/FIRST-DIVERGENCE.md) · [Interactive replay](http://127.0.0.1:5173/#lab/view/P119/en) |
 | Read the measured native results | [Sampler sensitivity, P118 exits and P117 sequence checks](../research/screen/NATIVE-STUDY.md) |
 | Test a proposal cheaply | [Screening](../research/screen/README.md) and [replay archive](../research/README.md) |

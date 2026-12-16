@@ -1,0 +1,462 @@
+{
+  "changeAgainstStable": {
+    "alignment": {
+      "credit": 9.0,
+      "events": 6,
+      "macro": 1.0,
+      "pairs": 9,
+      "questions": 4
+    },
+    "alignment32": {
+      "credit": 7.0,
+      "events": 6,
+      "macro": 0.8333333333333333,
+      "pairs": 9,
+      "questions": 4
+    },
+    "leader": {
+      "credit": 9.0,
+      "events": 6,
+      "macro": 1.0,
+      "pairs": 9,
+      "questions": 4
+    },
+    "leaderLevel": {
+      "credit": 8.0,
+      "events": 6,
+      "macro": 0.9166666666666666,
+      "pairs": 9,
+      "questions": 4
+    },
+    "linearLeader": {
+      "credit": 7.0,
+      "events": 6,
+      "macro": 0.7916666666666666,
+      "pairs": 9,
+      "questions": 4
+    },
+    "movement": {
+      "credit": 5.0,
+      "events": 6,
+      "macro": 0.5,
+      "pairs": 9,
+      "questions": 4
+    },
+    "residual": {
+      "credit": 3.0,
+      "events": 6,
+      "macro": 0.3333333333333333,
+      "pairs": 9,
+      "questions": 4
+    },
+    "residual32": {
+      "credit": 3.0,
+      "events": 6,
+      "macro": 0.25,
+      "pairs": 9,
+      "questions": 4
+    }
+  },
+  "changeAudit": {
+    "derangedCredit": {
+      "3.0": 31,
+      "4.0": 30,
+      "5.0": 67,
+      "6.0": 84,
+      "7.0": 45,
+      "8.0": 8
+    },
+    "labelCredit": {
+      "1.0": 1,
+      "2.0": 3,
+      "3.0": 6,
+      "4.0": 4,
+      "5.0": 5,
+      "6.0": 3,
+      "7.0": 1,
+      "9.0": 1
+    },
+    "otherMean": 6.0,
+    "own": 9.0,
+    "promptCredit": {
+      "3.0": 54,
+      "4.0": 60,
+      "5.0": 156,
+      "6.0": 168,
+      "7.0": 150,
+      "8.0": 108,
+      "9.0": 24
+    },
+    "seedCredit": [
+      9.0,
+      4.0,
+      5.0,
+      1.0,
+      3.0,
+      5.0
+    ]
+  },
+  "changeComposition": {
+    "changedWrong": 1,
+    "loss": 2,
+    "repair": 6
+  },
+  "destinations": {
+    "movement": {
+      "changedWrong": {
+        "abstained": 0,
+        "hits": 0,
+        "n": 3
+      },
+      "loss": {
+        "abstained": 0,
+        "hits": 1,
+        "n": 3
+      },
+      "repair": {
+        "abstained": 0,
+        "hits": 0,
+        "n": 5
+      },
+      "stable": {
+        "abstained": 0,
+        "hits": 10,
+        "n": 31
+      }
+    },
+    "prompt": {
+      "changedWrong": {
+        "abstained": 0,
+        "hits": 2,
+        "n": 3
+      },
+      "loss": {
+        "abstained": 0,
+        "hits": 0,
+        "n": 3
+      },
+      "repair": {
+        "abstained": 0,
+        "hits": 1,
+        "n": 5
+      },
+      "stable": {
+        "abstained": 0,
+        "hits": 23,
+        "n": 31
+      }
+    },
+    "recent": {
+      "changedWrong": {
+        "abstained": 0,
+        "hits": 1,
+        "n": 3
+      },
+      "loss": {
+        "abstained": 0,
+        "hits": 1,
+        "n": 3
+      },
+      "repair": {
+        "abstained": 0,
+        "hits": 1,
+        "n": 5
+      },
+      "stable": {
+        "abstained": 0,
+        "hits": 10,
+        "n": 31
+      }
+    },
+    "residual": {
+      "changedWrong": {
+        "abstained": 0,
+        "hits": 0,
+        "n": 3
+      },
+      "loss": {
+        "abstained": 0,
+        "hits": 1,
+        "n": 3
+      },
+      "repair": {
+        "abstained": 0,
+        "hits": 1,
+        "n": 5
+      },
+      "stable": {
+        "abstained": 0,
+        "hits": 1,
+        "n": 31
+      }
+    }
+  },
+  "development": true,
+  "distinctChanges": {
+    "changedWrong": 1,
+    "loss": 1,
+    "repair": 4
+  },
+  "naturalAt128": {
+    "explicit": 9,
+    "hits": {
+      "movement": {
+        "key": 7,
+        "natural": 4
+      },
+      "prompt": {
+        "key": 6,
+        "natural": 3
+      },
+      "recent": {
+        "key": 6,
+        "natural": 5
+      },
+      "residual": {
+        "key": 7,
+        "natural": 1
+      }
+    },
+    "paths": 18,
+    "statuses": {
+      "correct": 6,
+      "invalid": 0,
+      "unfinished": 9,
+      "wrong": 3
+    }
+  },
+  "packets": "43996d1f16bf7e73e60d087abdec7bf56618ef527bbc7c8621ee8f3131e80aa4",
+  "postHoc": {
+    "allSeedPairs": {
+      "disagreements": 1,
+      "sharedTies": 1,
+      "strictSame": 52,
+      "total": 54
+    },
+    "broader": {
+      "disagreements": 0,
+      "sharedTies": 0,
+      "strictSame": 14,
+      "total": 14
+    },
+    "broaderChange": {
+      "alignment": {
+        "credit": 12.0,
+        "events": 10,
+        "macro": 0.8333333333333334,
+        "pairs": 14,
+        "questions": 4
+      },
+      "alignment32": {
+        "credit": 11.0,
+        "events": 10,
+        "macro": 0.8125,
+        "pairs": 14,
+        "questions": 4
+      },
+      "leader": {
+        "credit": 12.0,
+        "events": 10,
+        "macro": 0.8333333333333334,
+        "pairs": 14,
+        "questions": 4
+      },
+      "leaderLevel": {
+        "credit": 10.0,
+        "events": 10,
+        "macro": 0.7083333333333333,
+        "pairs": 14,
+        "questions": 4
+      },
+      "linearLeader": {
+        "credit": 10.0,
+        "events": 10,
+        "macro": 0.6875,
+        "pairs": 14,
+        "questions": 4
+      },
+      "movement": {
+        "credit": 6.0,
+        "events": 10,
+        "macro": 0.4375,
+        "pairs": 14,
+        "questions": 4
+      },
+      "residual": {
+        "credit": 4.0,
+        "events": 10,
+        "macro": 0.3125,
+        "pairs": 14,
+        "questions": 4
+      },
+      "residual32": {
+        "credit": 5.0,
+        "events": 10,
+        "macro": 0.3125,
+        "pairs": 14,
+        "questions": 4
+      }
+    },
+    "coverage": {
+      "bothWrong": 17,
+      "bothWrongAndSwitch": 0,
+      "readable": 37,
+      "sameWrong": 15,
+      "sameWrongAnySwitch": 7,
+      "sameWrongBothSwitch": 0,
+      "total": 54
+    },
+    "dropQuestionBroader": [
+      0.0,
+      0.0
+    ],
+    "dropQuestionMatched": [
+      0.0,
+      0.0
+    ],
+    "fixedLetterBroaderCredits": [
+      3.0,
+      6.0,
+      8.0,
+      10.0
+    ],
+    "fixedLetterCredits": [
+      1.0,
+      3.0,
+      6.0,
+      7.0
+    ],
+    "matched": {
+      "disagreements": 0,
+      "sharedTies": 0,
+      "strictSame": 9,
+      "total": 9
+    },
+    "matchedDistinctLeaders": 3,
+    "matchedLeaderQuestions": 4,
+    "matchedLeadersCorrect": 1,
+    "robustBroader": 13,
+    "robustMatched": 8,
+    "solo": {
+      "alignment": {
+        "other": {
+          "changedWrong": 2,
+          "loss": 0,
+          "repair": 1,
+          "stable": 14,
+          "unresolved": 5
+        },
+        "rise": {
+          "changedWrong": 1,
+          "loss": 3,
+          "repair": 4,
+          "stable": 17,
+          "unresolved": 7
+        }
+      },
+      "leader": {
+        "other": {
+          "changedWrong": 2,
+          "loss": 0,
+          "repair": 1,
+          "stable": 14,
+          "unresolved": 4
+        },
+        "rise": {
+          "changedWrong": 1,
+          "loss": 3,
+          "repair": 4,
+          "stable": 17,
+          "unresolved": 8
+        }
+      }
+    }
+  },
+  "repairAgainstChange": {
+    "alignment": {
+      "credit": null,
+      "events": 0,
+      "macro": null,
+      "pairs": 0,
+      "questions": 0
+    },
+    "alignment32": {
+      "credit": null,
+      "events": 0,
+      "macro": null,
+      "pairs": 0,
+      "questions": 0
+    },
+    "leader": {
+      "credit": null,
+      "events": 0,
+      "macro": null,
+      "pairs": 0,
+      "questions": 0
+    },
+    "leaderLevel": {
+      "credit": null,
+      "events": 0,
+      "macro": null,
+      "pairs": 0,
+      "questions": 0
+    },
+    "linearLeader": {
+      "credit": null,
+      "events": 0,
+      "macro": null,
+      "pairs": 0,
+      "questions": 0
+    },
+    "movement": {
+      "credit": null,
+      "events": 0,
+      "macro": null,
+      "pairs": 0,
+      "questions": 0
+    },
+    "residual": {
+      "credit": null,
+      "events": 0,
+      "macro": null,
+      "pairs": 0,
+      "questions": 0
+    },
+    "residual32": {
+      "credit": null,
+      "events": 0,
+      "macro": null,
+      "pairs": 0,
+      "questions": 0
+    }
+  },
+  "revision": "repair-direction.v1",
+  "study": "8cfa771e54e1ae2a7b5d9c8d2e754cc92c3a2b0e52fcea56bc2f9d210145620b",
+  "transitions": {
+    "correct": {
+      "correct": 15,
+      "invalid": 2,
+      "unfinished": 0,
+      "wrong": 3
+    },
+    "invalid": {
+      "correct": 3,
+      "invalid": 2,
+      "unfinished": 0,
+      "wrong": 2
+    },
+    "unfinished": {
+      "correct": 0,
+      "invalid": 0,
+      "unfinished": 0,
+      "wrong": 0
+    },
+    "wrong": {
+      "correct": 5,
+      "invalid": 3,
+      "unfinished": 0,
+      "wrong": 19
+    }
+  },
+  "unresolved": 12
+}

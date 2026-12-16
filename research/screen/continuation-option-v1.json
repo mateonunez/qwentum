@@ -1,0 +1,1054 @@
+{
+  "allocation": {
+    "order": [
+      "correct",
+      "wrong",
+      "invalid",
+      "unfinished",
+      "emitted"
+    ],
+    "primary": 128,
+    "revision": "time-allocation.v1",
+    "vsReverse": {
+      "common": {
+        "128": {
+          "difference": [
+            0.0,
+            2.0,
+            -2.0,
+            0.0,
+            4202.0
+          ],
+          "differenceSame": [
+            1.0,
+            0.0,
+            0.0,
+            -1.0,
+            1116.0
+          ],
+          "dropBest": [
+            -2.0,
+            -1.0
+          ],
+          "informative": 3,
+          "informativeQuestions": 2,
+          "pairs": 18,
+          "sameImmediate": 10,
+          "ties": 0,
+          "uniform": [
+            15.0,
+            11.0,
+            1.0,
+            9.0,
+            46847.0
+          ]
+        },
+        "256": {
+          "difference": [
+            0.0,
+            -6.0,
+            4.0,
+            2.0,
+            2094.0
+          ],
+          "differenceSame": [
+            -2.0,
+            -4.0,
+            4.0,
+            2.0,
+            2784.0
+          ],
+          "dropBest": [
+            -2.0,
+            -2.0
+          ],
+          "informative": 2,
+          "informativeQuestions": 1,
+          "pairs": 18,
+          "sameImmediate": 12,
+          "ties": 0,
+          "uniform": [
+            14.0,
+            10.0,
+            3.0,
+            9.0,
+            49202.0
+          ]
+        },
+        "32": {
+          "difference": [
+            3.0,
+            -2.0,
+            -1.0,
+            0.0,
+            4496.0
+          ],
+          "differenceSame": [
+            0.0,
+            -1.0,
+            1.0,
+            0.0,
+            4864.0
+          ],
+          "dropBest": [
+            1.0,
+            -2.0
+          ],
+          "informative": 4,
+          "informativeQuestions": 2,
+          "pairs": 18,
+          "sameImmediate": 14,
+          "ties": 1,
+          "uniform": [
+            11.0,
+            13.0,
+            3.0,
+            9.0,
+            45413.0
+          ]
+        },
+        "64": {
+          "difference": [
+            0.0,
+            4.0,
+            -4.0,
+            0.0,
+            -1004.0
+          ],
+          "differenceSame": [
+            0.0,
+            4.0,
+            -4.0,
+            0.0,
+            -1004.0
+          ],
+          "dropBest": [
+            0.0,
+            0.0
+          ],
+          "informative": 4,
+          "informativeQuestions": 2,
+          "pairs": 18,
+          "sameImmediate": 18,
+          "ties": 0,
+          "uniform": [
+            12.0,
+            12.0,
+            3.0,
+            9.0,
+            46279.0
+          ]
+        }
+      },
+      "letters": {
+        "128": {
+          "difference": [
+            4.0,
+            0.0,
+            0.0,
+            -4.0,
+            -9450.0
+          ],
+          "differenceSame": [
+            3.0,
+            0.0,
+            0.0,
+            -3.0,
+            -5928.0
+          ],
+          "dropBest": [
+            2.0,
+            1.0
+          ],
+          "informative": 3,
+          "informativeQuestions": 2,
+          "pairs": 18,
+          "sameImmediate": 10,
+          "ties": 0,
+          "uniform": [
+            15.0,
+            11.0,
+            1.0,
+            9.0,
+            46847.0
+          ]
+        },
+        "256": {
+          "difference": [
+            -6.0,
+            2.0,
+            2.0,
+            2.0,
+            2890.0
+          ],
+          "differenceSame": [
+            -2.0,
+            -2.0,
+            2.0,
+            2.0,
+            2200.0
+          ],
+          "dropBest": [
+            -6.0,
+            -2.0
+          ],
+          "informative": 2,
+          "informativeQuestions": 1,
+          "pairs": 18,
+          "sameImmediate": 12,
+          "ties": 0,
+          "uniform": [
+            14.0,
+            10.0,
+            3.0,
+            9.0,
+            49202.0
+          ]
+        },
+        "32": {
+          "difference": [
+            -1.0,
+            -2.0,
+            3.0,
+            0.0,
+            254.0
+          ],
+          "differenceSame": [
+            0.0,
+            -1.0,
+            1.0,
+            0.0,
+            -114.0
+          ],
+          "dropBest": [
+            -2.0,
+            0.0
+          ],
+          "informative": 4,
+          "informativeQuestions": 2,
+          "pairs": 18,
+          "sameImmediate": 14,
+          "ties": 1,
+          "uniform": [
+            11.0,
+            13.0,
+            3.0,
+            9.0,
+            45413.0
+          ]
+        },
+        "64": {
+          "difference": [
+            2.0,
+            4.0,
+            -4.0,
+            -2.0,
+            -7984.0
+          ],
+          "differenceSame": [
+            2.0,
+            4.0,
+            -4.0,
+            -2.0,
+            -7984.0
+          ],
+          "dropBest": [
+            0.0,
+            0.0
+          ],
+          "informative": 4,
+          "informativeQuestions": 2,
+          "pairs": 18,
+          "sameImmediate": 18,
+          "ties": 0,
+          "uniform": [
+            12.0,
+            12.0,
+            3.0,
+            9.0,
+            46279.0
+          ]
+        }
+      },
+      "text": {
+        "128": {
+          "difference": [
+            4.0,
+            -2.0,
+            -2.0,
+            0.0,
+            354.0
+          ],
+          "differenceSame": [
+            1.0,
+            0.0,
+            0.0,
+            -1.0,
+            -3540.0
+          ],
+          "dropBest": [
+            2.0,
+            0.0
+          ],
+          "informative": 3,
+          "informativeQuestions": 2,
+          "pairs": 18,
+          "sameImmediate": 10,
+          "ties": 0,
+          "uniform": [
+            15.0,
+            11.0,
+            1.0,
+            9.0,
+            46847.0
+          ]
+        },
+        "256": {
+          "difference": [
+            -2.0,
+            -6.0,
+            4.0,
+            4.0,
+            9278.0
+          ],
+          "differenceSame": [
+            -2.0,
+            -4.0,
+            4.0,
+            2.0,
+            2116.0
+          ],
+          "dropBest": [
+            -2.0,
+            -2.0
+          ],
+          "informative": 2,
+          "informativeQuestions": 1,
+          "pairs": 18,
+          "sameImmediate": 12,
+          "ties": 0,
+          "uniform": [
+            14.0,
+            10.0,
+            3.0,
+            9.0,
+            49202.0
+          ]
+        },
+        "32": {
+          "difference": [
+            -1.0,
+            -2.0,
+            -1.0,
+            4.0,
+            8108.0
+          ],
+          "differenceSame": [
+            -4.0,
+            -1.0,
+            1.0,
+            4.0,
+            8476.0
+          ],
+          "dropBest": [
+            -3.0,
+            -4.0
+          ],
+          "informative": 4,
+          "informativeQuestions": 2,
+          "pairs": 18,
+          "sameImmediate": 14,
+          "ties": 1,
+          "uniform": [
+            11.0,
+            13.0,
+            3.0,
+            9.0,
+            45413.0
+          ]
+        },
+        "64": {
+          "difference": [
+            2.0,
+            -2.0,
+            2.0,
+            -2.0,
+            -2186.0
+          ],
+          "differenceSame": [
+            2.0,
+            -2.0,
+            2.0,
+            -2.0,
+            -2186.0
+          ],
+          "dropBest": [
+            0.0,
+            0.0
+          ],
+          "informative": 4,
+          "informativeQuestions": 2,
+          "pairs": 18,
+          "sameImmediate": 18,
+          "ties": 0,
+          "uniform": [
+            12.0,
+            12.0,
+            3.0,
+            9.0,
+            46279.0
+          ]
+        }
+      }
+    }
+  },
+  "clocks": [
+    32,
+    64,
+    128,
+    256,
+    null
+  ],
+  "controls": {
+    "matchedOrHigher": 0,
+    "minWithoutOne": 0.7222222222222223,
+    "pairs": 18,
+    "postHoc": {
+      "againstWrong": {
+        "credit": 9.0,
+        "macro": 0.7166666666666667,
+        "pairs": 13,
+        "questions": 3
+      },
+      "byClock": [
+        {
+          "credit": 3.5,
+          "macro": 0.875,
+          "pairs": 4,
+          "questions": 2
+        },
+        {
+          "credit": null,
+          "macro": null,
+          "pairs": 0,
+          "questions": 0
+        },
+        {
+          "credit": 6.0,
+          "macro": 0.75,
+          "pairs": 8,
+          "questions": 4
+        },
+        {
+          "credit": 4.0,
+          "macro": 0.6666666666666666,
+          "pairs": 6,
+          "questions": 3
+        }
+      ],
+      "normSwapsAtLeastIdentity": 2,
+      "sameLeader": {
+        "credit": 10.5,
+        "macro": 0.875,
+        "pairs": 12,
+        "questions": 4
+      },
+      "sharedPermutations": [
+        0.7916666666666666,
+        0.6041666666666666,
+        0.5416666666666666,
+        0.2916666666666667,
+        0.41666666666666663,
+        0.3541666666666667
+      ],
+      "unitStateSwapsAtLeastIdentity": 2
+    },
+    "questions": 4,
+    "rank": {
+      "bothUnit": {
+        "credit": 10.5,
+        "macro": 0.625
+      },
+      "fixedPrompt": {
+        "credit": 9.0,
+        "macro": 0.5
+      },
+      "normedState": {
+        "credit": 13.5,
+        "macro": 0.7916666666666666
+      },
+      "normsOnly": {
+        "credit": 11.5,
+        "macro": 0.6666666666666666
+      },
+      "range": {
+        "credit": 9.5,
+        "macro": 0.5625
+      },
+      "raw": {
+        "credit": 13.5,
+        "macro": 0.7916666666666666
+      },
+      "stateNorm": {
+        "credit": 3.5,
+        "macro": 0.1875
+      },
+      "unitRows": {
+        "credit": 9.5,
+        "macro": 0.5416666666666666
+      }
+    },
+    "shuffles": 256
+  },
+  "development": true,
+  "marginAudit": {
+    "promptAt64": {
+      "changed": 0,
+      "outcome": {
+        "emitted": 32318,
+        "exits": 3,
+        "fixes": 0,
+        "grades": {
+          "correct": 9,
+          "invalid": 0,
+          "unfinished": 6,
+          "wrong": 3
+        },
+        "lost": 0,
+        "reasoning": 32266,
+        "recoveries": 3,
+        "wrongExits": 0
+      }
+    },
+    "revision": "unsafe-envelope.v1",
+    "strictCutoffHindsight": {
+      "correct": 9,
+      "emitted": 32318,
+      "exits": 3
+    },
+    "thresholds": {
+      "gap": {
+        "dropBestEmittedSaving": 0,
+        "dropBestNet": 0,
+        "groupsWithExit": 1,
+        "groupsWithRisk": 1,
+        "heldOut": {
+          "emitted": 32318,
+          "exits": 3,
+          "fixes": 0,
+          "grades": {
+            "correct": 9,
+            "invalid": 0,
+            "unfinished": 6,
+            "wrong": 3
+          },
+          "lost": 0,
+          "reasoning": 32266,
+          "recoveries": 3,
+          "wrongExits": 0
+        },
+        "pooled": {
+          "emitted": 36345,
+          "exits": 2,
+          "fixes": 0,
+          "grades": {
+            "correct": 8,
+            "invalid": 0,
+            "unfinished": 7,
+            "wrong": 3
+          },
+          "lost": 0,
+          "reasoning": 36298,
+          "recoveries": 2,
+          "wrongExits": 0
+        },
+        "stops": [
+          0,
+          3,
+          0,
+          0,
+          15
+        ]
+      },
+      "letters": {
+        "dropBestEmittedSaving": 0,
+        "dropBestNet": 0,
+        "groupsWithExit": 1,
+        "groupsWithRisk": 1,
+        "heldOut": {
+          "emitted": 36603,
+          "exits": 2,
+          "fixes": 0,
+          "grades": {
+            "correct": 7,
+            "invalid": 0,
+            "unfinished": 7,
+            "wrong": 4
+          },
+          "lost": 0,
+          "reasoning": 36554,
+          "recoveries": 1,
+          "wrongExits": 1
+        },
+        "pooled": {
+          "emitted": 40438,
+          "exits": 1,
+          "fixes": 0,
+          "grades": {
+            "correct": 7,
+            "invalid": 0,
+            "unfinished": 8,
+            "wrong": 3
+          },
+          "lost": 0,
+          "reasoning": 40394,
+          "recoveries": 1,
+          "wrongExits": 0
+        },
+        "stops": [
+          0,
+          0,
+          1,
+          1,
+          16
+        ]
+      },
+      "norm": {
+        "dropBestEmittedSaving": 0,
+        "dropBestNet": 0,
+        "groupsWithExit": 1,
+        "groupsWithRisk": 1,
+        "heldOut": {
+          "emitted": 36900,
+          "exits": 2,
+          "fixes": 0,
+          "grades": {
+            "correct": 6,
+            "invalid": 2,
+            "unfinished": 7,
+            "wrong": 3
+          },
+          "lost": 0,
+          "reasoning": 36266,
+          "recoveries": 0,
+          "wrongExits": 0
+        },
+        "pooled": {
+          "emitted": 44401,
+          "exits": 0,
+          "fixes": 0,
+          "grades": {
+            "correct": 6,
+            "invalid": 0,
+            "unfinished": 9,
+            "wrong": 3
+          },
+          "lost": 0,
+          "reasoning": 44362,
+          "recoveries": 0,
+          "wrongExits": 0
+        },
+        "stops": [
+          1,
+          1,
+          0,
+          0,
+          16
+        ]
+      },
+      "prompt": {
+        "dropBestEmittedSaving": 0,
+        "dropBestNet": 0,
+        "groupsWithExit": 1,
+        "groupsWithRisk": 1,
+        "heldOut": {
+          "emitted": 32228,
+          "exits": 3,
+          "fixes": 0,
+          "grades": {
+            "correct": 7,
+            "invalid": 1,
+            "unfinished": 6,
+            "wrong": 4
+          },
+          "lost": 0,
+          "reasoning": 32170,
+          "recoveries": 1,
+          "wrongExits": 1
+        },
+        "pooled": {
+          "emitted": 44401,
+          "exits": 0,
+          "fixes": 0,
+          "grades": {
+            "correct": 6,
+            "invalid": 0,
+            "unfinished": 9,
+            "wrong": 3
+          },
+          "lost": 0,
+          "reasoning": 44362,
+          "recoveries": 0,
+          "wrongExits": 0
+        },
+        "stops": [
+          3,
+          0,
+          0,
+          0,
+          15
+        ]
+      }
+    }
+  },
+  "packets": "43996d1f16bf7e73e60d087abdec7bf56618ef527bbc7c8621ee8f3131e80aa4",
+  "policies": {
+    "actualDifferent": 6,
+    "clockLater": {
+      "emitted": 2681,
+      "exits": 18,
+      "fixes": 0,
+      "grades": {
+        "correct": 6,
+        "invalid": 2,
+        "unfinished": 0,
+        "wrong": 10
+      },
+      "lost": 2,
+      "reasoning": 2496,
+      "recoveries": 2,
+      "stops": [
+        0,
+        3,
+        12,
+        3,
+        0
+      ],
+      "timing": {
+        "correctDelta": 0.0,
+        "correctDropStrongest": 0.0,
+        "emittedDelta": 0.0,
+        "permutations": 6
+      },
+      "wrongExits": 10
+    },
+    "clockNext": {
+      "emitted": 2595,
+      "exits": 18,
+      "fixes": 1,
+      "grades": {
+        "correct": 6,
+        "invalid": 3,
+        "unfinished": 0,
+        "wrong": 9
+      },
+      "lost": 2,
+      "reasoning": 2400,
+      "recoveries": 1,
+      "stops": [
+        3,
+        0,
+        12,
+        3,
+        0
+      ],
+      "timing": {
+        "correctDelta": 0.0,
+        "correctDropStrongest": 0.0,
+        "emittedDelta": 0.0,
+        "permutations": 6
+      },
+      "wrongExits": 9
+    },
+    "decisionDifferent": [
+      6,
+      0,
+      0,
+      0
+    ],
+    "gapCorrectOnlyLater": {
+      "emitted": 2811,
+      "exits": 18,
+      "fixes": 0,
+      "grades": {
+        "correct": 6,
+        "invalid": 2,
+        "unfinished": 0,
+        "wrong": 10
+      },
+      "lost": 2,
+      "reasoning": 2624,
+      "recoveries": 2,
+      "stops": [
+        0,
+        1,
+        14,
+        3,
+        0
+      ],
+      "timing": {
+        "correctDelta": -0.666667,
+        "correctDropStrongest": -0.666667,
+        "emittedDelta": 0.666667,
+        "permutations": 6
+      },
+      "wrongExits": 10
+    },
+    "gapCorrectOnlyNext": {
+      "emitted": 2017,
+      "exits": 18,
+      "fixes": 1,
+      "grades": {
+        "correct": 6,
+        "invalid": 3,
+        "unfinished": 0,
+        "wrong": 9
+      },
+      "lost": 2,
+      "reasoning": 1824,
+      "recoveries": 1,
+      "stops": [
+        9,
+        0,
+        6,
+        3,
+        0
+      ],
+      "timing": {
+        "correctDelta": 0.666667,
+        "correctDropStrongest": 0.333333,
+        "emittedDelta": 0.666667,
+        "permutations": 6
+      },
+      "wrongExits": 9
+    },
+    "gapLater": {
+      "emitted": 2403,
+      "exits": 18,
+      "fixes": 1,
+      "grades": {
+        "correct": 6,
+        "invalid": 3,
+        "unfinished": 0,
+        "wrong": 9
+      },
+      "lost": 2,
+      "reasoning": 2208,
+      "recoveries": 1,
+      "stops": [
+        5,
+        0,
+        10,
+        3,
+        0
+      ],
+      "timing": {
+        "correctDelta": 0.0,
+        "correctDropStrongest": 0.0,
+        "emittedDelta": 1.333333,
+        "permutations": 6
+      },
+      "wrongExits": 9
+    },
+    "gapLowPriceLater": {
+      "emitted": 2875,
+      "exits": 18,
+      "fixes": 1,
+      "grades": {
+        "correct": 7,
+        "invalid": 2,
+        "unfinished": 0,
+        "wrong": 9
+      },
+      "lost": 2,
+      "reasoning": 2688,
+      "recoveries": 2,
+      "stops": [
+        0,
+        0,
+        15,
+        3,
+        0
+      ],
+      "timing": {
+        "correctDelta": 0.0,
+        "correctDropStrongest": 0.0,
+        "emittedDelta": 0.0,
+        "permutations": 6
+      },
+      "wrongExits": 9
+    },
+    "gapLowPriceNext": {
+      "emitted": 2017,
+      "exits": 18,
+      "fixes": 1,
+      "grades": {
+        "correct": 6,
+        "invalid": 3,
+        "unfinished": 0,
+        "wrong": 9
+      },
+      "lost": 2,
+      "reasoning": 1824,
+      "recoveries": 1,
+      "stops": [
+        9,
+        0,
+        6,
+        3,
+        0
+      ],
+      "timing": {
+        "correctDelta": 0.666667,
+        "correctDropStrongest": 0.333333,
+        "emittedDelta": 0.666667,
+        "permutations": 6
+      },
+      "wrongExits": 9
+    },
+    "gapNext": {
+      "emitted": 1825,
+      "exits": 18,
+      "fixes": 0,
+      "grades": {
+        "correct": 5,
+        "invalid": 3,
+        "unfinished": 0,
+        "wrong": 10
+      },
+      "lost": 2,
+      "reasoning": 1632,
+      "recoveries": 1,
+      "stops": [
+        11,
+        0,
+        4,
+        3,
+        0
+      ],
+      "timing": {
+        "correctDelta": 0.0,
+        "correctDropStrongest": -0.333333,
+        "emittedDelta": 2.666667,
+        "permutations": 6
+      },
+      "wrongExits": 10
+    },
+    "lettersLater": {
+      "emitted": 2000,
+      "exits": 18,
+      "fixes": 0,
+      "grades": {
+        "correct": 6,
+        "invalid": 2,
+        "unfinished": 0,
+        "wrong": 10
+      },
+      "lost": 3,
+      "reasoning": 1568,
+      "recoveries": 3,
+      "stops": [
+        7,
+        3,
+        7,
+        1,
+        0
+      ],
+      "timing": {
+        "correctDelta": 0.0,
+        "correctDropStrongest": 0.0,
+        "emittedDelta": -0.666667,
+        "permutations": 6
+      },
+      "wrongExits": 10
+    },
+    "lettersNext": {
+      "emitted": 1972,
+      "exits": 18,
+      "fixes": 0,
+      "grades": {
+        "correct": 7,
+        "invalid": 2,
+        "unfinished": 0,
+        "wrong": 9
+      },
+      "lost": 2,
+      "reasoning": 1824,
+      "recoveries": 3,
+      "stops": [
+        3,
+        3,
+        12,
+        0,
+        0
+      ],
+      "timing": {
+        "correctDelta": 0.0,
+        "correctDropStrongest": 0.0,
+        "emittedDelta": 0.0,
+        "permutations": 6
+      },
+      "wrongExits": 9
+    },
+    "normLater": {
+      "emitted": 1956,
+      "exits": 18,
+      "fixes": 0,
+      "grades": {
+        "correct": 4,
+        "invalid": 2,
+        "unfinished": 0,
+        "wrong": 12
+      },
+      "lost": 3,
+      "reasoning": 1824,
+      "recoveries": 1,
+      "stops": [
+        7,
+        3,
+        5,
+        3,
+        0
+      ],
+      "timing": {
+        "correctDelta": -1.333333,
+        "correctDropStrongest": -1.333333,
+        "emittedDelta": -256.333333,
+        "permutations": 6
+      },
+      "wrongExits": 12
+    },
+    "normNext": {
+      "emitted": 1652,
+      "exits": 18,
+      "fixes": 0,
+      "grades": {
+        "correct": 5,
+        "invalid": 3,
+        "unfinished": 0,
+        "wrong": 10
+      },
+      "lost": 3,
+      "reasoning": 1216,
+      "recoveries": 2,
+      "stops": [
+        14,
+        0,
+        2,
+        2,
+        0
+      ],
+      "timing": {
+        "correctDelta": -0.333333,
+        "correctDropStrongest": -0.333333,
+        "emittedDelta": -1.333333,
+        "permutations": 6
+      },
+      "wrongExits": 10
+    }
+  },
+  "price": 0.000244140625,
+  "revision": "continuation-option.v1",
+  "rows": "f7c6b37e9372f2a92fc7ff4cdf2e1752cb5d91b6db3838df8d4dfd7f1b634670",
+  "study": "8cfa771e54e1ae2a7b5d9c8d2e754cc92c3a2b0e52fcea56bc2f9d210145620b"
+}

@@ -10,7 +10,8 @@ python3 -B -m unittest research.screen.test_ceilings research.screen.test_future
   research.screen.test_historical_rival research.screen.test_stability \
   research.screen.test_interference_memory research.screen.test_interference_controls \
   research.screen.test_interference_readout research.screen.test_interference_study research.screen.test_ud_draw_audit \
-  research.screen.test_convergence research.screen.test_native_receipts research.screen.test_first_divergence
+  research.screen.test_convergence research.screen.test_native_receipts research.screen.test_first_divergence \
+  research.screen.test_repair_direction research.screen.test_prefix_studies
 
 cd benchmark
 python3 -B -m unittest test_home_gpqa test_first_passage test_charge_runner test_reasoning_stream test_system_sample \

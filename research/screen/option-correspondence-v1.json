@@ -1,0 +1,135 @@
+{
+  "atLeastAsGoodIncludingIdentity": 13,
+  "choice": {
+    "pairs": 16,
+    "questions": 4,
+    "rank": {
+      "bigram": {
+        "credit": 6.5,
+        "macro": 0.3958333333333333
+      },
+      "last": {
+        "credit": 8.0,
+        "macro": 0.5
+      },
+      "letter": {
+        "credit": 4.0,
+        "macro": 0.2375
+      },
+      "text": {
+        "credit": 9.0,
+        "macro": 0.5125
+      },
+      "unigram": {
+        "credit": 8.5,
+        "macro": 0.5354166666666667
+      }
+    }
+  },
+  "clocks": [
+    32,
+    64,
+    128,
+    256
+  ],
+  "confidence": {
+    "alignment": {
+      "credit": 7.5,
+      "macro": 0.4166666666666667
+    },
+    "letter": {
+      "credit": 6.5,
+      "macro": 0.3541666666666667
+    },
+    "text": {
+      "credit": 13.5,
+      "macro": 0.7916666666666666
+    }
+  },
+  "correctPairs": 18,
+  "development": true,
+  "natural": {
+    "pairs": 0,
+    "questions": 0,
+    "rank": {
+      "bigram": {
+        "credit": null,
+        "macro": null
+      },
+      "last": {
+        "credit": null,
+        "macro": null
+      },
+      "letter": {
+        "credit": null,
+        "macro": null
+      },
+      "text": {
+        "credit": null,
+        "macro": null
+      },
+      "unigram": {
+        "credit": null,
+        "macro": null
+      }
+    }
+  },
+  "packets": "43996d1f16bf7e73e60d087abdec7bf56618ef527bbc7c8621ee8f3131e80aa4",
+  "paths": 18,
+  "postHocSurface": {
+    "bottom": [
+      31,
+      29,
+      19,
+      25,
+      22,
+      27
+    ],
+    "count": 54,
+    "top": [
+      11,
+      10,
+      12,
+      11,
+      12,
+      10
+    ]
+  },
+  "readable": 62,
+  "revision": "option-correspondence.v1",
+  "rows": "f7c6b37e9372f2a92fc7ff4cdf2e1752cb5d91b6db3838df8d4dfd7f1b634670",
+  "study": "8cfa771e54e1ae2a7b5d9c8d2e754cc92c3a2b0e52fcea56bc2f9d210145620b",
+  "topVsKey": {
+    "bigram": 1,
+    "last": 7,
+    "letter": 14,
+    "text": 40,
+    "unigram": 11
+  },
+  "unmentioned": {
+    "pairs": 10,
+    "questions": 4,
+    "rank": {
+      "bigram": {
+        "credit": 4.5,
+        "macro": 0.4895833333333333
+      },
+      "last": {
+        "credit": 5.0,
+        "macro": 0.5
+      },
+      "letter": {
+        "credit": 1.0,
+        "macro": 0.125
+      },
+      "text": {
+        "credit": 6.0,
+        "macro": 0.6875
+      },
+      "unigram": {
+        "credit": 6.0,
+        "macro": 0.5729166666666666
+      }
+    }
+  }
+}

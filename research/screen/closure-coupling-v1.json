@@ -1,0 +1,240 @@
+{
+  "conditionalAxes": [
+    [
+      "sameQuantile",
+      "maximal"
+    ],
+    [
+      "lock",
+      "defer"
+    ],
+    [
+      "editedClose",
+      "original",
+      "censored",
+      "dualReads"
+    ]
+  ],
+  "development": true,
+  "edit": "7226b81e16092a28b3b5da3c1321c89b6f02332419909a1b8a125962f8a85504",
+  "implementation": "rank-routing.v1",
+  "observations": "3058f3cd830bac1c5367508f22ca4f7b13d6c57d37fcbdcb6bfb8ae7430784e4",
+  "offsets": {
+    "-0.0001": {
+      "all": {
+        "aboveBoth": 0,
+        "changedLaw": 246,
+        "maxAgreementGain": 0.63904765,
+        "maxTV": 0.22337596,
+        "moreAgreement": 303,
+        "reads": 3020
+      },
+      "conditional": [
+        [
+          [
+            1.1932558,
+            4.7906511,
+            0.0160931,
+            1099.7152061
+          ],
+          [
+            4.961921,
+            0.0,
+            1.038079,
+            1503.6012861
+          ]
+        ],
+        [
+          [
+            4.8579121,
+            0.4211853,
+            0.7209026,
+            1447.2085844
+          ],
+          [
+            5.1836503,
+            0.0013924,
+            0.8149573,
+            1492.8063444
+          ]
+        ]
+      ],
+      "gainDroppingBest": 2.7686652,
+      "maxKernelError": 2.7658595191937252e-08,
+      "rankCheck": {
+        "edit": 31,
+        "neverEntersTopK": 1069,
+        "original": 35,
+        "retained": 273,
+        "shared": 2954
+      },
+      "reconstructed": {
+        "deferCensored": 2,
+        "deferEdit": 4,
+        "deferOnFullCheckpoint": 0,
+        "deferReads": 1697,
+        "groups": 6,
+        "lockCensored": 0,
+        "lockEdit": 0,
+        "lockMismatch": 6,
+        "lockReads": 958,
+        "parity": 3020
+      },
+      "shared": {
+        "aboveBoth": 0,
+        "changedLaw": 16,
+        "maxAgreementGain": 0.48917198,
+        "maxTV": 0.18763582,
+        "moreAgreement": 30,
+        "reads": 958
+      }
+    },
+    "0": {
+      "all": {
+        "aboveBoth": 0,
+        "changedLaw": 246,
+        "maxAgreementGain": 0.63907979,
+        "maxTV": 0.22336248,
+        "moreAgreement": 303,
+        "reads": 3020
+      },
+      "conditional": [
+        [
+          [
+            1.1932728,
+            4.7906357,
+            0.0160915,
+            1099.6907808
+          ],
+          [
+            4.9619383,
+            0.0,
+            1.0380617,
+            1503.5693185
+          ]
+        ],
+        [
+          [
+            4.8579575,
+            0.421173,
+            0.7208695,
+            1447.1796613
+          ],
+          [
+            5.1836893,
+            0.0013917,
+            0.814919,
+            1492.7750054
+          ]
+        ]
+      ],
+      "gainDroppingBest": 2.7686655,
+      "maxKernelError": 2.7658595191937252e-08,
+      "rankCheck": {
+        "edit": 31,
+        "neverEntersTopK": 1069,
+        "original": 35,
+        "retained": 273,
+        "shared": 2954
+      },
+      "reconstructed": {
+        "deferCensored": 2,
+        "deferEdit": 4,
+        "deferOnFullCheckpoint": 0,
+        "deferReads": 1697,
+        "groups": 6,
+        "lockCensored": 0,
+        "lockEdit": 0,
+        "lockMismatch": 6,
+        "lockReads": 958,
+        "parity": 3020
+      },
+      "shared": {
+        "aboveBoth": 0,
+        "changedLaw": 16,
+        "maxAgreementGain": 0.4891472,
+        "maxTV": 0.18764355,
+        "moreAgreement": 30,
+        "reads": 958
+      }
+    },
+    "0.0001": {
+      "all": {
+        "aboveBoth": 0,
+        "changedLaw": 246,
+        "maxAgreementGain": 0.63911193,
+        "maxTV": 0.223349,
+        "moreAgreement": 303,
+        "reads": 3020
+      },
+      "conditional": [
+        [
+          [
+            1.1932897,
+            4.7906204,
+            0.0160899,
+            1099.6663558
+          ],
+          [
+            4.9619556,
+            0.0,
+            1.0380444,
+            1503.5373524
+          ]
+        ],
+        [
+          [
+            4.8580029,
+            0.4211607,
+            0.7208364,
+            1447.1507389
+          ],
+          [
+            5.1837284,
+            0.001391,
+            0.8148806,
+            1492.7436674
+          ]
+        ]
+      ],
+      "gainDroppingBest": 2.7686658,
+      "maxKernelError": 2.7658595191937252e-08,
+      "rankCheck": {
+        "edit": 31,
+        "neverEntersTopK": 1069,
+        "original": 35,
+        "retained": 273,
+        "shared": 2954
+      },
+      "reconstructed": {
+        "deferCensored": 2,
+        "deferEdit": 4,
+        "deferOnFullCheckpoint": 0,
+        "deferReads": 1697,
+        "groups": 6,
+        "lockCensored": 0,
+        "lockEdit": 0,
+        "lockMismatch": 6,
+        "lockReads": 958,
+        "parity": 3020
+      },
+      "shared": {
+        "aboveBoth": 0,
+        "changedLaw": 16,
+        "maxAgreementGain": 0.48912241,
+        "maxTV": 0.18765128,
+        "moreAgreement": 30,
+        "reads": 958
+      }
+    }
+  },
+  "packets": "7f7d2164c70b3303209470bdc6ef294f6e00f082ae4b3f25c276ae9323581b4a",
+  "policy": "defer-ordinary.v1",
+  "revision": "closure-coupling.v1",
+  "study": "8cfa771e54e1ae2a7b5d9c8d2e754cc92c3a2b0e52fcea56bc2f9d210145620b",
+  "toyExpectedReward": [
+    0.6,
+    0.68,
+    0.58
+  ]
+}
