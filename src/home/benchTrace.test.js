@@ -1,6 +1,23 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readTrace, nextFlag } from './benchTrace.js'
+import { readTrace, nextFlag, previousTrace } from './benchTrace.js'
+
+test('only preview the immediately preceding completed GPQA trial while waiting for live text', () => {
+  const plan = { version: 12, capture: true }
+  const current = { index: 2, suite: 'gpqa-short', phase: 'starting' }
+  const last = { index: 1, suite: current.suite, turns: 1 }
+  const live = { state: 'running', current, rows: [last] }
+  assert.equal(previousTrace(plan, live, current), last)
+  assert.equal(previousTrace(plan, live, last), null)
+  assert.equal(previousTrace(plan, { ...live, rows: [] }, current), null)
+  assert.equal(previousTrace(plan, { ...live, state: 'paused' }, current), null)
+  assert.equal(previousTrace({ ...plan, capture: false }, live, current), null)
+  current.phase = 'generating'
+  current.generated = 0
+  assert.equal(previousTrace(plan, live, current), last)
+  current.generated = 128
+  assert.equal(previousTrace(plan, live, current), null)
+})
 
 const plan = { digest: 'plan', capture: true }
 const row = { index: 3, tag: 'attempt', generated: 40, reasoning: 35, cap: 40, turns: 4 }

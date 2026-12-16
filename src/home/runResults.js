@@ -83,6 +83,24 @@ export function questionNeighbors({ lane, groups, current }) {
 
 const metrics = ['active', 'reasoning', 'generated']
 
+// Never replace reward or change the shared denominator. A missing review stays pending.
+export function semanticTally(grades) {
+  const total = { correct: 0, pending: 0, conflicts: 0, reviewed: 0 }
+  for (const row of grades) {
+    if (row.gpqaStatus === 'correct') total.correct++
+    if (row.gpqaStatus !== 'invalid') continue
+    const result = row.reading?.result
+    if (!result) {
+      total.pending++
+      continue
+    }
+    total.reviewed++
+    if (result === 'correct') total.correct++
+    else if (result !== 'wrong') total.conflicts++
+  }
+  return total
+}
+
 const order = (a, b) =>
   b.score - a.score ||
   b.solved - a.solved ||
@@ -114,6 +132,7 @@ export function runStandings({ lane, groups, current, overview }, byBudget) {
       baseline: group === reference,
       graded: graded.length,
       ...stats,
+      ...(shared.length && lane.suite.startsWith('gpqa-') ? { reading: semanticTally(grades) } : {}),
       turns: count('turns'),
       prefill: count('prefill'),
       cutoffs: grades.length ? stats.cutoffs + count('turns') + count('prefill') : null,

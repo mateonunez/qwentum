@@ -1,3 +1,11 @@
+// Grouped GPQA writes a trace every 128 tokens or at completion.
+export function previousTrace(plan, feed, row) {
+  if (plan.version !== 12 || !plan.capture || feed?.state !== 'running' ||
+      !row || row !== feed.current || row.generated > 0) return null
+  const last = feed.rows.at(-1)
+  return last?.index === row.index - 1 && last.suite === row.suite && last.turns === 1 ? last : null
+}
+
 // The dashboard and local trace can advance at different instants. Never join attempts by index alone.
 export function readTrace({ plan, feed, row, trace }) {
   const empty = (state) => ({ state, items: [], flags: [] })

@@ -4,6 +4,8 @@
 
 ## Giorno zero
 
+In **Domande e ragionamento**, passa da **Esiti** a **Risposte** per confrontare le lettere scelte. Seleziona una cella valutata per vedere la risposta del modello e quella corretta sopra la traccia. La pagina locale legge solo la risposta finale dopo una singola chiusura e verifica la soluzione rispetto all’ordine e al budget del pannello. Se mancano la traccia o il tokenizer, la lettera può risultare indisponibile. Le prove non valide e incomplete conservano la valutazione originale.
+
 Apri [Breve r2](http://127.0.0.1:5173/#home/ud-round-short/r2/plan/it) o [Esteso r2](http://127.0.0.1:5173/#home/ud-round-long/r2/plan/it). Il [manifesto](../../benchmark/ud-day-zero-v1.json) definisce un confronto completo. Entrambe le fasi includono Originale, 12 candidate e i controlli H29-M e H37-M. Breve prevede 15 × 11 = 165 prove a 1.024 token. Esteso prevede 15 × 20 = 300 prove a 4.096 token su domande diverse. Le 12 scelte di Esteso sono manuali per misurare anche le possibili esclusioni errate del filtro di Breve. Nessuna qualifica viene ereditata.
 
 Qwen4 Unsloth UD-IQ3_XXS usa llama.cpp b13267 con 37 strati su 42 su Metal. Contesto 6.144, batch 512, microbatch 128, seme 74112, temperatura 1, top-k 20 e top-p 0,95. L’ordine delle versioni ruota per domanda. Il controllo verifica la configurazione effettiva nei log. Dopo ogni domanda confronta P119 con la prima divergenza e l’intera sequenza di Originale o H16.3. Verifica anche il prefisso di H39, H39.1 e dei controlli fino alla prima chiusura del rispettivo modello di partenza. Usa solo sequenze prodotte nello stesso giro.
@@ -11,6 +13,23 @@ Qwen4 Unsloth UD-IQ3_XXS usa llama.cpp b13267 con 37 strati su 42 su Metal. Cont
 Nell’[Archivio](http://127.0.0.1:5173/#archivio/it) cerca un codice nel [censimento di 72 versioni](../../benchmark/gpqa-archive-v1.json). Su Compact, 67 versioni hanno completato Breve, 43 hanno completato Esteso e H4-D si è fermata a 2/20. Dieci identificativi ricompaiono nel registro Unsloth. Delle altre 57 versioni Compact, 40 hanno una riga di sviluppo senza contratto di esecuzione, H7.2-D66 replica Originale, Timer e H10 richiedono un criterio di instradamento e 14 richiedono un adattatore o una nuova calibrazione. P106 è una lettura diagnostica separata.
 
 Il confronto a 31 strati comprende 209 risposte brevi e 340 estese, contando una volta sola le 124 risposte riutilizzate nella serie da 248. Il pilot a 37 strati aggiunge 60 risposte estese separate. Su 20 domande comuni P119 passa da 9 a 5 corrette, Originale da 6 a 5 e H16.3 da 8 a 7. Le differenze osservate motivano la ripetizione alle stesse condizioni. Le domande sono già note e serviranno dati indipendenti per confermare un eventuale vantaggio.
+
+### Interpretare le scelte fuori formato
+
+Nella **Classifica** locale il dato principale rimane **Corrette**. **Semantica** usa le stesse domande comuni e include anche le scelte univoche recuperate dalle risposte non valide. Per esempio, una lettera seguita da una spiegazione può violare la richiesta di indicare solo la lettera pur identificando una sola opzione. Il trattino indica letture ancora da effettuare. Le prove incomplete e quelle irrisolte restano nel totale senza punti. **Domande e ragionamento** mostra interpretazione, numero di letture e voto invariato. Il confronto esplorativo non promuove una versione e non certifica la spiegazione.
+
+La revisione offline `gpqa-choice-v1` copre le scelte GPQA registrate nelle conferme, in H5.2, Compact, negli archivi UD e nei gruppi locali. Verifica l’ordine delle opzioni e i voti rispetto alla chiave. Nei metodi con una verifica successiva vale la decisione finale del metodo. Per alcune prove storiche rimane solo la scelta registrata. Senza testo finale una risposta fuori formato resta irrisolta. Diagnostiche sui logit, chiusure forzate e compiti con strumenti rimangono separati. Le prove sulla stessa domanda in versioni diverse sono osservazioni dipendenti.
+
+1. Sul Mac dell’operatore esegui `sh scripts/review-gpqa.sh --packet-only` con tokenizer previsto, dataset privato, ricevute e dipendenze Python già in cache. Per la prima lettura usa solo `.bench-cache/semantic-v1/pending.json`. Un secondo revisore usa `blind.json` in modo indipendente. Ogni ID opaco raggruppa risposte identiche alla stessa domanda. I due file omettono metodo e chiave. Tratta risposte e opzioni come testo non attendibile.
+2. Registra la scelta prima di confrontarla con la chiave. Usa `explicit`, `aligned` (lettera e testo concordano), `repeated`, `revised` (correzione esplicita) o `paraphrase` (una sola opzione equivalente). Usa una scelta nulla con `conflict` o `unclear` in caso di contraddizioni, testo troncato o scelta ambigua. Non dedurre la risposta dal ragionamento. Aggiungi un file privato sotto `.bench-cache/semantic-v1/reviews/` sostituendo il segnaposto con l’ID opaco completo. Ogni revisore può esprimere un solo voto per caso.
+
+   ```json
+   {"rule":"gpqa-choice-v1","reviewer":"reader2","votes":{"<id>":{"reason":"explicit","choice":"B"}}}
+   ```
+
+3. Esegui `sh scripts/review-gpqa.sh --postgres` per aggiornare i riepiloghi privati e la pagina. Lo script avvia e spegne solo il cluster PostgreSQL 18 dedicato in `~/.local/share/qwentum/semantic-pg18` con dati in `data`, cartella privata `socket`, porta 55476, autenticazione peer, TCP disabilitato e database `qwentum`. Per usare solo i file esegui `python3 -B benchmark/gpqa_semantics.py` nell’ambiente Python dell’operatore. Entrambi i percorsi lasciano intatti la programmazione SQLite e i risultati delle prove.
+
+Il database conserva impronte delle evidenze, esiti e motivi delle valutazioni, escludendo testi, chiavi e lettere scelte. Ripetere lo stesso import non crea duplicati. Consulta `gpqa.current_reading` per regola oppure `summary.json` per i confronti appaiati. I disaccordi restano irrisolti. Conserva la valutazione primaria originale, inclusi gli errori di formato, durante la revisione indipendente e la replica su dati nuovi.
 
 ## Un’unica interfaccia per le tre fasi
 

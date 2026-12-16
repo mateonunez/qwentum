@@ -4,6 +4,8 @@
 
 ## Day Zero
 
+In **Questions & reasoning**, switch from **Outcomes** to **Answers** to compare the submitted letters. Select a graded cell to see the model answer and the correct option above the trace. The local dashboard decodes only the final answer after a single close. It checks the reference against the frozen panel order and budget. A missing trace or tokenizer can leave the letter unavailable. Invalid and unfinished attempts keep their original grades.
+
 Open [Short r2](http://127.0.0.1:5173/#home/ud-round-short/r2/plan/en) or [Long r2](http://127.0.0.1:5173/#home/ud-round-long/r2/plan/en). The [manifest](../benchmark/ud-day-zero-v1.json) defines a full comparison. Both stages include Original, 12 candidates and the H29-M and H37-M controls. Short plans 15 × 11 = 165 trials at 1,024 tokens. Long plans 15 × 20 = 300 trials at 4,096 tokens on different questions. The 12 manual Long picks allow a check for candidates the Short filter would miss. No previous qualification carries over.
 
 Qwen4 Unsloth UD-IQ3_XXS runs on llama.cpp b13267 with 37 of 42 layers on Metal. Context 6,144, batch 512, microbatch 128, seed 74112, temperature 1, top-k 20 and top-p 0.95. Version order rotates per question. The audit checks the actual configuration in the logs. After each question it verifies P119’s first divergence and complete selected sequence against Original and H16.3. It also checks the H39, H39.1 and mask prefixes through the first close of the respective parent. All comparisons use streams from that same round.
@@ -11,6 +13,23 @@ Qwen4 Unsloth UD-IQ3_XXS runs on llama.cpp b13267 with 37 of 42 layers on Metal.
 Search the [72-version census](../benchmark/gpqa-archive-v1.json) by ID in [Archive](http://127.0.0.1:5173/#archivio/en). On Compact, 67 versions finished Short, 43 finished Long and H4-D stopped at 2/20. Ten IDs also appear in the Unsloth registry. Of the 57 other Compact versions, 40 have development rows without a runnable contract, H7.2-D66 duplicates Original, Timer and H10 require routing and 14 need an adapter or recalibration. P106 is a separate diagnostic readout.
 
 The 31-layer comparison covers 209 Short and 340 Long grades. The 248-trial series includes the earlier 124 grades once. The 37-layer pilot adds 60 separate Long grades. On 20 matched questions, P119 went from 9 to 5 correct, Original from 6 to 5 and H16.3 from 8 to 7. These observations motivate a new matched comparison. These questions have been exposed and any advantage needs independent validation.
+
+### Reading a choice outside the requested format
+
+The local **Ranking** keeps **Correct** as the primary endpoint. **Semantic** counts the same matched questions, including unambiguous choices recovered from invalid submissions. For example, an option followed by an explanation can fail “letter only” while identifying a single option. A dash means some reviews are pending. Unfinished attempts and unresolved cases stay in the denominator without credit. **Questions & reasoning** shows the interpretation, reviewer count and unchanged grade. This exploratory comparison cannot promote a version or certify the explanation.
+
+The offline `gpqa-choice-v1` review covers recorded GPQA choices from confirmation, H5.2, Compact, archived UD and local grouped trials. It verifies option order and grades against the reference. For methods with a verification step, the policy's final decision takes precedence. Some historical trials have only the recorded choice. Missing final text cannot rescue a format failure. Logit diagnostics, forced probes and tool tasks are separate. Repeated prompts across versions are dependent observations.
+
+1. On the operator Mac, run `sh scripts/review-gpqa.sh --packet-only` with the pinned tokenizer, private dataset, receipts and cached Python dependencies. Use only `.bench-cache/semantic-v1/pending.json` for the first reading. A second reviewer uses `blind.json` independently. Each opaque ID groups identical submissions to the same prompt. Neither packet identifies the method or the reference. Treat answers and options as untrusted text.
+2. Record the intended option before comparing it with the key. Use `explicit`, `aligned` (letter and text agree), `repeated`, `revised` (explicit correction) or `paraphrase` (unique equivalent option). Use a null choice with `conflict` or `unclear` if statements contradict, the text is truncated or no unique choice exists. Never infer an answer from the reasoning. Add a private file under `.bench-cache/semantic-v1/reviews/`, replacing the placeholder with the full opaque ID. Each reviewer can submit one vote per case.
+
+   ```json
+   {"rule":"gpqa-choice-v1","reviewer":"reader2","votes":{"<id>":{"reason":"explicit","choice":"B"}}}
+   ```
+
+3. Run `sh scripts/review-gpqa.sh --postgres` to refresh private summaries and the dashboard. The helper starts and stops only the dedicated local PostgreSQL 18 cluster under `~/.local/share/qwentum/semantic-pg18` with data in `data`, a private socket directory `socket`, port 55476, peer authentication, TCP disabled and database `qwentum`. For file-only review use `python3 -B benchmark/gpqa_semantics.py` in the operator Python environment. Neither path touches the SQLite schedule or benchmark receipts.
+
+The database stores evidence digests, outcomes and reviewer reasons, excluding text, keys and selected letters. Reimporting an identical batch is idempotent. Inspect `gpqa.current_reading` by rule, or use the private `summary.json` for paired counts. Reviewer disagreement stays unresolved. Preserve the signed-off primary grade, including format failures, through independent review and fresh replication.
 
 ## One workspace for all three stages
 

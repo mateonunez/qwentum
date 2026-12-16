@@ -4,6 +4,8 @@ import { join } from 'node:path'
 import { homedir } from 'node:os'
 import { shortPlan, emptyDraft, validDraft, validNomination, selectionBoard, comparePanel, longDraft } from '../src/home/cohort.js'
 import { linkedPanel } from '../src/home/divergence.js'
+import { localChoice, referenceLetter } from './gpqaChoice.js'
+import { localReadings } from './gpqaReadings.js'
 import { udOverview } from './udStudy.js'
 import { researchInbox, confirmationPool, localConfirmation } from './researchInbox.js'
 import { changeSchedule, scheduleView } from './runSchedules.js'
@@ -210,7 +212,7 @@ export function longRepeat(ids, limit) {
 }
 
 const repeatCache = new Map()
-async function scanCompleted(dir, plan, live, row) {
+async function scanCompleted(dir, plan, live, row, reviewed) {
   const key = JSON.stringify([dir, plan.digest, live.protocol, row.index, row.tag])
   if (!repeatCache.has(key)) {
     const data = await json(join(dir, String(row.index), 'reasoning.json'))
@@ -238,9 +240,16 @@ async function scanCompleted(dir, plan, live, row) {
       scan.route = take ? divergence.edited : divergence.reference
       scan.decisionIndex = index
     }
-    repeatCache.set(key, scan)
+    if (plan.registry === shortPlan.registry && sha.test(data.turns[0].promptHash)) {
+      const choice = await localChoice(row, tokenIds).catch(() => null)
+      if (choice) scan.modelChoice = choice
+    }
+    repeatCache.set(key, { scan, sequenceHash })
   }
-  Object.assign(row, repeatCache.get(key))
+  const { scan, sequenceHash } = repeatCache.get(key)
+  Object.assign(row, scan)
+  const reading = reviewed?.(row, sequenceHash)
+  if (reading) row.reading = reading
 }
 
 // Only report counts of covered pairs. Never return the observed alternatives or answer keys.
@@ -493,7 +502,7 @@ export async function publishGroup(root, data, board) {
   return plan
 }
 
-async function snapshot(root, digest) {
+async function snapshot(root, digest, display = false) {
   check(typeof digest === 'string' && sha.test(digest))
   const candidate = await optional(join(rounds(root),'runs',digest,'plan.json'))
   if ([11,12].includes(candidate?.version)) {
@@ -537,9 +546,10 @@ async function snapshot(root, digest) {
     }
   }
   if (plan.capture && plan.lanes[0].suite.startsWith('gpqa-')) {
+    const reviewed = display ? await localReadings(root, digest).catch(() => undefined) : undefined
     for (const row of live.rows) {
       // A missing private trace leaves this separate diagnostic unmeasured.
-      await scanCompleted(dir, plan, live, row).catch(() => {})
+      await scanCompleted(dir, plan, live, row, reviewed).catch(() => {})
     }
   }
   if (digest === future.digest) live.coverage = await passiveCoverage(dir, live).catch(() => null)
@@ -742,7 +752,7 @@ export function benchDashboard(root, services = { inspect, start, nativeCheck })
       const route = /^\/bench\/([a-f0-9]{64})(?:\/turns\/(0|[1-9]\d{0,3}))?$/.exec(url)
       if (route && req.method === 'GET') {
         const [, digest, index] = route
-        const { dir, plan, live } = await get(root, digest)
+        const { dir, plan, live } = await get(root, digest, !gpqa && index == null)
         if (index == null) {
           const showInstall = !gpqa && !live && [baseline.digest, pilot.digest].includes(digest)
           const installation = showInstall
@@ -760,7 +770,13 @@ export function benchDashboard(root, services = { inspect, start, nativeCheck })
         }
         check(live)
         if (gpqa) return send(await gpqaTrace({ dir, plan, live }, +index))
-        return send(checkedTurns(plan, live, +index, await json(join(dir, index, 'reasoning.json'))))
+        const trace = checkedTurns(plan, live, +index, await json(join(dir, index, 'reasoning.json')))
+        const row = live.rows.find(r => r.index === +index)
+        if (row?.gpqaStatus && plan.registry === shortPlan.registry && trace.turns.length === 1) {
+          const key = await json(join(root, '.bench-cache/unified-answers.json')).catch(() => null)
+          trace.turns[0].referenceLetter = referenceLetter(row, key)
+        }
+        return send(trace)
       }
       check(req.method === 'POST')
       const data = await body(req)

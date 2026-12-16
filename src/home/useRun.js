@@ -15,10 +15,12 @@ export function useRun(plan) {
     async function read() {
       if (reading || req.signal.aborted) return
       reading = true
+      let delay = 5000
       try {
         const { live, pending, failed, other, gpqaWorker, installation } = await localRead('bench/' + digest, req.signal)
         if (req.signal.aborted) return
         const feed = fresh(live, digest)
+        if (plan.version === 12 && feed?.state === 'running') delay = 1000
         if (live && !feed) throw Error('Run identity mismatch')
         set({ digest, feed, pending, failed, other, gpqaWorker, installation, loaded: true })
         requested((prev) =>
@@ -37,7 +39,7 @@ export function useRun(plan) {
         }))
       } finally {
         reading = false
-        if (!req.signal.aborted) timer = setTimeout(read, document.hidden ? 30000 : 5000)
+        if (!req.signal.aborted) timer = setTimeout(read, document.hidden ? 30000 : delay)
       }
     }
     function resume() {
@@ -53,7 +55,7 @@ export function useRun(plan) {
       clearTimeout(timer)
       document.removeEventListener('visibilitychange', resume)
     }
-  }, [digest, cycle])
+  }, [digest, cycle, plan?.version])
   const refresh = (pause) => {
     requested({ pause, at: Date.now() })
     update((c) => c + 1)

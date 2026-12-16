@@ -415,6 +415,25 @@
 }
 .rrReading .rrLimits b { font: 500 12px var(--mono); color: var(--plot-ink); white-space: nowrap; }
 .rrReading .bxEmptyTrace { background: #0d1017; }
+.rrReading .bxEmptyTrace:has(+ .bxLastTrace) {
+  min-height: 0;
+  flex: none;
+  flex-direction: row;
+  padding: 10px;
+  font-size: 13px;
+  text-align: left;
+  background: transparent;
+}
+.rrReading .bxLastTrace {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  border-top: 1px solid var(--edge);
+  padding-top: 12px;
+}
+.rrReading .bxLastTrace pre { width: 100%; }
+.rrReading .bxLastTrace button { white-space: normal; }
 .rrQuestions .rrFollow[aria-pressed=false] { color: var(--lilac); border-color: currentColor; }
 .rrQuestions .rrFollow svg { width: 15px; height: 15px; }
 .hmHome .rrReading .rrGrid { max-height: 340px; }
@@ -513,4 +532,71 @@
   .rrReading .bxReason .hmState { max-width: calc(100% - 148px); }
   .hmHome .rrReading .rrFacts { gap: 7px; }
   .hmHome .rrReading .qlDial { width: 68px; }
+}
+
+.rrModes {
+  display: inline-flex;
+  border: 1px solid var(--edge);
+  background: var(--panel);
+  border-radius: 9px;
+  padding: 3px;
+  gap: 2px;
+}
+.rrModes button {
+  padding: 6px 10px;
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 6px;
+}
+.rrModes button:hover { color: var(--plot-ink); }
+.rrModes button[aria-pressed=true] { color: var(--lime); background: var(--plot-positive); }
+.rrModes button:focus-visible { outline: 2px solid var(--lime); }
+.rrGrid .rrLetter { color: inherit; font: 600 14px var(--mono); }
+.rrReading .rrGrid button[aria-pressed=true] { outline: 2px solid var(--lime); outline-offset: -2px; }
+.bxAnswer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--panel);
+  margin: 0 0 12px;
+  padding: 10px 0;
+  color: var(--soft);
+  font-size: 12px;
+}
+.bxAnswer > div {
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.bxAnswer > div + div { border-left: 1px solid var(--edge); }
+.bxAnswer dd { margin: 0; color: var(--plot-ink); font-weight: 500; }
+.bxAnswer > div.bxReviewed {
+  grid-column: 1 / -1;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-left: none;
+  border-top: 1px solid var(--edge);
+}
+.bxReviewed dd:last-child { color: var(--soft); font-weight: 400; }
+.bxAnswer b {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  color: var(--lime);
+  background: var(--plot-positive);
+  font: 600 19px var(--mono);
+}
+.bxAnswer[data-grade=wrong] > div:first-child b {
+  color: var(--plot-red);
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+@container (max-width: 390px) {
+  .bxAnswer > div { flex-direction: column; align-items: flex-start; }
 }

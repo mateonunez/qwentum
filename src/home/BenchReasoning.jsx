@@ -16,15 +16,62 @@ import { Dial } from '../ReasoningLive'
 import { duration } from '../unifiedView.js'
 import useLocal from './useLocal'
 import { arm, runStatus } from './benchWorkspace.js'
-import { readTrace, nextFlag } from './benchTrace.js'
+import { readTrace, nextFlag, previousTrace } from './benchTrace.js'
 import './benchTrace.css'
 
-function TurnReader({ lang: { t, fmt }, plan, feed, row, active, trace, single, followingTrial, stay, retry }) {
+function FinalAnswer({ t, row, expected }) {
+  if (!row.gpqaStatus) return null
+  const review = row.gpqaStatus === 'invalid' ? row.reading : null
+  const verdict = {
+    correct: t('Scelta corretta', 'Correct choice'),
+    wrong: t('Scelta errata', 'Wrong choice'),
+    conflict: t('Risposte contraddittorie', 'Conflicting answers'),
+    unclear: t('Scelta ambigua', 'Ambiguous choice'),
+    disagreement: t('Disaccordo tra revisori', 'Reviewers disagree'),
+  }[review?.result]
+  const mismatch = row.modelChoice && expected && (row.modelChoice === expected) !== (row.gpqaStatus === 'correct')
+  const missing = row.gpqaStatus === 'unfinished' ? t('Limite raggiunto', 'Token limit reached')
+    : row.gpqaStatus === 'invalid' ? t('Formato non valido', 'Invalid format')
+    : t('Non disponibile', 'Unavailable')
+  if (mismatch) return <p role="alert">{t('Risposta e valutazione discordanti. Verifica necessaria.',
+    'Answer and grade disagree. Review required.')}</p>
+  return <dl className="bxAnswer" data-grade={row.gpqaStatus}>
+    <div>
+      <dt>{t('Risposta del modello', 'Model answer')}</dt>
+      <dd>{row.modelChoice ? <b>{row.modelChoice}</b> : missing}</dd>
+    </div>
+    <div>
+      <dt>{t('Risposta corretta', 'Correct answer')}</dt>
+      <dd>{expected ? <b>{expected}</b> : t('Non ancora confermata', 'Not confirmed yet')}</dd>
+    </div>
+    {verdict && <div className="bxReviewed">
+      <dt>{t('Lettura semantica', 'Semantic reading')}</dt>
+      <dd>{review.choice && <strong>{review.choice} · </strong>}{verdict}</dd>
+      <dd>{review.reviewers === 1 ? t('Una lettura', 'One review') :
+        t('Letture', 'Reviews') + ' · ' + review.reviewers} · {t('Voto invariato', 'Grade unchanged')}</dd>
+    </div>}
+  </dl>
+}
+
+function LastTrace({ t, plan, feed, row, onPick }) {
+  const trace = useLocal('bench/' + plan.digest + '/turns/' + row.index, row.tag)
+  const { items, state } = readTrace({ plan, feed, row, trace })
+  if (state !== 'ready' || !items[0]?.text) return null
+  return <section className="bxLastTrace">
+    <button className="hmBtn" type="button" onClick={() => onPick(row)}>
+      {t('Apri ultima conclusa', 'Open last completed')} · {row.id} · {arm(row.variant, t)} <ArrowUpRight />
+    </button>
+    <pre lang="en" tabIndex={0} aria-label={t('Traccia precedente', 'Previous trace')}>{items[0].text}</pre>
+  </section>
+}
+
+function TurnReader({ lang: { t, fmt }, plan, feed, row, active, trace, single, followingTrial, stay, retry, onPick }) {
   const [turn, pin] = useState(null)
   const paper = useRef(null)
   const { items, flags, state } = readTrace({ plan, feed, row, trace })
   const pos = turn == null || turn >= items.length ? items.length - 1 : turn
   const entry = items[pos]
+  const previous = single && followingTrial && previousTrace(plan, feed, row)
   const op = {
     run: t('Strumento', 'Tool call'),
     submit: t('Consegna', 'Submission'),
@@ -68,6 +115,10 @@ function TurnReader({ lang: { t, fmt }, plan, feed, row, active, trace, single, 
     if (entry && entry.action !== 'generating')
       return t('Nessun testo di ragionamento in questo turno.', 'No reasoning text this turn.')
     if (!active) return t('Nessuna traccia disponibile.', 'No trace available.')
+    if (single && plan.version === 12) return row.phase === 'starting'
+      ? t('Avvio della prova. In attesa del motore…', 'Starting trial. Waiting for the engine…')
+      : t('Generazione in corso. Il testo arriva ogni 128 token o a fine risposta.',
+          'Generating. Text arrives every 128 tokens or when the answer ends.')
     return row.phase === 'starting'
       ? t('Preparazione del modello…', 'Preparing the model…')
       : t('In attesa dei primi token…', 'Waiting for the first tokens…')
@@ -75,6 +126,8 @@ function TurnReader({ lang: { t, fmt }, plan, feed, row, active, trace, single, 
 
   return (
     <>
+      {row.gpqaStatus && <FinalAnswer t={t} row={row}
+        expected={state === 'ready' ? entry?.referenceLetter : undefined} />}
       <div className="bxTraceNav">
         {entry && (
           <>
@@ -209,12 +262,15 @@ function TurnReader({ lang: { t, fmt }, plan, feed, row, active, trace, single, 
       >
         {entry.text}
       </pre> : (
+        <>
         <div className="bxEmptyTrace" role="status">
           <AudioLines aria-hidden="true" />
           <p>{emptyMessage()}</p>
           {state === 'unavailable' && plan.capture &&
             <button type="button" className="hmBtn" onClick={retry}><RefreshCw />{t('Riprova', 'Retry')}</button>}
         </div>
+        {previous && state !== 'unavailable' && <LastTrace key={previous.tag} {...{t, plan, feed, onPick}} row={previous} />}
+        </>
       )}
     </>
   )
@@ -336,7 +392,7 @@ export default function Reasoning({
           </div>}
           <div className="bxTraceBody">
             <TurnReader key={plan.digest + '-' + selected.index + '-' + row.tag} {...{ lang, plan, feed, row, active, trace }}
-              single={cell && gpqa} followingTrial={following} stay={() => onPick(selected)} retry={() => retry(n => n + 1)} />
+              single={cell && gpqa} followingTrial={following} onPick={onPick} stay={() => onPick(selected)} retry={() => retry(n => n + 1)} />
             <div className="bxStats">
               {!cell && <strong>{t('Prova', 'Trial')}</strong>}
               {!cell && <span>

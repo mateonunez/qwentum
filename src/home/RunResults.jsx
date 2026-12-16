@@ -422,7 +422,7 @@ function PilotList({ matrix: { cells, current }, states, lang: { t, fmt }, onPic
   )
 }
 
-function Matrix({ matrix: { lane, groups, current }, states, lang: { t, fmt }, onPick, names }) {
+function Matrix({ letters, matrix: { lane, groups, current }, states, lang: { t, fmt }, onPick, names }) {
   const gpqa = lane.suite.startsWith('gpqa-')
   const frame = useRef(null)
   const selected = useSelection(current.job.variant + '/' + current.job.index, groups.length)
@@ -487,7 +487,9 @@ function Matrix({ matrix: { lane, groups, current }, states, lang: { t, fmt }, o
                   const [mark, color] = states[state]
                   const detail = [
                     outcome(cell, states, t),
-                    cell.graded && percent(fmt, row.reward),
+                    gpqa && cell.graded && row.modelChoice
+                      ? t('Risposta ', 'Answer ') + row.modelChoice
+                      : cell.graded && percent(fmt, row.reward),
                     Number.isFinite(row?.generated) && fmt(row.generated) + t(' token', ' tokens'),
                     Number.isFinite(row?.wall) && duration(row.wall),
                   ]
@@ -508,7 +510,9 @@ function Matrix({ matrix: { lane, groups, current }, states, lang: { t, fmt }, o
                         onKeyDown={(e) => move(e, i, j)}
                         className={color}
                       >
-                        <Mark state={state} mark={mark} />
+                        {letters && gpqa && cell.graded && row.modelChoice
+                          ? <b className="rrLetter">{row.modelChoice}</b>
+                          : <Mark state={state} mark={mark} />}
                         {cell.graded && row.end !== 'submitted' && row.end !== state && (
                           <small>{states[row.end][0]}</small>
                         )}
@@ -534,6 +538,7 @@ export function RunQuestions(props) {
     following,
   } = props
   const [filter, setFilter] = useState({ query: '' })
+  const [letters, showLetters] = useState(false)
   const matrix = runMatrix(props)
   if (!matrix?.current) return null
   const { groups, current, overview, cells } = matrix
@@ -557,6 +562,12 @@ export function RunQuestions(props) {
           {t('Domanda per domanda', 'Question by question')}
         </h2>
         <div className="hmPills">
+          {!overview && current.job.suite.startsWith('gpqa-') && cells.some(c => c.graded && c.row.modelChoice) && (
+            <div className="rrModes" role="group" aria-label={t('Mostra nella griglia', 'Show in grid')}>
+              <button type="button" aria-pressed={!letters} onClick={() => showLetters(false)}>{t('Esiti', 'Outcomes')}</button>
+              <button type="button" aria-pressed={letters} onClick={() => showLetters(true)}>{t('Risposte', 'Answers')}</button>
+            </div>
+          )}
           {!overview && (groups.length > 8 || query) ? (
             <label className="hmSearch">
               <Search />
@@ -601,7 +612,7 @@ export function RunQuestions(props) {
           ) : (
             <>
               {visible.length ? (
-                <Matrix {...props} matrix={{ ...matrix, groups: visible }} states={states} />
+                <Matrix {...props} letters={letters} matrix={{ ...matrix, groups: visible }} states={states} />
               ) : (
                 <button className="hmBtn" onClick={() => search('')}>
                   {t('Nessuna versione. Reimposta ricerca', 'No versions. Clear search')}
@@ -692,7 +703,11 @@ export function RunRanking(props) {
   const paired = !overview && rows.length > 1
   const graded = rows.some((r) => r.graded)
   const gpqa = paired && lane.suite.startsWith('gpqa-')
+  const showReadings = gpqa && rows.some(r => r.reading?.reviewed)
   if (gpqa) Object.assign(fieldsByKey, {
+    semantic: [t('Semantica', 'Semantic'), t(
+      'Scelte corrette includendo le risposte fuori formato interpretate. Le incomplete restano nel totale.',
+      'Correct choices including reviewed format failures. Unfinished answers remain in the total.')],
     solved: [t('Corrette','Correct'), t('Risposte corrette rispetto a tutte le domande confrontate.', 'Correct answers out of all compared questions.')],
     score: [t('Accuratezza','Accuracy'), t('Quota di risposte corrette. Lo scarto è in punti percentuali rispetto a Originale.', 'Share of correct answers. The difference is in percentage points vs Original.')],
     failed: [t('Errate','Wrong'), t('Risposte valide che scelgono una lettera errata.', 'Valid answers choosing the wrong option.')],
@@ -718,6 +733,7 @@ export function RunRanking(props) {
     'active',
     'wall',
   ]
+  if (showReadings) cols.splice(cols.indexOf('solved') + 1, 0, 'semantic')
   const change = byBudget ? 'variant' : 'cap'
   const choices = byBudget ? plan.variants : lane.caps
   const describe = (g) => (overview ? suiteLabel(g.suite, t) : byBudget ? fmt(g.cap) : arm(g.variant, t))
@@ -725,6 +741,14 @@ export function RunRanking(props) {
   const added = matrix.supplement && rows.find(r => r.group.variant === matrix.supplement.variant)
   function metric(r, key) {
     if (props.missingResults && !r.graded) return '—'
+    if (key === 'semantic') {
+      const { correct, pending, conflicts } = r.reading
+      return <>
+        {pending ? '—' : correct + '/' + shared}
+        {pending > 0 && <small>{pending} {t('da leggere', 'pending')}</small>}
+        {conflicts > 0 && <small>{conflicts} {t('in dubbio', 'unclear')}</small>}
+      </>
+    }
     const pair = evidence.get(r.group.key)
     const changes = pair?.changes[key]
     if (!changes?.length) return value(r, key, fmt, shared ? baseline : null, pair)
@@ -828,6 +852,12 @@ export function RunRanking(props) {
           {metrics}
         </button>
       </div>
+      {showReadings && (
+        <p className="rrSensitivity">{t(
+          'La classifica segue il voto originale. «Semantica» include le scelte leggibili fuori formato. Le risposte dubbie restano senza credito. La revisione è esplorativa.',
+          'Ranking uses the original grade. Semantic includes interpretable format failures. Unclear answers earn no credit. This review is exploratory.',
+        )}</p>
+      )}
       {added && baseline && shared > 0 && (
         <div className="rrSupplement">
           <b>{added.group.variant} · {added.solved}/{shared}</b>
