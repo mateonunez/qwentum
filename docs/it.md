@@ -23,6 +23,8 @@ npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 
 [Panoramica](http://127.0.0.1:5173/#home/live/it) mostra le tre fasi. Una copia pulita consente di esplorare il piano. Sul Mac configurato, le ricevute private abilitano la selezione delle versioni. **Programma** autorizza un singolo avvio GPQA dopo conferma. **Prenota** salva solo gli orari per il piano ufficiale da 128K.
 
+**[Giorno zero](it/gruppi-gpqa.md#giorno-zero)** usa le stesse 15 versioni a 37 strati Metal su Breve ed Esteso. Il [censimento](../benchmark/gpqa-archive-v1.json) conserva la copertura precedente. Ogni avvio richiede un’autorizzazione separata.
+
 [![Panoramica in inglese con gli orari delle prove simulati](assets/schedule-overview.png)](it/guida-visiva.md)
 
 *Esempio sintetico in inglese. Gli orari simulano una programmazione privata. Nessuna prova reale è documentata nell’immagine.*

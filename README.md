@@ -44,6 +44,8 @@ Open [Home](http://127.0.0.1:5173/#home/live/en). Keep the development server on
 
 [Overview](http://127.0.0.1:5173/#home/live/en) connects three stages. The current GPQA workflow uses Qwen4 Unsloth UD-IQ3_XXS with llama.cpp on Apple Silicon. A prepared [operator environment](docs/benchmarks.md) supplies the model, private inputs and verified local receipts.
 
+**[Day Zero](docs/grouped-gpqa.md#day-zero)** compares the same 15 versions at 37 of 42 layers on Metal. Short has 165 planned trials and Long has 300. Both start empty. The [archive](benchmark/gpqa-archive-v1.json) keeps the 31-layer measurements and the separate 37-layer pilot. The panels reuse exposed questions, so a gain still needs independent validation.
+
 | Stage | What to decide | Size |
 | --- | --- | --- |
 | **GPQA Short** | Which registered candidates merit further testing against Original and their controls? | 11 questions × 1,024 generated tokens per answer |

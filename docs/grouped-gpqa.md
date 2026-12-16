@@ -2,6 +2,16 @@
 
 [Italiano](it/gruppi-gpqa.md) · [Overview](http://127.0.0.1:5173/#home/live/en) · [Operator setup](benchmarks.md) · [Methods](METHODS.md)
 
+## Day Zero
+
+Open [Short r2](http://127.0.0.1:5173/#home/ud-round-short/r2/plan/en) or [Long r2](http://127.0.0.1:5173/#home/ud-round-long/r2/plan/en). The [manifest](../benchmark/ud-day-zero-v1.json) defines a full comparison. Both stages include Original, 12 candidates and the H29-M and H37-M controls. Short plans 15 × 11 = 165 trials at 1,024 tokens. Long plans 15 × 20 = 300 trials at 4,096 tokens on different questions. The 12 manual Long picks allow a check for candidates the Short filter would miss. No previous qualification carries over.
+
+Qwen4 Unsloth UD-IQ3_XXS runs on llama.cpp b13267 with 37 of 42 layers on Metal. Context 6,144, batch 512, microbatch 128, seed 74112, temperature 1, top-k 20 and top-p 0.95. Version order rotates per question. The audit checks the actual configuration in the logs. After each question it verifies P119’s first divergence and complete selected sequence against Original and H16.3. It also checks the H39, H39.1 and mask prefixes through the first close of the respective parent. All comparisons use streams from that same round.
+
+Search the [72-version census](../benchmark/gpqa-archive-v1.json) by ID in [Archive](http://127.0.0.1:5173/#archivio/en). On Compact, 67 versions finished Short, 43 finished Long and H4-D stopped at 2/20. Ten IDs also appear in the Unsloth registry. Of the 57 other Compact versions, 40 have development rows without a runnable contract, H7.2-D66 duplicates Original, Timer and H10 require routing and 14 need an adapter or recalibration. P106 is a separate diagnostic readout.
+
+The 31-layer comparison covers 209 Short and 340 Long grades. The 248-trial series includes the earlier 124 grades once. The 37-layer pilot adds 60 separate Long grades. On 20 matched questions, P119 went from 9 to 5 correct, Original from 6 to 5 and H16.3 from 8 to 7. These observations motivate a new matched comparison. These questions have been exposed and any advantage needs independent validation.
+
 ## One workspace for all three stages
 
 Start at [Overview](http://127.0.0.1:5173/#home/live/en). A fresh checkout previews Short, Long and the official task plan. For an example with recorded answers, open [H16.1 on E30](http://127.0.0.1:5173/#home/short/E30/H16.1/en) from the Compact archive. The steps below require the operator Mac.
@@ -42,25 +52,26 @@ The first [Short](http://127.0.0.1:5173/#home/ud-round-short/r1/en) rotates Orig
 
 ## 2. Choose one Long group
 
-[Long → Plan](http://127.0.0.1:5173/#home/ud-round-long/plan/en) pairs each method with its own Original, including [the prior campaign](http://127.0.0.1:5173/#home/ud-all/en) and [Future with P119](http://127.0.0.1:5173/#home/ud-future-short/en). Reused scores count once. The historical Long column never fills a new Long cell. Historical duration sums only selected arms with a complete prior panel. The page lists any missing timings separately.
+[Long → Plan](http://127.0.0.1:5173/#home/ud-round-long/plan/en) shows measurements from the current cycle. The 31-layer comparisons remain in the [first round](http://127.0.0.1:5173/#home/ud-round-long/r1/en) and [Future](http://127.0.0.1:5173/#home/ud-future-short/en).
 
-- Default to complete Short comparisons with a net gain of at least one correct answer, no correct lost, no new wrong or invalid answer and clear loop checks. A recovery from unfinished or invalid is different from correcting a wrong answer.
-- Add or remove registered methods. Filter by **Manual picks** to inspect exceptions to the rule at selection time. Expand a Short decision to see fixes, recoveries and the changes per question. H39 and H39.1 carry their parent and masking control. Use **Use qualified only** to reset to the rule and **Save selection** to persist on the operator Mac. A stale selection must be refreshed.
-- [Long](http://127.0.0.1:5173/#home/ud-round-long/en) uses 20 different questions at 4,096 tokens per version. The first Short must finish before Long can start. Later Short rounds can provide new evidence without replacing that receipt. The worker revalidates the old panels and new receipts, then freezes a new group at launch. Approval covers exactly that digest. The earlier P112 and P119 schedules remain separate.
+- The Short filter selects complete comparisons with a net gain of at least one correct answer, no correct lost, no new wrong or invalid answer and clear loop checks. A recovery from unfinished or invalid is different from correcting a wrong answer.
+- Add or remove registered methods. Filter by **Manual picks** to inspect exceptions to the rule at selection time. Expand a Short decision to see fixes, recoveries and the changes per question. H39 and H39.1 carry their parent and masking control. Use **Use qualified only** to reset to the rule and **Save new round** to persist on the operator Mac. A stale selection must be refreshed.
+- Each 37-layer Long requires the exact Short revision and digest recorded in its plan. Completion of Short permits a Long check. A separate approval is required to start it.
 
 ### Operator checks
 
 For an immediate GPQA start, open **Check and start**. Review the reference, candidates and required controls. **Variants and technical details** shows the settings and plan digest. Enter the local pause time, check the group and confirm the remaining trials. This check expires after two minutes and binds the plan, protocol, adapter, session and cutoff.
 
-Use the prepared Python environment on the operator Mac. The commands below inspect the plans without starting inference. Long inspection requires a completed Short. If missing, build the private readout once with the pinned header directory via `--headers`.
+On the prepared Mac, compile the bridges with the verified headers. The second command saves only the two private plans and refuses to replace a different revision. The remaining checks do not load a model. Until Short is complete, Long reports `approval: null` and the required digest under `blockedBy`.
 
 ```sh
-python3 -B benchmark/ud_round.py --panel short
-python3 -B benchmark/ud_group.py --panel long --revision 1
-python3 -B benchmark/ud_official_context.py
+python3 -B benchmark/ud_metal37.py --headers "$LLAMA_HEADERS"
+python3 -B benchmark/ud_group.py --prepare-day-zero
+python3 -B benchmark/ud_group.py --panel short --revision 2
+python3 -B benchmark/ud_group.py --panel long --revision 2
 ```
 
-For a saved second Short round, inspect with `python3 -B benchmark/ud_group.py --panel short --revision 2`. Use the same entry point for inspection and launch. Only after explicit approval of the chosen panel, pass its printed `approval` to `--approve` with `--deadline` in future Unix seconds. Inspect the active session before a restart. Supply the previous `--resume-session` only for an eligible interruption. Preserve the shared lock, AC and battery checks, storage, memory and loop stops. A pause is ungraded. Saving a selection never starts a worker.
+Use the same entry point for inspection and launch. Only after explicit approval of the chosen panel, pass its printed `approval` to `--approve` with `--deadline` in future Unix seconds. Inspect the active session before a restart. Supply the previous `--resume-session` only for an eligible interruption. Preserve the shared lock, AC and battery checks, storage, memory and loop stops. A pause is ungraded. Saving a selection never starts a worker.
 
 ## 3. Review before transfer
 

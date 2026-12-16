@@ -23,6 +23,8 @@ npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 
 [Overview](http://127.0.0.1:5173/#home/live/en) shows the three stages. A fresh checkout previews the plan. On a prepared Mac, verified private results enable roster edits. **Schedule** authorizes one GPQA start after confirmation. **Reserve** only saves the time window for the 128K official plan.
 
+**[Day Zero](grouped-gpqa.md#day-zero)** uses the same 15 versions at 37 Metal layers on Short and Long. The [census](../benchmark/gpqa-archive-v1.json) records coverage before the reset. Neither a plan nor an archived result authorizes a start.
+
 [![English Home overview with simulated scheduling windows](assets/schedule-overview.png)](walkthrough.md)
 
 *Synthetic example of the private scheduler. The times illustrate the interface and provide no evidence of an actual run.*

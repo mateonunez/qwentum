@@ -2,6 +2,16 @@
 
 [English](../grouped-gpqa.md) · [Panoramica](http://127.0.0.1:5173/#home/live/it) · [Ambiente locale](benchmark.md) · [Metodi](metodi.md)
 
+## Giorno zero
+
+Apri [Breve r2](http://127.0.0.1:5173/#home/ud-round-short/r2/plan/it) o [Esteso r2](http://127.0.0.1:5173/#home/ud-round-long/r2/plan/it). Il [manifesto](../../benchmark/ud-day-zero-v1.json) definisce un confronto completo. Entrambe le fasi includono Originale, 12 candidate e i controlli H29-M e H37-M. Breve prevede 15 × 11 = 165 prove a 1.024 token. Esteso prevede 15 × 20 = 300 prove a 4.096 token su domande diverse. Le 12 scelte di Esteso sono manuali per misurare anche le possibili esclusioni errate del filtro di Breve. Nessuna qualifica viene ereditata.
+
+Qwen4 Unsloth UD-IQ3_XXS usa llama.cpp b13267 con 37 strati su 42 su Metal. Contesto 6.144, batch 512, microbatch 128, seme 74112, temperatura 1, top-k 20 e top-p 0,95. L’ordine delle versioni ruota per domanda. Il controllo verifica la configurazione effettiva nei log. Dopo ogni domanda confronta P119 con la prima divergenza e l’intera sequenza di Originale o H16.3. Verifica anche il prefisso di H39, H39.1 e dei controlli fino alla prima chiusura del rispettivo modello di partenza. Usa solo sequenze prodotte nello stesso giro.
+
+Nell’[Archivio](http://127.0.0.1:5173/#archivio/it) cerca un codice nel [censimento di 72 versioni](../../benchmark/gpqa-archive-v1.json). Su Compact, 67 versioni hanno completato Breve, 43 hanno completato Esteso e H4-D si è fermata a 2/20. Dieci identificativi ricompaiono nel registro Unsloth. Delle altre 57 versioni Compact, 40 hanno una riga di sviluppo senza contratto di esecuzione, H7.2-D66 replica Originale, Timer e H10 richiedono un criterio di instradamento e 14 richiedono un adattatore o una nuova calibrazione. P106 è una lettura diagnostica separata.
+
+Il confronto a 31 strati comprende 209 risposte brevi e 340 estese, contando una volta sola le 124 risposte riutilizzate nella serie da 248. Il pilot a 37 strati aggiunge 60 risposte estese separate. Su 20 domande comuni P119 passa da 9 a 5 corrette, Originale da 6 a 5 e H16.3 da 8 a 7. Le differenze osservate motivano la ripetizione alle stesse condizioni. Le domande sono già note e serviranno dati indipendenti per confermare un eventuale vantaggio.
+
 ## Un’unica interfaccia per le tre fasi
 
 Parti da [Panoramica](http://127.0.0.1:5173/#home/live/it). Una copia pulita mostra l’anteprima di Breve, Esteso e del piano ufficiale. Per vedere risposte già registrate apri [H16.1 sulla domanda E30](http://127.0.0.1:5173/#home/short/E30/H16.1/it) nell’archivio Compact. Per le operazioni seguenti serve il Mac dell’operatore.
@@ -42,25 +52,26 @@ Il primo [Breve](http://127.0.0.1:5173/#home/ud-round-short/r1/it) alterna Origi
 
 ## 2. Crea un solo gruppo Esteso
 
-[Esteso → Piano](http://127.0.0.1:5173/#home/ud-round-long/plan/it) confronta ogni metodo con l’Originale della propria sessione, inclusi [il confronto precedente](http://127.0.0.1:5173/#home/ud-all/it) e [Future con P119](http://127.0.0.1:5173/#home/ud-future-short/it). Ogni misura riutilizzata conta una volta. La colonna Esteso precedente resta separata dalle nuove prove. La durata storica somma solo le versioni selezionate con un gruppo precedente completo. I tempi mancanti sono indicati a parte.
+[Esteso → Piano](http://127.0.0.1:5173/#home/ud-round-long/plan/it) mostra le misure del ciclo corrente. I confronti a 31 strati restano disponibili nel [primo giro](http://127.0.0.1:5173/#home/ud-round-long/r1/it) e in [Future](http://127.0.0.1:5173/#home/ud-future-short/it).
 
-- Entrano di default i confronti completi con almeno una corretta netta in più, tutte le corrette conservate, nessuna nuova risposta errata o invalida e controlli superati sui cicli. Teniamo separata la correzione di un errore dal recupero di una risposta incompleta o invalida.
-- Puoi aggiungere o rimuovere metodi registrati. Il filtro **Scelte manuali** mostra le eccezioni alla regola al momento della selezione. Apri un esito di Breve per vedere errori risolti, recuperi e variazioni per domanda. H39 e H39.1 portano con sé la variante di partenza e il controllo che maschera la seconda chiusura. **Usa solo qualificate** ripristina la regola e **Salva selezione** memorizza la scelta sul Mac. Se cambia la selezione in un’altra finestra occorre aggiornarla.
-- [Esteso](http://127.0.0.1:5173/#home/ud-round-long/it) usa 20 domande diverse con 4.096 token per versione. Prima serve completare il primo Breve. I giri successivi aggiungono evidenze e conservano la ricevuta iniziale. All’avvio il processo ricontrolla i risultati precedenti e le nuove ricevute, poi fissa il gruppo. L’approvazione vale per quella specifica impronta. I vecchi piani P112 e P119 restano separati.
+- Il filtro di Breve seleziona i confronti completi con almeno una corretta netta in più, tutte le corrette conservate, nessuna nuova risposta errata o invalida e controlli superati sui cicli. Teniamo separata la correzione di un errore dal recupero di una risposta incompleta o invalida.
+- Puoi aggiungere o rimuovere metodi registrati. Il filtro **Scelte manuali** mostra le eccezioni alla regola al momento della selezione. Apri un esito di Breve per vedere errori risolti, recuperi e variazioni per domanda. H39 e H39.1 portano con sé la variante di partenza e il controllo che maschera la seconda chiusura. **Usa solo qualificate** ripristina la regola e **Salva nuovo giro** memorizza la scelta sul Mac. Se cambia la selezione in un’altra finestra occorre aggiornarla.
+- Ogni Esteso a 37 strati richiede il Breve identificato dalla revisione e dall’impronta nel piano. Il completamento di Breve consente la verifica di Esteso. Il suo avvio richiede un’autorizzazione distinta.
 
 ### Controlli operativi
 
 Per avviare subito GPQA, apri **Verifica e avvia**. Controlla il riferimento, le candidate e i controlli necessari. **Varianti e dettagli tecnici** mostra le impostazioni e l’impronta del piano. Imposta l’ora locale di pausa, verifica il gruppo e conferma le prove rimanenti. Questa verifica scade dopo due minuti ed è legata a piano, protocollo, adattatore, sessione e scadenza.
 
-Con l’ambiente Python già predisposto sul Mac, i comandi seguenti controllano il piano senza avviare il modello. Il controllo di Esteso richiede Breve completo. Se manca il lettore locale, compilalo una volta passando la cartella degli header verificati con `--headers`.
+Sul Mac predisposto, compila i programmi con gli header già verificati. Il secondo comando salva soltanto i due piani privati e rifiuta di sovrascrivere una revisione diversa. I controlli successivi non caricano il modello. Prima del completamento di Breve, Esteso restituisce `approval: null` e l’impronta richiesta in `blockedBy`.
 
 ```sh
-python3 -B benchmark/ud_round.py --panel short
-python3 -B benchmark/ud_group.py --panel long --revision 1
-python3 -B benchmark/ud_official_context.py
+python3 -B benchmark/ud_metal37.py --headers "$LLAMA_HEADERS"
+python3 -B benchmark/ud_group.py --prepare-day-zero
+python3 -B benchmark/ud_group.py --panel short --revision 2
+python3 -B benchmark/ud_group.py --panel long --revision 2
 ```
 
-Per un secondo Breve salvato, usa `python3 -B benchmark/ud_group.py --panel short --revision 2`. Usa lo stesso programma per ispezione e avvio. Solo con autorizzazione esplicita per il gruppo scelto, passa il valore `approval` a `--approve` e una scadenza Unix futura in secondi a `--deadline`. Controlla la sessione prima di riprendere. Usa `--resume-session` con l’identificativo precedente solo per interruzioni recuperabili. Mantieni il blocco esclusivo e i controlli su alimentazione, batteria, spazio, memoria e cicli. Una pausa resta senza punteggio. Il salvataggio della selezione non avvia il modello.
+Usa lo stesso programma per ispezione e avvio. Solo con autorizzazione esplicita per il gruppo scelto, passa il valore `approval` a `--approve` e una scadenza Unix futura in secondi a `--deadline`. Controlla la sessione prima di riprendere. Usa `--resume-session` con l’identificativo precedente solo per interruzioni recuperabili. Mantieni il blocco esclusivo e i controlli su alimentazione, batteria, spazio, memoria e cicli. Una pausa resta senza punteggio. Il salvataggio della selezione non avvia il modello.
 
 ## 3. Valuta il passaggio agli ufficiali
 
