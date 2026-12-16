@@ -26,6 +26,7 @@ The [CLI](../scripts/scout.mjs) accepts a single UTF-8 JSON object on standard i
 node scripts/scout.mjs list
 node scripts/scout.mjs submit < "$private/proposal.json"
 node scripts/scout.mjs review < "$private/review.json"
+node scripts/scout.mjs assess < "$private/assessment.json"
 ```
 
 Keep inputs outside version control. The [validator](../server/researchInbox.js) rejects unknown fields, control characters, empty strings, outsize records and overwrites. Each bilingual value is an object with exactly two single-line strings, `en` and `it`, each at most 600 characters. Titles allow 90 and reference IDs allow 42, matching Home. Maximum document size is 16 KiB.
@@ -39,5 +40,7 @@ Keep inputs outside version control. The [validator](../server/researchInbox.js)
 | `title`, `mechanism`, `prediction`, `control`, `falsifier`, `cost` | Six bilingual values. Separate observed results, estimates and missing evidence. |
 
 A review has only `id`, `sourceDigest` from submission, `decision`, plus bilingual `reason` and `next`. Use `develop` for a testable idea, `isolate` for an ambiguous mechanism, `hold` for missing evidence or prerequisites and `reject` for a falsified revision. Only a matching `develop` review can prefill a local proposal. New hypotheses still require a separately reviewed implementation.
+
+Use `assess` only for an existing pending catalog or personal proposal. Supply the same five review fields with the exact catalog revision (or ID for an unversioned record) or `P-local-xxxxxxxx.v1`. Set `sourceDigest` to the canonical [identity](../src/home/gpqaRun.js) of the entire entry from `proposals` or `readProposals().items`. The CLI stores the note once per ID and digest. Only Decisions checks that the current source matches, locally in the browser. Confirm both digests under **Method and sources**. Unmatched notes stay in `list`. This cannot override a prior verdict or register a GPQA contract.
 
 Under `.bench-cache/research-inbox-v1`, private files are linked into place once. The CLI writes one proposal and at most one review per revision. SHA-256 prevents accidental mismatches. It cannot certify independent authorship, publication time or the scientific claim. A new review of a changed idea needs a new revision. See the [synthetic examples](../server/researchInbox.test.js) and [confirmation tests](screen/confirmation.test.js).

@@ -15,7 +15,7 @@ import { localRead } from '../unifiedView.js'
 import { futureLink } from '../../research/screen/futureProposals.js'
 import { ArchiveLink, WorkspaceNav } from './BenchNavigation.jsx'
 import { readProposals } from './intake.js'
-import { decisionBoard, reviewStates, visibleIdeas } from './decisionBoard.js'
+import { decisionBoard, matchAssessments, reviewStates, visibleIdeas } from './decisionBoard.js'
 import { admitted, addLink, stagePaths } from './stagePlan.js'
 import { useCohort } from './useCohort.js'
 import { decisionActivity } from './decisionEvidence.js'
@@ -41,6 +41,7 @@ function useInbox(watch) {
       let inbox
       try {
         if (import.meta.env.DEV) inbox = await localRead('bench/research-inbox', controller.signal)
+        if (inbox?.assessments) inbox.matches = await matchAssessments(inbox.assessments, browser?.items)
       } catch {
         inbox = { inboxError: true, poolError: true }
       }
@@ -217,7 +218,7 @@ function Research({ lang: { t }, selected, notes }) {
   const inspector = useRef(null)
   const sidebar = useRef(null)
   const [detail, showDetail] = useState(Boolean(selected))
-  const records = useMemo(() => decisionBoard(t, inbox?.items, browser?.items), [browser, inbox, t])
+  const records = useMemo(() => decisionBoard(t, inbox?.items, browser?.items, inbox?.matches), [browser, inbox, t])
   const list = decisionActivity(records,board,t)
   const items = visibleIdeas(list, query, filter)
   // A review can leave the pending filter while it is open. Keep the permalink

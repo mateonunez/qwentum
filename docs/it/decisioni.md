@@ -6,6 +6,8 @@
 
 ## Come leggere Decisioni
 
+Sul Mac di sviluppo, una [valutazione privata](../../research/SCOUT.md) può chiudere una proposta del catalogo o personale ancora da valutare. Decisioni controlla nel browser sia la revisione sia l’impronta dell’intera proposta. L’originale resta intatto. Una modifica richiede una nuova valutazione. Il sito pubblico non legge le decisioni private.
+
 Apri [P118](http://127.0.0.1:5173/#home/decisions/P118/it) in una copia pulita. Leggi **Prossimo passo**, poi espandi **Metodo e fonti** e confronta la previsione iniziale con il pilota di sviluppo. La scheda [Conferma](http://127.0.0.1:5173/#home/decisions/confirmation/it) valuta uno studio separato su domande nuove.
 
 **Ricerca e prove** riunisce le note in attesa di revisione, i contratti GPQA e i loro sviluppi. **Da valutare** comprende anche le proposte aperte del catalogo e le bozze locali. **Agente** mostra le proposte ricevute nella casella privata. **Esiti** mostra le proposte con misure collegate, inclusa la diagnostica di sviluppo. Verifica origine e revisione prima di interpretare lo stato.

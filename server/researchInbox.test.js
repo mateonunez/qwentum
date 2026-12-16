@@ -26,6 +26,23 @@ async function scratch(t) {
   return root
 }
 
+test('Catalog and personal assessments stay separate from submissions and reject altered identities', async t => {
+  const root = await scratch(t)
+  const a = { id: 'P085', sourceDigest: 'a'.repeat(64), decision: 'reject', reason: text, next: text }
+  for (const bad of [{ id: idea.id }, { id: '../P085' }, { decision: 'screen' }, { sourceDigest: 'b' }])
+    await assert.rejects(appendNote(root, 'assess', { ...a, ...bad }))
+  const { digest } = await appendNote(root, 'assess', a)
+  await assert.rejects(appendNote(root, 'assess', a), { code: 'EEXIST' })
+  await appendNote(root, 'assess', { ...a, id: 'P-local-aabbccdd.v1' })
+  const dir = join(root, '.bench-cache', 'research-inbox-v1')
+  await writeFile(join(dir, 'P085.' + 'b'.repeat(64) + '.assess.json'), JSON.stringify(a), { mode: 0o600 })
+  const { items, assessments, invalid } = await researchInbox(root)
+  assert.equal(invalid, 1)
+  assert.equal(assessments.length, 2)
+  assert.deepEqual(assessments.find(note => note.id === a.id), { ...a, digest })
+  assert.deepEqual(items, [])
+})
+
 test('Researcher and reviewer record linked revisions without assigning grades or authorizing runs', async (t) => {
   const root = await scratch(t)
   assert.deepEqual(await researchInbox(root), { items: [], invalid: 0 })

@@ -1,5 +1,6 @@
 import { proposals, decision, ceiling, verificationCost } from '../../research/screen/proposals.js'
 import { catalogueHref, citationHref, ref } from './intake.js'
+import { identity } from './gpqaRun.js'
 import plan from '../../benchmark/bench-ud-future-v1.json' with { type: 'json' }
 import transport from '../../research/screen/transport-result.json' with { type: 'json' }
 import atlas from '../../research/screen/sky-result.json' with { type: 'json' }
@@ -178,15 +179,39 @@ function fromLocal(p, t) {
   }
 }
 
+// Personal proposals stay in their browser. Bind a note only to the exact source we read.
+export async function matchAssessments(notes, local = []) {
+  const sources = new Map(proposals.map(p => [p.revision ?? p.id, p]))
+  for (const p of local) if (p.kind === 'hypothesis') sources.set(ref(p), p)
+  const matches = new Map()
+  for (const note of notes) {
+    const source = sources.get(note.id)
+    if (source && await identity(source) === note.sourceDigest) matches.set(source, note)
+  }
+  return matches
+}
+
 // A discovery status is a reading of its own record. No inference from other
 // revisions, adjacent entries or the absence of an agent report.
-export function decisionBoard(t, agents = [], local = []) {
-  const catalog = proposals.map((p) => fromCatalog(p, t)).reverse()
+export function decisionBoard(t, agents = [], local = [], matches = new Map()) {
+  function assessed(item, source) {
+    const review = matches.get(source)
+    if (!review || item.state !== 'pending') return item
+    return {
+      ...item,
+      state: review.decision,
+      digest: review.sourceDigest,
+      reviewDigest: review.digest,
+      finding: t(review.reason.it, review.reason.en),
+      next: t(review.next.it, review.next.en),
+    }
+  }
+  const catalog = proposals.map(p => assessed(fromCatalog(p, t), p)).reverse()
   return [
     ...agents
       .map((p) => fromAgent(p, t))
       .sort((a, b) => Number(b.state === 'pending') - Number(a.state === 'pending')),
-    ...local.filter((p) => p.kind === 'hypothesis').map((p) => fromLocal(p, t)),
+    ...local.filter(p => p.kind === 'hypothesis').map(p => assessed(fromLocal(p, t), p)),
     ...catalog.filter((x) => x.state === 'screen'),
     ...catalog.filter((x) => x.state !== 'screen'),
   ].map((item) => ({

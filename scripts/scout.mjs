@@ -6,11 +6,14 @@ const root = fileURLToPath(new URL('../', import.meta.url))
 const mode = process.argv[2]
 try {
   if (mode === 'list') {
-    const { items, invalid } = await researchInbox(root)
+    const { items, invalid, assessments = [] } = await researchInbox(root)
     console.log(
       JSON.stringify(
         {
           invalid,
+          assessments: assessments.map(({ id, sourceDigest, digest, decision }) => ({
+            id, sourceDigest, digest, decision,
+          })),
           items: items.map(({ id, digest, title, review }) => ({
             id,
             digest,
@@ -22,14 +25,14 @@ try {
         2,
       ),
     )
-  } else if (['submit', 'review'].includes(mode)) {
+  } else if (['submit', 'review', 'assess'].includes(mode)) {
     let raw = ''
     for await (const chunk of process.stdin.setEncoding('utf8')) {
       raw += chunk
       if (Buffer.byteLength(raw) > 16384) throw Error('Invalid size')
     }
     console.log(JSON.stringify(await appendNote(root, mode, JSON.parse(raw))))
-  } else throw Error('Usage: node scripts/scout.mjs list | submit | review')
+  } else throw Error('Usage: node scripts/scout.mjs list | submit | review | assess')
 } catch (error) {
   console.error(
     error.code === 'EEXIST'

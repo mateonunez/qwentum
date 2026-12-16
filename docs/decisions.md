@@ -6,6 +6,8 @@
 
 ## Reading Decisions
 
+On the development Mac, a [private assessment](../research/SCOUT.md) can resolve a pending catalog or personal proposal. Decisions matches both the revision and the full proposal digest inside your browser. The source stays in place. A changed proposal needs a fresh review. The public site cannot read private decisions.
+
 Try [P118](http://127.0.0.1:5173/#home/decisions/P118/en) in a fresh checkout. Read **Next step**, then expand **Method and sources** to see how the original prediction compares with the development pilot. The [Confirmation](http://127.0.0.1:5173/#home/decisions/confirmation/en) tab evaluates a separate study on new questions.
 
 **Research and results** brings unreviewed agent notes, registered GPQA contracts and their follow-ups into one list. **Needs review** includes open catalog items and local drafts. **Agent** shows submissions from the private inbox. **Results** shows proposals with a linked measurement, including separate development diagnostics. Check the source and revision before interpreting the status.

@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { decisionBoard, visibleIdeas } from './decisionBoard.js'
+import { decisionBoard, matchAssessments, visibleIdeas } from './decisionBoard.js'
+import { identity } from './gpqaRun.js'
 import { proposals } from '../../research/screen/proposals.js'
 import { routeFor } from '../routes.js'
 
@@ -37,6 +38,32 @@ test('Research provenance, localized search and stable links stay independent of
       assert.equal(routeFor('#' + url), url)
     }
   }
+})
+test('Private assessments follow the exact revision and cannot overwrite a GPQA contract', async () => {
+  const personal = { ...note, id: 'P-local-12345678', revision: 1, kind: 'hypothesis' }
+  const entries = [personal, ...proposals.filter(p => ['P085', 'P119'].includes(p.id))]
+  const notes = await Promise.all(entries.map(async p => ({
+    id: p === personal ? p.id + '.v1' : p.revision ?? p.id,
+    decision: 'reject', sourceDigest: await identity(p), digest: 'c'.repeat(64), next: title, reason: title,
+  })))
+  const matches = await matchAssessments(notes, [personal])
+  for (const t of [en, it]) {
+    const list = decisionBoard(t, [note], [personal], matches)
+    for (const id of ['P085', notes[0].id]) {
+      const item = list.find(r => r.id === id)
+      assert.equal(item.state, 'reject')
+      assert.equal(item.finding, t(title.it, title.en))
+      assert.equal(item.reviewDigest, notes[0].digest)
+    }
+    assert.equal(list.find(r => r.id === 'P119').state, 'screen')
+    assert.equal(list.find(r => r.id === note.id).state, 'pending')
+  }
+  for (const change of [{ revision: 2 }, { control: 'Revised' }]) {
+    const local = [{ ...personal, ...change }]
+    const stale = await matchAssessments(notes, local)
+    assert.equal(decisionBoard(en, [], local, stale)[0].state, 'pending')
+  }
+  assert.equal(decisionBoard(en).find(r => r.id === 'P085').state, 'pending')
 })
 test('Local and agent notes keep identities and can never silently enter a plan', () => {
   const local = {

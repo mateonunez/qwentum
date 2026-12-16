@@ -8,6 +8,7 @@ import { checkExposure } from '../research/screen/exposure.mjs'
 import { confirmFamily } from '../research/screen/confirmation.js'
 
 const code = /^[a-z][a-z0-9-]{2,43}\.v[1-9]\d{0,3}$/
+const existing = /^(?:P\d{3}(?:\.v[1-9]\d{0,5})?|P-local-[a-f0-9]{8}\.v[1-9]\d{0,5})$/
 const hash = /^[a-f0-9]{64}$/
 const section = 'research-inbox-v1'
 const maxBytes = 16384
@@ -29,8 +30,9 @@ const requireValue = (ok, field) => {
 const sha = (s) => createHash('sha256').update(s).digest('hex')
 
 function validate(mode, value) {
-  requireValue(text(value?.id, 50) && code.test(value.id), 'research revision')
-  if (mode === 'review') {
+  const pattern = mode === 'assess' ? existing : code
+  requireValue(text(value?.id, 50) && pattern.test(value.id), 'research revision')
+  if (mode === 'review' || mode === 'assess') {
     requireValue(
       fields(value, ['id', 'sourceDigest', 'decision', 'reason', 'next']) &&
         text(value.sourceDigest, 64) &&
@@ -146,8 +148,8 @@ export async function localConfirmation(root) {
   return confirmFamily(manifest, data)
 }
 
-async function load(dir, mode, id) {
-  const raw = await privateText(pathFor(dir, mode, id), maxBytes)
+async function load(dir, mode, id, key = id) {
+  const raw = await privateText(pathFor(dir, mode, key), maxBytes)
   const note = JSON.parse(raw)
   requireValue(note?.id === id, 'note identity')
   validate(mode, note)
@@ -161,10 +163,12 @@ export async function appendNote(root, mode, note) {
   requireValue(Buffer.byteLength(raw) <= maxBytes, 'size')
   const dir = await folder(root, true)
   const { id } = note
+  // Only the browser can match a personal proposal. Keep each content digest separate.
+  const key = mode === 'assess' ? id + '.' + note.sourceDigest : id
   if (mode === 'review') {
     const original = await load(dir, 'submit', id)
     requireValue(note.sourceDigest === original.digest, 'source digest')
-  } else {
+  } else if (mode === 'submit') {
     const [base, version] = id.split('.v')
     if (+version > 1) requireValue(note.parent === base + '.v' + (Number(version) - 1), 'parent revision')
     if (code.test(note.parent)) await load(dir, 'submit', note.parent)
@@ -174,7 +178,7 @@ export async function appendNote(root, mode, note) {
   try {
     await handle.writeFile(raw)
     await handle.sync()
-    await link(temp, pathFor(dir, mode, id))
+    await link(temp, pathFor(dir, mode, key))
   } finally {
     await handle.close()
     await unlink(temp)
@@ -195,9 +199,22 @@ export async function researchInbox(root) {
     .filter((n) => n.endsWith('.submit.json'))
     .map((n) => n.slice(0, -12))
     .sort()
-  requireValue(ids.length <= 2000, 'inbox size')
+  const opinions = [...names].filter(n => n.endsWith('.assess.json')).sort()
+  requireValue(ids.length + opinions.length <= 2000, 'inbox size')
   const items = []
+  const assessments = []
   let invalid = 0
+  for (const name of opinions) {
+    try {
+      const key = name.slice(0, -'.assess.json'.length)
+      const id = key.slice(0, key.lastIndexOf('.'))
+      const note = await load(dir, 'assess', id, key)
+      requireValue(key === id + '.' + note.sourceDigest, 'assessment identity')
+      assessments.push(note)
+    } catch {
+      invalid++
+    }
+  }
   for (const id of ids) {
     try {
       requireValue(code.test(id), 'file name')
@@ -212,5 +229,5 @@ export async function researchInbox(root) {
       invalid++
     }
   }
-  return { items, invalid }
+  return assessments.length ? { items, invalid, assessments } : { items, invalid }
 }
