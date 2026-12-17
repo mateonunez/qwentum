@@ -76,7 +76,20 @@ L’[analisi secondaria](../../research/screen/confirmationEndpoints.js) spiega 
 
 Il [pilot tecnico Redux](../../benchmark/ud_clock_pilot.py) usa la domanda successiva in ordine di hash per ogni materia e altre due dalla posizione seguente. Domande e semi sono distinti dai 500 della conferma. Il vecchio pilot GPQA resta separato. La selezione proposta richiede **12 × 2 × 7 = 168 prove**, circa 2 h 44 min ai ritmi storici. Prima di valutare la conferma verifica memoria, parità dei prefissi dei controlli, cicli, durata e differenze di token emessi. Home mostra i controlli solo a completamento del pilot. I punteggi del pilot restano esclusi dalla selezione e dalla conferma.
 
-Il [controllo della riserva](../../benchmark/ud_clock_audit.py) ha riprodotto 826 domande idonee su 1.000, con 2.117 gruppi esclusi. Ripetendo il confronto di somiglianza con i numeri oscurati, emergono 5 domande di validazione, 3 di replica e 0 del pilot da esaminare. Il controllo elenca le posizioni in ogni fase sigillata, contando da uno. Prima del via verifica se sono parafrasi. Una struttura comune da sola non dimostra che siano duplicati.
+#### Verifica delle somiglianze numeriche · 17 dicembre 2026
+
+Il [controllo della riserva](../../benchmark/ud_clock_audit.py) ha riprodotto 826 domande idonee su 1.000, con 2.117 gruppi esclusi. Oscurando i numeri sono emerse 5 domande di validazione, 3 di replica e 0 del pilot. Due domande somigliavano ciascuna a più quesiti. **Nelle nove coppie distinte non abbiamo trovato duplicati.** Abbiamo confrontato i dati, l’operazione necessaria e il risultato richiesto, tenendo conto di parafrasi e opzioni riordinate. Non abbiamo consultato soluzioni o risposte del modello.
+
+| Provenienza delle domande | Coppie | Esito |
+| --- | ---: | --- |
+| Validazione e replica | 1 | Formulazione simile su Python, tipi e operazioni differenti. |
+| Entrambe in validazione | 1 | Stessa struttura di sistema lineare. Cambiando i coefficienti cambiano la soluzione e il risultato richiesto. |
+| Selezione e archivio storico | 2 | In una coppia si calcola il massimo comune divisore con dati e risultati differenti. L’altra confronta la valutazione di una funzione con un problema di ottimizzazione. |
+| Selezione e domande esterne alle 512 riservate | 5 | Due confronti di programmazione, un problema di divisori con dati di struttura diversa, grandezze fisiche diverse e due proprietà distinte di matrici. La coppia sulle matrici condivide tutte e quattro le opzioni. |
+
+Manteniamo tutte le 500 domande. Le due somiglianze più strette riguardano i sistemi lineari e il confronto con la domanda storica sul massimo comune divisore. Quando ci saranno risultati, verifichiamo anche se le conclusioni cambiano escludendo le tre domande di validazione coinvolte. Teniamo questa analisi di sensibilità separata dal punteggio primario. La verifica riguarda solo le segnalazioni. Serve ancora una revisione indipendente degli usi precedenti e delle parafrasi.
+
+Per riprodurre la verifica in locale, `reviewPairsOneBased` riporta ogni coppia una sola volta. Le posizioni partono da uno e si riferiscono a una fase sigillata, a una materia nell’ordine del file o allo storico complessivo nell’[ordine di archivio](../../research/screen/clock_pool.py). La verifica vale per `reviewPairsDigest` = `a4b4b882035fbd5d8cb322c9d40ff6a763b9d4cd05f943da8d916b72098648b3`, lo SHA-256 delle coppie ordinate di impronte dei testi, ordinate anche al loro interno. Se cambia, ripeti la verifica.
 
 **Per l’operatore.** Sul Mac configurato usa l’ambiente Python 3.12.13 nativo per Apple Silicon con NumPy 2.5.5, tokenizers 0.23.3 e pyarrow 25.0.1. La [preparazione](../../benchmark/ud_clocks.py) richiede le ricevute locali storiche, l’archivio GPQA e la password privata, i file del modello approvato e le intestazioni corrispondenti. Scarica i file mancanti della revisione fissata ed esegue un controllo sintetico del campionatore. Per un giro già sigillato salta il primo comando di preparazione. Questi comandi lasciano fermo il modello.
 

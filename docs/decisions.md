@@ -76,7 +76,20 @@ The [secondary analysis](../research/screen/confirmationEndpoints.js) explains t
 
 The [Redux technical pilot](../benchmark/ud_clock_pilot.py) uses the next question by hash in each subject and two more from the next rank. It shares no questions or seeds with the 500. It is separate from the archived GPQA pilot. The suggested roster gives **12 × 2 × 7 = 168 trials**, about 2 h 44 min at historical rates. Check memory, control prefix parity, loops, time and output gaps before considering confirmation. Home shows these checks only after completion. Pilot scores cannot select candidates or enter confirmation.
 
-The [reservation audit](../benchmark/ud_clock_audit.py) reproduced 826 eligible questions out of 1,000 against 2,117 excluded groups. Hiding numbers in a second similarity check flagged 5 validation questions, 3 repeat questions and 0 pilot questions. The audit prints one-based positions within each sealed phase. Review these for paraphrases before release. A shared template alone does not establish a duplicate.
+#### Review of numeric similarities · 17 December 2026
+
+The [reservation audit](../benchmark/ud_clock_audit.py) reproduced 826 eligible questions out of 1,000 against 2,117 excluded groups. Masking numbers flagged 5 validation questions, 3 repeat questions and 0 pilot questions. Two questions each matched multiple others. **Across nine distinct pairs we found no duplicate.** We compared the inputs, the operation required and the requested result, allowing for paraphrases and reordered choices. We did not consult answer keys or model outputs.
+
+| Where the two questions came from | Pairs | Finding |
+| --- | ---: | --- |
+| Validation and repeat | 1 | Similar Python wording, different types and operations. |
+| Both in validation | 1 | Same linear system template. Changing the coefficients changes the solution and the requested result. |
+| Selected and historical | 2 | One shared divisor calculation with different inputs and results. The other pair asks for function evaluation versus optimization. |
+| Selected and outside the 512 reserved questions | 5 | Two programming comparisons, a divisor problem with a different input structure, different physical quantities, and two different matrix properties. The matrix pair shares all four options. |
+
+Keep all 500. The linear systems and the historical divisor comparison are the two closest template matches. When interpreting eventual results, also check whether conclusions change without the three affected validation questions. Keep this sensitivity check separate from primary scoring. This review covers the flags only. Independent review of prior use and paraphrases is still required.
+
+For private replication, `reviewPairsOneBased` lists each pair once. Positions refer to a sealed phase, a source subject in file order or the combined history in [archive order](../research/screen/clock_pool.py). The review applies to `reviewPairsDigest` = `a4b4b882035fbd5d8cb322c9d40ff6a763b9d4cd05f943da8d916b72098648b3`, the SHA-256 of the sorted pairs of sorted stem fingerprints. Review again if it changes.
 
 **Operator path.** On the provisioned Mac use the pinned native Apple Silicon Python 3.12.13 environment with NumPy 2.5.5, tokenizers 0.23.3 and pyarrow 25.0.1. The [preparer](../benchmark/ud_clocks.py) requires historical local receipts, the GPQA archive and its private password, approved model assets and matching headers. It fetches missing pinned source files and runs a synthetic sampler check. For a sealed round skip the first preparation command. These commands leave inference idle.
 
