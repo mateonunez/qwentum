@@ -1,7 +1,13 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { jobs, seal, taskDraft, validate } from './contracts.js'
-import { budgetReadings, projectBudget, turnSummary } from './officialBudget.js'
+import { budgetReadings, projectBudget, turnSummary, calibrationReview, clockFinding } from './officialBudget.js'
+import calibration from './officialCalibration.json' with { type: 'json' }
+import snapshot from '../../docs/results/2026-12-17.json' with { type: 'json' }
+import target from '../../benchmark/ud-official-128-v1.json' with { type: 'json' }
+import transfer from '../../benchmark/bench-ud-transfer-v1.json' with { type: 'json' }
+import pilot from '../../benchmark/transfer-pilot-v1.json' with { type: 'json' }
+import nights from '../../benchmark/transfer-nights-v1.json' with { type: 'json' }
 import { resultSummary } from './runReport.js'
 import budget from '../../benchmark/bench-ud-budget-v1.json' with { type: 'json' }
 
@@ -10,6 +16,82 @@ const [a,b,c] = jobs(parent)
 const trial = (job, wall) => ({...job, wall, generated:job.cap, active:3700, turns:10,
   reasoning:job.cap-4, end:'limit', reward:0})
 const report = {digest:parent.digest, rows:[trial(a,4200), trial(b,7400)], state:'paused', current:c}
+
+test('The dated Original pilot cannot replace a matched 128K control or fill a missing grade', () => {
+  const rows = calibrationReview()
+  assert.equal(calibration.source, target.digest)
+  assert.equal(snapshot.pilot.profile, target.id)
+  assert.deepEqual(rows.map(r => [r.id, snapshot.pilot.tasks[r.suite].grade]), [
+    ['coq-block-bound', 0], ['fastapi-implicit-head-options', null], ['retrying', null],
+  ])
+  assert.ok(rows.every(r => r.next === 'pair' && r.seconds === null))
+  assert.deepEqual(rows,calibrationReview([]))
+})
+
+test('Only distinct screen and replication IDs outside the entire historical pilot await review', () => {
+  assert.equal(nights.pilot, transfer.pilot)
+  assert.equal(nights.autoStart, false)
+  assert.equal(nights.status, 'review-only')
+  assert.deepEqual(calibrationReview().map(r => [r.suite, r.screen, r.replication, r.withheld]), [
+    ['terminal',0,0,0], ['deepswe',6,22,28], ['nl2repo',6,92,98],
+  ])
+  for (const {suite,ids} of target.lanes) {
+    const previous = pilot.suites[suite].ids
+    assert.ok(transfer.reserve[suite].every(id => previous.includes(id)))
+    assert.ok(ids.every(id => previous.includes(id)))
+    const pending = nights.schedule.filter(block => block.suite === suite &&
+      ['screen','replication'].includes(block.stage)).flatMap(block => block.tasks)
+    assert.equal(new Set(pending).size, pending.length)
+    assert.ok(pending.every(id => !previous.includes(id) && !transfer.held.includes(id)))
+  }
+})
+
+test('Only matched graded Original profiles can open a per-task progress review for 256K', () => {
+  const [control, longer] = calibration.profiles.map(p => ({
+    ...snapshot.pilot, profile:p.id, digest:p.digest, inputLimit:calibration.inputLimit, turnCap:p.turnCap,
+    tasks:{ terminal:{...snapshot.pilot.tasks.terminal, wallSeconds:14000} },
+  }))
+  const [coq, other] = calibrationReview([control, longer])
+  assert.equal(coq.next,'progress')
+  assert.equal(coq.seconds,28000)
+  assert.equal(other.next,'pair')
+  assert.equal(calibrationReview([control,control,longer])[0].next,'pair')
+  for (const patch of [{digest:control.digest},{inputLimit:122880},{turnCap:8192},{variants:['H16.3']},
+    {context:262144},{metalLayers:37}])
+    assert.equal(calibrationReview([control,{...longer,...patch}])[0].next,'pair')
+  const review = patch => calibrationReview([control, {...longer,
+    tasks:{ terminal:{...longer.tasks.terminal,...patch} }}])[0].next
+  for (const patch of [{id:'other'},{outputCap:262144},{grade:null},{end:'paused'},
+    {grade:.5},{grade:1,generated:0},{grade:1,end:'failed'}])
+    assert.equal(review(patch),'pair')
+  for (const end of ['timeout','prefill','invalid','turns'])
+    assert.equal(review({grade:1,end}),'stop')
+  assert.equal(calibrationReview([{...control,tasks:{terminal:{...control.tasks.terminal,grade:1}}}])[0].next,'pair')
+  assert.equal(review({grade:1}),'keep')
+  assert.equal(review({end:'timeout'}),'stop')
+  assert.equal(review({generated:90000}),'stop')
+  assert.equal(review({wallSeconds:15250}),'time')
+  assert.equal(review({wallSeconds:null}),'time')
+  const coding = [control,longer].map(record => {
+    const task = {...record.tasks.terminal, grade:.5, wallSeconds:5000}
+    return {...record,tasks:{deepswe:{...task,id:'fastapi-implicit-head-options'}, nl2repo:{...task,id:'retrying'}}}
+  })
+  assert.deepEqual(calibrationReview(coding).map(r => r.next), ['pair','pair','progress'])
+})
+
+test('A complete clock claim remains multiple-choice only and controls do not inherit findings', () => {
+  const id = 'H29', seal = 'c'.repeat(64)
+  const item = {id, source:id, reason:'gpqaOnly', openEnded:false}
+  const report = {seal, id:'redux-clock-v2', results:[item]}
+  const clock = {state:'complete', seal, total:4000, completed:4000, picked:[id], report}
+  assert.equal(clockFinding(clock,id),'gpqaOnly')
+  assert.equal(clockFinding(clock,'H16.3'),null)
+  for(const patch of [{state:'prepared'},{completed:3999},{picked:[]},{seal:'d'.repeat(64)},
+    {total:null,completed:null},{report:null},{report:{...report,results:[item,item]}},
+    {report:{...report,results:[{...item,source:'H16.3'}]}},
+    {report:{...report,results:[{...item,openEnded:true,reason:'passed'}]}}])
+    assert.equal(clockFinding({...clock,...patch},id),null)
+})
 
 test('A separate single-task budget trial doubles only cumulative output, with no transfer', async () => {
   assert.deepEqual(await validate(budget), budget)

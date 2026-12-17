@@ -1,0 +1,26 @@
+{
+  "source": "fac1cccc6b167dfd67632afacad4875718dd44c03823df44a51c4c07e9e53425",
+  "inputLimit": 114688,
+  "modelContext": 131072,
+  "gpuLayers": 31,
+  "profiles": [
+    {
+      "id": "ud-calibration-v2-control",
+      "digest": "5e317ff4a318ec75bc396182b5745e5d49d8f810986ea319ad2490f569b001e1",
+      "turnCap": 8192,
+      "outputCap": 131072
+    },
+    {
+      "id": "ud-calibration-v2-longer-turn",
+      "digest": "d14a44116d7982b0c21a7b8fcec90f118eac6ce11cc471c6c90a56cac74b78bc",
+      "turnCap": 16384,
+      "outputCap": 131072
+    },
+    {
+      "id": "ud-calibration-v2-larger-total",
+      "digest": "5a7d01fa5a6e29d5ac6b261834b175937b2294d14b4c5daac2ca017c1c9b95df",
+      "turnCap": 16384,
+      "outputCap": 262144
+    }
+  ]
+}

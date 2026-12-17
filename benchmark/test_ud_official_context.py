@@ -103,6 +103,15 @@ class Context(unittest.TestCase):
                              [(s, "Original", total) for s in ("terminal", "deepswe", "nl2repo")])
             self.assertEqual(plan["maxSeconds"], dict(terminal=30500, deepswe=13000, nl2repo=13000))
 
+    def test_home_displays_the_same_original_only_profiles(self):
+        plans = calibration.preview()["profiles"]
+        view = official.read(official.HERE.parent / "src/home/officialCalibration.json")
+        for item, plan in zip(view["profiles"], plans, strict=True):
+            self.assertEqual((view["source"], view["inputLimit"], view["modelContext"], view["gpuLayers"]),
+                             (plan["source"], plan["context"], plan["modelContext"], plan["gpuLayers"]))
+            self.assertEqual(item, dict(id=plan["id"], digest=plan["digest"], turnCap=plan["turnCap"],
+                                        outputCap=plan["lanes"][0]["caps"][0]))
+
     def test_calibration_exhausts_cumulative_output_in_bounded_turns(self):
         agent = official.campaign.bench_agent
         tok = SimpleNamespace(encode=lambda _: SimpleNamespace(ids=[agent.OPEN]), decode=lambda _: "text")

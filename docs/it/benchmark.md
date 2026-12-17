@@ -32,6 +32,34 @@ Il [piano da 128K](../../benchmark/ud-official-128-v1.json) comprende un compito
 
 Un contesto maggiore conserva più storico. Un budget maggiore permette di generare più token nell’arco di più turni. Il limite di **8.192** può ancora interrompere un’azione. Per una nuova prova occorre rivedere il profilo esatto, verificare memoria, tempo e isolamento e ottenere il via. Consulta i [criteri per gli ufficiali](gruppi-gpqa.md#3-valuta-il-passaggio-agli-ufficiali). Un successo nel pilota misura la fattibilità locale sui soli compiti esaminati.
 
+### 4. Calibrare Originale
+
+Apri [Benchmark ufficiali → Piano](http://127.0.0.1:5173/#home/official/plan/it). **Pilota precedente** mostra le [misure del 17 dicembre](../results/2026-12-17.json). Coq ha ottenuto zero, DeepSWE è in pausa senza voto e NL2Repo non è partito. L’[anteprima v2](../../benchmark/ud_calibration.py) mantiene 31 strati Metal e un contesto di 131.072 token. Il limite di ingresso è cambiato rispetto al pilota, quindi serve un nuovo controllo.
+
+| Solo Originale | Ingresso per turno | Uscita per turno | Uscita per compito |
+| --- | ---: | ---: | ---: |
+| control | 114.688 | 8.192 | 131.072 |
+| longer-turn | 114.688 | 16.384 | 131.072 |
+| larger-total · sospeso | 114.688 | 16.384 | 262.144 |
+
+Parti da Coq. Confronta i primi due profili a parità di compito, campionatore e sequenza di semi, in ambienti puliti. Registra azioni, interruzioni, storico perso, voti del verificatore, tempo totale, pressione di memoria e swap. Conferma 128K solo se entrambe le prove abbinate hanno misure valide e almeno una ottiene il punteggio pieno. Entrambe devono generare token e consegnare o esaurire il budget di uscita entro il tempo limite. Solo NL2Repo ammette un punteggio parziale.
+
+Manca ancora una velocità misurata con i profili v2 abbinati. Valuta 256K separatamente per ogni compito solo se con il turno più lungo Originale esaurisce 128K senza successo. Servono progressi verificabili e tempo sufficiente, inclusi strumenti e valutazione. A velocità costante, consumare tutti i 256K richiede il doppio del tempo di una prova da 128K esaurita. I limiti locali sono 30.500 s per Coq e 13.000 s per ogni compito di coding. Anche una stima favorevole richiede un controllo dei tempi. Verifica esecutore, memoria e isolamento prima di chiedere il via. Anteprima e prenotazioni lasciano ferme le prove.
+
+### 5. Confrontare su compiti nuovi
+
+Verifica la [conferma indipendente](decisioni.md#conferma-indipendente) di ogni revisione candidata rispetto a Originale e al suo controllo, con validazione e replica su gruppi distinti a entrambi i budget. Distingui i controlli dalle candidate. Redux v2 copre solo la scelta multipla. Per i compiti aperti occorre una verifica separata di compatibilità, con un adattatore dedicato per P119, H39 e H39.1. Anche le candidature manuali seguono questi criteri.
+
+Tutti i dieci compiti della [vecchia riserva](../../benchmark/bench-ud-transfer-v1.json) appartengono al [pilota Compact](../../benchmark/transfer-pilot-v1.json). Escludi l’intero pilota, gli ID sospesi e i compiti di calibrazione anche in assenza di voto. Conta gli ID distinti del [piano pubblico](../../benchmark/transfer-nights-v1.json) per fase, escludendo i blocchi esplorativi. **Nessun compito è certificato per il confronto finale.** L’esecutore attuale non ammette questi nuovi ID.
+
+| Fuori dal pilota precedente, da verificare | Screening | Replica | Totale |
+| --- | ---: | ---: | ---: |
+| Terminal-Bench | 0 | 0 | 0 |
+| DeepSWE | 6 | 22 | 28 |
+| NL2Repo | 6 | 92 | 98 |
+
+Per Terminal-Bench servono nuovi compiti. Verifica usi precedenti e compatibilità di ciascun ID. Prima del confronto abbinato fissa per ogni suite il budget minimo verificato, gli ID dei compiti, hardware, contesto, strumenti, tempi limite, valutazione e versioni. Ottieni il via per ogni confronto. Riporta le variazioni di voto e tutti i costi, compresi i tentativi falliti. Lascia visibili le prove senza voto.
+
 ### Dopo Giorno zero
 
 **GPQA e il pilota sui compiti usano configurazioni diverse.** [Giorno zero](gruppi-gpqa.md#giorno-zero) carica 37 strati su 42 su Metal con un contesto di 6.144 token. Il [pilota da 128K](../../benchmark/ud_night128.py) verifica nel registro del motore che gli strati siano 31 su 42 e il contesto di 131.072 token. Confronta i tempi a parità di configurazione.

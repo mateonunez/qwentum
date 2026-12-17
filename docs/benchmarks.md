@@ -32,6 +32,34 @@ The [128K plan](../benchmark/ud-official-128-v1.json) covers one Original task e
 
 A larger context retains more history. A larger task budget permits more generated tokens over multiple turns. The **8,192** limit can still cut an action short. For a new attempt review the exact profile, memory, time and isolation checks and get approval. See [transfer review](grouped-gpqa.md#3-review-before-transfer). A successful pilot measures local feasibility on those tasks only.
 
+### 4. Calibrate Original
+
+Open [Official benchmarks → Plan](http://127.0.0.1:5173/#home/official/plan/en). **Earlier pilot** shows the [17 December observations](results/2026-12-17.json). Coq scored zero, DeepSWE paused without a grade and NL2Repo did not start. The [v2 preview](../benchmark/ud_calibration.py) keeps 31 Metal layers and a 131,072-token context. Its input limit differs from that pilot, so it needs a new control.
+
+| Original only | Input per turn | Output per turn | Output per task |
+| --- | ---: | ---: | ---: |
+| control | 114,688 | 8,192 | 131,072 |
+| longer-turn | 114,688 | 16,384 | 131,072 |
+| larger-total · on hold | 114,688 | 16,384 | 262,144 |
+
+Start with Coq. Compare the first two profiles on identical task inputs, sampler and seed sequence, with fresh workspaces. Record actions, cutoffs, lost history, verifier grades, wall time, pressure and swap. Keep 128K only after both matched trials have valid measurements and at least one receives full credit. Both must generate tokens and either submit or exhaust the output cap within the time limit. Only NL2Repo allows partial credit.
+
+There is no matched v2 rate yet. Review 256K separately for each task only after the longer turn exhausts 128K without success. Require verifiable progress and enough time including tools and grading. At a steady rate, using the full 256K takes twice the wall time of a full 128K attempt. Local time limits are 30,500 s for Coq and 13,000 s for each coding task. A plausible estimate still needs a time review. Check the matching bridge, memory and isolation before seeking approval. The preview and reservations start no tasks.
+
+### 5. Compare on fresh tasks
+
+Check [independent confirmation](decisions.md#independent-confirmation) for each nominated revision against Original and its control, with validation and a disjoint repeat at both budgets. Keep controls separate from claims. Redux v2 covers multiple choice only. Open-ended use needs a separate compatibility review, including a dedicated adapter for P119, H39 and H39.1. A manual nomination grants no exemption.
+
+All ten tasks in the [old reserve](../benchmark/bench-ud-transfer-v1.json) belong to the [Compact pilot](../benchmark/transfer-pilot-v1.json). Exclude the entire pilot, held IDs and calibration tasks regardless of grade. Count distinct IDs in the [public schedule](../benchmark/transfer-nights-v1.json) by stage. Skip exploratory blocks. **Zero tasks are certified for the final comparison.** The current worker admits none of the additional IDs.
+
+| Outside the previous pilot, pending review | Screen | Replication | Total |
+| --- | ---: | ---: | ---: |
+| Terminal-Bench | 0 | 0 | 0 |
+| DeepSWE | 6 | 22 | 28 |
+| NL2Repo | 6 | 92 | 98 |
+
+Terminal-Bench needs new tasks. Audit prior exposure and compatibility for each ID. Freeze each suite’s smallest verified budget, task IDs, hardware, context, tools, time limits, scoring and roster before paired evaluation. Get approval for each comparison. Report grade changes and all costs, including failed attempts. Leave ungraded trials visible.
+
 ### After Day Zero
 
 **GPQA and the task pilot have different runtime settings.** [Day Zero](grouped-gpqa.md#day-zero) uses 37 of 42 layers on Metal with a 6,144-token context. The [128K pilot](../benchmark/ud_night128.py) checks for 31 of 42 layers and a 131,072-token context in the engine log. Compare timing within each configuration.
