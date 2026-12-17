@@ -1,6 +1,10 @@
+import { candidates, clockRoster, family } from './clockFamily.js'
+import { digest } from '../../src/home/campaign.js'
+import clock from '../../benchmark/redux-clock-v1.json' with { type: 'json' }
+import { clockStudy } from '../../server/researchInbox.js'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
@@ -419,4 +423,163 @@ test('CLI reads local files only and never echoes private inputs, including malf
   const error = call('freeze', 'plan.json')
   assert.equal(error.status, 1)
   assert.ok(!error.stderr.includes('private'))
+})
+
+test('The four-arm clock study keeps Deadline descriptive, checks actual cost and hides interim grades', async (t) => {
+  const { plan, submission, trial, first } = await fixture()
+  const claim = plan.claims[0]
+  Object.assign(plan, { id: clock.id, design: { spec: clock, diagnostic: 'Deadline' } })
+  Object.assign(claim.plan, { id: 'H16.3', control: 'FixedClock', setupMs: 0 })
+  Object.assign(claim, { source: 'H16.3', openEnded: false })
+  trial.id = 'H16.3'
+  for (const phase of ['validation', 'repeat']) {
+    plan[phase] = groups(phase === 'repeat' ? 1000 : 500, 250)
+    for (const lane of ['short', 'long']) {
+      const run = trial[phase][lane]
+      plan.panels[lane].clocks = { Deadline: clock.caps[lane] - 32, FixedClock: clock.timing[lane].fixed }
+      run.setupMs = 0
+      const arm = (ms, emitted) => ({
+        status: 'correct',
+        early: false,
+        loop: false,
+        ms,
+        activeMs: ms - 5,
+        emitted,
+        reasoning: emitted - 4,
+      })
+      run.rows = plan[phase].map((item) => ({
+        ...item,
+        reference: arm(100, 100),
+        control: arm(90, 77),
+        candidate: arm(65, 70),
+        deadline: arm(100, 100),
+      }))
+    }
+  }
+  submission.seal = submission.attestation.seal = await freezeConfirmation(plan)
+  const target = trial.repeat.long.rows[0]
+  const clean = await first()
+  assert.equal(clean.reason, 'gpqaOnly')
+  assert.equal(clean.tests.at(-1).clock.tokenGap, 10)
+  target.deadline.status = 'wrong'
+  assert.equal((await first()).p, clean.p)
+  assert.equal((await first()).tests.at(-1).clock.totals.deadline.lost, 1)
+  target.control.emitted++
+  assert.equal((await first()).reason, 'clockCost')
+  target.control.emitted--
+  trial.repeat.long.rows.forEach((r) => {
+    r.reference.activeMs = 62
+  })
+  assert.equal((await first()).reason, 'activeTime')
+  const root = mkdtempSync(join(tmpdir(), 'qw-clock-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const dir = join(root, '.bench-cache', clock.id)
+  const save = (path, value) =>
+    writeFileSync(join(dir, path + '.json'), JSON.stringify(value), { mode: 0o600 })
+  assert.equal(await clockStudy(root), null)
+  mkdirSync(dir, { recursive: true, mode: 0o700 })
+  save('plan', plan)
+  save('seal', { seal: submission.seal })
+  assert.deepEqual(await clockStudy(root), { state: 'prepared', total: 4000, completed: 0 })
+  mkdirSync(join(dir, 'run'), { mode: 0o700 })
+  const live = { state: 'running', completed: 3970, digest: submission.seal, updated: Date.now() }
+  save('run/live', { ...live, secret: 'private' })
+  assert.deepEqual(await clockStudy(root), { state: 'running', total: 4000, completed: 3970 })
+  save('run/live', { ...live, updated: 1 })
+  assert.equal((await clockStudy(root)).state, 'stale')
+  save('run/live', { ...live, state: 'complete', completed: 4000 })
+  save('run/review', submission.attestation)
+  save('run/trials', submission)
+  const finished = await clockStudy(root)
+  assert.equal(finished.report.results[0].reason, 'activeTime')
+  assert.ok(!JSON.stringify(finished).includes('private'))
+  delete target.deadline
+  await assert.rejects(first, /budget or time/)
+  plan.panels.long.clocks.FixedClock++
+  await assert.rejects(freezeConfirmation(plan), /clock design/)
+  save('seal', { seal: hash(30) })
+  await assert.rejects(clockStudy(root), /seal/)
+})
+
+test('Confirmation reuses matched controls once and admits only registered static edits', () => {
+  const panel = clockRoster(family.defaults)
+  assert.deepEqual(panel.picked, ['H16.3', 'H16.5', 'H29', 'H3'])
+  assert.deepEqual(panel.controls, ['Original', 'Deadline', 'FixedClock'])
+  assert.equal(panel.trials, 7000)
+  assert.equal(Math.round(panel.hours), 114)
+  assert.deepEqual(clockRoster(['H29']).controls, ['Original', 'Deadline', 'H16.3'])
+  assert.equal(clockRoster(['H16.3']).trials, 4000)
+  assert.equal(clockRoster(['H3']).trials, 3000)
+  assert.equal(clockRoster(candidates).trials, 17000)
+  for (const invalid of [[], null, ['Original'], ['H1', 'H1'], ['H39'], ['H39.1'], ['P119']])
+    assert.throws(() => clockRoster(invalid))
+})
+
+test('All four confirmation claims share sealed prompts and observations including native time', async t => {
+  const {plan, submission, trial, score} = await fixture('speed', 4)
+  const {picked, variants, clocks} = clockRoster(family.defaults)
+  plan.id = family.id
+  plan.registry = submission.attestation.registry = await digest(family)
+  plan.design = {spec:family, picked, arms:variants, revision:1, previous:null,
+    autoStart:false, autoTransfer:false, implementation:hash(901)}
+  const arm = (ms, emitted) => ({
+    ms, activeMs:ms-5, emitted, reasoning:emitted-4, status:'correct', early:false, loop:false,
+  })
+  let seed = 0
+  for (const phase of ['validation','repeat']) {
+    plan[phase] = groups(phase === 'repeat' ? 1000 : 500, 250).map(r => ({...r, seed:++seed}))
+  }
+  submission.trials = []
+  let receipt = 50
+  for (const [i, id] of picked.entries()) {
+    const {goal, control, row} = family.members[id]
+    const claim = plan.claims[i]
+    const implementation = await digest([plan.design.implementation, row])
+    Object.assign(claim, {source:id, openEnded:false})
+    Object.assign(claim.plan, {id, goal, implementation, control, setupMs:0})
+    const data = structuredClone(trial)
+    data.id = id
+    for (const phase of ['validation','repeat']) for (const lane of ['short','long']) {
+      plan.panels[lane].clocks = clocks[lane]
+      const rows = plan[phase].map(group => ({
+        ...group, reference:arm(100,100), candidate:arm(60,70),
+        control:control === 'H16.3' ? arm(60,70) : control === 'Deadline' ? arm(100,100) : arm(90,72),
+        ...(control === 'Deadline' ? {} : {deadline:arm(100,100)}),
+      }))
+      Object.assign(data[phase][lane], {implementation, setupMs:0, receipt:hash(++receipt), rows})
+    }
+    submission.trials.push(data)
+  }
+  submission.seal = submission.attestation.seal = await freezeConfirmation(plan)
+  const report = await score()
+  assert.equal(report.launch, false)
+  assert.equal(report.familySize, 4)
+  assert.equal(report.results[0].reason, 'gpqaOnly')
+  assert.equal(report.results[1].tests[0].clock.tokenGap, null)
+  assert.equal(report.results[1].tests[0].clock.totals.deadline, undefined)
+  const root = mkdtempSync(join(tmpdir(), 'qw-roster-'))
+  t.after(() => rmSync(root, {recursive:true, force:true}))
+  const folder = join(root, '.bench-cache', family.id, 'r1')
+  mkdirSync(folder, {recursive:true, mode:0o700})
+  const save = (name, data) => writeFileSync(join(folder,name+'.json'), JSON.stringify(data), {mode:0o600})
+  save('plan', plan)
+  save('seal', {seal:submission.seal})
+  const view = await clockStudy(root)
+  assert.deepEqual(view.picked, picked)
+  assert.equal(view.total, 7000)
+  assert.equal(view.state, 'prepared')
+  assert.equal(JSON.stringify(view).includes('private'), false)
+  const first = submission.trials[2].validation.short.rows[0]
+  first.control.activeMs++
+  await assert.rejects(score(), /shared observation/)
+  first.control.activeMs--
+  submission.trials[1].validation.short.rows[0].deadline = first.deadline
+  await assert.rejects(score(), /duplicate deadline/)
+  plan.claims[1].plan.control = 'FixedClock'
+  await assert.rejects(freezeConfirmation(plan), /candidate or control/)
+  plan.claims[1].plan.control = 'Deadline'
+  plan.panels.short.clocks = {...clocks.short, FixedClock:337}
+  await assert.rejects(freezeConfirmation(plan), /roster or clocks/)
+  save('plan', plan)
+  await assert.rejects(clockStudy(root))
 })

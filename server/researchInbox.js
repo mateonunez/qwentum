@@ -5,7 +5,9 @@ import { constants } from 'node:fs'
 import { join } from 'node:path'
 import { citationHref, proposalLimits } from '../src/home/intake.js'
 import { checkExposure } from '../research/screen/exposure.mjs'
-import { confirmFamily } from '../research/screen/confirmation.js'
+import { isDeepStrictEqual } from 'node:util'
+import { confirmFamily, freezeConfirmation } from '../research/screen/confirmation.js'
+import { family, study as clock, clockRoster } from '../research/screen/clockFamily.js'
 
 const code = /^[a-z][a-z0-9-]{2,43}\.v[1-9]\d{0,3}$/
 const existing = /^(?:P\d{3}(?:\.v[1-9]\d{0,5})?|P-local-[a-f0-9]{8}\.v[1-9]\d{0,5})$/
@@ -130,6 +132,86 @@ export async function confirmationPool(root) {
     if (error.code === 'ENOENT') return null
     throw error
   }
+}
+
+async function optionalStudy(root, id) {
+  try {
+    return await folder(root, false, id)
+  } catch (error) {
+    if (error.code === 'ENOENT') return null
+    throw error
+  }
+}
+
+// Expose the current selection and counts only. Earlier revisions are immutable
+// planning records on the same panel, never extra independent measurements.
+export async function clockStudy(root) {
+  const current = await optionalStudy(root, family.id)
+  const revisions = current ? (await readdir(current)).filter(k => /^r[0-9]+$/.test(k)) : []
+  const grouped = revisions.length > 0
+  const dir = grouped ? current : await optionalStudy(root, clock.id)
+  if (!dir) return null
+  const load = async name => JSON.parse(await privateText(join(dir, name), 16 * 1024 * 1024))
+  const spec = grouped ? family : clock
+  let plan, seal = null
+  const history = []
+  for (let i = 1; i <= (revisions.length || 1); i++) {
+    const sub = grouped ? 'r' + i + '/' : ''
+    if (grouped) await folder(root, false, join(family.id, 'r' + i))
+    plan = await load(sub + 'plan.json')
+    const saved = await load(sub + 'seal.json')
+    requireValue(plan.id === spec.id && isDeepStrictEqual(plan.design?.spec, spec) &&
+      (!grouped || (plan.design.previous === seal && plan.design.revision === i)) &&
+      (await freezeConfirmation(plan)) === saved.seal, 'clock seal')
+    seal = saved.seal
+    if (grouped) history.push({revision:i, picked:plan.design.picked})
+  }
+  const summary = grouped ? { revision:history.length, picked:plan.design.picked, seal, history,
+    total:clockRoster(plan.design.picked).trials } : {
+    total:(plan.validation.length + plan.repeat.length) * clock.arms.length * Object.keys(clock.caps).length,
+  }
+  const { total } = summary
+  try {
+    const run = await lstat(join(dir, 'run'))
+    requireValue(run.isDirectory() && run.uid === process.getuid() && !(run.mode & 0o077), 'clock directory')
+  } catch (error) {
+    if (error.code === 'ENOENT') return { state: 'prepared', ...summary, completed: 0 }
+    throw error
+  }
+  const { digest, state, completed, updated } = await load('run/live.json')
+  requireValue(
+    digest === seal &&
+      Number.isSafeInteger(completed) &&
+      completed >= 0 &&
+      completed <= total &&
+      Number.isSafeInteger(updated) &&
+      [
+        'running',
+        'preparing',
+        'pressure',
+        'power',
+        'storage',
+        'loop',
+        'paused',
+        'review',
+        'watchdog',
+        'complete',
+      ].includes(state),
+    'clock progress',
+  )
+  if (state !== 'complete') {
+    const stale = ['running', 'preparing'].includes(state) && Math.abs(Date.now() - updated) > 60000
+    return { state: stale ? 'stale' : state, ...summary, completed }
+  }
+  requireValue(completed === total, 'clock totals')
+  const data = await load('run/trials.json')
+  requireValue(isDeepStrictEqual(data.attestation, await load('run/review.json')), 'clock review')
+  const report = await confirmFamily(plan, data)
+  requireValue(
+    report.results.every(result => result.tests.every(x => x.clock)),
+    'clock observations',
+  )
+  return { state, ...summary, completed, report }
 }
 
 // Recompute on demand from a fixed pair of private files. A caller cannot

@@ -18,7 +18,7 @@ function canonical(v) {
     )
   return v
 }
-async function digest(v) {
+export async function digest(v) {
   const bytes = new TextEncoder().encode(JSON.stringify(canonical(v)))
   return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), (b) =>
     b.toString(16).padStart(2, '0'),

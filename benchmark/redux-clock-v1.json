@@ -1,0 +1,59 @@
+{
+  "id": "redux-clock-v1",
+  "version": 1,
+  "arms": [
+    "Original",
+    "Deadline",
+    "FixedClock",
+    "H16.3"
+  ],
+  "source": "edinburgh-dawg/mmlu-redux-2.0",
+  "revision": "372ea425445d51e1ba1188c56e5e893f8138621f",
+  "sources": {
+    "astronomy": "14ce04c3ab6cce3041b72d5b669d5a2f02bb847e86ea37b45c248b189e5a7b04",
+    "college_computer_science": "f4c2115b5da06e23b5bfcfb5be7d909bb658ac86a1506b564f83339b1163f6ca",
+    "conceptual_physics": "82f09349d8ffb74646bbbe7ce0fa10e43d9c898ee4370b2799cdc25f7e4dcefc",
+    "econometrics": "95ae4551a0df3b6cc84924f5d9fc4bd17f1743b44f5dab7725057126b86354f0",
+    "electrical_engineering": "5c88d812fcb1b10d57d5fa735e2ee8c0d4974ba5e5d3e33a01a3cc2378e0e5b9",
+    "high_school_computer_science": "f478f5265e23fbd20005accdf9631fdc1bf41feb5ae76e50770ce0179f4573db",
+    "high_school_mathematics": "2b738b8cfeab0ded298c13a8dd5de316304148ddbf345134210a5b10cd748143",
+    "high_school_physics": "645ee034f57fbd95d4200f5ea11303dd0e5a0f059ea6bda6e5b5dd439ae9eec0",
+    "high_school_statistics": "56b17e083f6a2a1603425108e84bace31a17003aa1a499d3feabbc14f5090ef5",
+    "machine_learning": "3b02f5e1b78c35f055c32b7eee84df7b51afa675546742d4118d3e2f1a9c7734"
+  },
+  "eachPhasePerSubject": 25,
+  "caps": {
+    "short": 1024,
+    "long": 4096
+  },
+  "reserve": 32,
+  "grid": 16,
+  "costTolerancePercent": 10,
+  "context": 6144,
+  "gpuLayers": 37,
+  "developmentReview": "dc73f9865a07894107f93ea139b5d147840166ad0f6657f97bfec99b2c52f36b",
+  "row": "7226b81e16092a28b3b5da3c1321c89b6f02332419909a1b8a125962f8a85504",
+  "autoStart": false,
+  "autoTransfer": false,
+  "timing": {
+    "short": {
+      "questions": 11,
+      "originalMs": 485036,
+      "candidateMs": 372231,
+      "fixed": 336,
+      "tail": 3,
+      "projected": 3130,
+      "target": 3104
+    },
+    "long": {
+      "questions": 20,
+      "originalMs": 2190036,
+      "candidateMs": 995397,
+      "fixed": 896,
+      "tail": 5,
+      "projected": 14900,
+      "target": 14853
+    }
+  },
+  "reviewFolder": "eb1dac2bedd8f1d6783ac726f774b3592acdba98ad1fae45cdc6d1fac2b5e66f"
+}

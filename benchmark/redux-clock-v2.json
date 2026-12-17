@@ -1,0 +1,142 @@
+{
+  "id": "redux-clock-v2",
+  "dataset": "redux-clock-v1",
+  "python": "cpython-3.12.13-macos-aarch64-none",
+  "defaults": [
+    "H16.3",
+    "H16.5",
+    "H29",
+    "H3"
+  ],
+  "members": {
+    "H16.3": {
+      "goal": "speed",
+      "control": "FixedClock",
+      "row": "7226b81e16092a28b3b5da3c1321c89b6f02332419909a1b8a125962f8a85504",
+      "timing": {
+        "short": {
+          "ms": 372231,
+          "fixed": 336
+        },
+        "long": {
+          "ms": 995397,
+          "fixed": 896
+        }
+      }
+    },
+    "H16.5": {
+      "goal": "quality",
+      "control": "Deadline",
+      "row": "8139d2aa07bf4c17d66d3a75b11a60159cc268fe6170390444646a985c5304a2",
+      "timing": {
+        "short": {
+          "ms": 380865
+        },
+        "long": {
+          "ms": 1633100
+        }
+      }
+    },
+    "H29": {
+      "goal": "quality",
+      "control": "H16.3",
+      "row": "bf9bd69d25cb16b8ce6126e028d039fdfc400214e0c9f937fcaecbb7c4286079",
+      "timing": {
+        "short": {
+          "ms": 356478
+        },
+        "long": {
+          "ms": 1039134
+        }
+      }
+    },
+    "H3": {
+      "goal": "quality",
+      "control": "Deadline",
+      "row": "443db0e3b08a20d57ddae1b1bfbc6a296126aaf3a13c027f5718b64fd5f28313",
+      "timing": {
+        "short": {
+          "ms": 476104
+        },
+        "long": {
+          "ms": 2026124
+        }
+      }
+    },
+    "H1": {
+      "goal": "speed",
+      "control": "FixedClock-H1",
+      "row": "eb0f36b32f62672c305dbc3be80ccb3f09df17351a6510a8786bc1a5b2b22e76",
+      "timing": {
+        "short": {
+          "ms": 476424,
+          "fixed": 896
+        },
+        "long": {
+          "ms": 2108851,
+          "fixed": 3904
+        }
+      }
+    },
+    "H2": {
+      "goal": "speed",
+      "control": "FixedClock-H2",
+      "row": "7538a300edce0017a753c3ab6c3cb360c6d2c4039a2f512640374f700a854578",
+      "timing": {
+        "short": {
+          "ms": 462507,
+          "fixed": 864
+        },
+        "long": {
+          "ms": 2030350,
+          "fixed": 3536
+        }
+      }
+    },
+    "H16.1": {
+      "goal": "speed",
+      "control": "FixedClock-H16.1",
+      "row": "f4a3711000bcd002ea90aba978204fef00414e6bd73c12dcc1794c8f59cb37a0",
+      "timing": {
+        "short": {
+          "ms": 417399,
+          "fixed": 592
+        },
+        "long": {
+          "ms": 1523498,
+          "fixed": 2224
+        }
+      }
+    },
+    "H16.2": {
+      "goal": "speed",
+      "control": "FixedClock-H16.2",
+      "row": "2420f9a5eaa0203ccefc08db8bc6c8b1776cd884c9ea84ae6320183998332061",
+      "timing": {
+        "short": {
+          "ms": 358082,
+          "fixed": 304
+        },
+        "long": {
+          "ms": 1210773,
+          "fixed": 1376
+        }
+      }
+    },
+    "H37": {
+      "goal": "speed",
+      "control": "FixedClock-H37",
+      "row": "082b3dc0d04ac46811b960ed8aa5913f89a084259d5e35f1b1b15a1b27004f3f",
+      "timing": {
+        "short": {
+          "ms": 337406,
+          "fixed": 224
+        },
+        "long": {
+          "ms": 925719,
+          "fixed": 720
+        }
+      }
+    }
+  }
+}

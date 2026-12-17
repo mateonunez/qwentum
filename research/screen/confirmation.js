@@ -1,8 +1,9 @@
 // Review only. A digest binds data. Receipt authenticity, exposure completeness
 // and the timing of the independent freeze attestation need an external audit.
-import { holm, sealCampaign } from '../../src/home/campaign.js'
+import { digest as stamp, holm, sealCampaign } from '../../src/home/campaign.js'
 import { evaluate, policy, signTail } from './evaluate.js'
 import { checkExposure } from './exposure.mjs'
+import { clockRoster, family as registry, phaseSize, study as clock } from './clockFamily.js'
 
 export const confirmationPolicy = Object.freeze({
   version: 3,
@@ -47,6 +48,63 @@ export async function freezeConfirmation(manifest) {
   )
   const exposure = checkExposure(manifest)
   requireField(exposure.ok, 'exposure ledger (' + exposure.issues.join(', ') + ')')
+  if (manifest.id === registry.id) {
+    const design = manifest.design
+    const roster = clockRoster(design?.picked)
+    const ordered = (a, b) => Array.isArray(a) && a.length === b.length && a.every((v, i) => v === b[i])
+    const environment = manifest.claims?.[0]?.environment
+    const seeds = new Set()
+    requireField(
+      manifest.registry === await stamp(registry) && manifest.registry === await stamp(design.spec) &&
+      digest(design.implementation) && design.autoStart === false && design.autoTransfer === false &&
+      Number.isSafeInteger(design.revision) && design.revision >= 1 &&
+      (design.revision === 1 ? design.previous === null : digest(design.previous)) &&
+      ordered(design.picked, roster.picked) && ordered(design.arms, roster.variants) &&
+      Array.isArray(manifest.claims) && manifest.claims.length === roster.picked.length &&
+      phases.every(p => manifest[p].length === phaseSize && manifest[p].every(({seed}) =>
+        Number.isSafeInteger(seed) && seed > 0 && seed < 0xffffffff && !seeds.has(seed) && seeds.add(seed))) &&
+      budgets.every(lane => {
+        const actual = manifest.panels?.[lane]?.clocks, expected = roster.clocks[lane]
+        return actual && Object.keys(actual).length === Object.keys(expected).length &&
+          Object.keys(expected).every(arm => actual[arm] === expected[arm])
+      }),
+      'confirmation roster or clocks',
+    )
+    for (const [i, id] of roster.picked.entries()) {
+      const item = registry.members[id]
+      const claim = manifest.claims[i]
+      const {plan} = claim
+      requireField(
+        claim.source === id && claim.environment === environment && claim.openEnded === false &&
+        plan?.id === id && plan.goal === item.goal && plan.reference === 'Original' &&
+        plan.control === item.control && plan.setupMs === 0 && plan.supported === true &&
+        plan.implementation === await stamp([design.implementation, item.row]),
+        'confirmation candidate or control',
+      )
+    }
+  } else if (manifest.id === clock.id) {
+    const claim = manifest.claims?.[0]
+    requireField(
+      manifest.claims?.length === 1 &&
+        claim?.plan?.goal === 'speed' &&
+        claim.plan.reference === 'Original' &&
+        claim.plan.control === 'FixedClock' &&
+        claim.plan.id === 'H16.3' &&
+        claim.openEnded === false &&
+        claim.plan.setupMs === 0 &&
+        manifest.design?.diagnostic === 'Deadline' &&
+        manifest.design.spec?.costTolerancePercent === clock.costTolerancePercent &&
+        phases.every(
+          (p) => manifest[p].length === clock.eachPhasePerSubject * Object.keys(clock.sources).length,
+        ) &&
+        budgets.every(
+          (b) =>
+            manifest.panels?.[b]?.clocks?.Deadline === clock.caps[b] - clock.reserve &&
+            manifest.panels[b].clocks.FixedClock === clock.timing[b].fixed,
+        ),
+      'clock design',
+    )
+  }
   requireField(
     phases.every((p) => manifest[p].length >= confirmationPolicy.minGroups),
     'coverage',
@@ -116,6 +174,42 @@ function comparison(metrics, rows, arm, goal) {
   return result
 }
 
+// Deadline contributes a sign only when it is the registered primary control.
+function clockMetrics(rows, issues, plan) {
+  const outcomes = ['correct', 'wrong', 'invalid', 'unfinished']
+  const totals = {}
+  for (const role of ['reference', 'deadline', 'control', 'candidate']) {
+    if (role === 'deadline' && plan.control === 'Deadline') continue
+    const a = rows.map((r) => r[role])
+    const sum = (field) => a.reduce((n, r) => n + r[field], 0)
+    const count = (test) => a.filter((v, i) => test(v.status, rows[i].reference.status)).length
+    totals[role] = {
+      ...Object.fromEntries(outcomes.map((key) => [key, count((v) => v === key)])),
+      fixes: count((v, old) => v === 'correct' && old === 'wrong'),
+      fromInvalid: count((v, old) => v === 'correct' && old === 'invalid'),
+      fromUnfinished: count((v, old) => v === 'correct' && old === 'unfinished'),
+      lost: count((v, old) => v !== 'correct' && old === 'correct'),
+      emitted: sum('emitted'),
+      reasoning: sum('reasoning'),
+      ms: sum('ms'),
+      activeMs: sum('activeMs'),
+      loops: a.filter((r) => r.loop).length,
+      early: a.filter((r) => r.early).length,
+    }
+  }
+  const { control, reference, candidate } = totals
+  if (plan.goal !== 'speed') return { totals, tokenGap: null }
+  const delta = 100 * (control.emitted - candidate.emitted)
+  if (Math.abs(delta) > clock.costTolerancePercent * candidate.emitted) issues.push('clockCost')
+  const retained = rows.filter((r) => r.reference.status === 'correct' && r.candidate.status === 'correct')
+  if (
+    100 * candidate.activeMs > (100 - policy.minTime) * reference.activeMs ||
+    retained.reduce((n, r) => n + r.reference.activeMs - r.candidate.activeMs, 0) <= 0
+  )
+    issues.push('activeTime')
+  return { totals, tokenGap: delta / candidate.emitted }
+}
+
 function assess(manifest, claim, phase, lane, run, receipts, shared) {
   const panel = manifest.panels[lane]
   const groups = new Map(manifest[phase].map(({ id, group }) => [id, group]))
@@ -141,12 +235,16 @@ function assess(manifest, claim, phase, lane, run, receipts, shared) {
   )
   requireField(Array.isArray(run.rows), 'observations')
 
-  const rows = run.rows.map(({ id, group, reference, control, candidate }) => {
+  const grouped = manifest.id === registry.id
+  const clocks = manifest.id === clock.id || grouped
+  const rows = run.rows.map(({ id, group, reference, control, candidate, deadline }) => {
     requireField(groups.has(id) && groups.get(id) === group, 'question group')
+    if (grouped && plan.control === 'Deadline') requireField(deadline === undefined, 'duplicate deadline')
     for (const [name, arm] of [
       [plan.reference, reference],
       [plan.control, control],
       [plan.id, candidate],
+      ...(clocks && plan.control !== 'Deadline' ? [['Deadline', deadline]] : []),
     ]) {
       requireField(
         arm?.emitted > 0 &&
@@ -157,9 +255,22 @@ function assess(manifest, claim, phase, lane, run, receipts, shared) {
         'budget or time',
       )
       requireField(typeof arm.early === 'boolean' && typeof arm.loop === 'boolean', 'early and loop flags')
+      if (clocks)
+        requireField(
+          ['correct', 'wrong', 'invalid', 'unfinished'].includes(arm.status) &&
+            Number.isSafeInteger(arm.emitted) &&
+            Number.isSafeInteger(arm.reasoning) &&
+            arm.reasoning >= 0 &&
+            arm.reasoning <= arm.emitted &&
+            Number.isFinite(arm.activeMs) &&
+            arm.activeMs > 0 &&
+            arm.activeMs <= arm.ms,
+          'clock observation',
+        )
       // One sampling identity per protocol and group. Repeat timing can differ.
       const key = [run.environment, run.protocol, group, name.toLowerCase()].join('/')
-      const identity = JSON.stringify([arm.status, arm.reasoning, arm.emitted, arm.early, arm.loop])
+      const identity = JSON.stringify([arm.status, arm.reasoning, arm.emitted, arm.early, arm.loop,
+        ...(grouped ? [arm.ms,arm.activeMs] : [])])
       const old = shared.get(key)
       const stream = plan.goal === 'exact' ? JSON.stringify([arm.sequence, arm.stop, arm.choice]) : null
       requireField(
@@ -181,7 +292,7 @@ function assess(manifest, claim, phase, lane, run, receipts, shared) {
     // Recorded active ms include reads, verification and rollback. Charge
     // setup once over the declared horizon, including in the sign test.
     const ms = candidate.ms + run.setupMs / policy.requests
-    return { id, reference, control, candidate: { ...candidate, ms } }
+    return { id, reference, control, deadline, candidate: { ...candidate, ms } }
   })
   const score = evaluate(
     { ...plan, protocol: panel.protocol, questions: [...groups.keys()], setupMs: 0 },
@@ -204,6 +315,7 @@ function assess(manifest, claim, phase, lane, run, receipts, shared) {
   if ([main, versus].some((m) => m.newWrong || m.newInvalid || m.newUnfinished)) issues.push('newErrors')
   if (plan.goal === 'speed' && (main.reasoning === null || main.reasoning < policy.minTokens))
     issues.push('reasoning')
+  if (clocks) test.clock = clockMetrics(rows, issues, plan)
   return {
     ...test,
     observed: rows.length,
@@ -218,9 +330,10 @@ function assess(manifest, claim, phase, lane, run, receipts, shared) {
 
 function decision(result, adjusted) {
   const issues = result.tests.flatMap((t) => t.issues)
-  const reason = issues.find((r) => !['incomplete', 'single', 'control'].includes(r))
+  const reason = issues.find((r) => !['incomplete', 'single', 'control', 'clockCost'].includes(r))
   if (reason) return { outcome: 'rejected', reason }
   if (issues.includes('incomplete')) return { outcome: 'inconclusive', reason: 'incomplete' }
+  if (issues.includes('clockCost')) return { outcome: 'inconclusive', reason: 'clockCost' }
   if (issues.includes('control')) return { outcome: 'isolated', reason: 'control' }
   if (issues.includes('single')) return { outcome: 'inconclusive', reason: 'single' }
   if (adjusted > policy.alpha) return { outcome: 'inconclusive', reason: 'uncertain' }
