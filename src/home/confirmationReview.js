@@ -1,4 +1,13 @@
 import { confirmFamily, freezeConfirmation } from '../../research/screen/confirmation.js'
+import { assessEndpoints } from '../../research/screen/confirmationEndpoints.js'
+
+export async function reviewSubmission(manifest, input) {
+  const report = await confirmFamily(manifest, input)
+  const diagnostics = assessEndpoints(manifest, input)
+  if (diagnostics)
+    for (const [i, result] of report.results.entries()) result.diagnostic = diagnostics[i]
+  return report
+}
 
 // Keep submitted rows transient. Only the validated manifest and the scorer's
 // aggregate result may reach the view. A precomputed verdict is never evidence.
@@ -6,7 +15,7 @@ export async function reviewFile(file, locked = null) {
   if (file.size > 64 * 1024 * 1024) throw Error('size')
   const input = JSON.parse(await file.text())
   if (!locked) return { manifest: input, seal: await freezeConfirmation(input) }
-  return confirmFamily(locked.manifest, input)
+  return reviewSubmission(locked.manifest, input)
 }
 
 // Never echo input, identifiers, paths or parser messages into the UI.

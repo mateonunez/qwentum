@@ -569,6 +569,35 @@ test('All four confirmation claims share sealed prompts and observations includi
   assert.equal(view.total, 7000)
   assert.equal(view.state, 'prepared')
   assert.equal(JSON.stringify(view).includes('private'), false)
+  assert.equal(view.pilot, null)
+  const pilot = { id: 'redux-pilot-v1', parent: view.seal, groups:groups(2000,12), trials:168,
+    autoStart:false, autoTransfer:false }
+  mkdirSync(join(folder,'pilot'), {mode:0o700})
+  const writePilot = async body => save('pilot/plan', {...body, seal:await digest(body)})
+  await writePilot({...pilot,groups:[plan.repeat[0], ...pilot.groups.slice(1)]})
+  await assert.rejects(clockStudy(root), /pilot plan/)
+  await writePilot(pilot)
+  const prepared = (await clockStudy(root)).pilot
+  assert.deepEqual(prepared, {groups:12, total:168, completed:0, state:'prepared'})
+  mkdirSync(join(folder,'pilot/run'), {mode:0o700})
+  const tick = {digest:await digest(pilot), state:'running', completed:3, updated:Date.now(), private:'private'}
+  save('pilot/run/live', tick)
+  assert.deepEqual((await clockStudy(root)).pilot, {...prepared, state:'running', completed:3})
+  const checks = {parity:true, loops:0, measuredMs:30,
+    budgets:{short:{ms:10,gaps:{'H16.3':1}},long:{ms:20,gaps:{'H16.3':-2}}}}
+  save('pilot/run/live', {...tick,state:'complete',completed:168,checks})
+  assert.deepEqual((await clockStudy(root)).pilot, {...prepared, state:'complete', completed:168,checks})
+  save('pilot/run/live', {...tick,state:'complete',completed:168,checks:{...checks,measuredMs:29}})
+  await assert.rejects(clockStudy(root), /pilot checks/)
+  save('pilot/run/live', {...tick,state:'complete',completed:168,checks})
+  mkdirSync(join(folder,'../run'), {mode:0o700})
+  save('../run/live',{digest:view.seal, state:'complete', completed:view.total, updated:Date.now()})
+  save('../run/review',submission.attestation)
+  save('../run/trials',submission)
+  const complete = await clockStudy(root)
+  assert.equal(complete.report.results[1].diagnostic.endpoint,'recovery')
+  assert.equal(complete.report.results[0].reason,'gpqaOnly')
+  assert.equal(JSON.stringify(complete).includes(pilot.groups[0].group),false)
   const first = submission.trials[2].validation.short.rows[0]
   first.control.activeMs++
   await assert.rejects(score(), /shared observation/)

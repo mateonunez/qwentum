@@ -160,3 +160,13 @@
 .cvReview .cvResults caption {text-align: left; font-weight: 600;}
 .cvClock .cvDesign {background: color-mix(in srgb, var(--soft) 6%, var(--panel));}
 .cvClock .hmLine .cvPending {color: var(--lilac);}
+.cvClock .cvPilot {margin-top: 16px;}
+.cvClock .cvPilot + .crHead small {color: var(--soft);}
+.cvReview .cvMechanism .hmScroll :is(th,td):last-child {text-align: right; white-space: nowrap;}
+.cvReview .cvMechanism .hmScroll th:first-child {
+  max-width: clamp(110px, 30cqw, 280px);
+  text-align: left;
+  white-space: normal;
+  font: 500 12px/1.45 'Inter Variable', sans-serif;
+}
+.cvReview .cvMechanism .hmScroll th[scope="rowgroup"] {color: var(--lilac); padding-top: 16px;}

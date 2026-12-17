@@ -6,7 +6,9 @@ import { join } from 'node:path'
 import { citationHref, proposalLimits } from '../src/home/intake.js'
 import { checkExposure } from '../research/screen/exposure.mjs'
 import { isDeepStrictEqual } from 'node:util'
-import { confirmFamily, freezeConfirmation } from '../research/screen/confirmation.js'
+import { freezeConfirmation } from '../research/screen/confirmation.js'
+import { reviewSubmission } from '../src/home/confirmationReview.js'
+import { digest } from '../src/home/campaign.js'
 import { family, study as clock, clockRoster } from '../research/screen/clockFamily.js'
 
 const code = /^[a-z][a-z0-9-]{2,43}\.v[1-9]\d{0,3}$/
@@ -143,6 +145,44 @@ async function optionalStudy(root, id) {
   }
 }
 
+function progress(live, expected, total) {
+  const { digest: seal, state, completed, updated } = live
+  requireValue(seal === expected && Number.isSafeInteger(completed) && completed >= 0 &&
+    completed <= total && Number.isSafeInteger(updated) &&
+    ['running', 'preparing', 'pressure', 'power', 'storage', 'loop', 'paused', 'review', 'watchdog', 'complete'].includes(state) &&
+    (state !== 'complete' || completed === total), 'clock progress')
+  const stale = ['running', 'preparing'].includes(state) && Math.abs(Date.now() - updated) > 60000
+  return { state: stale ? 'stale' : state, completed }
+}
+
+// Only timing and operational checks leave the private pilot directory.
+async function pilotSummary(root, parent, seal) {
+  const dir = join(family.id, 'r' + parent.design.revision, 'pilot')
+  const pilot = await optionalStudy(root, dir)
+  if (!pilot) return null
+  const load = async name => JSON.parse(await privateText(join(pilot, name), maxBytes))
+  const { seal: pilotSeal, ...packet } = await load('plan.json')
+  const groups = 12
+  const total = groups * parent.design.arms.length * Object.keys(clock.caps).length
+  const used = new Set([...parent.validation, ...parent.repeat, ...parent.exposed].map(x => x.group))
+  requireValue(packet.id === 'redux-pilot-v1' && packet.parent === seal && packet.trials === total &&
+    packet.autoStart === false && packet.autoTransfer === false && await digest(packet) === pilotSeal &&
+    packet.groups?.length === groups && packet.groups.every(({group}) =>
+      hash.test(group) && !used.has(group) && used.add(group)), 'pilot plan')
+  if (!await optionalStudy(root, join(dir, 'run'))) return { groups, total, state:'prepared', completed:0 }
+  const live = await load('run/live.json')
+  const result = { groups, total, ...progress(live, pilotSeal, total) }
+  if (result.state !== 'complete') return result
+  const { parity, loops, measuredMs, budgets } = live.checks
+  const timed = parent.design.picked.filter(id => family.members[id].goal === 'speed')
+  requireValue(parity === true && Number.isSafeInteger(loops) && loops >= 0 && loops <= total &&
+    fields(budgets, Object.keys(clock.caps)) && Object.values(budgets).every(b =>
+      fields(b, ['ms', 'gaps']) && Number.isSafeInteger(b.ms) && b.ms > 0 &&
+      fields(b.gaps, timed) && timed.every(id => Number.isFinite(b.gaps[id]))) &&
+    measuredMs === budgets.short.ms + budgets.long.ms, 'pilot checks')
+  return { ...result, checks: { parity, loops, measuredMs, budgets } }
+}
+
 // Expose the current selection and counts only. Earlier revisions are immutable
 // planning records on the same panel, never extra independent measurements.
 export async function clockStudy(root) {
@@ -171,6 +211,7 @@ export async function clockStudy(root) {
     total:(plan.validation.length + plan.repeat.length) * clock.arms.length * Object.keys(clock.caps).length,
   }
   const { total } = summary
+  if (grouped) summary.pilot = await pilotSummary(root, plan, seal)
   try {
     const run = await lstat(join(dir, 'run'))
     requireValue(run.isDirectory() && run.uid === process.getuid() && !(run.mode & 0o077), 'clock directory')
@@ -178,37 +219,13 @@ export async function clockStudy(root) {
     if (error.code === 'ENOENT') return { state: 'prepared', ...summary, completed: 0 }
     throw error
   }
-  const { digest, state, completed, updated } = await load('run/live.json')
-  requireValue(
-    digest === seal &&
-      Number.isSafeInteger(completed) &&
-      completed >= 0 &&
-      completed <= total &&
-      Number.isSafeInteger(updated) &&
-      [
-        'running',
-        'preparing',
-        'pressure',
-        'power',
-        'storage',
-        'loop',
-        'paused',
-        'review',
-        'watchdog',
-        'complete',
-      ].includes(state),
-    'clock progress',
-  )
-  if (state !== 'complete') {
-    const stale = ['running', 'preparing'].includes(state) && Math.abs(Date.now() - updated) > 60000
-    return { state: stale ? 'stale' : state, ...summary, completed }
-  }
-  requireValue(completed === total, 'clock totals')
+  const { state, completed } = progress(await load('run/live.json'), seal, total)
+  if (state !== 'complete') return { state, ...summary, completed }
   const data = await load('run/trials.json')
   requireValue(isDeepStrictEqual(data.attestation, await load('run/review.json')), 'clock review')
-  const report = await confirmFamily(plan, data)
+  const report = await reviewSubmission(plan, data)
   requireValue(
-    report.results.every(result => result.tests.every(x => x.clock)),
+    report.results.every(result => (!grouped || result.diagnostic) && result.tests.every(x => x.clock)),
     'clock observations',
   )
   return { state, ...summary, completed, report }
@@ -227,7 +244,7 @@ export async function localConfirmation(root) {
   const loadFile = async (name) => JSON.parse(await privateText(join(dir, name), 64 * 1024 * 1024))
   const manifest = await loadFile('plan.json')
   const data = await loadFile('trials.json')
-  return confirmFamily(manifest, data)
+  return reviewSubmission(manifest, data)
 }
 
 async function load(dir, mode, id, key = id) {

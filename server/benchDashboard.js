@@ -621,6 +621,7 @@ async function saveConfirmation(root, input) {
   const { picked, trials } = clockRoster(input.picked)
   const previous = await clockStudy(root)
   check(previous?.state === 'prepared' && previous.seal === input.expected &&
+    (!previous.pilot || previous.pilot.state === 'prepared') &&
     previous.picked.join() !== picked.join())
   const {args, options} = offline(root,
     ['benchmark/ud_clocks.py', '--expected', previous.seal, '--save', ...picked],

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowRight, FileCheck2, FolderOpen, LockKeyhole, ShieldCheck } from 'lucide-react'
+import { ArrowRight, FileCheck2, FlaskConical, FolderOpen, LockKeyhole, ShieldCheck } from 'lucide-react'
 import { confirmationCost, confirmationPolicy as rule } from '../../research/screen/confirmation.js'
 import { GPQA_EXPOSURE as history } from '../../research/screen/exposure.mjs'
 import { policy } from '../../research/screen/evaluate.js'
@@ -10,7 +10,71 @@ import { clockRoster, family, phaseSize, study } from '../../research/screen/clo
 import ClockRoster from './ClockRoster.jsx'
 import './confirmationReview.css'
 
-function ClockStudy({ lang, clock, error, refresh }) {
+function clockGap(gap, fmt) {
+  return Number.isFinite(gap) ? (gap > 0 ? '+' : '') + fmt(gap, 2) + '%' : '—'
+}
+
+function TechnicalPilot({ lang: { t, fmt }, plan, pilot, labels }) {
+  const groups = pilot?.groups ?? 12
+  const budgets = Object.entries(study.caps)
+  const trials = pilot?.total ?? groups * budgets.length * plan.variants.length
+  const checks = pilot?.state === 'complete' && pilot.completed === trials && pilot.checks
+  const status = {
+    ...labels,
+    prepared: t('Pilot pronto', 'Pilot ready'),
+    complete: t('Pilot completato', 'Pilot complete'),
+  }
+  const speed = plan.picked.filter(id => family.members[id].goal === 'speed')
+  const hours = plan.hours * groups / (2 * phaseSize)
+  return <section className="crProbe cvPilot" aria-labelledby="cv-pilot">
+    <div className="crHead">
+      <h3 id="cv-pilot"><FlaskConical />{t('Pilot tecnico', 'Technical pilot')}</h3>
+      <span className="crCount" role="status">{pilot
+        ? status[pilot.state] ?? labels.review
+        : t('Anteprima', 'Preview')}</span>
+    </div>
+    {plan.picked.length > 0 && <div className="crProbeList">
+      <span>{groups} {t('gruppi', 'groups')} × {budgets.length} {t('budget', 'budgets')} × {plan.variants.length} {t('versioni', 'versions')}</span>
+      <span><b>{pilot && fmt(pilot.completed) + ' / '}{fmt(trials)}</b> {t('prove', 'trials')}</span>
+      <span>{checks ? t('Tempo misurato', 'Measured time') : t('Stima GPQA', 'GPQA estimate')}
+        <b>{checks ? fmt(checks.measuredMs / 3600000, 2) : '≈ ' + fmt(hours, 1)} h</b></span>
+    </div>}
+    <small>{t(
+      'Gruppi separati dalle 500 domande. Verifichiamo prefissi dei controlli, cicli, durata e token emessi. Nessun punteggio pubblicato o promozione automatica.',
+      'These groups are separate from the 500 questions. We check control prefixes, loops, time and emitted tokens. No scores released or automatic promotion.',
+    )}</small>
+    {checks && <>
+      <div className="crProbeList">
+        <span>{t('Prefissi dei controlli', 'Control prefixes')} <b>{checks.parity ? t('Verificati', 'Verified') : labels.review}</b></span>
+        <span>{t('Cicli', 'Loops')} <b>{checks.loops}</b></span>
+        <span>{t('Proiezione su 500 domande', 'Projection for 500 questions')}
+          <b>≈ {fmt(checks.measuredMs / groups * (2 * phaseSize) / 3600000, 1)} h</b></span>
+      </div>
+      <details>
+        <summary>{t('Controlli per budget', 'Checks by budget')}</summary>
+        {budgets.map(([lane, cap]) => {
+          const { ms, gaps } = checks.budgets[lane]
+          return <div key={lane} className="crProbeList">
+            <span>{fmt(cap)} tok <b>{fmt(ms / 1000, 1)} s</b></span>
+            {speed.map(id => <span key={id}>{id} <b>{clockGap(gaps[id], fmt)}</b>
+              {Math.abs(gaps[id]) > study.costTolerancePercent && t(' fuori tolleranza', ' outside tolerance')}
+            </span>)}
+          </div>
+        })}
+        {speed.length > 0 && <p>{t(
+          'Uno scarto positivo indica che Fixed Clock emette più token della candidata. La tolleranza nella conferma è',
+          'A positive gap means Fixed Clock emits more tokens than the candidate. Confirmation tolerance is',
+        )} ±{study.costTolerancePercent}%.</p>}
+        <p>{t(
+          'Deadline e Fixed Clock devono seguire Originale fino all’intervento o alla fine naturale. Le versioni con pesi modificati possono divergere prima.',
+          'Deadline and Fixed Clock must match Original until intervention or natural completion. Versions with edited weights may diverge earlier.',
+        )}</p>
+      </details>
+    </>}
+  </section>
+}
+
+function ClockStudy({ lang, clock, pilotLocked, error, refresh }) {
   const { t, fmt } = lang
   const [draft, change] = useState(null)
   if (error) return <section className="hmPanel cvReview">
@@ -51,13 +115,19 @@ function ClockStudy({ lang, clock, error, refresh }) {
               : t('Anteprima del protocollo', 'Protocol preview')}
         </span>
       </div>
-      <p>{!clock || (clock.revision && clock.state === 'prepared') ? t(
+      <p>{!clock || (clock.revision && clock.state === 'prepared' && !pilotLocked) ? t(
         'Scegli quali risultati di GPQA verificare su domande nuove. Il salvataggio prepara il confronto senza avviarlo.',
         'Choose which GPQA findings to check on fresh questions. Saving prepares the comparison without starting it.',
       ) : t(
         'Selezione chiusa. Gli esiti delle due fasi vengono pubblicati insieme nella dashboard locale.',
         'Selection locked. Both phases are reported together on the local dashboard.',
       )}</p>
+      <TechnicalPilot {...{ lang, plan, labels }} pilot={draft ? null : clock?.pilot} />
+      <div className="crHead">
+        <h3>{t('Conferma indipendente', 'Independent confirmation')}</h3>
+        <small>{t('Le 500 domande richiedono verifica e autorizzazione separate.',
+          'The 500 questions require separate review and approval.')}</small>
+      </div>
       <div className="cvDesign">
         <div>
           <span>Qwen4 · UD-IQ3_XXS · Metal {study.gpuLayers}</span>
@@ -65,7 +135,7 @@ function ClockStudy({ lang, clock, error, refresh }) {
             {clock && !draft ? fmt(clock.completed) + ' / ' : ''}
             {fmt(plan.trials)} {t('prove', 'trials')}
           </strong>
-          <span>{plan.hours ? '≈ ' + Math.round(plan.hours) + ' h · ' + t('senza pause', 'excluding pauses') : '—'}</span>
+          <span>{plan.hours ? '≈ ' + fmt(plan.hours, 1) + ' h · ' + t('stima GPQA senza pause', 'GPQA estimate excluding pauses') : '—'}</span>
         </div>
         <div>
           <span>{t('Validazione + replica', 'Validation + repeat')}</span>
@@ -78,7 +148,7 @@ function ClockStudy({ lang, clock, error, refresh }) {
           <span>{t('Stesso prompt e seme per versione', 'Same prompt and seed across versions')}</span>
         </div>
       </div>
-      <ClockRoster {...{lang, plan, clock, initial, draft, change, refresh}} />
+      <ClockRoster {...{lang, plan, clock, pilotLocked, initial, draft, change, refresh}} />
       <details>
         <summary>{t('Controlli e criteri di conferma', 'Controls and confirmation criteria')}</summary>
         <p>{t(
@@ -86,8 +156,12 @@ function ClockStudy({ lang, clock, error, refresh }) {
           'Original finishes naturally. Deadline reserves 32 tokens for closing and answering. Fixed Clock uses one threshold per budget based on the candidate’s GPQA usage. Clocks intervene only while reasoning is open.',
         )}</p>
         <p>{t(
-          'Per la velocità servono almeno il 10% di tempo e il 15% di token in meno, oltre a un vantaggio sulla soglia fissa a consumi comparabili. Per la qualità servono almeno due correzioni di errori espliciti e al massimo il 10% di tempo aggiuntivo.',
-          'Speed requires at least 10% less time and 15% fewer tokens plus an advantage over a fixed clock at comparable cost. Quality requires at least two explicit fixes with at most 10% additional time.',
+          'Per la velocità servono risparmi di almeno il 10% sul tempo totale e attivo e del 15% sui token emessi e di ragionamento. Serve un vantaggio su Fixed Clock a consumi comparabili. Per la qualità servono almeno due correzioni di errori espliciti e al massimo il 10% di tempo aggiuntivo.',
+          'Speed requires at least 10% savings in total and active time, 15% in emitted and reasoning tokens, and a gain over Fixed Clock at comparable cost. Quality requires at least two explicit fixes with at most 10% additional time.',
+        )}</p>
+        <p>{t(
+          'I recuperi e le risposte corrette conservate aiutano a capire il meccanismo. Le soglie registrate per la conferma restano invariate.',
+          'Recoveries and retained correct answers help explain the mechanism. The registered confirmation criteria stay fixed.',
         )}</p>
         <p>{t(
           'Servono entrambi i budget e le due fasi senza perdere risposte corrette o introdurre nuovi errori, esiti non validi o incompleti. I risultati si aprono insieme con correzione di Holm. Prima di partire serve una verifica indipendente su usi precedenti e parafrasi.',
@@ -100,8 +174,8 @@ function ClockStudy({ lang, clock, error, refresh }) {
       </details>
       {!draft && clock?.report && <Results lang={lang} report={clock.report} />}
       <p>{t(
-        'Puoi calibrare il budget di Originale separatamente. Per confrontare una variante sui compiti aperti servono anche una verifica di compatibilità e il via dell’operatore.',
-        'You can calibrate the budget on Original separately. Comparing a variant on open-ended tasks also requires a compatibility check and operator approval.',
+        'Anche dopo le 500 domande, il trasferimento ai compiti aperti richiede una verifica di compatibilità e il via dell’operatore. Puoi calibrare Originale separatamente.',
+        'Even after all 500 questions, transfer to open-ended tasks requires a compatibility check and operator approval. You can calibrate Original separately.',
       )}</p>
       <a className="dbNext" href={'#home/official/plan' + t('/it', '/en')}>
         {t('Rivedi il piano dei benchmark ufficiali', 'Review the official benchmark plan')} <ArrowRight />
@@ -367,6 +441,123 @@ function Design({ lang: { t, fmt }, pool }) {
   )
 }
 
+function Mechanism({ item, basis, t, fmt, percent, p }) {
+  const { endpoint, tests, recovery, minWins } = item.diagnostic
+  const titles = {
+    efficiency: t('Efficienza e soglia fissa', 'Efficiency and the fixed clock'),
+    recovery: t('Recuperi rispetto a Deadline', 'Recoveries vs Deadline'),
+    preservation: t('Conservazione delle risposte corrette', 'Retention of correct answers'),
+    correction: t('Correzioni rispetto a H16.3', 'Fixes vs H16.3'),
+  }
+  const explanation = {
+    efficiency: t(
+      'Lo scarto confronta i token emessi da Fixed Clock con quelli della candidata. Uno scarto positivo indica più token per Fixed Clock.',
+      'The gap compares Fixed Clock output with candidate output. A positive gap means Fixed Clock emits more tokens.',
+    ),
+    recovery: t(
+      'Sulle risposte non valide o incomplete di Originale, quante diventano corrette con ciascuna versione? I recuperi restano separati dalle correzioni di errori espliciti.',
+      'Among Original’s invalid or unfinished answers, how many become correct with each version? Recoveries are separate from explicit fixes.',
+    ),
+    preservation: t(
+      'Confrontiamo le due versioni sulle risposte corrette di Originale. Conservarle tutte non basta a dimostrare un vantaggio.',
+      'Compare both versions on Original’s correct answers. Retaining them all is insufficient to establish a gain.',
+    ),
+    correction: t(
+      'Confrontiamo le due versioni sugli errori espliciti di Originale. Una sola intensità nominale non consente di verificare la robustezza di H29.',
+      'Compare both versions on Original’s explicit errors. Testing one nominal strength cannot establish H29 robustness.',
+    ),
+  }
+  const recoveryLabels = {
+    insufficient: t('Casi insufficienti', 'Insufficient cases'),
+    signal: t('Segnale da verificare', 'Signal for review'),
+    regression: t('Regressione rilevata', 'Regression detected'),
+    control: t('Nessun vantaggio costante su Deadline', 'No consistent gain over Deadline'),
+    single: t('Il vantaggio dipende da una domanda', 'One question drives the gain'),
+    uncertain: t('Evidenza insufficiente dopo la correzione', 'Insufficient evidence after adjustment'),
+  }
+  const flag = v => v == null ? '—' : v ? t('Sì', 'Yes') : t('No', 'No')
+  const seconds = ms => ms == null ? '—' : fmt(ms / 1000, 2)
+  const ratio = (count, eligible) => eligible ? count + ' / ' + eligible : '—'
+  const speed = endpoint === 'efficiency'
+  const fixed = speed ? [
+    [t('Scarto token', 'Token gap'), x => clockGap(x.tokenGap, fmt)],
+    [t('Entro', 'Within') + ' ±' + study.costTolerancePercent + '%', x => flag(x.matched)],
+  ] : [
+    [t('Domande nel gruppo', 'Questions in subgroup'), x => x.focus.eligible],
+    [t('Corretta solo con ', 'Correct only with ') + item.id, x => x.focus.candidateOnly],
+    [t('Corretta solo con ', 'Correct only with ') + item.control, x => x.focus.controlOnly],
+    [t('Entrambe corrette', 'Both correct'), x => x.focus.both],
+    [t('Nessuna corretta', 'Neither correct'), x => x.focus.neither],
+    [t('Saldo senza un successo esclusivo', 'Net after removing one unique win'), x => x.focus.dropBestNet],
+  ]
+  const paired = [
+    [t('Corrette conservate', 'Correct answers retained'), m => ratio(m.retained, m.baselineCorrect)],
+    [t('Chiusure anticipate senza risposta corretta', 'Early exits without a correct answer'), m => m.earlyErrors],
+    [t('Di cui nuovi errori espliciti', 'Of which newly wrong'), m => m.earlyWrongNew],
+    [t('Di cui già errate', 'Of which already wrong'), m => m.earlyWrongSame],
+    [t('Cicli', 'Loops'), m => m.loops],
+  ]
+  if (speed) paired.push(
+    [t('Tempo attivo risparmiato', 'Active time saved'), m => percent(m.activeTime)],
+    [t('Risparmio sulle corrette conservate (s)', 'Saved on retained answers (s)'), m => seconds(m.retainedMs)],
+    [t('Di cui attivo (s)', 'Of which active (s)'), m => seconds(m.retainedActiveMs)],
+    [t('Più veloce / più lenta', 'Faster / slower'), m => m.faster + ' / ' + m.slower],
+    [t('Risparmio senza il caso migliore (s)', 'Saved without best case (s)'), m => seconds(m.dropBestMs)],
+  )
+  if (endpoint === 'preservation') {
+    fixed.push([t('Più corrette di entrambe sul totale', 'More correct than both overall'), x => flag(x.useful)])
+    paired.push([t('Limite superiore di perdita', 'Upper bound on loss risk'),
+      m => m.lossUpper == null ? '—' : percent(100 * m.lossUpper)])
+  }
+  if (recovery) {
+    fixed.push(['p', x => p(x.focus.p)])
+    paired.push(
+      [t('Recuperi da non valide', 'Invalid to correct'), m => ratio(m.fromInvalid, m.eligibleInvalid)],
+      [t('Recuperi da incomplete', 'Unfinished to correct'), m => ratio(m.fromUnfinished, m.eligibleUnfinished)],
+    )
+  }
+  const title = titles[endpoint]
+  return <details className="cvMechanism">
+    <summary>{item.id} · {title}</summary>
+    <p>{explanation[endpoint]}</p>
+    {recovery && <p><b>{recoveryLabels[recovery.status]}</b> · {t('p massimo', 'Maximum p')} {p(recovery.p)}
+      {' · '}Bonferroni p {p(recovery.adjusted)}</p>}
+    <div className="hmScroll" role="region" aria-label={title} tabIndex={0}>
+      <table>
+        <thead><tr>
+          <th scope="col">{item.id} / {item.control}</th>
+          {tests.map(x => <th scope="col" key={x.phase + x.lane}>
+            {x.phase === 'repeat' ? t('Replica', 'Repeat') : t('Validazione', 'Validation')} · {fmt(study.caps[x.lane])}
+          </th>)}
+        </tr></thead>
+        <tbody>
+          {fixed.map(([label, read]) => <tr key={label}>
+            <th scope="row">{label}</th>
+            {tests.map(x => <td key={x.phase + x.lane}>{read(x) ?? '—'}</td>)}
+          </tr>)}
+        </tbody>
+        <tbody>
+          <tr><th colSpan={tests.length + 1} scope="rowgroup">
+            {t('Rispetto a ', 'Compared with ')}{basis === 'main' ? item.reference : item.control}
+          </th></tr>
+          {paired.map(([label, read]) => <tr key={label}>
+            <th scope="row">{label}</th>
+            {tests.map(x => <td key={x.phase + x.lane}>{read(x[basis]) ?? '—'}</td>)}
+          </tr>)}
+        </tbody>
+      </table>
+    </div>
+    {endpoint === 'preservation' && <p>{t(
+      'Il limite simultaneo al 95% riguarda il rischio di perdere una risposta corretta. Si calcola solo con almeno una corretta iniziale e zero perdite.',
+      'The simultaneous 95% bound concerns the risk of losing a correct answer. It requires at least one correct baseline answer and zero losses.',
+    )}</p>}
+    <p>{t(
+      'Questi controlli descrivono il meccanismo e lasciano invariato l’esito. Con zero sconfitte, la prima soglia di Holm richiede almeno',
+      'These checks describe the mechanism and leave the verdict unchanged. With no losses, the first Holm threshold requires at least',
+    )} {minWins} {t('vittorie per confronto.', 'wins per comparison.')}</p>
+  </details>
+}
+
 function Results({ lang: { t, fmt }, report }) {
   const [filter, setFilter] = useState('')
   const [selected, setSelected] = useState('')
@@ -495,6 +686,7 @@ function Results({ lang: { t, fmt }, report }) {
           'A fix recovers an explicitly wrong answer. Positive percentages indicate savings against the selected version.',
         )}
       </p>
+      {item.diagnostic && <Mechanism {...{ item, basis, t, fmt, percent, p }} />}
       {item.tests.some((x) => x.clock) && <ClockBreakdown item={item} t={t} fmt={fmt} />}
       {item.review.length > 0 && (
         <strong>
@@ -508,6 +700,7 @@ function Results({ lang: { t, fmt }, report }) {
 
 export default function ReviewConfirmation({ lang, pool, clock, clockError, refresh }) {
   const { t } = lang
+  const pilotLocked = !!clock?.pilot && (clock.pilot.state !== 'prepared' || clock.pilot.completed !== 0)
   const [locked, setLocked] = useState(null)
   const [report, setReport] = useState(null)
   const [error, setError] = useState(null)
@@ -550,7 +743,8 @@ export default function ReviewConfirmation({ lang, pool, clock, clockError, refr
   }
   return (
     <>
-      <ClockStudy lang={lang} clock={clock} error={clockError} refresh={refresh} />
+      {/* Discard a local draft if polling detects the pilot has started. */}
+      <ClockStudy key={String(pilotLocked)} {...{lang, clock, pilotLocked, refresh}} error={clockError} />
       <details className="cvReserve">
         <summary>
           {t(
