@@ -9,6 +9,7 @@
 | Source | What you can infer |
 | --- | --- |
 | [Compact snapshot](edition.json) | Recompute paired effects on the recorded panels. The method cards describe the edition at capture time. |
+| [Day Zero results](calibration.md) | Compare strict grades, recoveries and the separate final-choice diagnostic for all 15 versions. The task pilot uses a different memory configuration. |
 | [Unsloth development study](../research/screen/NATIVE-STUDY.md) | Check a mechanism under controlled interventions. For P118 the same six questions yielded 18 natural answers over three seeds. Count six question groups when assessing independence. |
 | [Grouped GPQA](grouped-gpqa.md) | On the operator Mac, compare graded outcomes within one panel and round. Record the model, protocol, seed, budget, revision and plan digest. An ID such as H16.3 can appear under different models and sampling rules. |
 | [Independent confirmation](decisions.md#independent-confirmation) | Test the frozen claim on fresh question groups and a disjoint repeat. A roster, a reservation and a result on exposed questions each leave this test open. |
@@ -64,6 +65,12 @@ To reproduce the last row without inference, run `node scripts/docs.mjs show H37
 | `activeMs` | Sum of recorded active milliseconds, rounded once. Request work is included. Deliberate pacing is excluded. |
 
 Compute accuracy as `correct / n`, including invalid and unfinished answers. Resource deltas are `100 × (candidate − reference) / reference`. A negative resource delta means lower consumption. A missing or zero denominator has no percentage. [Resource history](../benchmark/ULTIMA.md#resource-envelope) documents a pacing change during Long and the ordering changes. Active time alone does not control for thermal state, repeated prefills or shared verification. Repeat timing with matched conditions before making a speed claim.
+
+### When the model gives a clear answer in the wrong format
+
+GPQA scores the final option. The strict grader checks the required format and compares the submitted choice with the key. It never requires the model’s reasoning to match a reference explanation word for word. A blank cell awaiting a grade differs from a graded attempt that ran out of tokens.
+
+In the private [semantic review](grouped-gpqa.md#reading-a-choice-outside-the-requested-format), a reader can identify one option from an unambiguous paraphrase in the final answer. Conflicting choices remain unresolved. Report this count alongside the strict score on the same questions. It leaves the original grade, catalog and admission decision unchanged. The review cannot establish whether the reasoning was sound.
 
 ### Read the formulas
 

@@ -11,7 +11,17 @@
 | Una nuova formula per Compact | Segui la procedura locale qui sotto. Modifiche Q8 ed esiti restano associati a Compact. Per riusare l’idea su Unsloth servono un’implementazione Q6_K e una calibrazione dedicate. |
 | Misure raccolte su un altro sistema | Usa le [misure esterne](#misure-esterne-facoltative). I risultati importati servono alla revisione e lasciano invariata la coda locale. |
 
+## Provare una modifica senza avviare il modello
+
+Apri [Nuova ipotesi](http://127.0.0.1:5173/#home/gpqa/create/it) nell’[app locale](../it.md#avvio-rapido). Chiama la bozza **Orthogonal close**, seleziona **Proiezione** e verifica che la direzione sia `perp(O - E, C)`. Imposta la norma a `0.120` e scegli **Ridurre tempo e token**. Cerca **33 + 60 generazioni** nell’anteprima. Tre versioni su 11 domande di Breve e 20 di Esteso danno 93 risposte previste. Puoi fermarti qui.
+
+![Editor Compact in inglese. L’anteprima mostra la modifica, Originale e un controllo con le coordinate rimescolate e la stessa norma richiesta.](../assets/new-hypothesis.png)
+
+**Come capire se la direzione conta?** Confrontala con la modifica di pari intensità a coordinate rimescolate. Se entrambe conservano le stesse risposte e risparmiano lo stesso tempo, il ruolo della direzione rimane da dimostrare.
+
 ## Avviare un confronto Compact locale dalla Home
+
+Per questi passaggi serve l’ambiente privato di Compact. Per Unsloth segui la [guida ai gruppi GPQA](gruppi-gpqa.md).
 
 1. Scegli [Nuova ipotesi](http://127.0.0.1:5173/#home/gpqa/create/it) per definire una direzione dai pesi originali. Dalle un nome, scegli l’obiettivo, inserisci la direzione, verifica il controllo e premi **Salva e prepara**. Una nuova revisione conserva la formula precedente e i suoi risultati. Per cambiare obiettivo crea una revisione. Prova formule con obiettivi diversi in esecuzioni separate.
 2. Per dosare una modifica già registrata apri [Nuova variante](http://127.0.0.1:5173/#home/gpqa/new/it). Per ripetere un metodo al 100% scegli **Confronta → Prova su GPQA**. Per più metodi spunta le righe e apri **Prepara**. Da una proposta già scritta scegli **Definisci formula GPQA** per creare una revisione. Un altro decoder, uno strato diverso o un nuovo verificatore richiedono un’implementazione dedicata.

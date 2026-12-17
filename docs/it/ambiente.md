@@ -13,13 +13,15 @@ Usa una copia pulita, separata da eventuali benchmark in corso. Per leggere le m
 
 ## Leggere il catalogo
 
-Puoi consultare le [schede](ipotesi.md) direttamente. Se hai Node.js 26, dalla radice del progetto puoi cercare e verificare i risultati anche senza installare pacchetti.
+Puoi consultare le [schede](../../public/docs/index.it.md) direttamente. Se hai Node.js 26, dalla radice del progetto puoi cercare e verificare i risultati anche senza installare pacchetti.
 
 ```sh
 node scripts/docs.mjs list method
 node scripts/docs.mjs show H16.1
 node scripts/docs.mjs verify
 ```
+
+Nel risultato di H16.1 cerca `panels.short.paired.Original`. I valori attesi sono `corrections: 0`, `recovered: 2` e `lost: 0`. I due recuperi spiegano il [guadagno di due risposte corrette](../it.md#prima-visita) sulle stesse 11 domande.
 
 Il comando `verify` confronta le schede dell’edizione datata con i resoconti pubblici. In caso di errore, identifica prima la fonte e la revisione. Creare un’altra edizione cambierebbe i dati da controllare.
 
@@ -41,7 +43,14 @@ Dal pulsante del tema accanto alla lingua puoi scegliere Chiaro, Scuro (predefin
 
 ## Modificare l’app
 
-Dopo `npm ci`, esegui `npm run dev -- --host 127.0.0.1 --port 5173 --strictPort` per aggiornare l’app mentre modifichi i file. Parti da [Panoramica](http://127.0.0.1:5173/#home/live/it). Una copia pulita mostra l’anteprima delle tre fasi. Apri [Decisioni](http://127.0.0.1:5173/#home/decisions/it) per le proposte o [Archivio](http://127.0.0.1:5173/#archivio/it) per le prove precedenti. Il [gestore dei percorsi](../../src/routes.js) conserva i vecchi collegamenti.
+Da una copia pulita esegui questi comandi per seguire le guide interattive e aggiornare l’app mentre modifichi i file.
+
+```sh
+npm ci
+npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
+```
+
+Parti da [Panoramica](http://127.0.0.1:5173/#home/live/it). Una copia pulita mostra l’anteprima delle tre fasi. Apri [Decisioni](http://127.0.0.1:5173/#home/decisions/it) per le proposte o [Archivio](http://127.0.0.1:5173/#archivio/it) per le prove precedenti. Il [gestore dei percorsi](../../src/routes.js) conserva i vecchi collegamenti.
 
 ### Sul Mac dell’operatore
 

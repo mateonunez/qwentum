@@ -11,7 +11,17 @@
 | A new formula for Compact | Follow the local workflow below. Its Q8 edits and grades stay with Compact. Reusing the idea on Unsloth requires a separate Q6_K implementation and calibration. |
 | Measurements from another system | Use [external measurements](#optional-external-measurements). Imported results support a review. They leave the native queue unchanged. |
 
+## Preview an edit without running a model
+
+Open [New hypothesis](http://127.0.0.1:5173/#home/gpqa/create/en) in the [local app](../README.md#quick-start). Name the draft **Orthogonal close**, select **Projection** and check that the direction reads `perp(O - E, C)`. Set the norm to `0.120` and choose **Save time and tokens**. Look for **33 + 60 generations** in the preview. The three versions on 11 Short and 20 Long questions give 93 planned answers. You can stop here.
+
+![Compact formula editor. The preview lists the proposed edit, Original and a shuffled control with the same requested norm.](assets/new-hypothesis.png)
+
+**What would support this idea?** Compare the direction with a shuffled edit of the same size. If both save the same time and preserve the same answers, the direction itself has yet to explain the saving.
+
 ## Run a local Compact comparison in Home
+
+These steps need the private Compact setup. For the Unsloth workflow, use [grouped GPQA](grouped-gpqa.md).
 
 1. Choose [New hypothesis](http://127.0.0.1:5173/#home/gpqa/create/en) to write a new direction from the original weights. Give it a name, choose a goal, enter the direction, review the control and select **Save and prepare**. A new revision preserves the earlier formula and its results. Change the goal by creating a revision. Compare formulas with different goals in separate runs.
 2. To scale an existing edit, open [New variant](http://127.0.0.1:5173/#home/gpqa/new/en). For a full-strength method, open **Compare → Test on GPQA**. Tick multiple rows and open **Prepare** for a group. For an existing written proposal, choose **Define GPQA formula** to create a revision. A different decoder, target layer or verifier needs its own implementation.

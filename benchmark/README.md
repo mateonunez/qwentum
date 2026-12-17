@@ -7,7 +7,7 @@
 | Study | Source of truth | How to read it |
 | --- | --- | --- |
 | Grouped GPQA on Unsloth UD-IQ3_XXS | [Initial panel](bench-ud-round-v1.json), [round runner](ud_round.py) and [saved revisions](ud_group.py) | Short uses 11 questions at 1,024 tokens. Long uses 20 different questions at 4,096. Count each version, including controls, once per question. Approve one revision and panel at a time. |
-| Official task pilot | [Proposed 128K profile](ud-official-128-v1.json) and [transfer review](../docs/grouped-gpqa.md#3-review-before-transfer) | The first proposed run uses Original on one task per suite. A Home reservation saves the time window only. Context, isolation, operator review and release are separate checks. |
+| Official task pilot | [128K profile](ud-official-128-v1.json), [results](../docs/calibration.md) and [calibration preview](ud_calibration.py) | Original reached its limit on Coq. DeepSWE paused and NL2Repo has no attempt. Compare 8K and 16K per turn before raising the total. Home reservations only save times. |
 | Earlier Unsloth comparisons | [Selection](bench-ud-series-v2.json), [Future and P119](../docs/future-gpqa.md) and [budget pilot](../docs/evening.md) | Historical receipts remain paired with their original protocols. Reusing an observation leaves the number of measured trials unchanged. |
 | Compact | [Ultima](ULTIMA.md), [local formula editor](../docs/gpqa-screening.md) and [earlier contracts](CONTRACTS.md) | Q8 edits and their results belong to the Compact runtime. The 347° paired experiment below used a separate matrix edit and a local question bank. |
 

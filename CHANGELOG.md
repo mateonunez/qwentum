@@ -6,6 +6,8 @@
 
 ### Lab and reports
 
+- The [Day Zero review](docs/calibration.md) and [Italian guide](docs/it/calibrazione.md) report both GPQA panels and distinguish the graded Coq attempt from the two ungraded tasks. The [offline calibration preview](benchmark/ud_calibration.py) separates output per turn from total output.
+
 - The [visual tour](docs/walkthrough.md) and [Italian edition](docs/it/guida-visiva.md) include new screenshots and captioned recordings of the scheduling workflow.
 - [Decisions](docs/decisions.md) connects research notes, GPQA outcomes and paired validation on two disjoint sets of questions. The [earlier evening plan](docs/evening.md) remains available as a historical cost estimate.
 - [GPQA screening](docs/gpqa-screening.md) brings paired Short and Long evidence to Home. Select catalog methods and local revisions, import development measurements and prepare a separate validation on unseen questions.

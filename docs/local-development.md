@@ -21,6 +21,8 @@ node scripts/docs.mjs show H16.1
 node scripts/docs.mjs verify
 ```
 
+In the output for H16.1, find `panels.short.paired.Original`. Expect `corrections: 0`, `recovered: 2` and `lost: 0`. These counts explain the [two-point gain](../README.md#did-the-model-fix-a-mistake-or-finally-finish) on the same 11 questions.
+
 `verify` checks the generated catalog and matches the dated edition against the public reports. If verification fails, inspect the reported source, revision and panel. Creating a fresh capture changes the evidence under review. See the [catalog maintenance guide](HYPOTHESES.md#maintain-the-catalog).
 
 ## Explore the public build
@@ -41,7 +43,14 @@ Use the theme button next to the language switch to choose Light, Dark (default)
 
 ## Edit the app
 
-After `npm ci`, run `npm run dev -- --host 127.0.0.1 --port 5173 --strictPort` for hot reload. Start at [Overview](http://127.0.0.1:5173/#home/live/en). A fresh checkout previews the three stages. Open [Decisions](http://127.0.0.1:5173/#home/decisions/en) for proposals or [Archive](http://127.0.0.1:5173/#archivio/en) for previous runs. The [route parser](../src/routes.js) preserves older bookmarks.
+From a fresh checkout, run these commands to follow the interactive guides with hot reload.
+
+```sh
+npm ci
+npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
+```
+
+Start at [Overview](http://127.0.0.1:5173/#home/live/en). A fresh checkout previews the three stages. Open [Decisions](http://127.0.0.1:5173/#home/decisions/en) for proposals or [Archive](http://127.0.0.1:5173/#archivio/en) for previous runs. The [route parser](../src/routes.js) preserves older bookmarks.
 
 ### On the operator Mac
 

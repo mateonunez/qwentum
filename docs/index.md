@@ -2,42 +2,36 @@
 
 **English** · [Italiano](it.md) · [Project overview](../README.md)
 
-**[Visual walkthrough](walkthrough.md)** · [Local setup](local-development.md) · [Catalog](../public/docs/README.md)
-
-Qwentum lets you check whether a weight edit changes an answer and what it costs. Start with [H16.1](../public/docs/cards/method/H16.1.md). In the archived Compact comparison, it scored 7/11 against Original’s 5/11. Both gains came from previously unfinished answers. It corrected zero explicit mistakes.
+Qwentum compares language models one question at a time. You can check a recorded result, explore how a change works, or design a test that could disprove it. The public examples use Qwen4 and run on your own computer.
 
 ## First visit
 
-Use Node.js 26 and npm in a fresh checkout. The Lab works with the included BF16 extract and recorded results.
+**Try this on GitHub.** Open [H16.1 · Early protection](../public/docs/cards/method/H16.1.md) and find GPQA Short. It gained two correct answers over Original. Which answers changed? Check the **Original** row in the paired comparison. Both were recoveries from unfinished attempts. [Follow one of them on screen](walkthrough.md#read-an-archived-result).
 
-```sh
-npm ci
-npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
-```
+| I want to… | Start here | What I need |
+| --- | --- | --- |
+| Check the latest measured results | [Day Zero and the Original pilot](calibration.md) · [Count-only JSON](results/2026-12-17.json) | Just this repository |
+| Understand the scores | [Worked comparisons](METHODS.md) · [Glossary](../CONTEXT.md) | Just this repository |
+| Look up a method, study or proposal | [Catalog](../public/docs/README.md) · [Research films](films.md) | Cards, transcripts and video files are included |
+| Use the interactive app | [Quick start](../README.md#quick-start) · [Setup and troubleshooting](local-development.md) | Node.js 26 and npm |
+| Check a result in code | [CLI and JSON example](HYPOTHESES.md#read-without-a-browser) · [Agent guide](../public/llms.txt) | Node.js 26, no package install |
+| Suggest an experiment | [Decisions](decisions.md) · [Research handoff](../research/SCOUT.md) | A prediction, a control and a result that would change your mind |
 
-1. Open [H16.1 on E30](http://127.0.0.1:5173/#home/short/E30/H16.1/en). Compare its 237 reasoning tokens with Original’s 1,024.
-2. Set the phase to 347° on columns 233 and 466 in the [Lab](http://127.0.0.1:5173/#lab/weights/en). Inspect the projection and count how many weights change after rounding.
-3. In [Decisions](http://127.0.0.1:5173/#home/decisions/P118/en), inspect the P118 pilot. You can save a [new proposal](http://127.0.0.1:5173/#home/propose/en) in the browser. Review and admission to a trial are separate steps.
+Links to `127.0.0.1:5173` open the app after you [start the development server](local-development.md#edit-the-app). A clean checkout shows recorded results and plan previews. Private reasoning traces, live trials and scheduling require the operator’s local setup.
 
 ## Your next round in Home
 
-[Overview](http://127.0.0.1:5173/#home/live/en) shows the three stages. A fresh checkout previews the plan. On a prepared Mac, verified private results enable roster edits. **Schedule** authorizes one GPQA start after confirmation. **Reserve** only saves the time window for the 128K official plan.
+1. **Check the idea.** In [Decisions](http://127.0.0.1:5173/#home/decisions/P118/en), compare a prediction with the evidence. A proposal can have several implementations. Only [registered versions with controls](gpqa-screening.md#choose-the-comparison) can enter a round.
+2. **Screen on GPQA.** [Short](http://127.0.0.1:5173/#home/ud-round-short/plan/en) tests 11 questions. [Long](http://127.0.0.1:5173/#home/ud-round-long/plan/en) tests 20 different ones. Inspect the [Day Zero plan](grouped-gpqa.md#day-zero) and [schedule a round](grouped-gpqa.md#schedule-a-round) on the operator Mac.
+3. **Review the result.** Compare gains, losses and time on [matched questions](benchmarks.md#interpret-the-results). A promising result still needs [independent confirmation](decisions.md#independent-confirmation).
+4. **Check the task budget.** The [official pilot](benchmarks.md#budget-for-original) starts with Original on three selected tasks. A reservation records the intended start and end times. Starting work requires separate approval.
 
-**[Day Zero](grouped-gpqa.md#day-zero)** uses the same 15 versions at 37 Metal layers on Short and Long. The [census](../benchmark/gpqa-archive-v1.json) records coverage before the reset. Neither a plan nor an archived result authorizes a start.
-
-[![English Home overview with simulated scheduling windows](assets/schedule-overview.png)](walkthrough.md)
-
-*Synthetic example of the private scheduler. The times illustrate the interface and provide no evidence of an actual run.*
-
-| I want to… | Start here |
-| --- | --- |
-| Check a plan | [GPQA screening](http://127.0.0.1:5173/#home/ud-round/en) · [Official benchmarks](http://127.0.0.1:5173/#home/official/en) |
-| Edit a roster, repeat a panel or nominate a method | [Grouped GPQA and the 128K plan](grouped-gpqa.md) · [Short](http://127.0.0.1:5173/#home/ud-round-short/plan/en) · [Long](http://127.0.0.1:5173/#home/ud-round-long/plan/en) |
-| Schedule, reschedule or cancel a run | [One GPQA start or an official reservation](grouped-gpqa.md#schedule-a-round) · [Manage in Home](http://127.0.0.1:5173/#home/live/en) |
-| Decide which ideas need another test | [Decisions](decisions.md) · [Research agent handoff](../research/SCOUT.md) |
-| Set up a local trial and interpret the ranking | [Home and benchmark plans](benchmarks.md) · [Plan schema and registry](../benchmark/CONTRACTS.md) |
+[Watch the scheduling demo](walkthrough.md#video-transcript-and-controls) · [Operator reference](benchmarks.md) · [Execution contracts](../benchmark/CONTRACTS.md)
 
 ## Lab and research
+
+<details>
+<summary>Browse experiments by question, from weight edits to stopping early</summary>
 
 | I want to… | Start here |
 | --- | --- |
@@ -59,7 +53,12 @@ npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 | Read the measured native results | [Sampler sensitivity, P118 exits and P117 sequence checks](../research/screen/NATIVE-STUDY.md) |
 | Test a proposal cheaply | [Screening](../research/screen/README.md) and [replay archive](../research/README.md) |
 
+</details>
+
 ## Earlier comparisons
+
+<details>
+<summary>Explore Ultima, Future, the Compact editor and earlier token budgets</summary>
 
 [Archive](http://127.0.0.1:5173/#archivio/en) holds earlier comparisons including Ultima and Future. The [archived evening plan](evening.md) describes the earlier pilot. Its status reflects the time of capture. Short and Long use 11 and 20 different questions. Isolating the budget effect requires the same questions at both limits.
 
@@ -74,39 +73,29 @@ npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 | Compare the original 347° edit | [Local paired experiment](../benchmark/README.md) and [GPQA](../benchmark/GPQA.md) |
 | Inspect a stopping decision | [First-hit diagnostics](../benchmark/ULTIMA-DIAGNOSTICS-v1.md) and [H33](../benchmark/H33.md) |
 
-## Tools and contributions
-
-| I want to… | Start here |
-| --- | --- |
-| Explore without a model | [Local setup](local-development.md) |
-| Review the next evaluation | [Screening and qualification](../benchmark/HYPOTHESIS-PIPELINE.md) and [transfer preparation](../benchmark/TRANSFER.md) |
-| Make a change | [Contributing](../CONTRIBUTING.md), [agent guide](../AGENTS.md) and [data boundaries](../NOTICE.md) |
+</details>
 
 ## Reproduce a comparison
 
-For a first local check, open [Original · 12 questions](http://127.0.0.1:5173/#home/baseline/en). Follow the [Apple Silicon setup](benchmarks.md#check-original-first) to prepare the Unsloth baseline. It has a separate run identity.
+For the public example, run `node scripts/docs.mjs verify` and check [the paired counts](HYPOTHESES.md#read-without-a-browser). This checks the recorded evidence. To collect new answers, start with the [Apple Silicon baseline](benchmarks.md#check-original-first) in a separate run.
 
-**For Compact comparisons**, select the [three-task pilot](../benchmark/bench-tonight-v2.json) in the plan menu. Try [adding H29 to the draft](http://127.0.0.1:5173/#home/compare/H29/en) and then H31.4 from the registry. With the default tasks and budgets the result is nine trials. Export the saved JSON and import it into another browser profile to check the plan digest and order. The [v3 registry](../benchmark/bench-registry-v1.json) lists Original and ten compatible edits. A catalog card alone cannot place a method in a run.
-
-**After a run**, record the software revision, plan digest, runtime protocol, task ID, variant, budget and reference. Keep the stop reason separate from the grade. A file saved before a timeout can pass tests. If verification fails to produce a valid grade, the result stays missing. Compare only shared tasks under the same conditions. A single task per suite tests feasibility. Confirm any apparent improvement on fresh tasks.
-
-**For public review**, share the plan and an appropriately reviewed summary. Leave prompts, keys, private traces, local machine paths and cache files out. The [static build](local-development.md#explore-the-public-build) can display recorded evidence and prepare a plan. Repeating inference requires the original setup, including local model and task assets. Qwentum's code and documentation use MIT. The [weight extract and third-party data](../NOTICE.md) retain their upstream terms.
-
-For comparison, [Harbor](https://docs.harborframework.com/jobs/error-classification) treats retries, grading and valid rewards as distinct decisions. [Inspect](https://inspect.aisi.org.uk/eval-logs.html) retains the original evaluation metadata alongside later edits. [SWE-bench](https://www.swebench.com/SWE-bench/guides/evaluation/) documents how to grade a supplied patch in a container. These are independent reference implementations. Qwentum's [local protocol](../benchmark/CONTRACTS.md) defines its own behavior.
+Record the Git revision, plan digest, model, runtime, task ID, version, budget and reference. Keep the stop reason separate from the grade. A file saved before a timeout can still pass a task’s tests. Missing verification leaves the outcome unknown. Share only reviewed summaries and [permitted data](../NOTICE.md).
 
 ## Where the numbers come from
 
+The public catalog records a [dated Compact comparison](edition.json). Home can show newer local results. Always cite the panel, reference and edition you actually used. [How to cite a result](HYPOTHESES.md#cite-the-software-and-the-result).
+
 ```mermaid
-flowchart LR
-  Plan["Plan approved by operator"] --> Run["Local inference"]
-  Private["Private model and prompts"] --> Run
-  Run --> Local["Private results"]
-  Local --> Review["Review for publication"] --> Reports["Public result snapshots"]
-  Local --> Live["Local Home"]
-  Reports --> Home["Public reports and archive"]
+flowchart TD
+  Plan["Approved plan and private inputs"] --> Run["Local inference"]
+  Run --> Local["Private results in Home"]
+  Local --> Review["Review for publication"]
+  Review --> Reports["Public reports and archive"]
   Reports --> Edition["Dated catalog edition"]
-  Studies["Archived studies and proposals"] --> Edition
-  Edition --> Cards["Hypotheses, Markdown and JSON"]
+  Studies["Studies and proposals"] --> Edition
+  Edition --> Cards["Bilingual cards and JSON"]
 ```
 
-The dashboard can read newer results than the catalog. Check the edition timestamp and the panel before quoting numbers. Use `node scripts/docs.mjs verify` to compare the recorded edition with its source reports. Keep private model inputs and response history outside this graph's public artifacts.
+## Tools and contributions
+
+[Static build](local-development.md#explore-the-public-build) · [Contributing](../CONTRIBUTING.md) · [Agent rules](../AGENTS.md) · [Data and licenses](../NOTICE.md) · [Security](../SECURITY.md)

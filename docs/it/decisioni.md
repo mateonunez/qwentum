@@ -2,15 +2,19 @@
 
 [English](../decisions.md) · [Home → Decisioni](http://127.0.0.1:5173/#home/decisions/it) · [Flusso attuale](gruppi-gpqa.md) · [Contratto per gli agenti](../../research/SCOUT.md)
 
-**Parti dalla decisione che cambierebbe la prossima prova.** Il metodo corregge una risposta errata, evita un formato invalido, riduce il lavoro o riproduce la stessa sequenza più velocemente? Ogni obiettivo richiede un controllo adatto. Quando arriva una nuova idea il piano in corso resta invariato.
+**Puoi esaminare una proposta senza eseguire il modello.** Apri [P118](http://127.0.0.1:5173/#home/decisions/P118/it) nell’[app locale](../it.md#avvio-rapido). Leggi **Prossimo passo**, poi espandi **Metodo e fonti**. Il pilota ha verificato se una risposta stabile permette di concludere prima. Anche una risposta sbagliata può rimanere stabile.
+
+| Per capire… | Guarda… |
+| --- | --- |
+| Cosa prevede la proposta | La revisione esatta, il confronto e il risultato che smentirebbe l’idea |
+| Cosa è stato misurato | Le prove collegate, il modello e le domande completate da entrambe le versioni |
+| Cosa fare dopo | Il prossimo passo e le condizioni per riaprire la valutazione. [Conferma](http://127.0.0.1:5173/#home/decisions/confirmation/it) riguarda uno studio distinto su domande nuove. |
 
 ## Come leggere Decisioni
 
-Sul Mac di sviluppo, una [valutazione privata](../../research/SCOUT.md) può chiudere una proposta del catalogo o personale ancora da valutare. Decisioni controlla nel browser sia la revisione sia l’impronta dell’intera proposta. L’originale resta intatto. Una modifica richiede una nuova valutazione. Il sito pubblico non legge le decisioni private.
-
-Apri [P118](http://127.0.0.1:5173/#home/decisions/P118/it) in una copia pulita. Leggi **Prossimo passo**, poi espandi **Metodo e fonti** e confronta la previsione iniziale con il pilota di sviluppo. La scheda [Conferma](http://127.0.0.1:5173/#home/decisions/confirmation/it) valuta uno studio separato su domande nuove.
-
 **Ricerca e prove** riunisce le note in attesa di revisione, i contratti GPQA e i loro sviluppi. **Da valutare** comprende anche le proposte aperte del catalogo e le bozze locali. **Agente** mostra le proposte ricevute nella casella privata. **Esiti** mostra le proposte con misure collegate, inclusa la diagnostica di sviluppo. Verifica origine e revisione prima di interpretare lo stato.
+
+Sul Mac di sviluppo, una [valutazione privata](../../research/SCOUT.md) può chiudere una proposta del catalogo o personale ancora da valutare. Decisioni controlla nel browser sia la revisione sia l’impronta dell’intera proposta. L’originale resta intatto. Una modifica richiede una nuova valutazione. Il sito pubblico non legge le decisioni private.
 
 - Sul Mac, a pagina visibile, i risultati GPQA si aggiornano ogni cinque secondi e le note ogni quindici. L’orario indica l’ultima lettura comune delle fonti. Il pulsante di aggiornamento le ricontrolla entrambe. Una conversazione da sola non crea una scheda. Segui il [passaggio di consegne](../../research/SCOUT.md) per depositare e valutare una nota.
 - Apri [P119](http://127.0.0.1:5173/#home/decisions/P119/it) o [P112](http://127.0.0.1:5173/#home/decisions/P112/it) per vedere l’ultimo confronto completo e abbinato per versione. Una candidata nel piano Esteso può ancora essere in attesa di misura. La selezione manuale conserva l’esito dello screening. **Metodo e fonti** conserva la valutazione iniziale. Le revisioni collegate puntano alla versione esatta di partenza.

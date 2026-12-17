@@ -2,15 +2,19 @@
 
 [Italiano](it/decisioni.md) · [Home → Decisions](http://127.0.0.1:5173/#home/decisions/en) · [Current workflow](grouped-gpqa.md) · [Agent contract](../research/SCOUT.md)
 
-**Start with the decision that would change your next experiment.** Does a method fix a wrong answer, avoid an invalid response, save work or reproduce the same output faster? Each claim needs its own control. The plan stays fixed when a new idea arrives.
+**You can review a proposal without running a model.** Open [P118](http://127.0.0.1:5173/#home/decisions/P118/en) in the [local app](../README.md#quick-start). Read **Next step**, then expand **Method and sources**. The pilot asked whether a stable answer lets the model stop early. A wrong answer can also stay stable.
+
+| To understand… | Look for… |
+| --- | --- |
+| What the proposal predicts | The exact revision, comparator and result that would disprove it |
+| What was measured | Linked trials, model and questions completed by both versions |
+| What could change the decision | The next step and conditions for reopening it. [Confirmation](http://127.0.0.1:5173/#home/decisions/confirmation/en) covers a separate study on fresh questions. |
 
 ## Reading Decisions
 
-On the development Mac, a [private assessment](../research/SCOUT.md) can resolve a pending catalog or personal proposal. Decisions matches both the revision and the full proposal digest inside your browser. The source stays in place. A changed proposal needs a fresh review. The public site cannot read private decisions.
-
-Try [P118](http://127.0.0.1:5173/#home/decisions/P118/en) in a fresh checkout. Read **Next step**, then expand **Method and sources** to see how the original prediction compares with the development pilot. The [Confirmation](http://127.0.0.1:5173/#home/decisions/confirmation/en) tab evaluates a separate study on new questions.
-
 **Research and results** brings unreviewed agent notes, registered GPQA contracts and their follow-ups into one list. **Needs review** includes open catalog items and local drafts. **Agent** shows submissions from the private inbox. **Results** shows proposals with a linked measurement, including separate development diagnostics. Check the source and revision before interpreting the status.
+
+On the development Mac, a [private assessment](../research/SCOUT.md) can resolve a pending catalog or personal proposal. Decisions matches both the revision and the full proposal digest inside your browser. The source stays in place. A changed proposal needs a fresh review. The public site cannot read private decisions.
 
 - On the operator Mac, GPQA refreshes every five seconds and the inbox every fifteen seconds while visible. The timestamp shows when both sources were last checked. The refresh button rechecks both sources. A conversation alone creates no record. Follow the [research handoff](../research/SCOUT.md) to submit and review a note.
 - Open [P119](http://127.0.0.1:5173/#home/decisions/P119/en) or [P112](http://127.0.0.1:5173/#home/decisions/P112/en) for the latest complete paired result per version. A selected Long candidate can still have no Long score. A manual selection leaves the screening decision intact. **Method and sources** retains the original assessment. Related reviews point to the exact parent revision.

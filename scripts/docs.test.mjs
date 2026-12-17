@@ -97,6 +97,8 @@ test('published cards, guides, schema and local links resolve without a model', 
       'docs/local-development.md',
       'docs/gpqa-screening.md',
       'docs/it/screening-gpqa.md',
+      'docs/calibration.md',
+      'docs/it/calibrazione.md',
       'docs/benchmarks.md',
       'docs/it/benchmark.md',
       'CHANGELOG.md',
@@ -153,4 +155,30 @@ test('catalog CLI rejects missing IDs and returns exact published JSON for an ID
   assert.deepEqual(JSON.parse(cli('show', 'h18+')), byId('H18+'))
   assert.throws(() => cli('show', 'H99999'))
   assert.match(cli('check'), /check · \d+ entries/)
+})
+
+test('Day Zero counts reconcile within each panel and ungraded tasks stay unknown', () => {
+  const { gpqa, pilot } = json(resolve(root, 'docs/results/2026-12-17.json'))
+  const total = (counts) => Object.values(counts).reduce((a, b) => a + b, 0)
+  const arms = Object.keys(gpqa.decisions).sort()
+  assert.equal(arms.length, 15)
+  for (const [panel, n] of [['short', 11], ['long', 20]]) {
+    const { variants, questions } = gpqa.panels[panel]
+    assert.equal(questions, n)
+    assert.deepEqual(Object.keys(variants).sort(), arms)
+    for (const { strict, diagnostic, paired, generated, reasoning } of Object.values(variants)) {
+      assert.equal(total(strict), n)
+      assert.equal(total(diagnostic), n)
+      assert.equal(diagnostic.unfinished, strict.unfinished)
+      assert.equal(strict.correct - variants.Original.strict.correct,
+        paired.fixed + paired.fromInvalid + paired.fromUnfinished - paired.lost)
+      assert.ok(generated >= reasoning && generated <= n * gpqa.panels[panel].outputCap)
+    }
+  }
+  const { terminal, deepswe, nl2repo } = pilot.tasks
+  assert.deepEqual(pilot.variants, ['Original'])
+  assert.deepEqual([terminal.grade, deepswe.grade, nl2repo.grade], [0, null, null])
+  assert.equal(total(terminal.actions), terminal.turns)
+  assert.equal(terminal.generated, terminal.outputCap)
+  assert.equal(terminal.tokensInLimitedTurns, terminal.fullTurnLimits * pilot.turnCap + 1151)
 })

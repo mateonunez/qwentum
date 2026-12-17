@@ -2,15 +2,15 @@
 
 [English](../films.md) · [Ipotesi](ipotesi.md) · [Apri il catalogo](http://127.0.0.1:5173/#hypotheses/it)
 
-**Cerchi una guida al portale?** La [dimostrazione del flusso di lavoro](guida-visiva.md) usa dati sintetici per mostrare come programmare un giro. Non presenta risultati sperimentali.
+**Cerchi una guida al portale?** La [simulazione](guida-visiva.md#trascrizione-e-comandi) usa dati sintetici per mostrare come programmare un giro. Non presenta risultati sperimentali.
 
-I tre video di ricerca qui sotto sono inclusi nel repository. Dopo aver [avviato l’app locale](../../README.md#quick-start), sceglili dal catalogo, da una scheda collegata o dal Lab. Puoi guardarli e leggere le trascrizioni senza modello o risultati privati. Il lettore offre capitoli, sottotitoli italiani e inglesi, trascrizione con tempi selezionabili e collegamento all’esperimento. Se il file MP4 non è riproducibile, la trascrizione si apre automaticamente.
+I tre video di ricerca qui sotto sono inclusi nel repository. Dopo aver [avviato l’app locale](../it.md#avvio-rapido), sceglili dal catalogo, da una scheda collegata o dal Lab. Puoi guardarli e leggere le trascrizioni senza modello o risultati privati. Il lettore offre capitoli, sottotitoli italiani e inglesi, trascrizione con tempi selezionabili e collegamento all’esperimento. Se il file MP4 non è riproducibile, la trascrizione si apre automaticamente.
 
 | Episodio | Cosa osservare | Limiti delle prove |
 | --- | --- | --- |
-| [Residual Horizon](http://127.0.0.1:5173/#hypotheses/video-residual-horizon/it) · 2:11 · [Trascrizione](../../src/films/media/residual-horizon/it.vtt) | Possiamo indovinare il secondo token anche se sbagliamo il primo? | Analisi successiva a [P117.v1](../../public/docs/cards/proposal/P117.it.md). Il video valuta due posizioni dopo un token obbligato. P117 propone blocchi di quattro token. |
-| [Tre risposte. Un errore?](http://127.0.0.1:5173/#hypotheses/video-first-agreement/it) · 1:08 · [Trascrizione](../../src/films/media/first-agreement/it.vtt) | Quando rischiamo di fermarci su una risposta sbagliata? | Analisi successiva a [P118.v1](../../public/docs/cards/proposal/P118.it.md). L’accordo fra tre risposte è una regola diversa da quella basata sui punteggi e sul movimento. Vedi lo [studio nativo](studio-nativo.md). |
-| [Il prezzo di un punto](http://127.0.0.1:5173/#hypotheses/video-one-point/it) · 1:18 · [Trascrizione](../../src/films/media/one-point/it.vtt) | Una correzione, un recupero e una perdita danno una risposta corretta in più. | [H37 e H16.3 su E33](http://127.0.0.1:5173/#lab/view/H37/long/H16.3/reasoning/E33/it). Il confronto include tutte le 20 domande dell’Esteso su Compact. |
+| [Residual Horizon](http://127.0.0.1:5173/#hypotheses/video-residual-horizon/it) · 2:11 · [MP4](../../src/films/media/residual-horizon/film.mp4) · [Trascrizione](../../src/films/media/residual-horizon/it.vtt) | Possiamo indovinare il secondo token anche se sbagliamo il primo? | Analisi successiva a [P117.v1](../../public/docs/cards/proposal/P117.it.md). Il video valuta due posizioni dopo un token obbligato. P117 propone blocchi di quattro token. |
+| [Tre risposte. Un errore?](http://127.0.0.1:5173/#hypotheses/video-first-agreement/it) · 1:08 · [MP4](../../src/films/media/first-agreement/film.mp4) · [Trascrizione](../../src/films/media/first-agreement/it.vtt) | Quando rischiamo di fermarci su una risposta sbagliata? | Analisi successiva a [P118.v1](../../public/docs/cards/proposal/P118.it.md). L’accordo fra tre risposte è una regola diversa da quella basata sui punteggi e sul movimento. Vedi lo [studio nativo](studio-nativo.md). |
+| [Il prezzo di un punto](http://127.0.0.1:5173/#hypotheses/video-one-point/it) · 1:18 · [MP4](../../src/films/media/one-point/film.mp4) · [Trascrizione](../../src/films/media/one-point/it.vtt) | Una correzione, un recupero e una perdita danno una risposta corretta in più. | [H37 e H16.3 su E33](http://127.0.0.1:5173/#lab/view/H37/long/H16.3/reasoning/E33/it). Il confronto include tutte le 20 domande dell’Esteso su Compact. |
 
 ## Come leggere i numeri
 

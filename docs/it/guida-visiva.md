@@ -1,14 +1,34 @@
-# Rivedere un giro prima dell’avvio
+# Dalla singola domanda al punteggio
 
 [English](../walkthrough.md) · [Ambiente locale](ambiente.md) · [Guida operativa](gruppi-gpqa.md) · [Video di ricerca](video.md)
 
-**[Guarda la guida in italiano](../assets/portal-it.mp4)** · [Video in inglese](../assets/portal-en.mp4) · 32 secondi · senza audio, con istruzioni a schermo
+Il primo esempio usa un risultato reale di Compact incluso nel repository. Puoi seguire le schermate in inglese qui sotto o [aprire l’app in italiano](../it.md#avvio-rapido). Il [video sulla programmazione](#trascrizione-e-comandi) usa dati simulati.
 
-La registrazione mostra il portale su una copia isolata con l’avvio disabilitato. Le date, le selezioni, i progressi e le qualificazioni nella dimostrazione sono simulati. Le schermate di riferimento sono in inglese. Per vedere un confronto reale disponibile in ogni copia, passa a [Leggere un risultato in archivio](#leggere-un-risultato-in-archivio).
+## Leggere un risultato in archivio
 
-[![La Panoramica evidenzia Esteso, gli orari e le cinque versioni dell’esempio simulato.](../assets/schedule-overview.png)](../assets/portal-it.mp4)
+1. Apri [E30 con H16.1](http://127.0.0.1:5173/#home/short/E30/H16.1/it). Ogni riga corrisponde a una versione del modello, ogni colonna a una domanda. La cella evidenziata indica la prova selezionata.
+2. Seleziona **Originale** nella colonna **E30**. Il modello ha raggiunto il limite di 1.024 token senza completare la risposta. Torna su **H16.1**. La variante ha risposto correttamente in 240 token, di cui 237 per il ragionamento. Il tempo attivo è stato di 7,90 secondi.
+3. Apri **Classifica**. Sulle stesse 11 domande H16.1 guadagna due risposte corrette. Per capire come, leggi la [riga Original nella tabella di Breve](../../public/docs/cards/method/H16.1.it.md#gpqa-breve--1024-token). E30 è un **recupero**. Per contare una **correzione** serve una risposta errata di Originale.
+
+![Risultati Compact sulla domanda E30. Il dettaglio di H16.1 mostra il voto, i 237 token di ragionamento, i 240 totali e il tempo misurato.](../assets/paired-results.png)
+
+**Dove leggo il ragionamento?** L’archivio pubblico include il voto e i contatori. Sul Mac dell’operatore puoi leggere la traccia se sono disponibili i dati privati della stessa prova. Il voto registrato resta valido anche quando la traccia manca. [Come interpretare risposte non valide e incomplete](metodi.md).
+
+## Scegliere una versione
+
+1. Apri la [scheda di un metodo](http://127.0.0.1:5173/#hypotheses/H37/it). Leggi la previsione e le fonti. La scheda usa l’[edizione del catalogo](../edition.json).
+2. In [Decisioni](decisioni.md) controlla la revisione e il riferimento. Una proposta può corrispondere a più implementazioni. Cerca **P112** nel **Piano** per trovare H39 e H39.1.
+3. Verifica le aggiunte manuali. Per cambiare le versioni di un giro programmato salvane uno nuovo. Annulla l’avvio precedente se non serve più. Autorizza separatamente il nuovo giro.
+
+![H37 in Ipotesi con il meccanismo, le fonti, le proposte collegate, il video e il confronto a parità di domanda.](../assets/method-and-sources.png)
 
 ## Trascrizione e comandi
+
+**[Guarda la guida in italiano](../assets/portal-it.mp4)** · [Video in inglese](../assets/portal-en.mp4) · 32 secondi · senza audio, con istruzioni a schermo
+
+Il video mostra la programmazione privata con l’avvio disabilitato. Date, versioni e progressi sono simulati. L’esempio usa cinque versioni. Il [piano Giorno zero](gruppi-gpqa.md#giorno-zero) ne prevede quindici.
+
+[![Programmazione simulata di cinque versioni su GPQA Esteso. Seleziona per aprire il video.](../assets/schedule-overview.png)](../assets/portal-it.mp4)
 
 | Tempo | Cosa fare |
 | --- | --- |
@@ -24,18 +44,6 @@ La registrazione mostra il portale su una copia isolata con l’avvio disabilita
 
 Per applicare una modifica reale spunta la casella di autorizzazione, scegli **Conferma modifica** e verifica gli orari in Panoramica. Le modifiche si chiudono 30 secondi prima dell’avvio GPQA. Per annullare scegli **Annulla programmazione** e conferma. Il piano rimane disponibile.
 
-## Scegliere una versione
+Per verificare l’avvio della generazione controlla che la sessione sia aggiornata e che i contatori avanzino. Se l’orario è passato senza progressi, rivedi i [controlli operativi](gruppi-gpqa.md#controlli-operativi) prima di riprogrammare.
 
-1. Apri la [scheda di un metodo](http://127.0.0.1:5173/#hypotheses/H37/it). Leggi la previsione e le fonti. La scheda usa l’[edizione del catalogo](../edition.json).
-2. In [Decisioni](decisioni.md) controlla la revisione e il riferimento. Una proposta può corrispondere a più implementazioni. Cerca **P112** nel **Piano** per trovare H39 e H39.1.
-3. Verifica le aggiunte manuali. Per cambiare le versioni di un giro programmato salvane uno nuovo. Annulla l’avvio precedente se non serve più. Autorizza separatamente il nuovo giro.
-
-![H37 in Ipotesi con il meccanismo, le fonti, le proposte collegate, il video e il confronto a parità di domanda.](../assets/method-and-sources.png)
-
-## Leggere un risultato in archivio
-
-[Apri E30 con H16.1](http://127.0.0.1:5173/#home/short/E30/H16.1/it) nell’archivio Compact. Seleziona la stessa colonna per Originale. Aveva esaurito il budget. H16.1 ha risposto correttamente con 240 token totali. È un recupero. Per parlare di correzione servirebbe una risposta esplicitamente errata di Originale. L’esito registrato è pubblico. La traccia richiede i dati locali della stessa prova.
-
-![Griglia storica Compact su E30 con H16.1 selezionata e costi visibili a fianco.](../assets/paired-results.png)
-
-Per una prova in diretta verifica che la sessione sia aggiornata e che i contatori avanzino. Un orario salvato da solo non dimostra l’avvio del modello. Se il minuto previsto è passato senza un avvio, rivedi i [controlli operativi](gruppi-gpqa.md) prima di riprogrammare.
+*Schermate e registrazioni del 15 dicembre 2026. L’archivio usa l’[edizione del 13 dicembre](../edition.json).*

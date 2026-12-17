@@ -9,6 +9,7 @@
 | Fonte | Cosa puoi dedurre |
 | --- | --- |
 | [Fotografia di Compact](../edition.json) | Ricalcola le differenze sulle domande abbinate. Le schede dei metodi descrivono l’edizione alla data di acquisizione. |
+| [Esiti di Giorno zero](calibrazione.md) | Confronta voti primari, recuperi e lettura separata della scelta finale per tutte le 15 versioni. Il pilota sui compiti usa una configurazione di memoria diversa. |
 | [Studio di sviluppo su Unsloth](studio-nativo.md) | Verifica il meccanismo con interventi controllati. Per P118 le stesse sei domande hanno prodotto 18 risposte naturali con tre semi. Per valutare l’indipendenza conta sei gruppi di domande. |
 | [Gruppi GPQA](gruppi-gpqa.md) | Sul Mac dell’operatore confronta gli esiti valutati nello stesso gruppo e giro. Registra modello, protocollo, seme, budget, revisione e impronta del piano. Un codice come H16.3 può ricorrere con modelli e regole di campionamento diversi. |
 | [Conferma indipendente](decisioni.md#conferma-indipendente) | Verifica l’ipotesi fissata su gruppi di domande nuovi e ripeti su altri gruppi disgiunti. La selezione, la prenotazione e un esito su domande già viste lasciano aperta questa verifica. |
@@ -47,6 +48,12 @@ Per controllare la terza riga esegui `node scripts/docs.mjs show H37` e leggi `p
 - **Limite.** Sono campioni piccoli e già osservati. Per isolare l’effetto del limite di token servono le stesse domande a entrambi i budget.
 
 La correttezza è `correct / n` e include nel denominatore gli errori, i casi non validi e quelli incompleti. Il trattino indica un dato assente. Una perdita può anche essere un nuovo errore. I token di uscita includono già il ragionamento. Una variazione negativa di costo indica risparmio. Il tempo attivo esclude le pause. Le [condizioni di esecuzione](../../benchmark/ULTIMA.md#resource-envelope) sono variate durante Esteso.
+
+### Quando la risposta è chiara ma fuori formato
+
+GPQA valuta l’opzione finale. Il criterio stretto controlla il formato richiesto e confronta la scelta con la chiave. Il ragionamento può usare parole diverse da quelle della spiegazione di riferimento. Una prova in attesa di valutazione è diversa da una prova già classificata come incompleta per esaurimento dei token.
+
+Nella [revisione semantica privata](gruppi-gpqa.md#interpretare-le-scelte-fuori-formato) si può riconoscere una singola opzione anche da una parafrasi univoca nella risposta finale. Le scelte contraddittorie restano irrisolte. Riporta il conteggio accanto al voto stretto sulle stesse domande. Voto iniziale, catalogo e decisione di ammissione restano invariati. La lettura non certifica la validità del ragionamento.
 
 ### Leggere la formula
 

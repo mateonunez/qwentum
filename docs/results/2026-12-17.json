@@ -1,0 +1,876 @@
+{
+  "date": "2026-12-17",
+  "model": "Qwen4-35B-A3B UD-IQ3_XXS",
+  "runtime": "llama.cpp b13267",
+  "reference": "Original",
+  "gpqa": {
+    "metalLayers": 37,
+    "context": 6144,
+    "independentValidation": false,
+    "decisions": {
+      "Original": "reference",
+      "P119": "exclude-current-transfer",
+      "H1": "isolate",
+      "H2": "isolate",
+      "H3": "isolate",
+      "H16.1": "isolate",
+      "H16.5": "isolate",
+      "H16.2": "isolate",
+      "H16.3": "isolate",
+      "H29": "isolate",
+      "H39.1": "isolate",
+      "H29-M": "control",
+      "H37": "isolate",
+      "H39": "isolate",
+      "H37-M": "control"
+    },
+    "panels": {
+      "short": {
+        "questions": 11,
+        "outputCap": 1024,
+        "variants": {
+          "H16.3": {
+            "strict": {
+              "correct": 7,
+              "wrong": 4,
+              "invalid": 0,
+              "unfinished": 0
+            },
+            "paired": {
+              "fixed": 1,
+              "fromInvalid": 0,
+              "fromUnfinished": 2,
+              "lost": 0,
+              "newWrong": 1,
+              "newInvalid": 0,
+              "newUnfinished": 0
+            },
+            "generated": 3104,
+            "reasoning": 3067,
+            "activeMs": 146702,
+            "diagnostic": {
+              "correct": 7,
+              "wrong": 4,
+              "conflict": 0,
+              "unfinished": 0
+            }
+          },
+          "H16.1": {
+            "strict": {
+              "correct": 6,
+              "wrong": 3,
+              "invalid": 1,
+              "unfinished": 1
+            },
+            "paired": {
+              "fixed": 0,
+              "fromInvalid": 0,
+              "fromUnfinished": 2,
+              "lost": 0,
+              "newWrong": 1,
+              "newInvalid": 1,
+              "newUnfinished": 1
+            },
+            "generated": 4504,
+            "reasoning": 4376,
+            "activeMs": 196012,
+            "diagnostic": {
+              "correct": 6,
+              "wrong": 4,
+              "conflict": 0,
+              "unfinished": 1
+            }
+          },
+          "H29": {
+            "strict": {
+              "correct": 5,
+              "wrong": 6,
+              "invalid": 0,
+              "unfinished": 0
+            },
+            "paired": {
+              "fixed": 0,
+              "fromInvalid": 0,
+              "fromUnfinished": 1,
+              "lost": 0,
+              "newWrong": 2,
+              "newInvalid": 0,
+              "newUnfinished": 0
+            },
+            "generated": 2514,
+            "reasoning": 2471,
+            "activeMs": 131790,
+            "diagnostic": {
+              "correct": 5,
+              "wrong": 6,
+              "conflict": 0,
+              "unfinished": 0
+            }
+          },
+          "H39.1": {
+            "strict": {
+              "correct": 5,
+              "wrong": 6,
+              "invalid": 0,
+              "unfinished": 0
+            },
+            "paired": {
+              "fixed": 0,
+              "fromInvalid": 0,
+              "fromUnfinished": 1,
+              "lost": 0,
+              "newWrong": 2,
+              "newInvalid": 0,
+              "newUnfinished": 0
+            },
+            "generated": 2514,
+            "reasoning": 2471,
+            "activeMs": 139097,
+            "diagnostic": {
+              "correct": 5,
+              "wrong": 6,
+              "conflict": 0,
+              "unfinished": 0
+            }
+          },
+          "H29-M": {
+            "strict": {
+              "correct": 5,
+              "wrong": 6,
+              "invalid": 0,
+              "unfinished": 0
+            },
+            "paired": {
+              "fixed": 0,
+              "fromInvalid": 0,
+              "fromUnfinished": 1,
+              "lost": 0,
+              "newWrong": 2,
+              "newInvalid": 0,
+              "newUnfinished": 0
+            },
+            "generated": 2514,
+            "reasoning": 2471,
+            "activeMs": 127374,
+            "diagnostic": {
+              "correct": 5,
+              "wrong": 6,
+              "conflict": 0,
+              "unfinished": 0
+            }
+          },
+          "H16.2": {
+            "strict": {
+              "correct": 5,
+              "wrong": 6,
+              "invalid": 0,
+              "unfinished": 0
+            },
+            "paired": {
+              "fixed": 0,
+              "fromInvalid": 0,
+              "fromUnfinished": 1,
+              "lost": 0,
+              "newWrong": 2,
+              "newInvalid": 0,
+              "newUnfinished": 0
+            },
+            "generated": 2826,
+            "reasoning": 2785,
+            "activeMs": 137890,
+            "diagnostic": {
+              "correct": 5,
+              "wrong": 6,
+              "conflict": 0,
+              "unfinished": 0
+            }
+          },
+          "H16.5": {
+            "strict": {
+              "correct": 5,
+              "wrong": 4,
+              "invalid": 1,
+              "unfinished": 1
+            },
+            "paired": {
+              "fixed": 0,
+              "fromInvalid": 0,
+              "fromUnfinished": 1,
+              "lost": 0,
+              "newWrong": 2,
+              "newInvalid": 1,
+              "newUnfinished": 1
+            },
+            "generated": 3569,
+            "reasoning": 3437,
+            "activeMs": 168583,
+            "diagnostic": {
+              "correct": 5,
+              "wrong": 5,
+              "conflict": 0,
+              "unfinished": 1
+            }
+          },
+          "P119": {
+            "strict": {
+              "correct": 4,
+              "wrong": 4,
+              "invalid": 0,
+              "unfinished": 3
+            },
+            "paired": {
+              "fixed": 0,
+              "fromInvalid": 0,
+              "fromUnfinished": 0,
+              "lost": 0,
+              "newWrong": 0,
+              "newInvalid": 0,
+              "newUnfinished": 0
+            },
+            "generated": 5909,
+            "reasoning": 5879,
+            "activeMs": 240628,
+            "diagnostic": {
+              "correct": 4,
+              "wrong": 4,
+              "conflict": 0,
+              "unfinished": 3
+            }
+          },
+          "Original": {
+            "strict": {
+              "correct": 4,
+              "wrong": 4,
+              "invalid": 0,
+              "unfinished": 3
+            },
+            "paired": {
+              "fixed": 0,
+              "fromInvalid": 0,
+              "fromUnfinished": 0,
+              "lost": 0,
+              "newWrong": 0,
+              "newInvalid": 0,
+              "newUnfinished": 0
+            },
+            "generated": 6399,
+            "reasoning": 6367,
+            "activeMs": 251857,
+            "diagnostic": {
+              "correct": 4,
+              "wrong": 4,
+              "conflict": 0,
+              "unfinished": 3
+            }
+          },
+          "H2": {
+            "strict": {
+              "correct": 4,
+              "wrong": 3,
+              "invalid": 1,
+              "unfinished": 3
+            },
+            "paired": {
+              "fixed": 0,
+              "fromInvalid": 0,
+              "fromUnfinished": 0,
+              "lost": 0,
+              "newWrong": 0,
+              "newInvalid": 1,
+              "newUnfinished": 0
+            },
+            "generated": 5804,
+            "reasoning": 5682,
+            "activeMs": 241704,
+            "diagnostic": {
+              "correct": 4,
+              "wrong": 4,
+              "conflict": 0,
+              "unfinished": 3
+            }
+          },
+          "H1": {
+            "strict": {
+              "correct": 4,
+              "wrong": 3,
+              "invalid": 1,
+              "unfinished": 3
+            },
+            "paired": {
+              "fixed": 0,
+              "fromInvalid": 0,
+              "fromUnfinished": 0,
+              "lost": 0,
+              "newWrong": 0,
+              "newInvalid": 1,
+              "newUnfinished": 0
+            },
+            "generated": 5912,
+            "reasoning": 5788,
+            "activeMs": 246766,
+            "diagnostic": {
+              "correct": 4,
+              "wrong": 4,
+              "conflict": 0,
+              "unfinished": 3
+            }
+          },
+          "H3": {
+            "strict": {
+              "correct": 4,
+              "wrong": 3,
+              "invalid": 1,
+              "unfinished": 3
+            },
+            "paired": {
+              "fixed": 0,
+              "fromInvalid": 0,
+              "fromUnfinished": 0,
+              "lost": 0,
+              "newWrong": 0,
+              "newInvalid": 1,
+              "newUnfinished": 0
+            },
+            "generated": 5923,
+            "reasoning": 5799,
+            "activeMs": 253487,
+            "diagnostic": {
+              "correct": 4,
+              "wrong": 4,
+              "conflict": 0,
+              "unfinished": 3
+            }
+          },
+          "H37": {
+            "strict": {
+              "correct": 4,
+              "wrong": 6,
+              "invalid": 1,
+              "unfinished": 0
+            },
+            "paired": {
+              "fixed": 0,
+              "fromInvalid": 0,
+              "fromUnfinished": 1,
+              "lost": 1,
+              "newWrong": 2,
+              "newInvalid": 1,
+              "newUnfinished": 0
+            },
+            "generated": 2196,
+            "reasoning": 2155,
+            "activeMs": 114945,
+            "diagnostic": {
+              "correct": 4,
+              "wrong": 6,
+              "conflict": 1,
+              "unfinished": 0
+            }
+          },
+          "H39": {
+            "strict": {
+              "correct": 4,
+              "wrong": 6,
+              "invalid": 1,
+              "unfinished": 0
+            },
+            "paired": {
+              "fixed": 0,
+              "fromInvalid": 0,
+              "fromUnfinished": 1,
+              "lost": 1,
+              "newWrong": 2,
+              "newInvalid": 1,
+              "newUnfinished": 0
+            },
+            "generated": 2219,
+            "reasoning": 2155,
+            "activeMs": 124539,
+            "diagnostic": {
+              "correct": 5,
+              "wrong": 6,
+              "conflict": 0,
+              "unfinished": 0
+            }
+          },
+          "H37-M": {
+            "strict": {
+              "correct": 4,
+              "wrong": 6,
+              "invalid": 1,
+              "unfinished": 0
+            },
+            "paired": {
+              "fixed": 0,
+              "fromInvalid": 0,
+              "fromUnfinished": 1,
+              "lost": 1,
+              "newWrong": 2,
+              "newInvalid": 1,
+              "newUnfinished": 0
+            },
+            "generated": 2219,
+            "reasoning": 2155,
+            "activeMs": 119694,
+            "diagnostic": {
+              "correct": 5,
+              "wrong": 6,
+              "conflict": 0,
+              "unfinished": 0
+            }
+          }
+        }
+      },
+      "long": {
+        "questions": 20,
+        "outputCap": 4096,
+        "variants": {
+          "H16.5": {
+            "strict": {
+              "correct": 11,
+              "wrong": 2,
+              "invalid": 3,
+              "unfinished": 4
+            },
+            "paired": {
+              "fixed": 0,
+              "fromInvalid": 3,
+              "fromUnfinished": 4,
+              "lost": 1,
+              "newWrong": 0,
+              "newInvalid": 3,
+              "newUnfinished": 1
+            },
+            "generated": 34008,
+            "reasoning": 32580,
+            "activeMs": 1203094,
+            "diagnostic": {
+              "correct": 14,
+              "wrong": 2,
+              "conflict": 0,
+              "unfinished": 4
+            }
+          },
+          "H16.1": {
+            "strict": {
+              "correct": 8,
+              "wrong": 5,
+              "invalid": 4,
+              "unfinished": 3
+            },
+            "paired": {
+              "fixed": 0,
+              "fromInvalid": 2,
+              "fromUnfinished": 3,
+              "lost": 2,
+              "newWrong": 2,
+              "newInvalid": 3,
+              "newUnfinished": 0
+            },
+            "generated": 31241,
+            "reasoning": 30950,
+            "activeMs": 1091707,
+            "diagnostic": {
+              "correct": 11,
+              "wrong": 6,
+              "conflict": 0,
+              "unfinished": 3
+            }
+          },
+          "H39.1": {
+            "strict": {
+              "correct": 8,
+              "wrong": 7,
+              "invalid": 4,
+              "unfinished": 1
+            },
+            "paired": {
+              "fixed": 0,
+              "fromInvalid": 3,
+              "fromUnfinished": 2,
+              "lost": 2,
+              "newWrong": 4,
+              "newInvalid": 4,
+              "newUnfinished": 0
+            },
+            "generated": 16250,
+            "reasoning": 15670,
+            "activeMs": 625635,
+            "diagnostic": {
+              "correct": 11,
+              "wrong": 8,
+              "conflict": 0,
+              "unfinished": 1
+            }
+          },
+          "H29-M": {
+            "strict": {
+              "correct": 8,
+              "wrong": 7,
+              "invalid": 4,
+              "unfinished": 1
+            },
+            "paired": {
+              "fixed": 0,
+              "fromInvalid": 3,
+              "fromUnfinished": 2,
+              "lost": 2,
+              "newWrong": 4,
+              "newInvalid": 4,
+              "newUnfinished": 0
+            },
+            "generated": 16250,
+            "reasoning": 15670,
+            "activeMs": 628494,
+            "diagnostic": {
+              "correct": 11,
+              "wrong": 8,
+              "conflict": 0,
+              "unfinished": 1
+            }
+          },
+          "H29": {
+            "strict": {
+              "correct": 8,
+              "wrong": 7,
+              "invalid": 4,
+              "unfinished": 1
+            },
+            "paired": {
+              "fixed": 0,
+              "fromInvalid": 3,
+              "fromUnfinished": 2,
+              "lost": 2,
+              "newWrong": 4,
+              "newInvalid": 4,
+              "newUnfinished": 0
+            },
+            "generated": 16277,
+            "reasoning": 15670,
+            "activeMs": 607310,
+            "diagnostic": {
+              "correct": 11,
+              "wrong": 8,
+              "conflict": 0,
+              "unfinished": 1
+            }
+          },
+          "H37": {
+            "strict": {
+              "correct": 8,
+              "wrong": 2,
+              "invalid": 9,
+              "unfinished": 1
+            },
+            "paired": {
+              "fixed": 0,
+              "fromInvalid": 2,
+              "fromUnfinished": 4,
+              "lost": 3,
+              "newWrong": 0,
+              "newInvalid": 8,
+              "newUnfinished": 0
+            },
+            "generated": 12517,
+            "reasoning": 11428,
+            "activeMs": 491678,
+            "diagnostic": {
+              "correct": 14,
+              "wrong": 4,
+              "conflict": 1,
+              "unfinished": 1
+            }
+          },
+          "H39": {
+            "strict": {
+              "correct": 8,
+              "wrong": 2,
+              "invalid": 9,
+              "unfinished": 1
+            },
+            "paired": {
+              "fixed": 0,
+              "fromInvalid": 2,
+              "fromUnfinished": 4,
+              "lost": 3,
+              "newWrong": 0,
+              "newInvalid": 8,
+              "newUnfinished": 0
+            },
+            "generated": 12884,
+            "reasoning": 11428,
+            "activeMs": 531112,
+            "diagnostic": {
+              "correct": 14,
+              "wrong": 4,
+              "conflict": 1,
+              "unfinished": 1
+            }
+          },
+          "H37-M": {
+            "strict": {
+              "correct": 8,
+              "wrong": 2,
+              "invalid": 9,
+              "unfinished": 1
+            },
+            "paired": {
+              "fixed": 0,
+              "fromInvalid": 2,
+              "fromUnfinished": 4,
+              "lost": 3,
+              "newWrong": 0,
+              "newInvalid": 8,
+              "newUnfinished": 0
+            },
+            "generated": 12884,
+            "reasoning": 11428,
+            "activeMs": 499732,
+            "diagnostic": {
+              "correct": 14,
+              "wrong": 4,
+              "conflict": 1,
+              "unfinished": 1
+            }
+          },
+          "H16.3": {
+            "strict": {
+              "correct": 7,
+              "wrong": 6,
+              "invalid": 6,
+              "unfinished": 1
+            },
+            "paired": {
+              "fixed": 0,
+              "fromInvalid": 2,
+              "fromUnfinished": 1,
+              "lost": 1,
+              "newWrong": 3,
+              "newInvalid": 5,
+              "newUnfinished": 0
+            },
+            "generated": 14853,
+            "reasoning": 13623,
+            "activeMs": 563432,
+            "diagnostic": {
+              "correct": 11,
+              "wrong": 6,
+              "conflict": 2,
+              "unfinished": 1
+            }
+          },
+          "H3": {
+            "strict": {
+              "correct": 6,
+              "wrong": 3,
+              "invalid": 2,
+              "unfinished": 9
+            },
+            "paired": {
+              "fixed": 0,
+              "fromInvalid": 1,
+              "fromUnfinished": 0,
+              "lost": 0,
+              "newWrong": 0,
+              "newInvalid": 0,
+              "newUnfinished": 0
+            },
+            "generated": 45634,
+            "reasoning": 45275,
+            "activeMs": 1579879,
+            "diagnostic": {
+              "correct": 8,
+              "wrong": 3,
+              "conflict": 0,
+              "unfinished": 9
+            }
+          },
+          "H1": {
+            "strict": {
+              "correct": 6,
+              "wrong": 3,
+              "invalid": 2,
+              "unfinished": 9
+            },
+            "paired": {
+              "fixed": 0,
+              "fromInvalid": 1,
+              "fromUnfinished": 0,
+              "lost": 0,
+              "newWrong": 0,
+              "newInvalid": 0,
+              "newUnfinished": 0
+            },
+            "generated": 48302,
+            "reasoning": 47945,
+            "activeMs": 1655112,
+            "diagnostic": {
+              "correct": 8,
+              "wrong": 3,
+              "conflict": 0,
+              "unfinished": 9
+            }
+          },
+          "H2": {
+            "strict": {
+              "correct": 6,
+              "wrong": 3,
+              "invalid": 2,
+              "unfinished": 9
+            },
+            "paired": {
+              "fixed": 0,
+              "fromInvalid": 2,
+              "fromUnfinished": 0,
+              "lost": 1,
+              "newWrong": 0,
+              "newInvalid": 1,
+              "newUnfinished": 0
+            },
+            "generated": 44882,
+            "reasoning": 44548,
+            "activeMs": 1591425,
+            "diagnostic": {
+              "correct": 8,
+              "wrong": 3,
+              "conflict": 0,
+              "unfinished": 9
+            }
+          },
+          "Original": {
+            "strict": {
+              "correct": 5,
+              "wrong": 3,
+              "invalid": 3,
+              "unfinished": 9
+            },
+            "paired": {
+              "fixed": 0,
+              "fromInvalid": 0,
+              "fromUnfinished": 0,
+              "lost": 0,
+              "newWrong": 0,
+              "newInvalid": 0,
+              "newUnfinished": 0
+            },
+            "generated": 49947,
+            "reasoning": 49533,
+            "activeMs": 1780935,
+            "diagnostic": {
+              "correct": 8,
+              "wrong": 3,
+              "conflict": 0,
+              "unfinished": 9
+            }
+          },
+          "P119": {
+            "strict": {
+              "correct": 5,
+              "wrong": 4,
+              "invalid": 6,
+              "unfinished": 5
+            },
+            "paired": {
+              "fixed": 0,
+              "fromInvalid": 0,
+              "fromUnfinished": 1,
+              "lost": 1,
+              "newWrong": 1,
+              "newInvalid": 3,
+              "newUnfinished": 0
+            },
+            "generated": 34636,
+            "reasoning": 33786,
+            "activeMs": 1255725,
+            "diagnostic": {
+              "correct": 11,
+              "wrong": 4,
+              "conflict": 0,
+              "unfinished": 5
+            }
+          },
+          "H16.2": {
+            "strict": {
+              "correct": 5,
+              "wrong": 8,
+              "invalid": 4,
+              "unfinished": 3
+            },
+            "paired": {
+              "fixed": 0,
+              "fromInvalid": 2,
+              "fromUnfinished": 0,
+              "lost": 2,
+              "newWrong": 6,
+              "newInvalid": 4,
+              "newUnfinished": 1
+            },
+            "generated": 21103,
+            "reasoning": 20551,
+            "activeMs": 780688,
+            "diagnostic": {
+              "correct": 9,
+              "wrong": 8,
+              "conflict": 0,
+              "unfinished": 3
+            }
+          }
+        }
+      }
+    }
+  },
+  "pilot": {
+    "profile": "ud-official-128-01",
+    "metalLayers": 31,
+    "context": 131072,
+    "inputLimit": 122880,
+    "turnCap": 8192,
+    "variants": [
+      "Original"
+    ],
+    "tasks": {
+      "terminal": {
+        "id": "coq-block-bound",
+        "outputCap": 131072,
+        "grade": 0.0,
+        "end": "limit",
+        "generated": 131072,
+        "reasoning": 129907,
+        "inputSum": 96899,
+        "turns": 19,
+        "wallSeconds": 13495.717,
+        "actions": {
+          "run": 4,
+          "limit": 15
+        },
+        "fullTurnLimits": 14,
+        "tokensInLimitedTurns": 115839,
+        "historyOmittedTurns": 0,
+        "historyClippedTurns": 0
+      },
+      "deepswe": {
+        "id": "fastapi-implicit-head-options",
+        "outputCap": 131072,
+        "grade": null,
+        "end": "paused",
+        "generated": 46664,
+        "turns": 16
+      },
+      "nl2repo": {
+        "id": "retrying",
+        "outputCap": 131072,
+        "grade": null,
+        "end": "not-started"
+      }
+    },
+    "memory": {
+      "probeInputs": 122880,
+      "probeOutputs": 8,
+      "probeSeconds": 803.049,
+      "kvMiB": 2560,
+      "indexerMiB": 640,
+      "peakResidentMiB": null,
+      "peakSwapMiB": null
+    }
+  }
+}

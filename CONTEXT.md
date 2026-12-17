@@ -4,6 +4,9 @@
 
 | Term | Meaning in this repository |
 | --- | --- |
+| Original | The unmodified reference for a particular model and protocol. Compare it with candidates from that same setup. |
+| GPQA | Graduate-level science questions with four answer options. Short and Long name Qwentum’s two screening subsets. |
+| Token | A piece of text or a special marker processed by the model. One word can take several tokens. |
 | Lab | Browser experiments on a fixed BF16 slice. Projection and inversion are numerical measurements. |
 | Ultima | The recorded Qwen4 Compact comparison, its plans, diagnostics and reports. |
 | Round | A saved roster for one stage, bound to its controls, evidence, budget and ordered trials. Changing the roster preserves earlier rounds. |
@@ -24,6 +27,8 @@
 ## Reading a comparison
 
 **Correct** and **wrong** require a gradable response. **Invalid** records a format failure. **Unfinished** records an incomplete response. **Pending** has no graded result. Keep the last three distinct.
+
+A [**semantic review**](docs/grouped-gpqa.md#reading-a-choice-outside-the-requested-format) records a second reading of the final choice. It keeps the original format grade and the same denominator.
 
 A **fix** turns a wrong answer into a correct one. A **recovery** turns an invalid or unfinished result into a correct answer. A **loss** changes a correct answer into any other graded outcome. Gains and losses can coexist even when accuracy ties.
 

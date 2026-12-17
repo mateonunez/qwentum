@@ -4,6 +4,9 @@
 
 | Termine | Uso nel progetto |
 | --- | --- |
+| Originale | Il modello di riferimento senza modifiche, nella configurazione di quella prova. Confrontalo con le varianti dello stesso protocollo. |
+| GPQA | Domande scientifiche di livello specialistico con quattro opzioni. Breve ed Esteso sono i due gruppi scelti da Qwentum per lo screening. |
+| Token | Una porzione di testo o un simbolo speciale che il modello elabora. Una parola può occupare più token. |
 | Laboratorio | Esperimenti nel browser su una porzione fissa di pesi BF16. Proiezione e inversione sono misure numeriche. |
 | Ultima | Il confronto su Qwen4 Compact, con piani, diagnostica e risultati. |
 | Giro | Selezione salvata per una fase, con controlli, evidenze, budget e ordine delle prove. Una nuova selezione conserva i giri precedenti. |
@@ -24,6 +27,8 @@
 ## Leggere un confronto
 
 Un esito **corretto** o **errato** richiede una risposta valutabile. **Formato non valido** indica una violazione delle regole di risposta. **Incompleta** indica che la generazione si è interrotta. **In attesa** indica che manca ancora la valutazione.
+
+La [**revisione semantica**](gruppi-gpqa.md#interpretare-le-scelte-fuori-formato) aggiunge una seconda lettura della scelta finale. Conserva il voto originale sul formato e lo stesso denominatore.
 
 Una **correzione** porta un errore a una risposta corretta. Un **recupero** risolve una prova non valida o incompleta. Una **perdita** trasforma una risposta corretta in qualsiasi altro esito valutato. Un pareggio in classifica può quindi nascondere sia guadagni sia perdite.
 

@@ -2,7 +2,7 @@
 
 [English](../HYPOTHESES.md) · [Indice italiano](../it.md) · [Come interpretare i dati](metodi.md) · [Catalogo web](http://127.0.0.1:5173/#hypotheses/it)
 
-**H37 corregge risposte sbagliate o riesce a terminare più spesso?** Apri [H37](http://127.0.0.1:5173/#hypotheses/H37/it), seleziona Esteso e cambia il riferimento da Original a H31. Confronta le correzioni, i recuperi e le risposte corrette perse. La stessa variante può risolvere problemi diversi a seconda del riferimento scelto.
+**H37 corregge risposte sbagliate o riesce a terminare più spesso?** Leggi la [scheda H37](../../public/docs/cards/method/H37.it.md) o apri [H37 nell’app locale](http://127.0.0.1:5173/#hypotheses/H37/it), seleziona Esteso e cambia il riferimento da Originale a H31. Confronta le correzioni, i recuperi e le risposte corrette perse. La stessa variante può risolvere problemi diversi a seconda del riferimento scelto.
 
 **Guarda un confronto.** [Il prezzo di un punto](http://127.0.0.1:5173/#hypotheses/video-one-point/it) segue H37 e H16.3 fino a E33. La [guida ai video](video.md) raccoglie gli episodi, i limiti e il metodo per prepararne altri.
 
@@ -14,7 +14,7 @@ In questa revisione il [catalogo pubblico](../../public/docs/catalog.json) racco
 | --- | --- |
 | Qual era l’idea? | Apri [P119.v1](../../public/docs/cards/proposal/P119.it.md) per leggere proposta, controllo e valutazione iniziale. Lo stato `offline` descrive il replay. |
 | Cosa possiamo provare? | [Decisioni](decisioni.md) confronta la revisione esatta con i [contratti registrati](../../src/home/stagePlan.js). [P119](http://127.0.0.1:5173/#home/decisions/P119/it) mantiene il codice della proposta su GPQA. [P112](http://127.0.0.1:5173/#home/decisions/P112/it) introduce H39 e H39.1, ciascuna con la variante di partenza e un controllo che impedisce la seconda chiusura. |
-| Quali prove sono state eseguite? | Sul Mac dell’operatore apri [Breve](http://127.0.0.1:5173/#home/ud-round-short/plan/it) o [Esteso](http://127.0.0.1:5173/#home/ud-round-long/plan/it). Verifica il giro salvato, il modello e i partecipanti in **Piano**, poi le righe valutate in **Domande e ragionamento**. L’orario programmato indica l’intenzione di avviare il giro. Senza ricevuta l’esito resta sconosciuto. |
+| Quali prove sono state eseguite? | Consulta gli [esiti del 17 dicembre](calibrazione.md) e i [totali per versione](../results/2026-12-17.json). Sul Mac dell’operatore apri [Breve](http://127.0.0.1:5173/#home/ud-round-short/plan/it) o [Esteso](http://127.0.0.1:5173/#home/ud-round-long/plan/it). Verifica il giro salvato, il modello e i partecipanti in **Piano**, poi le righe valutate in **Domande e ragionamento**. L’orario programmato indica l’intenzione di avviare il giro. Senza ricevuta l’esito resta sconosciuto. |
 
 Segui la [guida ai gruppi GPQA](gruppi-gpqa.md) per preparare un altro giro. Solo l’operatore può autorizzare l’avvio. Le [candidature ai benchmark ufficiali](http://127.0.0.1:5173/#home/official/plan/it) richiedono una valutazione separata. La versione pubblica mostra il percorso senza accedere ai risultati privati.
 
@@ -74,6 +74,31 @@ node scripts/docs.mjs show 'H18+'
 
 `list` restituisce codice, tipo, stato e titolo inglese separati da tabulazioni. `show` restituisce una singola scheda JSON. Un ID sconosciuto produce un errore. Le schede Markdown sono disponibili in [italiano](../../public/docs/index.it.md) e [inglese](../../public/docs/README.md). Ogni scheda rimanda alla traduzione con lo stesso codice. Il [catalogo JSON](../../public/docs/catalog.json) contiene entrambe le lingue.
 
+Confronta le stesse domande e controlla che il saldo `corrections + recovered − lost` coincida con la differenza tra le risposte corrette delle due versioni.
+
+```sh
+node --input-type=module <<'JS'
+import { readFileSync } from 'node:fs'
+const catalog = JSON.parse(readFileSync('public/docs/catalog.json', 'utf8'))
+if (catalog.version !== 1) throw Error('Unsupported catalog version')
+const byID = new Map(catalog.records.map(r => [r.id, r]))
+const lane = 'long'
+const id = 'H37'
+const ref = 'H31'
+const sample = byID.get(id)?.panels?.[lane]
+const baseline = byID.get(ref)?.panels?.[lane]
+const delta = sample?.paired?.[ref]
+if (!sample?.digest || !baseline?.digest || !delta ||
+    sample.n !== catalog.panels[lane].n || baseline.n !== sample.n)
+  throw Error('A complete paired comparison is unavailable')
+const net = delta.corrections + delta.recovered - delta.lost
+if (net !== sample.correct - baseline.correct) throw Error('Pairing mismatch')
+console.log({ capturedAt: catalog.capturedAt, id, ref, lane, n: sample.n, net, ...delta })
+JS
+```
+
+Per **H37 rispetto a H31 su Esteso** aspettati due correzioni, zero recuperi, zero perdite e una nuova risposta errata. Il saldo è di due risposte corrette in più su 20 domande. Per riprodurre il README imposta `lane` a `short`, `id` a `H16.1` e `ref` a `Original`. Lo stesso guadagno deriva interamente da recuperi.
+
 ### Contratto dei dati
 
 Usa lo [schema](../../public/docs/schema.json) per la versione `1`. Leggi `capturedAt` per la data UTC della fotografia GPQA. Descrizioni e revisioni di ricerca possono cambiare indipendentemente da questa data.
@@ -83,8 +108,6 @@ Usa lo [schema](../../public/docs/schema.json) per la versione `1`. Leggi `captu
 - Per gli **studi** distingui l’esito `status` dalla decisione `review.action`. `runs` conta i blocchi di codice conservati. `digest` identifica il file di evidenza, se disponibile. Una decisione favorevole non autorizza alcuna esecuzione.
 - Per le **proposte** leggi `test`, `prerequisite`, `inspiration` e `screen`. `bounded` indica che il limite ottimistico resta sotto la soglia alle condizioni provate. `region` riguarda la copertura, `blocked` un prerequisito mancante, `open` una questione aperta. Un limite nullo indica che la stima non è disponibile.
 - Le **revisioni di sviluppo** con `screen.category` uguale a `future` riportano revisione, origini, previsione, controllo, evidenza, decisione e condizione per una nuova prova. La valutazione resta offline.
-
-Per ricavare il vantaggio netto usa `corrections + recovered − lost`. Verifica che coincida con la differenza tra le corrette della variante e del riferimento. La [guida inglese](../HYPOTHESES.md#read-without-a-browser) contiene un esempio eseguibile su H37 e H31.
 
 ## Aggiornare e citare
 

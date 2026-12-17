@@ -2,6 +2,10 @@
 
 [Italiano](it/benchmark.md) · [Home](http://127.0.0.1:5173/#home/live/en) · [Current grouped runs](grouped-gpqa.md) · [Earlier contracts v2–v8](../benchmark/CONTRACTS.md)
 
+Use this reference to check a model, a budget or a saved run. To walk through the results first, use the [visual guide](walkthrough.md). A fresh checkout can display the plans. Generating new answers requires the matching model, task files and operator approval.
+
+[Choose a budget](#budget-for-original) · [Check Original](#check-original-first) · [Inspect GPQA](#gpqa-on-unsloth) · [Read a score](#interpret-the-results) · [Monitor a run](#monitor-a-run)
+
 ## Find a run
 
 Use [Overview](http://127.0.0.1:5173/#home/live/en) to [manage scheduled starts](grouped-gpqa.md#schedule-a-round). Open [Decisions](decisions.md) to review the research, reasons for a hold and requirements for a fresh comparison.
@@ -13,19 +17,27 @@ Use [Overview](http://127.0.0.1:5173/#home/live/en) to [manage scheduled starts]
 | [Archive](http://127.0.0.1:5173/#archivio/en) | Revisit [Future](future-gpqa.md), earlier Unsloth panels and Compact Q8. Each run keeps its own denominator. |
 | [Tools → Local plans](http://127.0.0.1:5173/#home/plans/en) | Edit separate drafts. The [formula workflow](gpqa-screening.md) uses Compact and its own registry. |
 
-**Scheduled start** records one authorization. Look for an active session and fresh progress to confirm that generation began. **Ranking** uses shared graded questions. Open **Questions & reasoning** to inspect a selected answer and its private trace. A missing trace cannot establish a grade.
+**Scheduled start** records one authorization. Look for an active session and fresh progress to confirm that generation began. **Ranking** uses shared graded questions. Open **Questions & reasoning** to inspect a selected answer and its private trace. A recorded grade can be available even when the private trace is missing.
 
 ## Budget for Original
 
-The [128K plan](../benchmark/ud-official-128-v1.json) proposes one Original task each for Terminal-Bench 4.1, DeepSWE 1.1 and NL2Repo. Read the context and generation limits separately.
+The [128K plan](../benchmark/ud-official-128-v1.json) covers one Original task each for Terminal-Bench 4.1, DeepSWE 1.1 and NL2Repo. On 17 December only the first received a grade. [See the measured costs and next comparison](calibration.md).
 
 | Profile | Context window | Input per turn | Output per turn | Generated across all turns per task |
 | --- | ---: | ---: | ---: | ---: |
-| Proposed official pilot | 131,072 | 122,880 | 8,192 | 131,072 each |
+| First 128K pilot | 131,072 | 122,880 | 8,192 | 131,072 each |
 | [Earlier task pilot](http://127.0.0.1:5173/#home/ud-tasks/en) | 16,384 | 6,144 | 8,192 | 65,536 / 65,536 / 131,072 in suite order |
 | [Earlier Coq budget trial](../benchmark/bench-ud-budget-v1.json) | 16,384 | 6,144 | 8,192 | 131,072 for Coq only |
 
-A larger context retains more history. A larger task budget permits more generated tokens over multiple turns. The **8,192** limit can still cut an action short. Before the proposed pilot, complete Long, review paired results and operator selections, check memory at the new context size, verify isolation again and obtain approval. See [transfer review](grouped-gpqa.md#3-review-before-transfer). A successful pilot measures local feasibility on those tasks only.
+A larger context retains more history. A larger task budget permits more generated tokens over multiple turns. The **8,192** limit can still cut an action short. For a new attempt review the exact profile, memory, time and isolation checks and get approval. See [transfer review](grouped-gpqa.md#3-review-before-transfer). A successful pilot measures local feasibility on those tasks only.
+
+### After Day Zero
+
+**GPQA and the task pilot have different runtime settings.** [Day Zero](grouped-gpqa.md#day-zero) uses 37 of 42 layers on Metal with a 6,144-token context. The [128K pilot](../benchmark/ud_night128.py) checks for 31 of 42 layers and a 131,072-token context in the engine log. Compare timing within each configuration.
+
+1. **Review the screen.** The [paired review](../benchmark/ud_night_review.py) checks both completed panels, then records gains, losses and the first token where each version diverged from Original. It checks P119 against a replay using H16.3. A candidate marked for independent validation still needs new data.
+2. **Check the authorization.** A reservation in Home only saves times. A separately authorized one-time handoff is tied to a specific Long window, both panel digests, the approved software and an absolute deadline. It waits for Long to finish and requires exclusive model access. Only Original is eligible.
+3. **Distinguish a memory check from a grade.** The first input tests whether the context fits. It earns no score. Count a task only after verification. A pause or failed check needs review before further work.
 
 ### Reading earlier budget estimates
 
@@ -102,7 +114,7 @@ New Compact revisions use the [v3 registry](../benchmark/bench-registry-v1.json)
 ## From a paper to a proposal
 
 1. Open **Ideas & evidence** under **Local plans**. Choose two methods alongside Original and select Short or Long. The table combines descriptions from the [public edition](../public/docs/catalog.json) with archived GPQA results including later supplements. Each comparison uses the same questions within that panel. A dash means unavailable or inapplicable.
-2. On [H37](http://127.0.0.1:5173/#hypotheses/H37/en), compare GPQA Long with Original. The six additional correct answers were recoveries from missing or invalid answers. No explicitly wrong answer became correct. Ten new wrong answers also appeared. Check these counts before judging the token savings.
+2. On [H37](http://127.0.0.1:5173/#hypotheses/H37/en), compare GPQA Long with Original. The six additional correct answers were recoveries from unfinished or invalid answers. No explicitly wrong answer became correct. Ten new wrong answers also appeared. Check these counts before judging the token savings.
 3. In [Research and sources](http://127.0.0.1:5173/#hypotheses/research/stratedit/en), search by title, author or exact ID. [StratEdit](https://arxiv.org/abs/2612.04220) motivates testing changes to stopping behavior. Qwentum measures its own single-row intervention separately. **Export list** downloads the filtered reading notes as Markdown. Dates refer to the first arXiv submission.
 4. **Draft from this source** carries the paper URL into a new idea. **Draft a local proposal** on a catalog record also carries the parent and editable suggestions. For example, [P103](http://127.0.0.1:5173/#home/propose/P103/en) inherits the P103.v1 reference H37, control and prediction. Check the proposed change, state a measurable threshold and specify a result that would refute it before saving.
 5. Find working drafts in **Proposals** in the same browser tab. Saved revisions stay in this browser profile. Export JSON to share a revision. The saved plan changes only through plan configuration. A separate operator confirmation is required to start.
@@ -111,7 +123,7 @@ The [reading notes](../src/science/sources.js) link primary sources to exact cat
 
 ## Read the budget
 
-The first revision of [night-01](../benchmark/bench-tonight-v2.json) is a local budget pilot with Original. Each task starts with a fresh workspace. These are exploratory limits for the local High, greedy agent. The sample and scoring setup differ from published model evaluations.
+The table below describes the **archived Compact pilot** [night-01](../benchmark/bench-tonight-v2.json). See [Budget for Original](#budget-for-original) for the current 128K settings. Each task starts with a fresh workspace. These are exploratory limits for the local High, greedy agent. The sample and scoring setup differ from published model evaluations.
 
 | Benchmark | Task | Generated across all turns | Wall time ceiling per attempt |
 | --- | --- | ---: | ---: |

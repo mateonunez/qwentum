@@ -14,7 +14,7 @@ The [public catalog](../public/docs/catalog.json) has **304 bilingual records** 
 | --- | --- |
 | What was proposed? | Open [P119.v1](../public/docs/cards/proposal/P119.md) for the frozen idea, control and original review. Its `offline` status describes the replay. |
 | What can we test? | [Decisions](decisions.md) checks the exact revision against the [registered contracts](../src/home/stagePlan.js). [P119](http://127.0.0.1:5173/#home/decisions/P119/en) keeps its proposal ID in GPQA. [P112](http://127.0.0.1:5173/#home/decisions/P112/en) supplies H39 and H39.1, each with a parent and a masking control. |
-| What actually ran? | On the operator Mac, open [Short](http://127.0.0.1:5173/#home/ud-round-short/plan/en) or [Long](http://127.0.0.1:5173/#home/ud-round-long/plan/en). Check the saved round, model and participants in **Plan**, then the graded rows in **Questions & reasoning**. A scheduled start records intent. A missing receipt leaves the result unknown. |
+| What actually ran? | See the [17 December results](calibration.md) and [totals by version](results/2026-12-17.json). On the operator Mac, open [Short](http://127.0.0.1:5173/#home/ud-round-short/plan/en) or [Long](http://127.0.0.1:5173/#home/ud-round-long/plan/en). Check the saved round, model and participants in **Plan**, then the graded rows in **Questions & reasoning**. A scheduled start records intent. A missing receipt leaves the result unknown. |
 
 Use the [grouped GPQA guide](grouped-gpqa.md) to prepare another round. Only the operator can approve a start. [Official nominations](http://127.0.0.1:5173/#home/official/plan/en) require a separate review. The public build can demonstrate the workflow without access to operator results.
 
@@ -88,13 +88,16 @@ const ref = 'H31'
 const sample = byID.get(id)?.panels?.[lane]
 const baseline = byID.get(ref)?.panels?.[lane]
 const delta = sample?.paired?.[ref]
-if (!sample?.digest || !baseline?.digest || !delta || sample.n !== baseline.n)
+if (!sample?.digest || !baseline?.digest || !delta ||
+    sample.n !== catalog.panels[lane].n || baseline.n !== sample.n)
   throw Error('A complete paired comparison is unavailable')
 const net = delta.corrections + delta.recovered - delta.lost
 if (net !== sample.correct - baseline.correct) throw Error('Pairing mismatch')
 console.log({ capturedAt: catalog.capturedAt, id, ref, lane, n: sample.n, net, ...delta })
 JS
 ```
+
+For **H37 versus H31 on Long**, expect two corrections, zero recoveries, zero losses and one new wrong answer. The net gain is two correct answers on 20 questions. To reproduce the README, change `lane` to `short`, `id` to `H16.1` and `ref` to `Original`. The same net gain now comes entirely from recoveries.
 
 ### Data contract
 

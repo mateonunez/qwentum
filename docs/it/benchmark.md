@@ -2,6 +2,10 @@
 
 [English](../benchmarks.md) · [Home](http://127.0.0.1:5173/#home/live/it) · [Giri attuali](gruppi-gpqa.md) · [Contratti precedenti v2–v8](../../benchmark/CONTRACTS.md)
 
+Usa questa guida per controllare un modello, un budget o un giro salvato. Per leggere prima i risultati, apri la [guida visiva](guida-visiva.md). Una copia pulita mostra i piani. Per generare nuove risposte servono il modello previsto, i file dei compiti e l’approvazione dell’operatore.
+
+[Scegliere il budget](#budget-di-originale) · [Provare Originale](#prima-prova-su-originale) · [Controllare GPQA](#gpqa-su-unsloth) · [Leggere un esito](#interpretare-i-risultati) · [Seguire una prova](#seguire-una-prova)
+
 ## Trovare una prova
 
 Da [Panoramica](http://127.0.0.1:5173/#home/live/it) puoi [gestire gli avvii programmati](gruppi-gpqa.md#programmare-un-giro). In [Decisioni](decisioni.md) trovi la ricerca, i motivi di una sospensione e i requisiti per un confronto su domande nuove.
@@ -13,19 +17,27 @@ Da [Panoramica](http://127.0.0.1:5173/#home/live/it) puoi [gestire gli avvii pro
 | [Archivio](http://127.0.0.1:5173/#archivio/it) | Consulta [Future](future-gpqa.md), le prove precedenti su Unsloth e Compact Q8. Ogni confronto conserva il proprio denominatore. |
 | [Strumenti → Piani locali](http://127.0.0.1:5173/#home/plans/it) | Modifica bozze separate. Il [percorso per le formule](screening-gpqa.md) usa Compact e il suo registro. |
 
-**Avvio programmato** registra una singola autorizzazione. Per verificare che la generazione sia iniziata, cerca una sessione attiva con progressi recenti. La **Classifica** usa le domande valutate in comune. In **Domande e ragionamento** puoi esaminare la risposta selezionata e la traccia locale. Una traccia assente lascia indeterminato l’esito finché manca una valutazione.
+**Avvio programmato** registra una singola autorizzazione. Per verificare che la generazione sia iniziata, cerca una sessione attiva con progressi recenti. La **Classifica** usa le domande valutate in comune. In **Domande e ragionamento** puoi esaminare la risposta selezionata e la traccia locale. Il voto registrato può essere disponibile anche quando manca la traccia privata.
 
 ## Budget di Originale
 
-Il [piano da 128K](../../benchmark/ud-official-128-v1.json) propone un compito su Originale per ciascuna suite fra Terminal-Bench 4.1, DeepSWE 1.1 e NL2Repo. Considera separatamente i limiti di contesto e di generazione.
+Il [piano da 128K](../../benchmark/ud-official-128-v1.json) comprende un compito su Originale per ciascuna suite fra Terminal-Bench 4.1, DeepSWE 1.1 e NL2Repo. Il 17 dicembre solo il primo ha ricevuto un voto. [Vedi i costi misurati e il prossimo confronto](calibrazione.md).
 
 | Profilo | Finestra di contesto | Ingresso per turno | Uscita per turno | Token generati in tutti i turni per compito |
 | --- | ---: | ---: | ---: | ---: |
-| Pilota ufficiale proposto | 131.072 | 122.880 | 8.192 | 131.072 ciascuno |
+| Primo pilota da 128K | 131.072 | 122.880 | 8.192 | 131.072 ciascuno |
 | [Pilota precedente](http://127.0.0.1:5173/#home/ud-tasks/it) | 16.384 | 6.144 | 8.192 | 65.536 / 65.536 / 131.072 nell’ordine delle suite |
 | [Prova precedente su Coq](../../benchmark/bench-ud-budget-v1.json) | 16.384 | 6.144 | 8.192 | 131.072 solo per Coq |
 
-Un contesto maggiore conserva più storico. Un budget maggiore permette di generare più token nell’arco di più turni. Il limite di **8.192** può ancora interrompere un’azione. Prima del pilota proposto occorre completare Esteso, esaminare risultati abbinati e scelte dell’operatore, verificare la memoria con il nuovo contesto, ricontrollare l’isolamento e ottenere il via. Consulta i [criteri per gli ufficiali](gruppi-gpqa.md#3-valuta-il-passaggio-agli-ufficiali). Un successo nel pilota misura la fattibilità locale sui soli compiti esaminati.
+Un contesto maggiore conserva più storico. Un budget maggiore permette di generare più token nell’arco di più turni. Il limite di **8.192** può ancora interrompere un’azione. Per una nuova prova occorre rivedere il profilo esatto, verificare memoria, tempo e isolamento e ottenere il via. Consulta i [criteri per gli ufficiali](gruppi-gpqa.md#3-valuta-il-passaggio-agli-ufficiali). Un successo nel pilota misura la fattibilità locale sui soli compiti esaminati.
+
+### Dopo Giorno zero
+
+**GPQA e il pilota sui compiti usano configurazioni diverse.** [Giorno zero](gruppi-gpqa.md#giorno-zero) carica 37 strati su 42 su Metal con un contesto di 6.144 token. Il [pilota da 128K](../../benchmark/ud_night128.py) verifica nel registro del motore che gli strati siano 31 su 42 e il contesto di 131.072 token. Confronta i tempi a parità di configurazione.
+
+1. **Esamina lo screening.** La [revisione per domanda](../../benchmark/ud_night_review.py) controlla i due gruppi completi e registra guadagni, perdite e primo token diverso rispetto a Originale. Verifica P119 con una simulazione basata su H16.3. Una candidata in attesa di validazione indipendente richiede ancora dati nuovi.
+2. **Controlla l’autorizzazione.** Una prenotazione in Home salva solo gli orari. Il passaggio automatico richiede un via separato, valido una sola volta per la finestra di Esteso, le impronte dei due gruppi, il software approvato e la scadenza fissata. Attende la fine di Esteso e richiede accesso esclusivo al modello. Può eseguire solo Originale.
+3. **Distingui il controllo di memoria dal voto.** Il primo ingresso verifica che il contesto entri in memoria. Questa prova non ha punteggio. Conta ogni compito solo dopo la verifica. In caso di pausa o controllo fallito, esamina la causa prima di procedere.
 
 ### Leggere le stime dei budget precedenti
 
@@ -102,7 +114,7 @@ Scegli una [vista del Lab](ipotesi.md#contratto-del-lab) per ogni nuova ipotesi.
 ## Da uno studio a una proposta
 
 1. Apri **Idee e prove** in **Piani locali**. Scegli due metodi da affiancare a Originale e seleziona Breve o Esteso. La tabella affianca alle descrizioni dell’[edizione pubblica](../../public/docs/catalog.json) i risultati GPQA in archivio, inclusi i supplementi successivi. Ogni confronto considera le stesse domande del gruppo. Un trattino indica un dato assente o non applicabile.
-2. Nella scheda [H37](http://127.0.0.1:5173/#hypotheses/H37/it) confronta GPQA Esteso con Originale. Le sei corrette in più vengono da risposte mancanti o non valide. Nessuna risposta esplicitamente errata è diventata corretta. Sono comparse anche dieci nuove errate. Leggi questi conteggi prima di valutare il risparmio di token.
+2. Nella scheda [H37](http://127.0.0.1:5173/#hypotheses/H37/it) confronta GPQA Esteso con Originale. Le sei corrette in più vengono da risposte incomplete o non valide. Nessuna risposta esplicitamente errata è diventata corretta. Sono comparse anche dieci nuove errate. Leggi questi conteggi prima di valutare il risparmio di token.
 3. In [Ricerca e fonti](http://127.0.0.1:5173/#hypotheses/research/stratedit/it) cerca per titolo, autore o codice esatto. [StratEdit](https://arxiv.org/abs/2612.04220) suggerisce di studiare come modificare la chiusura del ragionamento. Qwentum misura separatamente l’intervento su una singola riga. **Esporta elenco** scarica in Markdown le note filtrate. L’anno indica la prima versione su arXiv.
 4. **Proposta da questa fonte** riporta il link dello studio nella nuova idea. **Crea proposta locale** sulla scheda di catalogo riprende anche l’origine e i campi disponibili. Per esempio, [P103](http://127.0.0.1:5173/#home/propose/P103/it) eredita da P103.v1 il riferimento H37, il controllo e la previsione. Prima di salvare, verifica la modifica proposta, fissa una soglia misurabile e indica cosa smentirebbe l’ipotesi.
 5. Ritrovi le bozze in **Proposte** nella stessa scheda del browser. Le revisioni salvate restano nel profilo del browser. Esporta il JSON per condividerle. Per modificare il piano usa la configurazione. L’avvio richiede una conferma separata dell’operatore.
@@ -111,7 +123,7 @@ Le [note bibliografiche](../../src/science/sources.js) collegano le fonti primar
 
 ## Leggere il budget
 
-La prima revisione di [night-01](../../benchmark/bench-tonight-v2.json) è un pilota locale con Originale. Ogni prova riparte da un ambiente pulito. I limiti sono esplorativi per il nostro agente con High e decodifica greedy. Il campione e il metodo di valutazione differiscono dai benchmark pubblicati.
+La tabella seguente descrive il **pilota storico Compact** [night-01](../../benchmark/bench-tonight-v2.json). Per le impostazioni attuali da 128K consulta il [budget di Originale](#budget-di-originale). Ogni prova riparte da un ambiente pulito. I limiti sono esplorativi per il nostro agente con High e decodifica greedy. Il campione e il metodo di valutazione differiscono dai benchmark pubblicati.
 
 | Benchmark | Prova | Token generati in tutti i turni | Tempo massimo per tentativo |
 | --- | --- | ---: | ---: |

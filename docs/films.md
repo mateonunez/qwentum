@@ -2,15 +2,15 @@
 
 [Italiano](it/video.md) · [Hypotheses](HYPOTHESES.md) · [Open the catalog](http://127.0.0.1:5173/#hypotheses/en)
 
-**Looking for a tour of the portal?** The [workflow demo](walkthrough.md) uses synthetic scheduling data to show how to plan a run. It provides no experimental results.
+**Looking for a tour of the portal?** The [workflow demo](walkthrough.md#video-transcript-and-controls) uses synthetic scheduling data to show how to plan a run. It provides no experimental results.
 
 The three research films below ship with the repository. Open them from the catalog, a matching card or the Lab after [starting the local app](../README.md#quick-start). Playback and transcripts work without a model or private results. The player offers chapters, English and Italian captions, a timed transcript and a link to the related experiment. If the MP4 cannot play, the transcript opens automatically.
 
 | Episode | What to watch for | Evidence boundary |
 | --- | --- | --- |
-| [Residual Horizon](http://127.0.0.1:5173/#hypotheses/video-residual-horizon/en) · 2:11 · [Transcript](../src/films/media/residual-horizon/en.vtt) | Can a second token match when the first prediction misses? | Follow-up to [P117.v1](../public/docs/cards/proposal/P117.md). The film scores two positions after a forced token. P117 proposes four-token drafts. |
-| [Three answers. One mistake?](http://127.0.0.1:5173/#hypotheses/video-first-agreement/en) · 1:08 · [Transcript](../src/films/media/first-agreement/en.vtt) | When could a model confidently stop on a wrong answer? | Follow-up to [P118.v1](../public/docs/cards/proposal/P118.md). The three-way agreement rule differs from the original score and motion trigger. See the [native study](../research/screen/NATIVE-STUDY.md). |
-| [The cost of one point](http://127.0.0.1:5173/#hypotheses/video-one-point/en) · 1:18 · [Transcript](../src/films/media/one-point/en.vtt) | A fix, a recovery and a loss yield one extra correct answer. | [H37 and H16.3 on E33](http://127.0.0.1:5173/#lab/view/H37/long/H16.3/reasoning/E33/en). The paired result includes all 20 Compact Long questions. |
+| [Residual Horizon](http://127.0.0.1:5173/#hypotheses/video-residual-horizon/en) · 2:11 · [MP4](../src/films/media/residual-horizon/film.mp4) · [Transcript](../src/films/media/residual-horizon/en.vtt) | Can a second token match when the first prediction misses? | Follow-up to [P117.v1](../public/docs/cards/proposal/P117.md). The film scores two positions after a forced token. P117 proposes four-token drafts. |
+| [Three answers. One mistake?](http://127.0.0.1:5173/#hypotheses/video-first-agreement/en) · 1:08 · [MP4](../src/films/media/first-agreement/film.mp4) · [Transcript](../src/films/media/first-agreement/en.vtt) | When could a model confidently stop on a wrong answer? | Follow-up to [P118.v1](../public/docs/cards/proposal/P118.md). The three-way agreement rule differs from the original score and motion trigger. See the [native study](../research/screen/NATIVE-STUDY.md). |
+| [The cost of one point](http://127.0.0.1:5173/#hypotheses/video-one-point/en) · 1:18 · [MP4](../src/films/media/one-point/film.mp4) · [Transcript](../src/films/media/one-point/en.vtt) | A fix, a recovery and a loss yield one extra correct answer. | [H37 and H16.3 on E33](http://127.0.0.1:5173/#lab/view/H37/long/H16.3/reasoning/E33/en). The paired result includes all 20 Compact Long questions. |
 
 ## Read the numbers
 
