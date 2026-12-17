@@ -9,6 +9,8 @@ from unittest.mock import patch
 
 import ud_clocks as u
 import ud_clock_run as run
+import ud_clock_pilot as pilot
+from ud_clock_audit import structural_flags
 from transfer_agent import CLOSE, EOS, OPEN
 from transfer_night import read
 
@@ -26,6 +28,42 @@ def fixture():
 
 
 class ClockTests(unittest.TestCase):
+    def test_numeric_template_alerts_do_not_change_the_selection(self):
+        stems = ["Select value 12 from bin 123.", "Select value 34 from bin 456.",
+                 "Count 7 red squares.", "Fruit tree"]
+        rows = [dict(group=u.fresh_pool.group(q)) for q in stems]
+        panels = dict(validation=rows[:1], repeat=rows[1:3], pilot=rows[3:])
+        flags = structural_flags({"a": [dict(question=q) for q in stems]}, ["Count 8 red squares."], panels)
+        self.assertEqual(flags, dict(validation=[1], repeat=[1, 2], pilot=[]))
+        self.assertEqual(panels["repeat"], rows[1:3])
+
+    def test_pilot_only_adds_unseen_groups_and_preserves_every_original_assignment(self):
+        source = {s: [dict(question=f"{s}-{i}", choices=list("ABCD"), error_type="ok")
+                      for i in range(52)] for s in u.SPEC["sources"]}
+        with patch.object(u.pool, "veto", return_value=set()):
+            first = u.pool.select(source, [], set(), 25)
+            expanded = u.pool.select(source, [], set(), 26)
+        parent = fixture()
+        parent["design"]["eligible"] = first["eligible"]
+        parent["exposed"] = []
+        prior = set()
+        for phase in u.PHASES:
+            for dest, old in zip(parent[phase], first["groups"][phase], strict=True):
+                dest.update(old)
+                prior.add(old["group"])
+        extra = pilot.extra_groups(parent, expanded)
+        self.assertEqual(len(extra), 12)
+        self.assertEqual({r["subject"] for r in extra}, set(source))
+        self.assertFalse(prior.intersection(r["group"] for r in extra))
+        jobs = pilot.schedule(parent, extra)
+        self.assertEqual(len(jobs), 168)
+        self.assertEqual(len({(j["id"], j["variant"], j["cap"]) for j in jobs}), 168)
+        self.assertEqual({j["phase"] for j in jobs}, {"pilot"})
+        self.assertEqual(len(u.schedule(parent)), 7000)
+        expanded["groups"]["repeat"].reverse()
+        with self.assertRaisesRegex(ValueError, "Reserved phase"):
+            pilot.extra_groups(parent, expanded)
+
     def test_schedule(self):
         plan = fixture()
         jobs = u.schedule(plan)
@@ -168,3 +206,28 @@ class ClockTests(unittest.TestCase):
             self.assertEqual(row["reference"]["status"], "correct")
             with self.assertRaises(ValueError):
                 study(second.session)
+
+            # Rehearse all 168 pilot slots, including a restart inside an arm block.
+            groups = [dict(id=f"pilot{i}", seed=i+1) for i in range(12)]
+            extra = pilot.schedule(plan, groups)
+            private = {r["id"]: dict(ids=[1, OPEN], expected=0) for r in groups}
+            root = u.private(u.BASE / "pilot", True)
+            def rehearsal(resume=None):
+                return pilot.Pilot(plan, root, dict(parent="seal", seal="pilot"), extra,
+                                   tok, private, 1e10, resume)
+            third = rehearsal()
+            self.assertIsNone(third.trial(extra[0], None))
+            third.publish("paused")
+            with self.assertRaises(ValueError):
+                rehearsal()
+            fourth = rehearsal(third.session)
+            for job in extra[1:]:
+                self.assertIsNone(fourth.trial(job, None))
+            fourth.publish("complete")
+            final = read(fourth.folder / "live.json")
+            self.assertEqual(final["completed"], 168)
+            self.assertTrue(final["checks"]["parity"])
+            self.assertEqual(final["checks"]["loops"], 0)
+            self.assertLess(final["checks"]["budgets"]["short"]["gaps"]["H16.3"], -10)
+            self.assertFalse((fourth.folder / "trials.json").exists())
+            self.assertEqual(read(second.folder / "live.json"), live)
