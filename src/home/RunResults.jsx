@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { Activity, ArrowUpRight, Check, ChevronRight, Grid2X2, Search, X } from 'lucide-react'
-import { suiteLabel } from '../transfer.js'
+import { choiceSuite, suiteLabel } from '../transfer.js'
 import { duration } from '../unifiedView.js'
 import { tasks } from './budgetResults.js'
 import { questionNeighbors, runMatrix, runStandings } from './runResults.js'
@@ -285,7 +285,7 @@ function Selection({ cell, states, lang, names, onPick, plan, references, traceP
     ['active', duration(row?.active)],
     ['wall', duration(row?.wall)],
   ]
-  const gpqa = job.suite.startsWith('gpqa-')
+  const gpqa = choiceSuite(job.suite)
   const measured = !tracePlan || [row?.generated, row?.turns, row?.active, row?.wall].some(Number.isFinite)
   const status = (
     <div className="rrOutcome">
@@ -423,7 +423,7 @@ function PilotList({ matrix: { cells, current }, states, lang: { t, fmt }, onPic
 }
 
 function Matrix({ letters, matrix: { lane, groups, current }, states, lang: { t, fmt }, onPick, names }) {
-  const gpqa = lane.suite.startsWith('gpqa-')
+  const gpqa = choiceSuite(lane.suite)
   const frame = useRef(null)
   const selected = useSelection(current.job.variant + '/' + current.job.index, groups.length)
   function move(event, i, j) {
@@ -542,7 +542,7 @@ export function RunQuestions(props) {
   const matrix = runMatrix(props)
   if (!matrix?.current) return null
   const { groups, current, overview, cells } = matrix
-  const states = grades(t, props.missingResults, current.job.suite.startsWith('gpqa-'))
+  const states = grades(t, props.missingResults, choiceSuite(current.job.suite))
   const used = new Set(cells.flatMap((c) => (c.graded ? [c.state, c.row.end] : [c.state])))
   const matches = (g) =>
     [g.variant, names?.[g.variant], g.cap].join(' ').toLowerCase().includes(filter.query.trim().toLowerCase())
@@ -562,7 +562,7 @@ export function RunQuestions(props) {
           {t('Domanda per domanda', 'Question by question')}
         </h2>
         <div className="hmPills">
-          {!overview && current.job.suite.startsWith('gpqa-') && cells.some(c => c.graded && c.row.modelChoice) && (
+          {!overview && choiceSuite(current.job.suite) && cells.some(c => c.graded && c.row.modelChoice) && (
             <div className="rrModes" role="group" aria-label={t('Mostra nella griglia', 'Show in grid')}>
               <button type="button" aria-pressed={!letters} onClick={() => showLetters(false)}>{t('Esiti', 'Outcomes')}</button>
               <button type="button" aria-pressed={letters} onClick={() => showLetters(true)}>{t('Risposte', 'Answers')}</button>
@@ -702,7 +702,7 @@ export function RunRanking(props) {
   const fieldsByKey = fields(t)
   const paired = !overview && rows.length > 1
   const graded = rows.some((r) => r.graded)
-  const gpqa = paired && lane.suite.startsWith('gpqa-')
+  const gpqa = paired && choiceSuite(lane.suite)
   const showReadings = gpqa && rows.some(r => r.reading?.reviewed)
   if (gpqa) Object.assign(fieldsByKey, {
     semantic: [t('Semantica', 'Semantic'), t(

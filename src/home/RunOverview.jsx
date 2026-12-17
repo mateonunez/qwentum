@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ArrowUpRight, Activity, Clock3, Download, ChevronDown } from 'lucide-react'
-import { suiteLabel } from '../transfer.js'
+import { choiceSuite, suiteLabel } from '../transfer.js'
 import { arm, shortCap, runStatus, suiteKind } from './benchWorkspace.js'
 import { laneState } from './benchSections.js'
 import { baselineHealth, budgetScenario, resultSummary, scheduleSummary } from './runReport.js'
@@ -50,7 +50,7 @@ export function Workline({ lang: { t, fmt }, plan, jobs, feed, scope, go, unavai
   const running = !!live
   const label = live ? t('Ora', 'Now') : isHeld ? t('Da verificare', 'Needs review') : t('Prossima', 'Next')
   if (focused) {
-    const gpqa = plan.lanes[0].suite.startsWith('gpqa-')
+    const gpqa = choiceSuite(plan.lanes[0].suite)
     return (
       <div className="wsPanels">
         {plan.lanes.length > 1 && <div className="wsLanes" data-gpqa={gpqa} role="group" aria-label={t('Filtra per gruppo', 'Filter by panel')}>
@@ -325,7 +325,7 @@ export function ReceiptCosts({ summary: x, lang: { t, fmt } }) {
           'Elapsed time includes setup. External waits and discarded attempts are excluded.',
         )}
       </p>
-      {x.limited > 0 && x.cells[0]?.job.suite !== 'baseline' && !x.cells[0]?.job.suite.startsWith('gpqa-') && (
+      {x.limited > 0 && x.cells[0]?.job.suite !== 'baseline' && !choiceSuite(x.cells[0]?.job.suite ?? '') && (
         <p className="bxWarning">
           {t('Fermate al limite', 'Stopped at a limit')} · {x.limited} ·{' '}
           {t('con punti per i file salvati', 'with credit for saved files')} · {x.limitCredits}

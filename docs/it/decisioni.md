@@ -78,6 +78,8 @@ L’[analisi secondaria](../../research/screen/confirmationEndpoints.js) spiega 
 
 Il [pilot tecnico Redux](../../benchmark/ud_clock_pilot.py) usa la domanda successiva in ordine di hash per ogni materia e altre due dalla posizione seguente. Domande e semi sono distinti dai 500 della conferma. Il vecchio pilot GPQA resta separato. La selezione proposta richiede **12 × 2 × 7 = 168 prove**, circa 2 h 44 min ai ritmi storici. Prima di valutare la conferma verifica memoria, parità dei prefissi dei controlli, cicli, durata e differenze di token emessi. Home mostra i controlli solo a completamento del pilot. I punteggi del pilot restano esclusi dalla selezione e dalla conferma.
 
+Apri il [pilot locale](http://127.0.0.1:5173/#home/decisions/pilot/it) per seguire la generazione o consultare una prova conclusa. Il processo salva la traccia ogni 128 token e alla fine della risposta. **Classifica** confronta le domande valutate per tutte le versioni al budget selezionato. **Performance** include tutte le prove valutate, quindi i conteggi possono differire durante una rotazione. La pagina mantiene riservate le chiavi e non legge le 500 risposte della conferma.
+
 #### Verifica delle somiglianze numeriche · 17 dicembre 2026
 
 Il [controllo della riserva](../../benchmark/ud_clock_audit.py) ha riprodotto 826 domande idonee su 1.000, con 2.117 gruppi esclusi. Oscurando i numeri sono emerse 5 domande di validazione, 3 di replica e 0 del pilot. Due domande somigliavano ciascuna a più quesiti. **Nelle nove coppie distinte non abbiamo trovato duplicati.** Abbiamo confrontato i dati, l’operazione necessaria e il risultato richiesto, tenendo conto di parafrasi e opzioni riordinate. Non abbiamo consultato soluzioni o risposte del modello.

@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path'
 import { homedir } from 'node:os'
 import { shortPlan, emptyDraft, validDraft, validNomination, selectionBoard, comparePanel, longDraft } from '../src/home/cohort.js'
 import { linkedPanel } from '../src/home/divergence.js'
+import { pilotReader } from './pilotReport.js'
 import { localChoice, referenceLetter } from './gpqaChoice.js'
 import { localReadings } from './gpqaReadings.js'
 import { udOverview } from './udStudy.js'
@@ -728,6 +729,7 @@ export function benchDashboard(root, services = { inspect, start, nativeCheck })
       (s.digest === digest || s.start < deadline && s.deadline > Date.now()/1000)))
     return groupRelease(board,digest)
   }
+  const technicalPilot = pilotReader(checkedTurns)
   let savingSelection = false
   let grant,
     worker,
@@ -774,6 +776,9 @@ export function benchDashboard(root, services = { inspect, start, nativeCheck })
           savingSelection = false
         }
       }
+      const pilotRoute = /^\/bench\/technical-pilot(?:\/([a-f0-9]{64})\/turns\/(0|[1-9]\d{0,2}))?$/.exec(req.url)
+      if (pilotRoute && req.method === 'GET')
+        return send(await technicalPilot(root, pilotRoute[1], Number(pilotRoute[2])))
       if (req.url === '/bench/confirmation-review' && req.method === 'GET')
         return send({ report: await localConfirmation(root) })
       if (req.url === '/bench/research-inbox' && req.method === 'GET') {

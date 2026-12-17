@@ -40,9 +40,12 @@ function TechnicalPilot({ lang: { t, fmt }, plan, pilot, labels }) {
         <b>{checks ? fmt(checks.measuredMs / 3600000, 2) : '≈ ' + fmt(hours, 1)} h</b></span>
     </div>}
     <small>{t(
-      'Gruppi separati dalle 500 domande. Verifichiamo prefissi dei controlli, cicli, durata e token emessi. Nessun punteggio pubblicato o promozione automatica.',
-      'These groups are separate from the 500 questions. We check control prefixes, loops, time and emitted tokens. No scores released or automatic promotion.',
+      'Gruppi separati dalle 500 domande. Verifichiamo prefissi dei controlli, cicli, durata e token emessi. Classifica diagnostica solo locale. Nessuna promozione automatica.',
+      'These groups are separate from the 500 questions. We check control prefixes, loops, time and emitted tokens. Local diagnostic ranking only. No automatic promotion.',
     )}</small>
+    {pilot && pilot.state !== 'prepared' && <a className="hmBtn" href={'#home/decisions/pilot/' + t('it','en')}>
+      {t('Domande, ragionamento e classifica', 'Questions, reasoning and ranking')} <ArrowRight />
+    </a>}
     {checks && <>
       <div className="crProbeList">
         <span>{t('Prefissi dei controlli', 'Control prefixes')} <b>{checks.parity ? t('Verificati', 'Verified') : labels.review}</b></span>

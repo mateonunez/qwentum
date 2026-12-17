@@ -86,7 +86,7 @@ function validate(mode, value) {
 
 async function folder(root, create = false, area = section) {
   let dir = root
-  for (const part of ['.bench-cache', area]) {
+  for (const part of ['.bench-cache', ...area.split('/')]) {
     dir = join(dir, part)
     if (create)
       await mkdir(dir, { mode: 0o700 }).catch((e) => {
@@ -94,7 +94,7 @@ async function folder(root, create = false, area = section) {
       })
     const s = await lstat(dir)
     requireValue(
-      s.isDirectory() && s.uid === process.getuid() && !(s.mode & (part === area ? 0o077 : 0o022)),
+      s.isDirectory() && s.uid === process.getuid() && !(s.mode & (part === '.bench-cache' ? 0o022 : 0o077)),
       'research directory',
     )
   }
@@ -156,8 +156,8 @@ function progress(live, expected, total) {
   return { state: stale ? 'stale' : state, completed }
 }
 
-// Only timing and operational checks leave the private pilot directory.
-async function pilotSummary(root, parent, seal) {
+// Decisions gets aggregate progress. The local pilot reader can also verify individual receipts.
+async function pilotSummary(root, parent, seal, reader) {
   const dir = join(family.id, 'r' + parent.design.revision, 'pilot')
   const pilot = await optionalStudy(root, dir)
   if (!pilot) return null
@@ -170,9 +170,18 @@ async function pilotSummary(root, parent, seal) {
     packet.autoStart === false && packet.autoTransfer === false && await digest(packet) === pilotSeal &&
     packet.groups?.length === groups && packet.groups.every(({group}) =>
       hash.test(group) && !used.has(group) && used.add(group)), 'pilot plan')
-  if (!await optionalStudy(root, join(dir, 'run'))) return { groups, total, state:'prepared', completed:0 }
+  if (!await optionalStudy(root, join(dir, 'run'))) return reader ? null : { groups, total, state:'prepared', completed:0 }
   const live = await load('run/live.json')
   const result = { groups, total, ...progress(live, pilotSeal, total) }
+  if (reader) {
+    // Resolve each directory separately. Never follow a symlink into confirmation.
+    const read = async (index, file) => {
+      requireValue(Number.isInteger(index) && index >= 0 && index < total, 'pilot slot')
+      const slot = await folder(root, false, join(dir, 'run', String(index)))
+      return privateText(join(slot, file), 1024 * 1024)
+    }
+    return reader({ parent, packet, pilotSeal, live, state:result.state, read })
+  }
   if (result.state !== 'complete') return result
   const { parity, loops, measuredMs, budgets } = live.checks
   const timed = parent.design.picked.filter(id => family.members[id].goal === 'speed')
@@ -222,7 +231,7 @@ async function reviewedPanel(root, load, parent, seal) {
 }
 
 // Roster revisions are planning records, never additional measurements.
-export async function clockStudy(root) {
+export async function clockStudy(root, pilotReader) {
   const current = await optionalStudy(root, family.id)
   const revisions = current ? (await readdir(current)).filter(k => /^r[0-9]+$/.test(k)) : []
   const grouped = revisions.length > 0
@@ -248,6 +257,7 @@ export async function clockStudy(root) {
     total:(plan.validation.length + plan.repeat.length) * clock.arms.length * Object.keys(clock.caps).length,
   }
   const { total } = summary
+  if (pilotReader) return grouped ? pilotSummary(root, plan, seal, pilotReader) : null
   if (grouped) {
     summary.pilot = await pilotSummary(root, plan, seal)
     const panel = await reviewedPanel(root, load, plan, seal)

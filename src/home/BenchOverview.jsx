@@ -102,9 +102,9 @@ function Sequence({ board, flow, lang: { t, fmt } }) {
       detail={t('Verifica la previsione e i controlli. Aggiungi al Breve le versioni registrate.',
         'Review the prediction and controls. Add registered versions to Short.')} />
     {!history && screening}
-    {pilot && <Step t={t} icon={FlaskConical} name={t('Pilot tecnico','Technical pilot')} href={study}
+    {pilot && <Step t={t} icon={FlaskConical} name={t('Pilot tecnico','Technical pilot')} href={pilot.state === 'prepared' ? study : href('decisions/pilot')}
       current={stage === 'pilot'} complete={pilot.state === 'complete'} state={studyState(pilot)}
-      action={t('Apri pilot','View pilot')}
+      action={active(pilot) ? t('Segui live','Follow live') : t('Apri pilot','View pilot')}
       detail={progress(pilot) + ' · ' + fmt(pilot.groups) + t(' gruppi separati dalla conferma',' groups outside confirmation')} />}
     <Step t={t} icon={ShieldCheck} name={t('Conferma indipendente','Independent confirmation')} href={study}
       current={stage === 'confirmation'} complete={clock?.state === 'complete'} state={confirmationState}

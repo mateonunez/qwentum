@@ -65,6 +65,7 @@ import './home.css'
 import './bench.css'
 import './benchWorkspace.css'
 
+const TechnicalPilot = lazy(() => import('./TechnicalPilot.jsx'))
 const Decisions = lazy(() => import('./Decisions.jsx'))
 const Screening = lazy(() => import('./GpqaScreen.jsx'))
 
@@ -857,6 +858,10 @@ export default function BenchHome({ section, english }) {
     <UltimaTips key={section} />
     <BenchOverview lang={lang} saved={planForSection(repo, 'home/live')} blocked={blocked} />
   </>
+  if (section === 'home/decisions/pilot') return <Suspense fallback={<p role="status">…</p>}>
+    <UltimaTips key={section} />
+    <TechnicalPilot lang={lang} />
+  </Suspense>
   if (section.split('/')[1] === 'decisions') return <Suspense fallback={<p role="status">…</p>}>
     <Decisions lang={lang} selected={section.split('/')[2]} />
   </Suspense>

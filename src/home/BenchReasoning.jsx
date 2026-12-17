@@ -1,3 +1,4 @@
+import { choiceSuite } from '../transfer.js'
 import { useState, useRef, useEffect } from 'react'
 import {
   AudioLines,
@@ -42,7 +43,8 @@ function FinalAnswer({ t, row, expected }) {
     </div>
     <div>
       <dt>{t('Risposta corretta', 'Correct answer')}</dt>
-      <dd>{expected ? <b>{expected}</b> : t('Non ancora confermata', 'Not confirmed yet')}</dd>
+      <dd>{expected ? <b>{expected}</b> : row.suite.startsWith('redux-')
+          ? t('Chiave riservata', 'Key withheld') : t('Non ancora confermata', 'Not confirmed yet')}</dd>
     </div>
     {verdict && <div className="bxReviewed">
       <dt>{t('Lettura semantica', 'Semantic reading')}</dt>
@@ -115,7 +117,7 @@ function TurnReader({ lang: { t, fmt }, plan, feed, row, active, trace, single, 
     if (entry && entry.action !== 'generating')
       return t('Nessun testo di ragionamento in questo turno.', 'No reasoning text this turn.')
     if (!active) return t('Nessuna traccia disponibile.', 'No trace available.')
-    if (single && plan.version === 12) return row.phase === 'starting'
+    if (single && (plan.version === 12 || row.suite.startsWith('redux-'))) return row.phase === 'starting'
       ? t('Avvio della prova. In attesa del motore…', 'Starting trial. Waiting for the engine…')
       : t('Generazione in corso. Il testo arriva ogni 128 token o a fine risposta.',
           'Generating. Text arrives every 128 tokens or when the answer ends.')
@@ -288,10 +290,10 @@ function QuestionNav({ t, selected, names, tests, neighbors: { previous, next },
             <ChevronLeft />
           </button>
         )}
-        <button type="button" className="bxTask" onClick={tests}
+        {tests ? <button type="button" className="bxTask" onClick={tests}
           aria-label={t('Apri prova', 'Open trial') + ' · ' + selected.id} aria-haspopup="dialog">
           {selected.id}<ArrowUpRight />
-        </button>
+        </button> : <strong>{selected.id}</strong>}
         {browse && (
           <button type="button" disabled={!next} onClick={() => onPick(next)}
             aria-label={t('Domanda successiva', 'Next question')}>
@@ -310,16 +312,19 @@ export default function Reasoning({
   const { t, fmt } = lang
   const [revision, retry] = useState(0)
   const [expanded, expand] = useState(false)
-  const gpqa = selected.suite.startsWith('gpqa-')
+  const gpqa = choiceSuite(selected.suite)
   // In the combined view the matrix has already matched the complete job identity.
   const live = cell ? !!feed?.current && cell.row === feed.current : feed?.current?.index === selected.index
   const row = cell ? cell.row : live ? feed.current : feed?.rows.find((r) => r.index === selected.index)
   const hold = cell ? cell.state === 'held' : feed?.holds.find((r) => r.index === selected.index)
   const active = live && feed.state === 'running'
-  const trace = useLocal(
-    row?.turns ? 'bench/' + plan.digest + '/turns/' + selected.index : null,
+  const pilot = selected.suite.startsWith('redux-')
+  const history = useLocal(
+    row?.turns && !(pilot && live)
+      ? (pilot ? 'bench/technical-pilot/' : 'bench/') + plan.digest + '/turns/' + selected.index : null,
     (live ? feed.updated : row?.tag) + '-' + revision,
   )
+  const trace = pilot && live ? {data:feed.trace} : history
   const phase = {
     starting: t('Preparazione', 'Preparing'),
     generating: t('Generazione', 'Generating'),

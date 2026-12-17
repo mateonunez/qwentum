@@ -9,6 +9,12 @@ Start with [README.md](README.md) for the product, [CONTEXT.md](CONTEXT.md) for 
 - Derive a result from the source records. Distinguish a proposal, a replay, a graded answer and a repeated validation. Keep wrong, invalid and unfinished results separate. Never turn a missing observation into a zero.
 - Preserve permanent IDs, per-question matching, digests and recorded evidence, including negative findings. Add a revision when changing a hypothesis or protocol. Never regenerate a frozen report to silence a failing check.
 
+## Preserve the live run view
+
+Every new pilot and benchmark uses the GPQA workspace. Reuse `RunBoard`, `RunQuestions`, `BenchReasoning` and `RunRanking`. Link directly from Overview to the run. Keep the plan, per-question outcomes and model choices, live and saved reasoning, matched rankings by budget, and performance in reach. A past selection stays pinned until the reader returns to live.
+
+Verify a partial rotation, a trace update, a completed answer and a pending budget. Performance counts all graded trials. Rankings compare the same graded questions across versions. Explain unavailable data or blinded results in place and preserve protocol restrictions. Never expose private traces in a public build.
+
 ## Explain a hypothesis
 
 When a visual mechanism, counterexample or paired result changes how a reader would interpret an idea, follow the [video guide](docs/films.md) ([Italiano](docs/it/video.md)). Connect the exact revision to Hypotheses and the Lab. Keep the control, costs, failures and next test visible. Use reviewed aggregates, bilingual captions and a transcript. Editorial coverage never promotes a candidate or authorizes execution.

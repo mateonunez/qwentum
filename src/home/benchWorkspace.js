@@ -80,6 +80,8 @@ export function fresh(report, digest, now = Date.now()) {
 
 export const suiteKind = (suite, t) =>
   ({
+    'redux-short': t('Breve', 'Short'),
+    'redux-long': t('Esteso', 'Long'),
     'gpqa-short': t('Breve', 'Short'),
     'gpqa-long': t('Esteso', 'Long'),
     baseline: t('Controllo locale', 'Local check'),
@@ -88,7 +90,7 @@ export const suiteKind = (suite, t) =>
     nl2repo: t('Coding · Creazione', 'Coding · Creation'),
   })[suite]
 export const shortCap = (n) => n / 1024 + 'K'
-export const arm = (id, t) => (id === 'Original' ? t('Originale', 'Original') : id)
+export const arm = (id, t) => (id === 'Original' ? t('Originale', 'Original') : id === 'FixedClock' ? 'Fixed Clock' : id)
 export const runStatus = (state, t) =>
   ({
     running: t('In esecuzione', 'Running'),
@@ -99,6 +101,7 @@ export const runStatus = (state, t) =>
     pressure: t('Pressione memoria', 'Memory hold'),
     paused: t('In pausa', 'Paused'),
     complete: t('Completato', 'Complete'),
+    loop: t('Ripetizione da verificare', 'Loop review required'),
     watchdog: t('Arresto di sicurezza', 'Safety stop'),
     review: t('Da verificare', 'Review needed'),
     stale: t('Ultimo dato salvato', 'Last saved update'),

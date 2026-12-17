@@ -78,6 +78,8 @@ The [secondary analysis](../research/screen/confirmationEndpoints.js) explains t
 
 The [Redux technical pilot](../benchmark/ud_clock_pilot.py) uses the next question by hash in each subject and two more from the next rank. It shares no questions or seeds with the 500. It is separate from the archived GPQA pilot. The suggested roster gives **12 × 2 × 7 = 168 trials**, about 2 h 44 min at historical rates. Check memory, control prefix parity, loops, time and output gaps before considering confirmation. Home shows these checks only after completion. Pilot scores cannot select candidates or enter confirmation.
 
+Open the [local pilot dashboard](http://127.0.0.1:5173/#home/decisions/pilot/en) to follow generation or inspect a completed trial. The worker saves a trace every 128 tokens and at the end of the answer. **Ranking** compares questions graded for every version at the selected budget. **Performance** covers all graded trials, so counts can differ during a rotation. The dashboard keeps answer keys private and never reads the 500 confirmation answers.
+
 #### Review of numeric similarities · 17 December 2026
 
 The [reservation audit](../benchmark/ud_clock_audit.py) reproduced 826 eligible questions out of 1,000 against 2,117 excluded groups. Masking numbers flagged 5 validation questions, 3 repeat questions and 0 pilot questions. Two questions each matched multiple others. **Across nine distinct pairs we found no duplicate.** We compared the inputs, the operation required and the requested result, allowing for paraphrases and reordered choices. We did not consult answer keys or model outputs.

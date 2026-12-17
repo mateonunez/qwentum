@@ -128,7 +128,7 @@ function WorkspaceViews({ t, follow, plan, questions, ranking, analysis, workspa
     ['plan', CalendarDays, t('Piano', 'Plan'), plan],
     ['questions', ListChecks, t('Domande e ragionamento', 'Questions & reasoning'), questions],
     ['ranking', Trophy, pilot ? t('Risultati', 'Results') : t('Classifica', 'Ranking'), ranking],
-    ...(workspace.analysis ? [['analysis', ChartNoAxesColumn, t('Analisi', 'Analysis'), analysis]] : []),
+    ...(workspace.analysis ? [['analysis', ChartNoAxesColumn, workspace.analysisLabel ?? t('Analisi', 'Analysis'), analysis]] : []),
     ...(workspace.supplement ? [['supplement', GitFork, workspace.supplement.label, workspace.supplement.content]] : []),
   ]
   const [selected, ,label, contents] = views.find(([id]) => id === activePanel) ?? views[0]
