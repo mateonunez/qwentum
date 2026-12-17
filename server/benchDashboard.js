@@ -412,6 +412,17 @@ async function previousActivity(root) {
   return null
 }
 
+// Reuse the checks in Decisions. Home only needs progress, even after results are available.
+async function studyProgress(root) {
+  const study = await clockStudy(root)
+  if (!study) return null
+  const { state, completed, total, panel, pilot } = study
+  return {
+    state, completed, total, panelRevision:panel?.revision,
+    pilot:pilot && { state:pilot.state, completed:pilot.completed, total:pilot.total, groups:pilot.groups },
+  }
+}
+
 // Keep untrusted attempts, scripts, questions, traces and secret labels out of the roster API.
 export async function roundView(root) {
   const draft = await selectionFile(root)
@@ -734,8 +745,11 @@ export function benchDashboard(root, services = { inspect, start, nativeCheck })
         try { board.schedules = await scheduleView(root,board,scheduling) }
         catch { board.scheduleError = true }
         if (req.url === '/bench/round') return send(board)
-        const previous = await previousActivity(root).catch(() => ({ state:'unavailable' }))
-        return send({ ...board, previous })
+        const [previous, clock] = await Promise.all([
+          previousActivity(root).catch(() => ({ state:'unavailable' })),
+          studyProgress(root).catch(() => ({ state:'unavailable' })),
+        ])
+        return send({ ...board, previous, clock })
       }
       if (req.url === '/bench/schedule' && req.method === 'POST') {
         check(!savingSelection && !launching)

@@ -7,6 +7,7 @@ import { Readable } from 'node:stream'
 import { EventEmitter } from 'node:events'
 import { createHash } from 'node:crypto'
 import { emptyDraft, shortPlan } from '../src/home/cohort.js'
+import { family } from '../research/screen/clockFamily.js'
 import campaign from '../benchmark/bench-ud-series-v2.json' with { type: 'json' }
 import budget from '../benchmark/bench-ud-budget-v1.json' with { type: 'json' }
 import future from '../benchmark/bench-ud-future-v1.json' with { type: 'json' }
@@ -419,6 +420,17 @@ test('P106 diagnostic reveals only matched totals and cannot substitute for a ge
   assert.ok(!JSON.stringify(data).includes('private'))
   await save('0/result',{...result,tag:'other'})
   assert.equal((await send('round')).data.short.diagnostic,null)
+})
+
+test('Overview distinguishes an absent study from an unreadable one without blocking GPQA', async t => {
+  const { root, send, calls } = await harness(t)
+  assert.equal((await send('overview')).data.clock,null)
+  await mkdir(join(root,'.bench-cache',family.id,'r1'),{recursive:true,mode:0o700})
+  const { status, data } = await send('overview')
+  assert.equal(status,200)
+  assert.deepEqual(data.clock,{state:'unavailable'})
+  assert.deepEqual(data.groups,[])
+  assert.deepEqual(calls,[])
 })
 
 test('Saved stage revisions are local, exclusive and independent of a release', async t => {
