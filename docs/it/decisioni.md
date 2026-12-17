@@ -87,9 +87,15 @@ Il [controllo della riserva](../../benchmark/ud_clock_audit.py) ha riprodotto 82
 | Selezione e archivio storico | 2 | In una coppia si calcola il massimo comune divisore con dati e risultati differenti. L’altra confronta la valutazione di una funzione con un problema di ottimizzazione. |
 | Selezione e domande esterne alle 512 riservate | 5 | Due confronti di programmazione, un problema di divisori con dati di struttura diversa, grandezze fisiche diverse e due proprietà distinte di matrici. La coppia sulle matrici condivide tutte e quattro le opzioni. |
 
-Manteniamo tutte le 500 domande. Le due somiglianze più strette riguardano i sistemi lineari e il confronto con la domanda storica sul massimo comune divisore. Quando ci saranno risultati, verifichiamo anche se le conclusioni cambiano escludendo le tre domande di validazione coinvolte. Teniamo questa analisi di sensibilità separata dal punteggio primario. La verifica riguarda solo le segnalazioni. Serve ancora una revisione indipendente degli usi precedenti e delle parafrasi.
+Il primo controllo ha mantenuto tutte le 500 domande. Riguardava soltanto la somiglianza numerica. I casi più vicini sono i sistemi lineari e il confronto storico sul massimo comune divisore. Verifichiamo anche quanto cambiano i risultati escludendo le tre domande di validazione coinvolte, tenendo questa analisi separata dal punteggio primario.
 
 Per riprodurre la verifica in locale, `reviewPairsOneBased` riporta ogni coppia una sola volta. Le posizioni partono da uno e si riferiscono a una fase sigillata, a una materia nell’ordine del file o allo storico complessivo nell’[ordine di archivio](../../research/screen/clock_pool.py). La verifica vale per `reviewPairsDigest` = `a4b4b882035fbd5d8cb322c9d40ff6a763b9d4cd05f943da8d916b72098648b3`, lo SHA-256 delle coppie ordinate di impronte dei testi, ordinate anche al loro interno. Se cambia, ripeti la verifica.
+
+#### Campione r2 · revisione interna completa
+
+La revisione completa di r1 ha segnalato 26 problemi sostanziali, 24 casi ambigui e una domanda da separare per ciascuna di quattro coppie. Il [controllo delle sostituzioni](../../benchmark/ud_clock_panel.py) vincola il cambio a queste 54 esclusioni. Le altre 446 domande mantengono posizione e seme. Ogni materia conserva 25 domande di validazione e 25 di replica.
+
+Due agenti hanno letto separatamente ogni alternativa senza consultare le soluzioni o le risposte del modello. Un controllo incrociato ha cercato duplicati e indizi fra quesiti. Per ogni materia abbiamo riempito le posizioni libere nell’ordine delle impronte, prima in validazione e poi in replica. Il pilot conserva le sue 12 domande distinte e il sigillo originale delle versioni. Il nuovo campione è preparato a parte in `r1/reviewed/`. La revisione delle versioni e quella delle domande sono distinte.
 
 **Per l’operatore.** Sul Mac configurato usa l’ambiente Python 3.12.13 nativo per Apple Silicon con NumPy 2.5.5, tokenizers 0.23.3 e pyarrow 25.0.1. La [preparazione](../../benchmark/ud_clocks.py) richiede le ricevute locali storiche, l’archivio GPQA e la password privata, i file del modello approvato e le intestazioni corrispondenti. Scarica i file mancanti della revisione fissata ed esegue un controllo sintetico del campionatore. Per un giro già sigillato salta il primo comando di preparazione. Questi comandi lasciano fermo il modello.
 
@@ -104,13 +110,39 @@ clock_python benchmark/ud_clocks.py --inspect
 clock_python benchmark/ud_clock_pilot.py --prepare
 clock_python benchmark/ud_clock_pilot.py --inspect
 clock_python benchmark/ud_clock_audit.py
+# Solo se il campione sostitutivo è già preparato
+clock_python benchmark/ud_clock_panel.py --inspect
 ```
 
 Solo dopo il via al pilot, passa `--approve-pilot PILOT_SEAL --deadline UNIX_SECONDS` al relativo script. Per una ripresa autorizzata aggiungi `--resume-session SESSION` dall’ultimo tentativo in pausa. Mantieni la stessa selezione. La pausa conserva le ricevute. La conferma richiede sempre un avvio separato.
 
 ### Autorizzare la conferma su 500 domande
 
-Mantieni private le cartelle `.bench-cache/redux-clock-v1/` e `.bench-cache/redux-clock-v2/`. Prima delle misure un revisore indipendente verifica il registro reale e le parafrasi, inserisce la propria identità in `reviewer`, copia `seal`, `registry` e `exposure` dai file sigillati e imposta `checkedBeforeExposure`, `priorUse` e `paraphrases` a true solo dopo controlli conclusi senza conflitti. Riserva il JSON al proprietario. In caso di conflitto serve una nuova revisione. Solo dopo un via esplicito, l’[esecutore](../../benchmark/ud_clock_run.py) accetta `--approve SEAL --attestation FILE --deadline UNIX_SECONDS`. Per riprendere usa la stessa attestazione e aggiungi `--resume-session SESSION` dallo stato in pausa. L’esecutore verifica le prove completate, conserva i tentativi parziali e usa il blocco comune per l’inferenza. I file privati per l’analisi sono `rN/plan.json` e `run/trials.json`. Le ricevute verificano la coerenza. Indipendenza e autenticità richiedono un controllo distinto.
+Il [comando di avvio](../../benchmark/ud_clocks.py) verifica ora il campione r2. Per questa selezione rifiuta il sigillo ritirato, una sostituzione mancante o un campione diverso. Il pilot resta associato alla selezione r1. Il [registro di compatibilità](../../benchmark/redux-clock-release-v1.json) identifica separatamente il comando precedente e quello attuale. Solo questo piano di origine può ricostruire l’identità del protocollo congelato con l’impronta precedente. Il [codice di ammissione](../../benchmark/ud_clock_release.py) attuale viene verificato a parte e vincolato alla firma. Una modifica al decoder o alla valutazione continua a invalidare il sigillo.
+
+#### Verifica esterna prima della conferma
+
+1. **Operatore.** Mantieni privati entrambi gli studi. Usa una nuova cartella riservata al proprietario, fuori dall’esperimento. Controlla r2 e crea un modulo vuoto senza domande, soluzioni o punteggi. Questi comandi lasciano fermo il modello.
+
+```sh
+umask 077
+audit_dir=$(mktemp -d "$PWD/.bench-cache/redux-external-r2.XXXXXXXX")
+clock_python benchmark/ud_clocks.py --preflight
+clock_python benchmark/ud_clocks.py --review-request "$audit_dir/request.json"
+```
+
+2. **Revisore.** Scegli una persona esterna alla progettazione delle candidate, alla selezione delle domande, alla revisione interna e all’esecuzione. Registra il ruolo ed eventuali conflitti. Prima di vedere gli esiti, confronta le 500 domande fra loro, con le 12 del pilot, gli usi precedenti, le riserve e le parafrasi. Usa un accesso supervisionato in sola lettura sul Mac predisposto. Abbina gli identificativi di `r1/reviewed/plan.json` alle [fonti](../../research/screen/clock_pool.py) con `subject(..., grade=False)` e `archive()`. Cerca problemi equivalenti anche quando cambiano opzioni, numeri o formulazione. Verifica le 54 sostituzioni, le 446 posizioni invariate e le 25 + 25 domande per materia. Confronta i sigilli con il modulo. Se manca una prova o emerge un conflitto, lascia la conferma in sospeso. Registra il dubbio in privato e rivedi il campione se necessario.
+3. **Revisore.** Solo a verifica positiva, copia il modulo in `review.json`, inserisci la tua identità in `reviewer` e imposta tutte e quattro le dichiarazioni a `true` in JSON. Conserva ogni impronta. Firma il file con la tua chiave tramite `gpg --armor --detach-sign review.json`. Restituisci solo quel file e `review.json.asc`. La chiave privata rimane sul tuo dispositivo.
+4. **Operatore.** Verifica l’indipendenza e l’impronta completa della chiave primaria tramite un altro canale fidato. Rendi disponibile la chiave pubblica verificata nel portachiavi locale GnuPG. Riserva entrambi i file ricevuti al proprietario. Verifica la firma prima dell’avvio. Il controllo usa GnuPG con `--assert-signer`, rifiuta la chiave di firma configurata nel repository e non recupera chiavi automaticamente.
+
+```sh
+chmod 600 "$audit_dir/review.json" "$audit_dir/review.json.asc"
+clock_python benchmark/ud_clocks.py --preflight --attestation "$audit_dir/review.json" --reviewer-key "$fingerprint"
+```
+
+La firma autentica il documento. L’indipendenza, la completezza dello storico e la data della verifica richiedono un controllo umano. Anche una verifica esterna non può escludere ogni esposizione nel preaddestramento. Il pilot tecnico può ricevere il suo via mentre la verifica è in corso.
+
+**Avvio separato.** Dopo autorizzazione esplicita, passa `--approve R2_SEAL --attestation FILE --reviewer-key FINGERPRINT --deadline UNIX_SECONDS` al comando di avvio. Il sistema ricontrolla tutte le ricevute del pilot completato e la parità dei prefissi prima di leggere le soluzioni della conferma. Mantiene il blocco comune per l’inferenza e i limiti sulle risorse. Alla ripresa usa lo stesso documento firmato, la stessa impronta e aggiungi `--resume-session SESSION` dallo stato in pausa. Conserva la firma ed entrambe le cartelle private. Valuta `r1/reviewed/plan.json` con `run/trials.json` solo al termine di entrambe le fasi. Il browser verifica la coerenza delle ricevute. L’autenticazione della firma avviene nel percorso dell’operatore.
 
 ### Riserva precedente di 40 domande
 

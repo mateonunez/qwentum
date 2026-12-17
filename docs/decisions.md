@@ -87,9 +87,15 @@ The [reservation audit](../benchmark/ud_clock_audit.py) reproduced 826 eligible 
 | Selected and historical | 2 | One shared divisor calculation with different inputs and results. The other pair asks for function evaluation versus optimization. |
 | Selected and outside the 512 reserved questions | 5 | Two programming comparisons, a divisor problem with a different input structure, different physical quantities, and two different matrix properties. The matrix pair shares all four options. |
 
-Keep all 500. The linear systems and the historical divisor comparison are the two closest template matches. When interpreting eventual results, also check whether conclusions change without the three affected validation questions. Keep this sensitivity check separate from primary scoring. This review covers the flags only. Independent review of prior use and paraphrases is still required.
+This first check kept all 500 questions. It covered numeric similarity only. The linear systems and the historical divisor comparison are the closest templates. Report sensitivity to removing those three validation questions separately from the primary score.
 
 For private replication, `reviewPairsOneBased` lists each pair once. Positions refer to a sealed phase, a source subject in file order or the combined history in [archive order](../research/screen/clock_pool.py). The review applies to `reviewPairsDigest` = `a4b4b882035fbd5d8cb322c9d40ff6a763b9d4cd05f943da8d916b72098648b3`, the SHA-256 of the sorted pairs of sorted stem fingerprints. Review again if it changes.
+
+#### Question set r2 · full internal review
+
+The full review of r1 flagged 26 substantial problems, 24 ambiguous cases and one member of four related pairs. The [replacement check](../benchmark/ud_clock_panel.py) pins those 54 exclusions. It keeps the other 446 questions in their original positions with their original seeds. Each subject still has 25 validation and 25 repeat questions.
+
+Two agents separately read each alternative without answer keys or model outputs. A cross-check looked for duplication and clues across items. We filled the open slots in source hash order within each subject, validation first. The pilot keeps its 12 separate questions and the original roster seal. The reviewed panel is staged beside it in `r1/reviewed/`. The roster revision and the question revision identify different things.
 
 **Operator path.** On the provisioned Mac use the pinned native Apple Silicon Python 3.12.13 environment with NumPy 2.5.5, tokenizers 0.23.3 and pyarrow 25.0.1. The [preparer](../benchmark/ud_clocks.py) requires historical local receipts, the GPQA archive and its private password, approved model assets and matching headers. It fetches missing pinned source files and runs a synthetic sampler check. For a sealed round skip the first preparation command. These commands leave inference idle.
 
@@ -104,13 +110,39 @@ clock_python benchmark/ud_clocks.py --inspect
 clock_python benchmark/ud_clock_pilot.py --prepare
 clock_python benchmark/ud_clock_pilot.py --inspect
 clock_python benchmark/ud_clock_audit.py
+# For a staged replacement panel only
+clock_python benchmark/ud_clock_panel.py --inspect
 ```
 
 Only after pilot approval, supply `--approve-pilot PILOT_SEAL --deadline UNIX_SECONDS` to the pilot script. For an authorized resume add `--resume-session SESSION` from the last paused attempt. Keep the same roster. A pause preserves the receipts. No pilot state starts confirmation.
 
 ### Release the 500-question study
 
-Keep both `.bench-cache/redux-clock-v1/` and `.bench-cache/redux-clock-v2/` private. Before exposure, an independent reviewer checks the actual ledger and paraphrases, records their identity in `reviewer`, copies `seal`, `registry` and `exposure` from the sealed files, and sets `checkedBeforeExposure`, `priorUse` and `paraphrases` to true only for completed, clean checks. Keep this JSON owner-only. A conflict requires a new revision. After explicit authorization only, the [runner](../benchmark/ud_clock_run.py) accepts `--approve SEAL --attestation FILE --deadline UNIX_SECONDS`. Resume with the same review and an additional `--resume-session SESSION` from the paused record. It checks the completed prefix, preserves partial attempts and shares the inference lock. The private evidence files are `rN/plan.json` and `run/trials.json`. Receipts establish consistency. Reviewer independence and authenticity need separate verification.
+The [launcher](../benchmark/ud_clocks.py) now checks the reviewed question set r2. For this roster it refuses the retired seal, a missing replacement or a different selection. The pilot still belongs to roster r1. The [compatibility record](../benchmark/redux-clock-release-v1.json) pins the old and current launchers separately. Only this parent can reproduce the frozen protocol identity with the earlier launcher digest. The current [admission code](../benchmark/ud_clock_release.py) is checked separately and bound to the signed review. Changes to the decoder or scoring still invalidate the freeze.
+
+#### External review before confirmation
+
+1. **Operator.** Keep both studies private. Use a new owner-only directory outside the experiment. Inspect r2 and create a blank request with no questions, keys or scores. These commands cannot run either study.
+
+```sh
+umask 077
+audit_dir=$(mktemp -d "$PWD/.bench-cache/redux-external-r2.XXXXXXXX")
+clock_python benchmark/ud_clocks.py --preflight
+clock_python benchmark/ud_clocks.py --review-request "$audit_dir/request.json"
+```
+
+2. **Reviewer.** Choose someone outside candidate design, question selection, internal review and execution. Record their role and any conflicts. Before seeing outcomes, check the 500 questions against one another, the 12 pilot questions, prior uses, reserves and paraphrases. Use supervised read-only access on the provisioned machine. Match `r1/reviewed/plan.json` group IDs with [source rows](../research/screen/clock_pool.py) using `subject(..., grade=False)` and `archive()`. Check equivalent tasks even when choices, numbers or wording differ. Verify 54 replacements, the unchanged 446 slots and the 25 + 25 split in each subject. Compare the seals with the request. A conflict or missing evidence keeps the study on hold. Record the concern privately and revise the panel if needed.
+3. **Reviewer.** On a clean review, copy the request to `review.json`, enter your identity in `reviewer` and set all four declarations to JSON `true`. Leave every digest untouched. Sign the file with your own key using `gpg --armor --detach-sign review.json`. Return only that file and `review.json.asc`. Keep your private key on your own machine.
+4. **Operator.** Verify independence and the full primary fingerprint through a separate trusted channel. Make the reviewed public key available in the local GnuPG keyring. Keep both returned files owner-only. Verify the signature before release. This check uses GnuPG with `--assert-signer`, rejects the configured repository signing key and never retrieves keys automatically.
+
+```sh
+chmod 600 "$audit_dir/review.json" "$audit_dir/review.json.asc"
+clock_python benchmark/ud_clocks.py --preflight --attestation "$audit_dir/review.json" --reviewer-key "$fingerprint"
+```
+
+A signature authenticates the document. Independence, completeness of the exposure history and review timing need human verification. No external review can rule out every pretraining exposure. A technical pilot can have its own approval while review is pending.
+
+**Separate release.** After explicit authorization, supply `--approve R2_SEAL --attestation FILE --reviewer-key FINGERPRINT --deadline UNIX_SECONDS` to the launcher. It rechecks all completed pilot receipts and prefix parity before opening the confirmation keys. It retains the shared inference lock and resource limits. Resume with the same signed file, fingerprint and an additional `--resume-session SESSION` from the paused record. Keep the signature and both private study directories. Score `r1/reviewed/plan.json` with `run/trials.json` only after both phases finish. Browser checks establish receipt consistency. Only the operator path authenticates a signature.
 
 ### Earlier 40-question reserve
 
