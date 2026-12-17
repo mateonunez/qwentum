@@ -6,6 +6,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import ud_official_context as official
+import ud_calibration as calibration
 
 
 class Context(unittest.TestCase):
@@ -83,6 +84,40 @@ class Context(unittest.TestCase):
             official.main()
             build.assert_not_called()
             self.assertIn('"launched": false', show.call_args.args[0])
+
+    def test_matched_calibration_keeps_the_window_and_holds_escalation(self):
+        packet = calibration.preview()
+        self.assertTrue(packet["previewOnly"])
+        self.assertFalse(packet["launched"])
+        plans = packet["profiles"]
+        self.assertEqual(len({p["digest"] for p in plans}), 3)
+        self.assertIn("verified-progress", plans[2]["requires"])
+        self.assertIn("n <= 114688 && cap > 0 && cap <= 16384 && n + cap <= 131072", calibration.source())
+        self.assertIn("cap <= 8192", official.source())
+        for plan, turn, total in zip(plans, [8192, 16384, 16384], [131072, 131072, 262144], strict=True):
+            self.assertFalse(plan["autoStart"])
+            self.assertEqual((plan["gpuLayers"], plan["context"], plan["modelContext"]), (31, 114688, 131072))
+            self.assertEqual(plan["turnCap"], turn)
+            self.assertEqual(plan["bridgeSource"], official.sha(calibration.source().encode()))
+            self.assertEqual([(j["suite"], j["variant"], j["cap"]) for j in official.campaign.jobs(plan)],
+                             [(s, "Original", total) for s in ("terminal", "deepswe", "nl2repo")])
+            self.assertEqual(plan["maxSeconds"], dict(terminal=30500, deepswe=13000, nl2repo=13000))
+
+    def test_calibration_exhausts_cumulative_output_in_bounded_turns(self):
+        agent = official.campaign.bench_agent
+        tok = SimpleNamespace(encode=lambda _: SimpleNamespace(ids=[agent.OPEN]), decode=lambda _: "text")
+        for plan in calibration.preview()["profiles"]:
+            calls = []
+
+            def generate(ids, cap, progress):
+                calls.append(cap)
+                return [1] * cap, 1, 0
+
+            total = plan["lanes"][0]["caps"][0]
+            result = agent.solve((tok, generate), "fixture", total, self.fail, lambda *a, **k: None,
+                                 lambda _: None, plan)
+            self.assertEqual((result["end"], result["generated"]), ("limit", total))
+            self.assertEqual(calls, [plan["turnCap"]] * (total // plan["turnCap"]))
 
 
 if __name__ == "__main__":
