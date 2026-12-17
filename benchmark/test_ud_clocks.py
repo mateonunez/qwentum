@@ -10,7 +10,7 @@ from unittest.mock import patch
 import ud_clocks as u
 import ud_clock_run as run
 import ud_clock_pilot as pilot
-from ud_clock_audit import structural_flags
+from ud_clock_audit import structural_review
 from transfer_agent import CLOSE, EOS, OPEN
 from transfer_night import read
 
@@ -33,9 +33,27 @@ class ClockTests(unittest.TestCase):
                  "Count 7 red squares.", "Fruit tree"]
         rows = [dict(group=u.fresh_pool.group(q)) for q in stems]
         panels = dict(validation=rows[:1], repeat=rows[1:3], pilot=rows[3:])
-        flags = structural_flags({"a": [dict(question=q) for q in stems]}, ["Count 8 red squares."], panels)
-        self.assertEqual(flags, dict(validation=[1], repeat=[1, 2], pilot=[]))
+        sources = {"a": [dict(question=q) for q in stems]}
+        review = structural_review(sources, ["Count 8 red squares."], panels)
+        self.assertEqual(review["reviewRowsOneBased"], dict(validation=[1], repeat=[1, 2], pilot=[]))
+        self.assertEqual(review["reviewPairsOneBased"], [
+            [("validation", 1), ("repeat", 1)], [("repeat", 2), ("archive", 1)]])
+        self.assertNotIn("squares", str(review))
         self.assertEqual(panels["repeat"], rows[1:3])
+
+    def test_numeric_review_counts_each_pair_once_including_unselected_neighbors(self):
+        stems = [f"Count {i} red squares." for i in (12, 21, 33)]
+        sources = {"math": [dict(question=q) for q in stems]}
+        panels = dict(validation=[dict(group=u.fresh_pool.group(q)) for q in stems[:2]])
+        review = structural_review(sources, [], panels)
+        self.assertEqual(review["reviewPairsOneBased"], [
+            [("validation", 1), ("validation", 2)],
+            [("validation", 1), ("math", 3)],
+            [("validation", 2), ("math", 3)]])
+        sources["math"].reverse()
+        self.assertEqual(review["reviewPairsDigest"], structural_review(sources, [], panels)["reviewPairsDigest"])
+        sources["math"][0]["question"] = "Count 34 red squares."
+        self.assertNotEqual(review["reviewPairsDigest"], structural_review(sources, [], panels)["reviewPairsDigest"])
 
     def test_pilot_only_adds_unseen_groups_and_preserves_every_original_assignment(self):
         source = {s: [dict(question=f"{s}-{i}", choices=list("ABCD"), error_type="ok")

@@ -8,17 +8,30 @@ from transfer import check, stamp
 from transfer_night import read
 
 
-def structural_flags(sources, history, panels):
-    """Same similarity cutoffs as selection, with numbers hidden. Flags are for review only."""
-    def masked(items):
-        return [re.sub(r"\d+(?:\.\d+)?", "zznumber", q) for q in items]
-
-    stems = [u.fresh_pool.normalize(row["question"]) for rows in sources.values() for row in rows]
-    prior = [u.fresh_pool.normalize(q) for q in history]
-    blocked = u.pool.veto(masked(stems), masked(prior))
-    flagged = {u.fresh_pool.group(stems[i]) for i in blocked}
-    return {phase: [i for i, r in enumerate(rows, 1) if r["group"] in flagged]
-            for phase, rows in panels.items()}
+def structural_review(sources, history, panels):
+    """Locate both sides of each masked match without exporting text or changing selection."""
+    locations = [(s, i) for s in sorted(sources) for i in range(1, len(sources[s]) + 1)]
+    n = len(locations)
+    stems = [sources[s][i - 1]["question"] for s, i in locations] + history
+    locations.extend(("archive", i) for i in range(1, len(history) + 1))
+    groups = [u.fresh_pool.group(q) for q in stems]
+    masked = [re.sub(r"\d+(?:\.\d+)?", "zznumber", u.fresh_pool.normalize(q)) for q in stems]
+    blocked = sorted(u.pool.veto(masked[:n], masked[n:]))
+    selected = {row["group"]: (phase, i) for phase, rows in panels.items()
+                for i, row in enumerate(rows, 1)}
+    flagged = {i: selected[groups[i]] for i in blocked if groups[i] in selected}
+    pairs, fingerprints = [], []
+    neighbors = blocked + list(range(n, len(stems)))
+    for i, left in flagged.items():
+        # Both endpoints of an in-source match are blocked. Only selected pairs can recur.
+        for j in neighbors:
+            if (j in flagged and j <= i) or not u.pool.veto([masked[i]], [masked[j]]):
+                continue
+            pairs.append([left, flagged.get(j, locations[j])])
+            fingerprints.append(sorted([groups[i], groups[j]]))
+    positions = {phase: sorted(i for p, i in flagged.values() if p == phase) for phase in panels}
+    return dict(reviewRowsOneBased=positions, reviewPairsOneBased=pairs,
+                reviewPairsDigest=stamp(sorted(fingerprints)))
 
 
 def audit():
@@ -40,7 +53,7 @@ def audit():
           "Duplicate group or seed")
     return dict(sources=sum(map(len, sources.values())), eligible=sum(selected["eligible"].values()),
                 excludedGroups=len(selected["excluded"]), groups={k: len(v) for k, v in panels.items()},
-                reviewRowsOneBased=structural_flags(sources, history, panels),
+                **structural_review(sources, history, panels),
                 independentAttestation=False, launched=False)
 
 
