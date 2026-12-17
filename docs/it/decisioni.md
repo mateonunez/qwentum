@@ -61,17 +61,41 @@ Se alla posizione indicata il modello sta ancora ragionando, il [decodificatore]
 
 **Decisione.** Applichiamo la correzione di Holm all’insieme delle candidate, considerando entrambe le fasi e i budget. La velocità richiede almeno il 10% di tempo in meno e il 15% in meno di token emessi e di ragionamento rispetto a Originale, oltre a un vantaggio sulla soglia fissa. Includiamo caricamento e valutazione, controlliamo il tempo attivo a parte e richiediamo risparmio sulle corrette mantenute. La qualità richiede almeno due correzioni esplicite rispetto a Originale con al massimo il 10% di tempo aggiuntivo. Separiamo i recuperi da esiti non validi o incompleti. Applichiamo i criteri completi sotto indicati contro entrambi i riferimenti, escludendo perdite o nuovi errori. Home mostra i risultati solo alla fine delle due fasi. La sola scelta multipla è insufficiente per promuovere una candidata ai compiti aperti.
 
-**Per l’operatore.** Sul Mac configurato usa l’ambiente Python 3.12.13 nativo per Apple Silicon con NumPy 2.5.5, tokenizers 0.23.3 e pyarrow 25.0.1. La [preparazione](../../benchmark/ud_clocks.py) richiede le ricevute locali storiche, l’archivio GPQA, i file del modello approvato e le intestazioni corrispondenti. Scarica i file mancanti della revisione fissata ed esegue un controllo sintetico del campionatore. Entrambi i comandi lasciano fermo il modello.
+### Leggere i risultati
+
+L’[analisi secondaria](../../research/screen/confirmationEndpoints.js) spiega il risultato a completamento dei quattro pannelli. La decisione primaria resta invariata. Con quattro ipotesi, anche nel caso migliore servono sette segni favorevoli senza perdite per superare la prima soglia di Holm. È un minimo teorico. Per stimare la potenza statistica serve un’analisi distinta. I due budget usano le stesse domande.
+
+| Candidata | Cosa verificare sulle stesse domande |
+| --- | --- |
+| H16.3 | Tempo risparmiato sulle corrette mantenute e differenza di token emessi rispetto alla soglia fissa per ciascun budget. |
+| H16.5 | Sulle risposte non valide e incomplete di Originale, confronta i recuperi con Deadline. Verifica il vantaggio anche senza il miglior guadagno. I recuperi da soli non sostituiscono le correzioni esplicite. |
+| H29 | Sugli errori espliciti di Originale, confronta le correzioni con H16.3 all’intensità nominale. |
+| H3 | Conta le corrette mantenute e le perdite. Con zero perdite su `n > 0` risposte corrette del riferimento, il limite superiore simultaneo unilaterale al 95% per il rischio di perdita è `1 − (0,05 / (8 × ipotesi))^(1/n)`. Presuppone domande indipendenti con lo stesso rischio condizionato. |
+
+### Provare su 12 domande distinte
+
+Il [pilot tecnico Redux](../../benchmark/ud_clock_pilot.py) usa la domanda successiva in ordine di hash per ogni materia e altre due dalla posizione seguente. Domande e semi sono distinti dai 500 della conferma. Il vecchio pilot GPQA resta separato. La selezione proposta richiede **12 × 2 × 7 = 168 prove**, circa 2 h 44 min ai ritmi storici. Prima di valutare la conferma verifica memoria, parità dei prefissi dei controlli, cicli, durata e differenze di token emessi. Home mostra i controlli solo a completamento del pilot. I punteggi del pilot restano esclusi dalla selezione e dalla conferma.
+
+Il [controllo della riserva](../../benchmark/ud_clock_audit.py) ha riprodotto 826 domande idonee su 1.000, con 2.117 gruppi esclusi. Ripetendo il confronto di somiglianza con i numeri oscurati, emergono 5 domande di validazione, 3 di replica e 0 del pilot da esaminare. Il controllo elenca le posizioni in ogni fase sigillata, contando da uno. Prima del via verifica se sono parafrasi. Una struttura comune da sola non dimostra che siano duplicati.
+
+**Per l’operatore.** Sul Mac configurato usa l’ambiente Python 3.12.13 nativo per Apple Silicon con NumPy 2.5.5, tokenizers 0.23.3 e pyarrow 25.0.1. La [preparazione](../../benchmark/ud_clocks.py) richiede le ricevute locali storiche, l’archivio GPQA e la password privata, i file del modello approvato e le intestazioni corrispondenti. Scarica i file mancanti della revisione fissata ed esegue un controllo sintetico del campionatore. Per un giro già sigillato salta il primo comando di preparazione. Questi comandi lasciano fermo il modello.
 
 ```sh
-clock_plan() {
+clock_python() {
   uv run --offline --no-project --python cpython-3.12.13-macos-aarch64-none \
     --index-url https://pypi.org/simple --with numpy==2.5.5 --with tokenizers==0.23.3 \
-    --with pyarrow==25.0.1 python -B benchmark/ud_clocks.py "$@"
+    --with pyarrow==25.0.1 python -B "$@"
 }
-clock_plan --prepare "$headers"
-clock_plan --inspect
+clock_python benchmark/ud_clocks.py --prepare "$headers"
+clock_python benchmark/ud_clocks.py --inspect
+clock_python benchmark/ud_clock_pilot.py --prepare
+clock_python benchmark/ud_clock_pilot.py --inspect
+clock_python benchmark/ud_clock_audit.py
 ```
+
+Solo dopo il via al pilot, passa `--approve-pilot PILOT_SEAL --deadline UNIX_SECONDS` al relativo script. Per una ripresa autorizzata aggiungi `--resume-session SESSION` dall’ultimo tentativo in pausa. Mantieni la stessa selezione. La pausa conserva le ricevute. La conferma richiede sempre un avvio separato.
+
+### Autorizzare la conferma su 500 domande
 
 Mantieni private le cartelle `.bench-cache/redux-clock-v1/` e `.bench-cache/redux-clock-v2/`. Prima delle misure un revisore indipendente verifica il registro reale e le parafrasi, inserisce la propria identità in `reviewer`, copia `seal`, `registry` e `exposure` dai file sigillati e imposta `checkedBeforeExposure`, `priorUse` e `paraphrases` a true solo dopo controlli conclusi senza conflitti. Riserva il JSON al proprietario. In caso di conflitto serve una nuova revisione. Solo dopo un via esplicito, l’[esecutore](../../benchmark/ud_clock_run.py) accetta `--approve SEAL --attestation FILE --deadline UNIX_SECONDS`. Per riprendere usa la stessa attestazione e aggiungi `--resume-session SESSION` dallo stato in pausa. L’esecutore verifica le prove completate, conserva i tentativi parziali e usa il blocco comune per l’inferenza. I file privati per l’analisi sono `rN/plan.json` e `run/trials.json`. Le ricevute verificano la coerenza. Indipendenza e autenticità richiedono un controllo distinto.
 

@@ -6,6 +6,7 @@
 
 ### Lab and reports
 
+- The [confirmation guide](docs/decisions.md) and [Italian edition](docs/it/decisioni.md) separate a 12-question rehearsal from the 500-question study. [Official benchmarks](docs/benchmarks.md) show which output limits to calibrate and which tasks still need exposure checks.
 - The [Day Zero review](docs/calibration.md) and [Italian guide](docs/it/calibrazione.md) report both GPQA panels and distinguish the graded Coq attempt from the two ungraded tasks. The [offline calibration preview](benchmark/ud_calibration.py) separates output per turn from total output.
 
 - The [visual tour](docs/walkthrough.md) and [Italian edition](docs/it/guida-visiva.md) include new screenshots and captioned recordings of the scheduling workflow.

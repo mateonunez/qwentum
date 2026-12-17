@@ -61,17 +61,41 @@ If still reasoning at the indicated position, the [decoder](../benchmark/ud_cloc
 
 **Decision.** Each selected claim enters one Holm family across both phases and budgets. Speed requires at least 10% less time and 15% fewer emitted and reasoning tokens against Original and a time advantage over the fixed clock. Include cold loading and grading, check active time separately and require savings on preserved correct answers. Quality requires at least two explicit corrections against Original with at most 10% additional time. Count recoveries from invalid or unfinished responses separately. Compare against both baselines, reject losses or new errors, and apply the full criteria below. Home withholds grades until both phases finish. Multiple-choice evidence alone cannot promote a candidate to open-ended benchmarks.
 
-**Operator path.** On the provisioned Mac use the pinned native Apple Silicon Python 3.12.13 environment with NumPy 2.5.5, tokenizers 0.23.3 and pyarrow 25.0.1. The [preparer](../benchmark/ud_clocks.py) requires historical local receipts, the GPQA archive, approved model assets and matching headers. It fetches missing pinned source files and runs a synthetic sampler check. Both commands below leave inference idle.
+### Read the evidence
+
+The [secondary analysis](../research/screen/confirmationEndpoints.js) explains the result after all four panels are complete. Keep the primary decision unchanged. With four claims, even in the best case the first Holm threshold requires seven favorable signs without a loss. That is a lower bound, not a power estimate. The two budgets reuse questions.
+
+| Candidate | What to check on the same questions |
+| --- | --- |
+| H16.3 | Time saved on retained correct answers and the output gap against Fixed Clock at each budget. |
+| H16.5 | Among Original’s invalid and unfinished answers, compare recoveries with Deadline. Check the advantage without the best gain. Even a consistent recovery signal cannot replace explicit corrections. |
+| H29 | On explicit Original errors, compare repairs with H16.3 at nominal strength. |
+| H3 | Count retained correct answers and losses. With zero losses among `n > 0` baseline successes, the simultaneous one-sided 95% loss bound is `1 − (0.05 / (8 × claims))^(1/n)`. This assumes independent questions with a common conditional risk. |
+
+### Rehearse on 12 separate questions
+
+The [Redux technical pilot](../benchmark/ud_clock_pilot.py) uses the next question by hash in each subject and two more from the next rank. It shares no questions or seeds with the 500. It is separate from the archived GPQA pilot. The suggested roster gives **12 × 2 × 7 = 168 trials**, about 2 h 44 min at historical rates. Check memory, control prefix parity, loops, time and output gaps before considering confirmation. Home shows these checks only after completion. Pilot scores cannot select candidates or enter confirmation.
+
+The [reservation audit](../benchmark/ud_clock_audit.py) reproduced 826 eligible questions out of 1,000 against 2,117 excluded groups. Hiding numbers in a second similarity check flagged 5 validation questions, 3 repeat questions and 0 pilot questions. The audit prints one-based positions within each sealed phase. Review these for paraphrases before release. A shared template alone does not establish a duplicate.
+
+**Operator path.** On the provisioned Mac use the pinned native Apple Silicon Python 3.12.13 environment with NumPy 2.5.5, tokenizers 0.23.3 and pyarrow 25.0.1. The [preparer](../benchmark/ud_clocks.py) requires historical local receipts, the GPQA archive and its private password, approved model assets and matching headers. It fetches missing pinned source files and runs a synthetic sampler check. For a sealed round skip the first preparation command. These commands leave inference idle.
 
 ```sh
-clock_plan() {
+clock_python() {
   uv run --offline --no-project --python cpython-3.12.13-macos-aarch64-none \
     --index-url https://pypi.org/simple --with numpy==2.5.5 --with tokenizers==0.23.3 \
-    --with pyarrow==25.0.1 python -B benchmark/ud_clocks.py "$@"
+    --with pyarrow==25.0.1 python -B "$@"
 }
-clock_plan --prepare "$headers"
-clock_plan --inspect
+clock_python benchmark/ud_clocks.py --prepare "$headers"
+clock_python benchmark/ud_clocks.py --inspect
+clock_python benchmark/ud_clock_pilot.py --prepare
+clock_python benchmark/ud_clock_pilot.py --inspect
+clock_python benchmark/ud_clock_audit.py
 ```
+
+Only after pilot approval, supply `--approve-pilot PILOT_SEAL --deadline UNIX_SECONDS` to the pilot script. For an authorized resume add `--resume-session SESSION` from the last paused attempt. Keep the same roster. A pause preserves the receipts. No pilot state starts confirmation.
+
+### Release the 500-question study
 
 Keep both `.bench-cache/redux-clock-v1/` and `.bench-cache/redux-clock-v2/` private. Before exposure, an independent reviewer checks the actual ledger and paraphrases, records their identity in `reviewer`, copies `seal`, `registry` and `exposure` from the sealed files, and sets `checkedBeforeExposure`, `priorUse` and `paraphrases` to true only for completed, clean checks. Keep this JSON owner-only. A conflict requires a new revision. After explicit authorization only, the [runner](../benchmark/ud_clock_run.py) accepts `--approve SEAL --attestation FILE --deadline UNIX_SECONDS`. Resume with the same review and an additional `--resume-session SESSION` from the paused record. It checks the completed prefix, preserves partial attempts and shares the inference lock. The private evidence files are `rN/plan.json` and `run/trials.json`. Receipts establish consistency. Reviewer independence and authenticity need separate verification.
 
