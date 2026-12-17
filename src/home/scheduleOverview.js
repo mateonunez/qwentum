@@ -1,4 +1,5 @@
 import target from '../../benchmark/ud-official-128-v1.json' with { type: 'json' }
+import { currentPanel } from './cohort.js'
 import { currentGroup, stagePaths } from './stagePlan.js'
 
 // Keep the window with the exact round it was approved for. A newer draft may
@@ -20,4 +21,24 @@ export function stageWindows(source, stage) {
 
 export function windowLink(slot, t) {
   return '#home/' + stagePaths[slot.stage] + '/r' + slot.revision + '/plan' + t('/it','/en')
+}
+
+// Keep unfinished work and outstanding windows visible even if a study is already saved.
+export function overviewFlow(source, board) {
+  const short = stageWindows(source,'short')
+  const long = stageWindows(source,'long')
+  const official = stageWindows(source,'official')
+  const finished = (report, total, windows) => report?.state === 'complete' &&
+    report.done === total && !report.current && !report.held && !windows.slot && !windows.others.length
+  const history = board.valid && !board.scheduleError &&
+    finished(board.short, board.totalShort, short) && finished(board.long, board.breakdown.trials, long)
+  const { clock } = board
+  const pilot = clock?.pilot
+  const pendingPilot = pilot && pilot.state !== 'complete' && clock.state === 'prepared'
+  let stage = currentPanel(board)
+  if (stage === 'long' && board.long?.state === 'complete')
+    stage = official.slot || clock?.state === 'complete' ? 'official' : pendingPilot ? 'pilot' : 'confirmation'
+  if (['running','preparing','power'].includes(clock?.state)) stage = 'confirmation'
+  if (['running','preparing','power'].includes(pilot?.state)) stage = 'pilot'
+  return { short, long, official, stage, history, pendingPilot }
 }

@@ -31,6 +31,8 @@ Apri [E30 con H16.1](http://127.0.0.1:5173/#home/short/E30/H16.1/it). Seleziona 
 
 ## Il prossimo giro in Home
 
+In [Panoramica](http://127.0.0.1:5173/#home/live/it), apri **Storico screening GPQA** per ritrovare i giri conclusi. Il pilot tecnico e la conferma indipendente contano ciascuno le proprie prove. I risultati GPQA precedenti servono a stimare i tempi e restano fuori da entrambi i conteggi. Per riprendere il pilot in pausa serve un via esplicito.
+
 1. **Verifica l’idea.** In [Decisioni](http://127.0.0.1:5173/#home/decisions/P118/it) confronta la previsione con i risultati. Una proposta può avere più implementazioni. Per entrare in un giro servono [versioni registrate con i relativi controlli](it/screening-gpqa.md#scegliere-il-confronto).
 2. **Fai una prima selezione su GPQA.** [Breve](http://127.0.0.1:5173/#home/ud-round-short/plan/it) usa 11 domande. [Esteso](http://127.0.0.1:5173/#home/ud-round-long/plan/it) ne usa 20 diverse. Verifica il [piano Giorno zero](it/gruppi-gpqa.md#giorno-zero) e [programma il giro](it/gruppi-gpqa.md#programmare-un-giro) sul Mac configurato.
 3. **Valuta l’esito.** Confronta guadagni, perdite e tempi sulle [domande in comune](it/benchmark.md#interpretare-i-risultati). Un risultato promettente richiede [conferma indipendente](it/decisioni.md#conferma-indipendente).

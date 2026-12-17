@@ -1,3 +1,13 @@
+.wsHistory > summary {
+  width:fit-content;
+  padding:10px 0;
+  color:var(--soft);
+  font-weight:550;
+  cursor:pointer;
+}
+.wsHistory > summary:hover, .wsHistory > summary:focus-visible { color:var(--lime); }
+.wsHistory > summary:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.wsHistory[open] > summary { margin-bottom:8px; }
 .wsSequence .qsWindow { font-size:14px; gap:4px 8px; overflow-wrap:anywhere; }
 .wsSequence .qsWindow time:first-child { font-weight:600; }
 .wsSequence .qsWindow small { overflow-wrap:anywhere; }

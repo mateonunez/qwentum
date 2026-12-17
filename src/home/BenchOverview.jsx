@@ -1,15 +1,15 @@
-import { Activity, ArrowRight, Check, ChevronRight, Clock3, Layers, ShieldCheck, Telescope, Trophy } from 'lucide-react'
+import { Activity, ArrowRight, Check, ChevronRight, Clock3, FlaskConical, Layers, ShieldCheck, Telescope, Trophy } from 'lucide-react'
 import ResourceStrip from '../ResourceStrip.jsx'
 import { phaseSize } from '../../research/screen/clockFamily.js'
 import target from '../../benchmark/ud-official-128-v1.json' with { type: 'json' }
 import { runStatus, arm, shortCap } from './benchWorkspace.js'
-import { currentPanel, longLane, panelSizes, shortPlan } from './cohort.js'
+import { longLane, panelSizes, shortPlan } from './cohort.js'
 import { WorkspaceNav } from './BenchNavigation.jsx'
 import { overviewBoard, rosterGroups } from './stagePlan.js'
 import { useCohort } from './useCohort.js'
 import { useRun } from './useRun.js'
 import { slotLabel, WindowRange } from './RunSchedule.jsx'
-import { stageWindows, windowLink } from './scheduleOverview.js'
+import { overviewFlow, windowLink } from './scheduleOverview.js'
 import './scheduleOverview.css'
 
 const active = feed => ['running','preparing','checking','power'].includes(feed?.state)
@@ -42,14 +42,16 @@ function Step({ icon: Icon, href, name, state, detail, action, current, complete
   </li>
 }
 
-function Sequence({ board, source, lang: { t, fmt } }) {
-  const { short, long, variants, breakdown, valid, review, nomination } = board
+function Sequence({ board, flow, lang: { t, fmt } }) {
+  const { short, long, variants, breakdown, valid, review, nomination, clock } = board
   const href = path => '#home/' + path + t('/it','/en')
-  const panel = currentPanel(board)
-  const official = stageWindows(source,'official')
+  const { stage, official, history, pendingPilot } = flow
   const complete = long?.state === 'complete'
-  const stage = panel === 'long' && complete ? (official.slot ? 'official' : 'confirmation') : panel
-  const questions = 2 * phaseSize
+  const pilot = clock?.pilot
+  const study = href('decisions/confirmation')
+  const progress = item => fmt(item.completed) + '/' + fmt(item.total) + t(' prove completate',' trials completed')
+  const studyState = item => item.state === 'loop' ? t('Ripetizione da verificare','Loop review required')
+    : item.state === 'prepared' ? t('Piano salvato','Plan saved') : runStatus(item.state,t)
   const { trials } = breakdown
   function status(report, fallback) {
     if (board.error) return runStatus('unavailable',t)
@@ -70,15 +72,11 @@ function Sequence({ board, source, lang: { t, fmt } }) {
   }
   const action = report => active(report) ? t('Segui live','Follow live')
     : report?.done ? t('Risultati','Results') : t('Apri','Open')
-  return <ol className="wsSequence" aria-label={t('Fasi del confronto','Comparison stages')}>
-    <Step t={t} icon={Telescope} name={t('Proposte e ipotesi','Proposals and hypotheses')} href={href('decisions')}
-      state={t('Revisione','Review')} action={t('Decisioni','Decisions')}
-      detail={t('Verifica la previsione e i controlli. Aggiungi al Breve le versioni registrate.',
-        'Review the prediction and controls. Add registered versions to Short.')} />
-    <Step t={t} windows={stageWindows(source,'short')} icon={Clock3} name={t('GPQA Breve','GPQA Short')} href={href('ud-round-short')}
+  const screening = <>
+    <Step t={t} windows={flow.short} icon={Clock3} name={t('GPQA Breve','GPQA Short')} href={href('ud-round-short')}
       state={status(short,board.dayZero ? t('In attesa del via','Awaiting approval') : t('Pianificato','Planned'))} current={stage === 'short'} complete={short?.state === 'complete'}
       detail={detail(short,shortPlan.lanes[0],board.totalShort)} action={action(short)} />
-    <Step t={t} windows={stageWindows(source,'long')} icon={Layers} name={t('GPQA Esteso','GPQA Long')} href={href('ud-round-long')}
+    <Step t={t} windows={flow.long} icon={Layers} name={t('GPQA Esteso','GPQA Long')} href={href('ud-round-long')}
       state={status(long,board.frozen && !board.frozen.stage ? t('Selezione chiusa','Roster locked')
         : stage === 'short' ? board.dayZero ? t('Dopo Breve','After Short') : t('In selezione','Selecting') : t('In attesa del via','Awaiting approval'))}
       current={stage === 'long'} complete={complete}
@@ -91,9 +89,29 @@ function Sequence({ board, source, lang: { t, fmt } }) {
         </span>)}
       </span>}
     </Step>
-    <Step t={t} icon={ShieldCheck} name={t('Conferma indipendente','Independent confirmation')} href={href('decisions/confirmation')}
-      current={stage === 'confirmation'} state={t('Studio separato','Separate study')} action={t('Scegli versioni','Choose versions')}
-      detail={'MMLU-Redux 2.0 · ' + fmt(questions) + t(' domande tra validazione e replica',' questions across validation and replication')} />
+  </>
+  const unavailable = board.error || clock?.state === 'unavailable'
+  const confirmationState = unavailable ? runStatus('unavailable',t)
+    : board.loading ? t('Caricamento…','Loading…')
+    : pendingPilot ? t('Dopo il pilot','After the pilot')
+    : clock ? studyState(clock) : t('Anteprima','Preview')
+  return <>
+  <ol className="wsSequence" aria-label={t('Fasi del confronto','Comparison stages')}>
+    <Step t={t} icon={Telescope} name={t('Proposte e ipotesi','Proposals and hypotheses')} href={href('decisions')}
+      state={t('Revisione','Review')} action={t('Decisioni','Decisions')}
+      detail={t('Verifica la previsione e i controlli. Aggiungi al Breve le versioni registrate.',
+        'Review the prediction and controls. Add registered versions to Short.')} />
+    {!history && screening}
+    {pilot && <Step t={t} icon={FlaskConical} name={t('Pilot tecnico','Technical pilot')} href={study}
+      current={stage === 'pilot'} complete={pilot.state === 'complete'} state={studyState(pilot)}
+      action={t('Apri pilot','View pilot')}
+      detail={progress(pilot) + ' · ' + fmt(pilot.groups) + t(' gruppi separati dalla conferma',' groups outside confirmation')} />}
+    <Step t={t} icon={ShieldCheck} name={t('Conferma indipendente','Independent confirmation')} href={study}
+      current={stage === 'confirmation'} complete={clock?.state === 'complete'} state={confirmationState}
+      action={unavailable || board.loading ? t('Apri','Open') : clock ? t('Vedi studio','View study') : t('Scegli versioni','Choose versions')}
+      detail={unavailable ? t('Impossibile verificare lo studio sul Mac.','Cannot verify the study on this Mac.')
+        : 'MMLU-Redux 2.0 · ' + (clock?.panelRevision ? t('campione r','panel r') + clock.panelRevision + ' · ' : '') +
+          fmt(2 * phaseSize) + t(' domande',' questions') + (clock ? ' · ' + progress(clock) : '')} />
     <Step t={t} windows={official} icon={Trophy} name={t('Benchmark ufficiali','Official benchmarks')} href={href('official')}
       current={stage === 'official'} state={t('Su approvazione','Approval required')}
       detail={board.officialPlan ? t('Versioni nel piano ','Versions in plan ') + board.officialPlan.variants.length + t(' · Contesto ',' · Context ') + shortCap(target.modelContext)
@@ -101,12 +119,18 @@ function Sequence({ board, source, lang: { t, fmt } }) {
         : t('Prima Originale · Matematica e coding · Contesto ','Original first · Math and coding · Context ') + shortCap(target.modelContext)}
       action={t('Rivedi piano','Review plan')} />
   </ol>
+  {history && <details className="wsHistory">
+    <summary>{t('Storico screening GPQA','GPQA screening history')}</summary>
+    <ol className="wsSequence">{screening}</ol>
+  </details>}
+  </>
 }
 
 export default function BenchOverview({ lang, saved, blocked }) {
   const { t } = lang
   const source = useCohort(true,true)
   const board = overviewBoard(source)
+  const flow = overviewFlow(source, board)
   const local = useRun(saved)
   const elsewhere = active(board.previous) ? board.previous : active(local.feed) ? { ...local.feed, page:'plans' } : null
   const running = [board.long,board.short,elsewhere].find(active)
@@ -114,7 +138,7 @@ export default function BenchOverview({ lang, saved, blocked }) {
     <WorkspaceNav t={t} section="overview" gpqaWorker={local.gpqaWorker} />
     <div className="hmMain wsOverview wsDashboard">
       <div className="wsWelcome"><h1>{t('Panoramica','Overview')}</h1>
-        <p>Qwen4 · Unsloth UD-IQ3_XXS <span>/</span> llama.cpp · Metal{board.dayZero && <> 37/42 <span>/</span> {t('Giorno zero','Day Zero')}</>}</p>
+        <p>Qwen4 · Unsloth UD-IQ3_XXS <span>/</span> llama.cpp · Metal{board.dayZero && ' 37/42'}</p>
       </div>
       {blocked && <p role="alert">{t('Archivio locale non leggibile. Salvataggio e avvio bloccati.',
         'Local storage unavailable. Saving and starting are disabled.')}</p>}
@@ -128,7 +152,7 @@ export default function BenchOverview({ lang, saved, blocked }) {
         <span>{elsewhere.current ? elsewhere.current.variant + ' · ' + elsewhere.current.id : runStatus(elsewhere.state,t)}</span>
         <strong>{t('Segui live','Follow live')} <ArrowRight /></strong>
       </a>}
-      <Sequence {...{board,source,lang}} />
+      <Sequence {...{board,flow,lang}} />
       {import.meta.env.DEV && running && <ResourceStrip lang={lang} pilot={{ current: running.current }} />}
     </div>
   </div>

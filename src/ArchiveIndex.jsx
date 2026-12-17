@@ -1,6 +1,7 @@
 import { ArrowRight, BookOpen, ChartColumn, FlaskConical, Search, Waves } from 'lucide-react'
 import useTabPreference from './useTabPreference'
 import census from '../benchmark/gpqa-archive-v1.json' with { type: 'json' }
+import dayZero from '../benchmark/ud-day-zero-v1.json' with { type: 'json' }
 import './archive-index.css'
 
 function reportGroups(t) {
@@ -9,6 +10,8 @@ function reportGroups(t) {
       title: 'Qwen4 · Unsloth UD-IQ3_XXS',
       Icon: ChartColumn,
       entries: [
+        ['home/ud-round-short/r' + dayZero.revision + '/ranking', t('GPQA · Breve · Giorno zero', 'GPQA · Short · Day Zero'), t('Metal 37/42 · risultati locali','Metal 37/42 · local results')],
+        ['home/ud-round-long/r' + dayZero.revision + '/ranking', t('GPQA · Esteso · Giorno zero', 'GPQA · Long · Day Zero'), t('Metal 37/42 · risultati locali','Metal 37/42 · local results')],
         ['home/ud-round-short/r1', t('GPQA · Breve r1', 'GPQA · Short r1'), 'Metal 31/42 · Original · H16.1 · H16.5'],
         ['home/ud-round-long/r1', t('GPQA · Esteso r1', 'GPQA · Long r1'), t('Metal 31/42 · 9 versioni', 'Metal 31/42 · 9 versions')],
         ['home/decisions/gpqa', t('GPQA · Analisi precedenti', 'GPQA · Prior analyses'), t('Esiti abbinati e varianti storiche', 'Paired outcomes and historical variants')],

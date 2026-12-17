@@ -22,6 +22,8 @@ Links to `127.0.0.1:5173` open the app after you [start the development server](
 
 ## Your next round in Home
 
+In [Overview](http://127.0.0.1:5173/#home/live/en), open **GPQA screening history** to revisit finished rounds. The technical pilot and independent confirmation each count their own trials. Earlier GPQA results help estimate timing. They never add to either counter. A paused pilot needs a separate go-ahead.
+
 1. **Check the idea.** In [Decisions](http://127.0.0.1:5173/#home/decisions/P118/en), compare a prediction with the evidence. A proposal can have several implementations. Only [registered versions with controls](gpqa-screening.md#choose-the-comparison) can enter a round.
 2. **Screen on GPQA.** [Short](http://127.0.0.1:5173/#home/ud-round-short/plan/en) tests 11 questions. [Long](http://127.0.0.1:5173/#home/ud-round-long/plan/en) tests 20 different ones. Inspect the [Day Zero plan](grouped-gpqa.md#day-zero) and [schedule a round](grouped-gpqa.md#schedule-a-round) on the operator Mac.
 3. **Review the result.** Compare gains, losses and time on [matched questions](benchmarks.md#interpret-the-results). A promising result still needs [independent confirmation](decisions.md#independent-confirmation).
