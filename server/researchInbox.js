@@ -10,6 +10,7 @@ import { freezeConfirmation } from '../research/screen/confirmation.js'
 import { reviewSubmission } from '../src/home/confirmationReview.js'
 import { digest } from '../src/home/campaign.js'
 import { family, study as clock, clockRoster } from '../research/screen/clockFamily.js'
+import release from '../benchmark/redux-clock-release-v1.json' with { type: 'json' }
 
 const code = /^[a-z][a-z0-9-]{2,43}\.v[1-9]\d{0,3}$/
 const existing = /^(?:P\d{3}(?:\.v[1-9]\d{0,5})?|P-local-[a-f0-9]{8}\.v[1-9]\d{0,5})$/
@@ -183,8 +184,44 @@ async function pilotSummary(root, parent, seal) {
   return { ...result, checks: { parity, loops, measuredMs, budgets } }
 }
 
-// Expose the current selection and counts only. Earlier revisions are immutable
-// planning records on the same panel, never extra independent measurements.
+// The pilot stays on its original roster. Only aggregate changes to the question set leave the Mac.
+async function reviewedPanel(root, load, parent, seal) {
+  const sub = 'r' + parent.design.revision + '/'
+  if (!await optionalStudy(root, family.id + '/' + sub + 'reviewed')) return null
+  const plan = await load(sub + 'reviewed/plan.json')
+  const saved = await load(sub + 'reviewed/seal.json')
+  const selection = await load(sub + 'reviewed/selection.json')
+  const pilot = await load(sub + 'pilot/plan.json')
+  const audit = plan.design?.panelReview
+  const excluded = new Set(plan.exposed.map(r => r.group))
+  const removed = []
+  const phases = ['validation', 'repeat']
+  const changes = {}
+  requireValue(plan.id === family.id && plan.design.previous === seal &&
+    plan.design.revision === parent.design.revision + 1 &&
+    isDeepStrictEqual(plan.design.picked, parent.design.picked) &&
+    (await freezeConfirmation(plan)) === saved.seal && audit?.digest === await digest(selection) &&
+    selection.parent === seal && selection.pilot === pilot.seal && audit.pilot === pilot.seal &&
+    pilot.groups.every(row => excluded.has(row.group)) &&
+    parent.exposed.every(row => excluded.has(row.group)), 'reviewed panel')
+  for (const phase of phases) {
+    const before = removed.length
+    parent[phase].forEach((row, i) => {
+      const current = plan[phase][i]
+      if (isDeepStrictEqual(row, current)) return
+      requireValue(row.subject === current.subject && excluded.has(row.group) &&
+        isDeepStrictEqual(selection.reviews[current.group], [true, true, true]), 'question substitution')
+      removed.push(row.group)
+    })
+    changes[phase] = removed.length - before
+  }
+  requireValue(removed.length > 0 && removed.length === audit.replaced &&
+    isDeepStrictEqual(removed.sort(), selection.retired) && await digest(removed) === audit.retired &&
+    Object.keys(selection.reviews).length === audit.reviewed, 'review counts')
+  return { plan, seal:saved.seal, stats:{...changes, revision:plan.design.revision, reviewed:audit.reviewed} }
+}
+
+// Roster revisions are planning records, never additional measurements.
 export async function clockStudy(root) {
   const current = await optionalStudy(root, family.id)
   const revisions = current ? (await readdir(current)).filter(k => /^r[0-9]+$/.test(k)) : []
@@ -211,7 +248,19 @@ export async function clockStudy(root) {
     total:(plan.validation.length + plan.repeat.length) * clock.arms.length * Object.keys(clock.caps).length,
   }
   const { total } = summary
-  if (grouped) summary.pilot = await pilotSummary(root, plan, seal)
+  if (grouped) {
+    summary.pilot = await pilotSummary(root, plan, seal)
+    const panel = await reviewedPanel(root, load, plan, seal)
+    if (sha(seal) === release.retiredSealHash) {
+      requireValue(panel && sha(panel.seal) === release.reviewedSealHash, 'retired confirmation panel')
+    }
+    if (panel) {
+      requireValue(summary.pilot, 'pilot required for panel review')
+      summary.panel = panel.stats
+      plan = panel.plan
+      summary.seal = seal = panel.seal
+    }
+  }
   try {
     const run = await lstat(join(dir, 'run'))
     requireValue(run.isDirectory() && run.uid === process.getuid() && !(run.mode & 0o077), 'clock directory')
@@ -220,6 +269,15 @@ export async function clockStudy(root) {
     throw error
   }
   const { state, completed } = progress(await load('run/live.json'), seal, total)
+  if (summary.panel) {
+    const review = await load('run/review.json')
+    const pilot = await load('r' + summary.revision + '/pilot/run/live.json')
+    requireValue(summary.pilot.state === 'complete' && review.seal === seal &&
+      review.registry === plan.registry && review.exposure === plan.exposure &&
+      review.pilot === plan.design.panelReview.pilot && review.pilotChain === pilot.chain &&
+      hash.test(review.pilotChain) && hash.test(review.digest) && review.operator === await digest(release) &&
+      /^[0-9A-F]{40}([0-9A-F]{24})?$/.test(review.signer), 'confirmation admission')
+  }
   if (state !== 'complete') return { state, ...summary, completed }
   const data = await load('run/trials.json')
   requireValue(isDeepStrictEqual(data.attestation, await load('run/review.json')), 'clock review')

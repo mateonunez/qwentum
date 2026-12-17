@@ -620,7 +620,7 @@ async function saveConfirmation(root, input) {
   check(input && Object.keys(input).sort().join() === 'expected,picked' && sha.test(input.expected))
   const { picked, trials } = clockRoster(input.picked)
   const previous = await clockStudy(root)
-  check(previous?.state === 'prepared' && previous.seal === input.expected &&
+  check(previous?.state === 'prepared' && !previous.panel && previous.seal === input.expected &&
     (!previous.pilot || previous.pilot.state === 'prepared') &&
     previous.picked.join() !== picked.join())
   const {args, options} = offline(root,

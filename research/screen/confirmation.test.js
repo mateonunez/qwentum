@@ -1,6 +1,7 @@
 import { candidates, clockRoster, family } from './clockFamily.js'
 import { digest } from '../../src/home/campaign.js'
 import clock from '../../benchmark/redux-clock-v1.json' with { type: 'json' }
+import release from '../../benchmark/redux-clock-release-v1.json' with { type: 'json' }
 import { clockStudy } from '../../server/researchInbox.js'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
@@ -598,6 +599,47 @@ test('All four confirmation claims share sealed prompts and observations includi
   assert.equal(complete.report.results[1].diagnostic.endpoint,'recovery')
   assert.equal(complete.report.results[0].reason,'gpqaOnly')
   assert.equal(JSON.stringify(complete).includes(pilot.groups[0].group),false)
+
+  // A separate question freeze must never borrow the parent's progress or reveal the new groups.
+  mkdirSync(join(folder,'reviewed'), {mode:0o700})
+  const updated = structuredClone(plan)
+  const old = updated.validation[0]
+  const fresh = {...groups(3000,1)[0],seed:3000}
+  updated.validation[0] = fresh
+  updated.exposed.push(old, ...pilot.groups)
+  const selection = {parent:view.seal, pilot:tick.digest, retired:[old.group],
+    reviews:{[fresh.group]:[true,true,true]}}
+  updated.design.revision = 2
+  updated.design.previous = view.seal
+  updated.design.panelReview = {digest:await digest(selection), pilot:tick.digest, reviewed:1,
+    retired:await digest(selection.retired), replaced:1}
+  save('reviewed/selection',selection)
+  save('reviewed/plan',updated)
+  save('reviewed/seal',{seal:await freezeConfirmation(updated)})
+  await assert.rejects(clockStudy(root), /clock progress/)
+  rmSync(join(folder,'../run'),{recursive:true})
+  const staged = await clockStudy(root)
+  assert.deepEqual(staged.panel,{revision:2,reviewed:1,validation:1,repeat:0})
+  assert.deepEqual(staged.pilot,complete.pilot)
+  assert.equal(staged.state,'prepared')
+  assert.equal(JSON.stringify(staged).includes(fresh.group),false)
+  mkdirSync(join(folder,'../run'),{mode:0o700})
+  save('../run/live',{digest:staged.seal,state:'running',completed:1,updated:Date.now()})
+  const approval = {seal:staged.seal, registry:updated.registry, exposure:updated.exposure,
+    pilot:tick.digest, pilotChain:hash(987), signer:'F'.repeat(40), digest:hash(990), operator:await digest(release)}
+  save('../run/review',approval)
+  await assert.rejects(clockStudy(root), /confirmation admission/)
+  save('pilot/run/live',{...tick,state:'complete',completed:168,checks,chain:approval.pilotChain})
+  const active = await clockStudy(root)
+  assert.equal(active.completed,1)
+  assert.equal(JSON.stringify(active).includes(approval.signer),false)
+  save('../run/review',{...approval,seal:view.seal})
+  await assert.rejects(clockStudy(root), /confirmation admission/)
+  rmSync(join(folder,'../run'),{recursive:true})
+  save('reviewed/selection',{...selection, reviews:{[fresh.group]:[true,false,true]}})
+  await assert.rejects(clockStudy(root), /reviewed panel/)
+  rmSync(join(folder,'reviewed'),{recursive:true})
+
   const first = submission.trials[2].validation.short.rows[0]
   first.control.activeMs++
   await assert.rejects(score(), /shared observation/)

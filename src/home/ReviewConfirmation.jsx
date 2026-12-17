@@ -82,6 +82,7 @@ function ClockStudy({ lang, clock, pilotLocked, error, refresh }) {
     <button className="hmBtn" onClick={refresh}>{t('Riprova', 'Retry')}</button>
   </section>
   const initial = clock?.picked ?? (clock ? study.arms.slice(-1) : family.defaults)
+  const panel = clock?.panel
   const ids = draft?.ids ?? initial
   const plan = ids.length ? clockRoster(ids) : {
     picked: [], controls: ['Original', 'Deadline'], variants: ['Original', 'Deadline'], trials: 0,
@@ -125,9 +126,16 @@ function ClockStudy({ lang, clock, pilotLocked, error, refresh }) {
       <TechnicalPilot {...{ lang, plan, labels }} pilot={draft ? null : clock?.pilot} />
       <div className="crHead">
         <h3>{t('Conferma indipendente', 'Independent confirmation')}</h3>
-        <small>{t('Le 500 domande richiedono verifica e autorizzazione separate.',
-          'The 500 questions require separate review and approval.')}</small>
+        <small>{t('Per partire servono pilot completato, firma di un revisore esterno e via dell’operatore.',
+          'Starting requires a completed pilot, an external reviewer’s signature and operator approval.')}</small>
       </div>
+      {panel && <p className="crNote">
+        <strong>{t('Campione', 'Question set')} r{panel.revision}</strong>
+        {' · '}{t(
+          `${panel.reviewed} riserve esaminate in cieco. Sostituite ${panel.validation} domande di validazione e ${panel.repeat} di replica. Pilot invariato.`,
+          `${panel.reviewed} alternatives reviewed blind. Replaced ${panel.validation} validation and ${panel.repeat} repeat questions. Pilot unchanged.`,
+        )}
+      </p>}
       <div className="cvDesign">
         <div>
           <span>Qwen4 · UD-IQ3_XXS · Metal {study.gpuLayers}</span>
@@ -700,7 +708,7 @@ function Results({ lang: { t, fmt }, report }) {
 
 export default function ReviewConfirmation({ lang, pool, clock, clockError, refresh }) {
   const { t } = lang
-  const pilotLocked = !!clock?.pilot && (clock.pilot.state !== 'prepared' || clock.pilot.completed !== 0)
+  const pilotLocked = !!clock?.panel || (!!clock?.pilot && (clock.pilot.state !== 'prepared' || clock.pilot.completed !== 0))
   const [locked, setLocked] = useState(null)
   const [report, setReport] = useState(null)
   const [error, setError] = useState(null)
