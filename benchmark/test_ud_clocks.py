@@ -10,6 +10,8 @@ from unittest.mock import patch
 import ud_clocks as u
 import ud_clock_run as run
 import ud_clock_pilot as pilot
+import ud_clock_panel as panel
+import ud_clock_release as release
 from ud_clock_audit import structural_review
 from transfer_agent import CLOSE, EOS, OPEN
 from transfer_night import read
@@ -28,6 +30,145 @@ def fixture():
 
 
 class ClockTests(unittest.TestCase):
+    def test_retired_parent_never_supplies_a_confirmation(self):
+        source = release.PIN["operator"]["ud_clocks.py"]
+        pins = dict(retiredSealHash=u.sha(b"old"), reviewedSealHash=u.sha(b"new"))
+        with tempfile.TemporaryDirectory() as tmp, patch.object(u, "BASE", Path(tmp).resolve()), \
+                patch.object(u, "saved_seal", return_value="old"), patch.object(u, "inspect") as original, \
+                patch.object(panel, "panel", return_value=({}, "new")) as reviewed:
+            target = u.private(u.BASE / "r1", True)
+            self.assertEqual(release.operator(), u.stamp(release.PIN))
+            with patch.dict(release.PIN, pins), patch.object(release, "operator"):
+                with self.assertRaisesRegex(ValueError, "Retired panel"):
+                    release.current()
+                original.assert_not_called()
+                u.private(target / "reviewed", True)
+                self.assertEqual(release.current(), ({}, "new"))
+                reviewed.return_value = {}, "other"
+                with self.assertRaisesRegex(ValueError, "seal changed"):
+                    release.current()
+                files = {"ud_clocks.py": source, "ud_clock_run.py": "native"}
+                self.assertEqual(release.protocol_sources(files),
+                                 {**files, "ud_clocks.py": release.PIN["previousLauncher"]})
+                with self.assertRaisesRegex(ValueError, "Launcher changed"):
+                    release.protocol_sources({"ud_clocks.py": "unexpected"})
+            with patch.object(u.metal, "digest", return_value="drift"):
+                with self.assertRaisesRegex(ValueError, "operator changed"):
+                    release.operator()
+
+    def test_review_binds_the_exact_packet_and_independent_primary_key(self):
+        key = "A" * 40
+        expected = dict(seal="new", registry="registry", exposure="ledger", operator="v1", pilot="pilot")
+        git = SimpleNamespace(stdout="B" * 16)
+        gpg = SimpleNamespace(returncode=0, stdout=b"[GNUPG:] VALIDSIG subkey ... " + key.encode())
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp).resolve() / "form.json"
+            release.request(p, expected)
+            self.assertFalse(p.stat().st_mode & 0o077)
+            with self.assertRaises(FileExistsError):
+                release.request(p, expected)
+            Path(str(p) + ".asc").touch(mode=0o600)
+            with patch.object(release.subprocess, "run", return_value=git):
+                with self.assertRaisesRegex(ValueError, "independent reviewer"):
+                    release.signed_review(p, "B" * 40, expected)
+            with patch.object(release.subprocess, "run", side_effect=[git, gpg]):
+                with self.assertRaisesRegex(ValueError, "Incomplete"):
+                    release.signed_review(p, key, expected)
+            complete = dict(read(p), reviewer="External", **dict.fromkeys(release.CHECKS, True))
+            for change in (dict(seal="old"), dict(pilot="stale"), dict(independent=1),
+                           dict(checkedBeforeExposure=False), dict(operator="old"), dict(paraphrases=False)):
+                u.runner.save(p, dict(complete, **change))
+                with patch.object(release.subprocess, "run", side_effect=[git, gpg]):
+                    with self.assertRaisesRegex(ValueError, "stale"):
+                        release.signed_review(p, key, expected)
+            u.runner.save(p, complete)
+            with patch.object(release.subprocess, "run", side_effect=[git, gpg]):
+                with self.assertRaisesRegex(ValueError, "signature"):
+                    release.signed_review(p, "C" * 40, expected)
+            with patch.object(release.subprocess, "run", side_effect=[git, gpg]) as verify:
+                proof = release.signed_review(p, key, expected)
+                self.assertEqual(verify.call_args.kwargs["input"], p.read_bytes())
+                self.assertEqual(proof, dict(expected, signer=key, digest=u.sha(p.read_bytes())))
+
+    def test_preflight_cannot_release_an_unfinished_pilot(self):
+        args = SimpleNamespace(approve="old", review_request=None, attestation=None, reviewer_key=None)
+        with tempfile.TemporaryDirectory() as tmp, patch.object(u, "BASE", Path(tmp).resolve()), \
+                patch.object(release, "replay") as replay, patch.object(u, "prompts") as prompts:
+            plan = fixture()
+            plan["design"]["revision"] = 2
+            folder = u.private(u.BASE / "pilot", True)
+            study = plan, dict(seal="new"), folder, dict(seal="p", trials=168), []
+            with patch.object(release, "study", return_value=study):
+                u.runner.save(folder / "live.json", dict(digest="p", state="paused", completed=0))
+                status = release.preflight(args)
+                self.assertFalse(status["launched"])
+                self.assertEqual(status["signature"], "required")
+                self.assertEqual(status["trials"], 7000)
+                with self.assertRaisesRegex(ValueError, "Approval mismatch"):
+                    release.admit(args)
+                args.approve = "new"
+                with self.assertRaisesRegex(ValueError, "technical pilot"):
+                    release.admit(args)
+                u.runner.save(folder / "live.json", dict(digest="p", state="complete", current=None, completed=5))
+                with self.assertRaisesRegex(ValueError, "Incomplete pilot"):
+                    release.admit(args)
+            replay.assert_not_called()
+            prompts.assert_not_called()
+            self.assertFalse((u.BASE / "run").exists())
+
+    def test_admission_binds_pilot_chain_and_review_across_resume(self):
+        args = SimpleNamespace(approve="new", attestation="fixture", reviewer_key="external", resume_session=None)
+        expected = dict(seal="new", operator="test", pilot="pilot")
+        proof = dict(expected, digest="first", signer="external")
+        packet = dict(seal="pilot", trials=1, parent="old")
+        with tempfile.TemporaryDirectory() as tmp, patch.object(u, "BASE", Path(tmp).resolve()), \
+                patch.object(release, "signed_review", side_effect=lambda *a: proof.copy()), \
+                patch.object(release, "replay") as replay:
+            folder = u.private(u.BASE / "pilot", True)
+            u.private(folder / "0", True)
+            u.runner.save(folder / "review.json", dict(purpose=pilot.ID, parent="old", pilot="pilot"))
+            u.runner.save(folder / "live.json", dict(digest="pilot", completed=1, current=None, state="complete",
+                                                     chain="1"*64, checks=dict(parity=True)))
+            with patch.object(release, "study", return_value=(fixture(), expected, folder, packet, [])):
+                _, seal, review = release.admit(args)
+                self.assertEqual((seal, review), ("new", dict(proof, pilotChain="1"*64)))
+                replay.assert_called_once()
+                run_folder = u.private(u.BASE / "run", True)
+                u.runner.save(run_folder / "review.json", review)
+                u.runner.save(run_folder / "live.json", dict(digest="new", session="s", state="paused"))
+                with self.assertRaisesRegex(ValueError, "already in use"):
+                    release.admit(args)
+                args.resume_session = "s"
+                self.assertEqual(release.admit(args)[2], review)
+                proof["digest"] = "different"
+                with self.assertRaisesRegex(ValueError, "changed review"):
+                    release.admit(args)
+
+    def test_blind_retirement_is_fixed_before_the_draw(self):
+        fixed = [u.sha(str(i).encode()) for i in range(54)]
+        with patch.object(panel, "RETIREMENT", u.stamp(sorted(fixed))):
+            self.assertEqual(panel.retirements(dict(retired=fixed)), set(fixed))
+            for other in (fixed[:-1], fixed + fixed[:1], fixed[:-1] + [u.sha(b"another")]):
+                with self.assertRaisesRegex(ValueError, "retirement list"):
+                    panel.retirements(dict(retired=other))
+
+    def test_blind_replacements_preserve_untouched_slots_and_require_clearance(self):
+        a, b, c, d, x, y = [dict(group=g, subject=s) for g, s in
+                            zip("abcdxy", ("math", "cs", "math", "cs", "math", "math"))]
+        parent = dict(validation=[a, b], repeat=[c, d])
+        selected = dict(groups=dict(validation=[y, d], repeat=[b, x]))
+        filled = panel.refill(parent, {"a", "c"}, {"x", "y"}, selected)
+        expected = sorted([x, y], key=lambda r: u.sha((u.SPEC["id"] + "/" + r["group"]).encode()))
+        self.assertEqual(filled, dict(validation=[expected[0], b], repeat=[expected[1], d]))
+        self.assertEqual(parent, dict(validation=[a, b], repeat=[c, d]))
+        for retired, cleared in [({"a", "c"}, {"x"}), ({"a", "b"}, {"x", "y"}),
+                                 ({"a", "bad"}, {"x", "y"}), ({"a", "c"}, {"x", "y", "d"})]:
+            with self.assertRaises(ValueError):
+                panel.refill(parent, retired, cleared, selected)
+        selected["groups"]["validation"][0] = dict(y, subject="cs")
+        with self.assertRaisesRegex(ValueError, "subject mismatch"):
+            panel.refill(parent, {"a", "c"}, {"x", "y"}, selected)
+
     def test_numeric_template_alerts_do_not_change_the_selection(self):
         stems = ["Select value 12 from bin 123.", "Select value 34 from bin 456.",
                  "Count 7 red squares.", "Fruit tree"]
@@ -249,3 +390,10 @@ class ClockTests(unittest.TestCase):
             self.assertLess(final["checks"]["budgets"]["short"]["gaps"]["H16.3"], -10)
             self.assertFalse((fourth.folder / "trials.json").exists())
             self.assertEqual(read(second.folder / "live.json"), live)
+            packet = dict(parent="seal", seal="pilot", groups=groups, inputs=u.stamp(private), trials=168)
+            self.assertEqual(release.progress(fourth.folder, packet), final)
+            with patch.object(u, "prompts", return_value=(tok, private)), \
+                    patch.object(u.pool, "subject", return_value=[]), patch.object(pilot, "pilot_answers"):
+                release.replay(plan, fourth.folder, packet, extra, final)
+                with self.assertRaisesRegex(ValueError, "receipts changed"):
+                    release.replay(plan, fourth.folder, packet, extra, dict(final, chain="fake"))

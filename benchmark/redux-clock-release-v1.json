@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "retiredSealHash": "44d42523e637fb776c37ad9cc724bb7b0aca84914d224c36c98e05d7e70ad45d",
+  "reviewedSealHash": "c3ed5db927c45262706223c11e9748546944cb2c8b00bd92cc15d8c192dfabfd",
+  "previousLauncher": "40408cacc61eb84fe7f717b0834a90512952f418d2b2ce79010278a2adeeb5eb",
+  "operator": {
+    "ud_clocks.py": "a57fc0d96a0f12635282850ea358e70952411e70d0f4f950d02e92f199b819b0",
+    "ud_clock_release.py": "1e2db3ab9f70cceae54e9aa6a5c885908087e76c1d512a2c7beb297396b7ee2b"
+  }
+}

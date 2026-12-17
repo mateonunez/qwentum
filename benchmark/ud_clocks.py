@@ -169,11 +169,13 @@ def prompts(groups, grade=False):
 
 
 def identity():
+    from ud_clock_release import protocol_sources
+
     check(sys.platform == "darwin" and platform.machine() == "arm64" and
           FAMILY["python"] == f"{sys.implementation.name}-{platform.python_version()}-macos-aarch64-none",
           "Use the pinned native Python for confirmation")
     files = set(SOURCES + c.SOURCES + runner.SOURCES) - {"run.py"}
-    return stamp(dict(files={f: metal.digest(HERE / f) for f in files},
+    return stamp(dict(files=protocol_sources({f: metal.digest(HERE / f) for f in files}),
                       binary=metal.digest(private(BRIDGE)), spec=SPEC))
 
 
@@ -279,6 +281,9 @@ def save_selection(picked, expected, fetch=False):
     unused(PRIOR)
     n = latest()
     if n:
+        current = BASE / f"r{n}"
+        for path in (current / "reviewed", current / "pilot" / "run"):
+            check(not path.exists() and not path.is_symlink(), "Roster locked by pilot or panel review")
         old, seal = inspect()
         check(expected == seal and old["design"]["picked"] != picked, "Stale or unchanged selection")
     else:
@@ -324,7 +329,8 @@ def prepare(headers):
         unused(PRIOR)
         unused(BASE)
         if latest():
-            return inspect()
+            from ud_clock_release import current
+            return current()
         build(headers)
         sources = private(BASE / "sources", True)
         for subject in SPEC["sources"]:
@@ -336,45 +342,53 @@ def prepare(headers):
 
 
 def main():
+    import ud_clock_release as release
+
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--prepare", type=Path, metavar="HEADERS")
     mode.add_argument("--inspect", action="store_true")
     mode.add_argument("--save", nargs="+", metavar="ID")
     mode.add_argument("--approve", metavar="SEAL")
+    mode.add_argument("--preflight", action="store_true")
+    mode.add_argument("--review-request", type=Path, metavar="NEW_FILE")
     parser.add_argument("--expected")
     parser.add_argument("--deadline", type=int)
     parser.add_argument("--resume-session")
     parser.add_argument("--attestation", type=Path)
+    parser.add_argument("--reviewer-key", metavar="FINGERPRINT")
     args = parser.parse_args()
     os.umask(0o077)
-    check(bool(args.save) == bool(args.expected), "Expected seal required only for changes")
+    check(bool(args.save) == (args.expected is not None), "Expected seal required only for changes")
+    check((args.attestation is None) == (args.reviewer_key is None), "Specify attestation and reviewer key together")
     if args.approve is None:
-        check(not (args.deadline or args.resume_session or args.attestation), "Unexpected release arguments")
+        check(args.deadline is None and args.resume_session is None, "Unexpected release arguments")
+        check(args.preflight or args.attestation is None, "Use --preflight to check a signed review")
+        if args.preflight or args.review_request:
+            with planning_lock():
+                print(json.dumps(release.preflight(args)))
+            return
         if args.save:
             with planning_lock():
                 plan, seal = save_selection(args.save, args.expected)
         else:
-            plan, seal = prepare(args.prepare) if args.prepare else inspect()
+            if args.prepare:
+                plan, seal = prepare(args.prepare)
+            else:
+                with planning_lock():
+                    plan, seal = release.current()
         print(json.dumps(dict(id=plan["id"], seal=seal, revision=plan["design"]["revision"],
                               groups=sum(len(plan[p]) for p in PHASES), arms=plan["design"]["arms"],
                               eligible=sum(plan["design"]["eligible"].values()), trials=len(schedule(plan)),
                               review="independent attestation required", launched=False)))
         return
     check(args.attestation and args.deadline and time.time() < args.deadline, "Review and cutoff required")
-    from ud_clock_run import ClockStudy, attest, execute
+    from ud_clock_run import ClockStudy, execute
     check(runner.LOCK.is_file() and not runner.LOCK.is_symlink(), "Missing shared lock")
     with runner.LOCK.open() as lock:
         fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
         with planning_lock():
-            unused(PRIOR)
-            plan, seal = inspect()
-            check(seal == args.approve, "Approval mismatch")
-            check_history()
-            design = plan["design"]
-            check(manifest(pool.reserve(BASE / "sources"), prompts(plan)[1], design["picked"],
-                           design["revision"], design["previous"]) == plan, "Selection changed")
-            review = attest(plan, seal, private(args.attestation.absolute()))
+            plan, seal, review = release.admit(args)
             check(not runner.safety(False)[0] and time.time() < args.deadline, "Expired or resource hold")
             run = ClockStudy(plan, seal, schedule(plan), review, args.deadline, args.resume_session)
         execute(run, lock)
