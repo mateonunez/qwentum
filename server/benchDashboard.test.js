@@ -486,3 +486,13 @@ test('Day Zero rejects stale Long authorization and preserves placement on edits
   assert.deepEqual(edited.requiresShort,{revision:3,digest:next.digest})
   assert.deepEqual(edited.qualified,[])
 })
+
+test('confirmation accepts no launch parameters, cross-origin changes or unprepared rosters', async t => {
+  const {send, calls} = await harness(t)
+  const request = {expected:'1'.repeat(64), picked:['H29']}
+  for (const payload of [request, {...request, approve:true}, {...request, picked:['P119']}, {...request, picked:[]}]){
+    assert.equal((await send('confirmation', payload)).status, 400)
+  }
+  assert.equal((await send('confirmation', request, 'https://other.invalid')).status, 400)
+  assert.deepEqual(calls, [])
+})

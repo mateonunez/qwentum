@@ -1,12 +1,196 @@
 import { useState } from 'react'
-import { FileCheck2, FolderOpen, LockKeyhole, ShieldCheck } from 'lucide-react'
+import { ArrowRight, FileCheck2, FolderOpen, LockKeyhole, ShieldCheck } from 'lucide-react'
 import { confirmationCost, confirmationPolicy as rule } from '../../research/screen/confirmation.js'
 import { GPQA_EXPOSURE as history } from '../../research/screen/exposure.mjs'
 import { policy } from '../../research/screen/evaluate.js'
 import { transferNames } from '../transfer.js'
 import { localRead } from '../unifiedView.js'
 import { problem, reviewFile, reviewLabels, reviewReasons } from './confirmationReview.js'
+import { clockRoster, family, phaseSize, study } from '../../research/screen/clockFamily.js'
+import ClockRoster from './ClockRoster.jsx'
 import './confirmationReview.css'
+
+function ClockStudy({ lang, clock, error, refresh }) {
+  const { t, fmt } = lang
+  const [draft, change] = useState(null)
+  if (error) return <section className="hmPanel cvReview">
+    <p role="alert">{t('Impossibile verificare il piano di conferma sul Mac.', 'Cannot verify the confirmation plan on the Mac.')}</p>
+    <button className="hmBtn" onClick={refresh}>{t('Riprova', 'Retry')}</button>
+  </section>
+  const initial = clock?.picked ?? (clock ? study.arms.slice(-1) : family.defaults)
+  const ids = draft?.ids ?? initial
+  const plan = ids.length ? clockRoster(ids) : {
+    picked: [], controls: ['Original', 'Deadline'], variants: ['Original', 'Deadline'], trials: 0,
+  }
+  const budgets = Object.values(study.caps).map(n => fmt(n)).join(' / ')
+  const labels = {
+    prepared: t('Preparata · verifica indipendente richiesta', 'Prepared · independent audit required'),
+    running: t('In esecuzione', 'Running'),
+    preparing: t('Caricamento', 'Preparing'),
+    complete: t('Completata', 'Complete'),
+    stale: t('Aggiornamento mancante', 'Update overdue'),
+    paused: t('In pausa', 'Paused'),
+    power: t('Attesa alimentazione', 'Waiting for power'),
+    storage: t('Spazio insufficiente', 'Low storage'),
+    pressure: t('Memoria sotto pressione', 'Memory pressure'),
+    loop: t('Ripetizione da verificare', 'Loop review required'),
+    watchdog: t('Tempo massimo superato', 'Time limit reached'),
+    review: t('Verifica richiesta', 'Review required'),
+  }
+  return (
+    <section className="hmPanel cvReview cvClock" aria-labelledby="cv-clock">
+      <div className="hmLine">
+        <h2 id="cv-clock">
+          <ShieldCheck />
+          MMLU-Redux 2.0 · {fmt(2 * phaseSize)} {t('domande', 'questions')}
+        </h2>
+        <span role="status" className={clock?.state === 'complete' ? '' : 'cvPending'}>
+          {draft ? t('Bozza', 'Draft')
+            : clock
+              ? (labels[clock.state] ?? t('Da verificare', 'Review required'))
+              : t('Anteprima del protocollo', 'Protocol preview')}
+        </span>
+      </div>
+      <p>{!clock || (clock.revision && clock.state === 'prepared') ? t(
+        'Scegli quali risultati di GPQA verificare su domande nuove. Il salvataggio prepara il confronto senza avviarlo.',
+        'Choose which GPQA findings to check on fresh questions. Saving prepares the comparison without starting it.',
+      ) : t(
+        'Selezione chiusa. Gli esiti delle due fasi vengono pubblicati insieme nella dashboard locale.',
+        'Selection locked. Both phases are reported together on the local dashboard.',
+      )}</p>
+      <div className="cvDesign">
+        <div>
+          <span>Qwen4 · UD-IQ3_XXS · Metal {study.gpuLayers}</span>
+          <strong>
+            {clock && !draft ? fmt(clock.completed) + ' / ' : ''}
+            {fmt(plan.trials)} {t('prove', 'trials')}
+          </strong>
+          <span>{plan.hours ? '≈ ' + Math.round(plan.hours) + ' h · ' + t('senza pause', 'excluding pauses') : '—'}</span>
+        </div>
+        <div>
+          <span>{t('Validazione + replica', 'Validation + repeat')}</span>
+          <strong>{phaseSize} + {phaseSize} {t('domande', 'questions')}</strong>
+          <span>{study.eachPhasePerSubject} × {Object.keys(study.sources).length} {t('materie per fase', 'subjects per phase')}</span>
+        </div>
+        <div>
+          <span>{t('Due budget per domanda', 'Two budgets per question')}</span>
+          <strong>{budgets} {t('token', 'tokens')}</strong>
+          <span>{t('Stesso prompt e seme per versione', 'Same prompt and seed across versions')}</span>
+        </div>
+      </div>
+      <ClockRoster {...{lang, plan, clock, initial, draft, change, refresh}} />
+      <details>
+        <summary>{t('Controlli e criteri di conferma', 'Controls and confirmation criteria')}</summary>
+        <p>{t(
+          'Originale termina liberamente. Deadline riserva gli ultimi 32 token per chiusura e risposta. Fixed Clock usa una soglia per budget, stimata sui consumi GPQA della candidata. Ogni soglia interviene solo se il ragionamento è ancora aperto.',
+          'Original finishes naturally. Deadline reserves 32 tokens for closing and answering. Fixed Clock uses one threshold per budget based on the candidate’s GPQA usage. Clocks intervene only while reasoning is open.',
+        )}</p>
+        <p>{t(
+          'Per la velocità servono almeno il 10% di tempo e il 15% di token in meno, oltre a un vantaggio sulla soglia fissa a consumi comparabili. Per la qualità servono almeno due correzioni di errori espliciti e al massimo il 10% di tempo aggiuntivo.',
+          'Speed requires at least 10% less time and 15% fewer tokens plus an advantage over a fixed clock at comparable cost. Quality requires at least two explicit fixes with at most 10% additional time.',
+        )}</p>
+        <p>{t(
+          'Servono entrambi i budget e le due fasi senza perdere risposte corrette o introdurre nuovi errori, esiti non validi o incompleti. I risultati si aprono insieme con correzione di Holm. Prima di partire serve una verifica indipendente su usi precedenti e parafrasi.',
+          'Both budgets and phases must pass without losing correct answers or introducing new wrong, invalid or unfinished answers. Results open together with Holm correction. An independent review of prior use and paraphrases is required before launch.',
+        )}</p>
+        <p>{t(
+          'La stima usa i tempi di 31 domande GPQA, con Deadline stimata come Originale e ogni soglia fissa come la sua candidata. La durata reale può cambiare.',
+          'Duration uses 31 previous GPQA questions. Deadline is estimated like Original and each fixed clock like its candidate. Actual duration can vary.',
+        )}</p>
+      </details>
+      {!draft && clock?.report && <Results lang={lang} report={clock.report} />}
+      <p>{t(
+        'Puoi calibrare il budget di Originale separatamente. Per confrontare una variante sui compiti aperti servono anche una verifica di compatibilità e il via dell’operatore.',
+        'You can calibrate the budget on Original separately. Comparing a variant on open-ended tasks also requires a compatibility check and operator approval.',
+      )}</p>
+      <a className="dbNext" href={'#home/official/plan' + t('/it', '/en')}>
+        {t('Rivedi il piano dei benchmark ufficiali', 'Review the official benchmark plan')} <ArrowRight />
+      </a>
+    </section>
+  )
+}
+
+function ClockBreakdown({ item, t, fmt }) {
+  return (
+    <details>
+      <summary>
+        {t(
+          'Esiti e costi rispetto a Originale',
+          'Outcomes and costs vs Original',
+        )}
+      </summary>
+      {item.tests.map(
+        ({ phase, lane, clock }) =>
+          clock && (
+            <div key={phase + lane} className="hmScroll" tabIndex={0}>
+              <table>
+                <caption>
+                  {phase === 'repeat' ? t('Replica', 'Repeat') : t('Validazione', 'Validation')} ·{' '}
+                  {fmt(rule.caps[lane])} tok
+                  {clock.tokenGap != null && ' · Δ Fixed Clock / ' + item.id + ' ' + fmt(clock.tokenGap, 1) + '%'}
+                </caption>
+                <thead>
+                  <tr>
+                    {[
+                      t('Versione', 'Version'),
+                      t('Corrette', 'Correct'),
+                      t('Errate', 'Wrong'),
+                      t('Non valide', 'Invalid'),
+                      t('Incomplete', 'Unfinished'),
+                      t('Correzioni', 'Fixes'),
+                      t('Da non valide', 'From invalid'),
+                      t('Da incomplete', 'From unfinished'),
+                      t('Perse', 'Lost'),
+                      t('Ragionamento', 'Reasoning'),
+                      t('Emessi', 'Emitted'),
+                      t('Attivo (s)', 'Active (s)'),
+                      t('Totale (s)', 'Total (s)'),
+                    ].map((x) => (
+                      <th scope="col" key={x}>
+                        {x}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {Object.entries(clock.totals).map(([role, r]) => (
+                    <tr key={role}>
+                      <th scope="row">
+                        {
+                          {
+                            reference: t('Originale', 'Original'),
+                            deadline: 'Deadline',
+                            control: item.control.replace(/^FixedClock-?/, 'Fixed Clock ').trim(),
+                            candidate: item.id,
+                          }[role]
+                        }
+                      </th>
+                      {[
+                        r.correct,
+                        r.wrong,
+                        r.invalid,
+                        r.unfinished,
+                        r.fixes,
+                        r.fromInvalid,
+                        r.fromUnfinished,
+                        r.lost,
+                        r.reasoning,
+                        r.emitted,
+                        r.activeMs / 1000,
+                        r.ms / 1000,
+                      ].map((x, j) => (
+                        <td key={j}>{fmt(x, j >= 10 ? 1 : 0)}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ),
+      )}
+    </details>
+  )
+}
 
 function Workload({ lang: { t, fmt } }) {
   const [family, setFamily] = useState('2')
@@ -311,6 +495,7 @@ function Results({ lang: { t, fmt }, report }) {
           'A fix recovers an explicitly wrong answer. Positive percentages indicate savings against the selected version.',
         )}
       </p>
+      {item.tests.some((x) => x.clock) && <ClockBreakdown item={item} t={t} fmt={fmt} />}
       {item.review.length > 0 && (
         <strong>
           {t('Da valutare manualmente', 'For manual review')} ·{' '}
@@ -321,7 +506,7 @@ function Results({ lang: { t, fmt }, report }) {
   )
 }
 
-export default function ReviewConfirmation({ lang, pool }) {
+export default function ReviewConfirmation({ lang, pool, clock, clockError, refresh }) {
   const { t } = lang
   const [locked, setLocked] = useState(null)
   const [report, setReport] = useState(null)
@@ -365,7 +550,16 @@ export default function ReviewConfirmation({ lang, pool }) {
   }
   return (
     <>
-      <Design lang={lang} pool={pool} />
+      <ClockStudy lang={lang} clock={clock} error={clockError} refresh={refresh} />
+      <details className="cvReserve">
+        <summary>
+          {t(
+            'Riserva separata · 40 domande e criteri generali',
+            'Separate reserve · 40 questions and general criteria',
+          )}
+        </summary>
+        <Design lang={lang} pool={pool} />
+      </details>
       <section className="hmPanel cvReview" aria-labelledby="cv-local">
         <div className="hmLine">
           <h2 id="cv-local">

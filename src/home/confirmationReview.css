@@ -120,12 +120,12 @@
 .cvReview .hmScroll {
   margin-top: 12px;
 }
-.cvReview :is(td, th) {
+.cvReview .hmScroll :is(td, th) {
   text-align: right;
   padding: 8px 6px;
   border-bottom: 1px solid var(--edge);
 }
-.cvReview :is(td, th):last-child {
+.cvReview .hmScroll :is(td, th):last-child {
   white-space: normal;
   min-width: 130px;
   text-align: left;
@@ -144,8 +144,19 @@
   .cvReview .cvDesign div:nth-child(2) {
     border-left: none;
   }
-  .cvReview tbody th, .cvReview thead th:first-child {
+  .cvReview .hmScroll tbody th, .cvReview .hmScroll thead th:first-child {
     min-width: 100px;
     white-space: normal;
   }
 }
+.cvReserve > summary {
+  cursor: pointer;
+  padding: 8px 0;
+  color: var(--soft);
+}
+.cvClock .cvRoster {padding: 0; border: 0; margin-bottom: 0;}
+.cvClock .cvRoster .crReference {margin: 12px 0;}
+.cvClock .cvRoster .crNote {margin-bottom: 10px;}
+.cvReview .cvResults caption {text-align: left; font-weight: 600;}
+.cvClock .cvDesign {background: color-mix(in srgb, var(--soft) 6%, var(--panel));}
+.cvClock .hmLine .cvPending {color: var(--lilac);}

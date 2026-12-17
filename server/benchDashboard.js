@@ -1,13 +1,14 @@
 // Loopback-only control surface. Never accept executable paths, shell commands or arbitrary task IDs.
 import { link, lstat, readFile, readdir, mkdir, open, rename, unlink, writeFile } from 'node:fs/promises'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { homedir } from 'node:os'
 import { shortPlan, emptyDraft, validDraft, validNomination, selectionBoard, comparePanel, longDraft } from '../src/home/cohort.js'
 import { linkedPanel } from '../src/home/divergence.js'
 import { localChoice, referenceLetter } from './gpqaChoice.js'
 import { localReadings } from './gpqaReadings.js'
 import { udOverview } from './udStudy.js'
-import { researchInbox, confirmationPool, localConfirmation } from './researchInbox.js'
+import { researchInbox, confirmationPool, localConfirmation, clockStudy } from './researchInbox.js'
+import { clockRoster, family as clockFamily } from '../research/screen/clockFamily.js'
 import { changeSchedule, scheduleView } from './runSchedules.js'
 import target from '../benchmark/ud-official-128-v1.json' with { type: 'json' }
 import campaign from '../benchmark/bench-ud-series-v2.json' with { type: 'json' }
@@ -578,25 +579,24 @@ async function save(root, plan, gpqa) {
 }
 
 const uv = '/opt/homebrew/bin/uv'
-function command(root, file, gpqa, group = null) {
+function offline(root, script, extras = [], python = '3.12') {
   const args = [
     'run',
     '--offline',
     '--no-project',
     '--python',
-    '3.12',
+    python,
     '--index-url',
     'https://pypi.org/simple',
     '--with',
     'numpy==2.5.5',
     '--with',
     'tokenizers==0.23.3',
+    ...extras,
     'python',
     '-B',
     '-u',
-    ...(group ? ['benchmark/ud_group.py','--panel',group.stage,'--revision',String(group.revision),
-      ...(group.session ? ['--resume-session',group.session] : [])] :
-      [gpqa ? 'benchmark/home_gpqa.py' : 'benchmark/bench_runner.py','--plan',file]),
+    ...script,
   ]
   const env = {
     HOME: process.env.HOME,
@@ -607,6 +607,31 @@ function command(root, file, gpqa, group = null) {
     VECLIB_MAXIMUM_THREADS: '1',
   }
   return { args, options: { cwd: root, env } }
+}
+function command(root, file, gpqa, group = null) {
+  return offline(root, group ? ['benchmark/ud_group.py','--panel',group.stage,'--revision',String(group.revision),
+    ...(group.session ? ['--resume-session',group.session] : [])] :
+    [gpqa ? 'benchmark/home_gpqa.py' : 'benchmark/bench_runner.py','--plan',file])
+}
+
+// Only registered IDs and a matching prior seal cross the planning boundary.
+// The dashboard has no command for approving or resuming confirmation.
+async function saveConfirmation(root, input) {
+  check(input && Object.keys(input).sort().join() === 'expected,picked' && sha.test(input.expected))
+  const { picked, trials } = clockRoster(input.picked)
+  const previous = await clockStudy(root)
+  check(previous?.state === 'prepared' && previous.seal === input.expected &&
+    previous.picked.join() !== picked.join())
+  const {args, options} = offline(root,
+    ['benchmark/ud_clocks.py', '--expected', previous.seal, '--save', ...picked],
+    ['--with', 'pyarrow==25.0.1'], clockFamily.python)
+  options.env.PATH = dirname(process.execPath) + ':' + options.env.PATH
+  const {stdout} = await promisify(execFile)(uv, args, {...options,timeout:120000})
+  const receipt = JSON.parse(stdout)
+  const next = await clockStudy(root)
+  check(receipt.launched === false && next?.state === 'prepared' && next.seal === receipt.seal &&
+    next.revision === previous.revision + 1 && next.total === trials && next.picked.join() === picked.join())
+  return next
 }
 async function inspect(root, file, gpqa) {
   const { args, options } = command(root, file, gpqa)
@@ -722,10 +747,11 @@ export function benchDashboard(root, services = { inspect, start, nativeCheck })
           return send({error:code},code === 'conflict' ? 409 : 400)
         } finally { savingSelection = false }
       }
-      if (['/bench/round','/bench/groups'].includes(req.url) && req.method === 'POST') {
+      if (['/bench/round','/bench/groups','/bench/confirmation'].includes(req.url) && req.method === 'POST') {
         check(!savingSelection)
         savingSelection = true
         try {
+          if (req.url === '/bench/confirmation') return send(await saveConfirmation(root, await body(req)))
           const store = req.url === '/bench/groups' ? saveGroup : saveSelection
           const draft = await store(root, await body(req))
           return send({ draft })
@@ -736,9 +762,9 @@ export function benchDashboard(root, services = { inspect, start, nativeCheck })
       if (req.url === '/bench/confirmation-review' && req.method === 'GET')
         return send({ report: await localConfirmation(root) })
       if (req.url === '/bench/research-inbox' && req.method === 'GET') {
-        const [inbox, pool] = await Promise.allSettled([researchInbox(root), confirmationPool(root)])
+        const [inbox, pool, clock] = await Promise.allSettled([researchInbox(root), confirmationPool(root), clockStudy(root)])
         return send({ ...inbox.value, pool: pool.value ?? null, poolError: pool.status === 'rejected',
-          inboxError: inbox.status === 'rejected' })
+          clock: clock.value ?? null, clockError: clock.status === 'rejected', inboxError: inbox.status === 'rejected' })
       }
       if (req.url === '/bench/ud-campaign' && req.method === 'GET')
         return send(await udCampaign(root))

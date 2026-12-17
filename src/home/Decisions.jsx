@@ -421,7 +421,7 @@ function Research({ lang: { t }, selected, notes }) {
 export default function Decisions({ lang, selected }) {
   const { t } = lang
   const page = ['gpqa', 'confirmation'].includes(selected) ? selected : 'research'
-  const notes = useInbox(page === 'research')
+  const notes = useInbox(page === 'research' || page === 'confirmation')
   if (page === 'gpqa') return <div className="hmHome bxHome wsHome">
     <WorkspaceNav section="archive" t={t} />
     <div className="hmMain wsOverview dbMain">
@@ -467,7 +467,9 @@ export default function Decisions({ lang, selected }) {
                 {t('Impossibile verificare il campione locale.', 'Local sample could not be verified.')}
               </p>
             )}
-            <ReviewConfirmation lang={lang} pool={notes.inbox?.pool} />
+            {import.meta.env.DEV && !notes.loaded ? <p role="status">{t('Caricamento…','Loading…')}</p> :
+              <ReviewConfirmation lang={lang} refresh={notes.refresh} pool={notes.inbox?.pool} clock={notes.inbox?.clock}
+                clockError={notes.inbox?.clockError || notes.inbox?.inboxError} />}
           </>
         ) : (
           <Research lang={lang} selected={selected === 'research' ? null : selected} notes={notes} />

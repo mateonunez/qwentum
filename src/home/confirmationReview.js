@@ -65,6 +65,8 @@ export function reviewReasons(t) {
     mixed: t('Risparmio con più errori', 'Savings with more errors'),
     fixes: t('Poche correzioni', 'Too few corrections'),
     time: t('Soglia di tempo mancata', 'Time threshold missed'),
+    activeTime: t('Risparmio di tempo attivo insufficiente', 'Insufficient active time saved'),
+    clockCost: t('Costo di Fixed Clock fuori tolleranza', 'Fixed Clock cost outside tolerance'),
     tokens: t('Risparmio di token insufficiente', 'Insufficient token savings'),
     reasoning: t('Risparmio di ragionamento insufficiente', 'Insufficient reasoning savings'),
     retained: t('Nessun risparmio sulle corrette mantenute', 'No time saved on retained correct answers'),

@@ -1,5 +1,6 @@
-import { Activity, ArrowRight, Check, ChevronRight, Clock3, Layers, Trophy } from 'lucide-react'
+import { Activity, ArrowRight, Check, ChevronRight, Clock3, Layers, ShieldCheck, Telescope, Trophy } from 'lucide-react'
 import ResourceStrip from '../ResourceStrip.jsx'
+import { phaseSize } from '../../research/screen/clockFamily.js'
 import target from '../../benchmark/ud-official-128-v1.json' with { type: 'json' }
 import { runStatus, arm, shortCap } from './benchWorkspace.js'
 import { currentPanel, longLane, panelSizes, shortPlan } from './cohort.js'
@@ -13,8 +14,8 @@ import './scheduleOverview.css'
 
 const active = feed => ['running','preparing','checking','power'].includes(feed?.state)
 
-function Step({ icon: Icon, href, name, state, detail, action, current, complete, children, windows, t }) {
-  const { slot, others, revision } = windows
+function Step({ icon: Icon, href, name, state, detail, action, current, complete, children, windows = {}, t }) {
+  const { slot, others = [], revision } = windows
   const manage = item => item.state === 'starting' ? t('Apri','Open')
     : ['scheduled','reserved'].includes(item.state) ? t('Gestisci','Manage') : t('Rivedi','Review')
   return <li data-current={current}>
@@ -45,7 +46,10 @@ function Sequence({ board, source, lang: { t, fmt } }) {
   const { short, long, variants, breakdown, valid, review, nomination } = board
   const href = path => '#home/' + path + t('/it','/en')
   const panel = currentPanel(board)
-  const stage = panel === 'long' && long?.state === 'complete' ? 'official' : panel
+  const official = stageWindows(source,'official')
+  const complete = long?.state === 'complete'
+  const stage = panel === 'long' && complete ? (official.slot ? 'official' : 'confirmation') : panel
+  const questions = 2 * phaseSize
   const { trials } = breakdown
   function status(report, fallback) {
     if (board.error) return runStatus('unavailable',t)
@@ -66,8 +70,11 @@ function Sequence({ board, source, lang: { t, fmt } }) {
   }
   const action = report => active(report) ? t('Segui live','Follow live')
     : report?.done ? t('Risultati','Results') : t('Apri','Open')
-  const complete = long?.state === 'complete'
   return <ol className="wsSequence" aria-label={t('Fasi del confronto','Comparison stages')}>
+    <Step t={t} icon={Telescope} name={t('Proposte e ipotesi','Proposals and hypotheses')} href={href('decisions')}
+      state={t('Revisione','Review')} action={t('Decisioni','Decisions')}
+      detail={t('Verifica la previsione e i controlli. Aggiungi al Breve le versioni registrate.',
+        'Review the prediction and controls. Add registered versions to Short.')} />
     <Step t={t} windows={stageWindows(source,'short')} icon={Clock3} name={t('GPQA Breve','GPQA Short')} href={href('ud-round-short')}
       state={status(short,board.dayZero ? t('In attesa del via','Awaiting approval') : t('Pianificato','Planned'))} current={stage === 'short'} complete={short?.state === 'complete'}
       detail={detail(short,shortPlan.lanes[0],board.totalShort)} action={action(short)} />
@@ -84,12 +91,15 @@ function Sequence({ board, source, lang: { t, fmt } }) {
         </span>)}
       </span>}
     </Step>
-    <Step t={t} windows={stageWindows(source,'official')} icon={Trophy} name={t('Benchmark ufficiali','Official benchmarks')} href={href('official')}
-      current={stage === 'official'} state={complete ? t('Da confermare','Review needed') : t('Dopo Esteso','After Long')}
+    <Step t={t} icon={ShieldCheck} name={t('Conferma indipendente','Independent confirmation')} href={href('decisions/confirmation')}
+      current={stage === 'confirmation'} state={t('Studio separato','Separate study')} action={t('Scegli versioni','Choose versions')}
+      detail={'MMLU-Redux 2.0 · ' + fmt(questions) + t(' domande tra validazione e replica',' questions across validation and replication')} />
+    <Step t={t} windows={official} icon={Trophy} name={t('Benchmark ufficiali','Official benchmarks')} href={href('official')}
+      current={stage === 'official'} state={t('Su approvazione','Approval required')}
       detail={board.officialPlan ? t('Versioni nel piano ','Versions in plan ') + board.officialPlan.variants.length + t(' · Contesto ',' · Context ') + shortCap(target.modelContext)
         : complete && review.length ? (nomination?.candidates.length ?? 0) + '/' + review.length + t(' candidature salvate',' nominations saved')
         : t('Prima Originale · Matematica e coding · Contesto ','Original first · Math and coding · Context ') + shortCap(target.modelContext)}
-      action={complete ? t('Valuta risultati','Review results') : t('Piano','Plan')} />
+      action={t('Rivedi piano','Review plan')} />
   </ol>
 }
 

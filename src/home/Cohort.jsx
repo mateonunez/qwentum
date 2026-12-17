@@ -78,13 +78,41 @@ function score(result) {
   return result ? result.ok + '/' + result.pairs : '—'
 }
 
-function Lineup({ roster, controls, names, t, searchBox }) {
+export function VersionFilters({t,searchBox,query,search,filter,setFilter,children}) {
+  return <>
+    <label className="crSearch">
+      <Search aria-hidden="true" />
+      <input type="search" ref={searchBox} aria-label={t('Cerca versioni','Search versions')}
+        placeholder={t('Codice o nome','ID or name')}
+        value={query} onChange={e => search(e.target.value)} />
+    </label>
+    <select aria-label={t('Filtra versioni','Filter versions')} value={filter} onChange={e => setFilter(e.target.value)}>
+      <option value="all">{t('Tutte le versioni','All versions')}</option>
+      <option value="picked">{t('Incluse','Selected')}</option>
+      {children}
+    </select>
+  </>
+}
+
+export function VersionCells({id,heading,names,t,toggle,picked,disabled,manual}) {
+  const proposal = proposalFor(id)
+  const link = proposal ? futureLink(proposal.id,t('it','en')) : '#hypotheses/' + id + t('/it','/en')
+  return <>
+    <td><input type="checkbox" checked={picked} disabled={disabled}
+      aria-label={t('Includi in ','Include in ') + heading + ' ' + id} onChange={e => toggle(id,e.target.checked)} /></td>
+    <th scope="row"><a href={link}>{id} <ArrowUpRight /></a>
+      {manual && <span className="crManual">{t('Manuale','Manual')}</span>}
+      <small>{names[id]}{proposal && ' · ' + proposal.revision}</small></th>
+  </>
+}
+
+export function Lineup({ roster, controls, names, t, searchBox }) {
   const { stage, plan, enabled, toggle } = roster
   const official = stage === 'official'
   return <div className="crLineup" role="group" aria-label={t('Versioni incluse','Selected versions')}>
     {plan.variants.map(id => {
       const fixed = id === 'Original' || controls.includes(id) || (!official && requiredParent(id,plan.variants,plan.version))
-      const label = arm(id,t)
+      const label = arm(id,t).replace(/^FixedClock-?/, 'Fixed Clock ').trim()
       const info = label + ' · ' + names[id]
       if (fixed || !enabled) {
         const detail = fixed && id !== 'Original' ? info + ' · ' + t('Controllo necessario','Required control') : info
@@ -212,15 +240,7 @@ export function Selection({ roster, lang: { t, fmt } }) {
         ' · ' + t('Tempo da misurare per ','No timing yet for ') + unknown.join(', ') : ''}</p>}
     </details>
     <div className="crActions">
-      <label className="crSearch">
-        <Search aria-hidden="true" />
-        <input type="search" ref={searchBox} aria-label={t('Cerca versioni','Search versions')}
-          placeholder={t('Codice, nome o proposta','ID, name or proposal')}
-          value={query} onChange={e => search(e.target.value)} />
-      </label>
-      <select aria-label={t('Filtra versioni','Filter versions')} value={filter} onChange={e => setFilter(e.target.value)}>
-        <option value="all">{t('Tutte le versioni','All versions')}</option>
-        <option value="picked">{t('Incluse','Selected')}</option>
+      <VersionFilters {...{t,searchBox,query,search,filter,setFilter}}>
         {!first && <option value="manual">{t('Scelte manuali','Manual picks')}</option>}
         {official ? <>
           <option value="passed">{t('Soglie raggiunte','Targets met')}</option>
@@ -231,7 +251,7 @@ export function Selection({ roster, lang: { t, fmt } }) {
           <option value="held">{t('Da rivedere','On hold')}</option>
           <option value="pending">{t('Da completare','Incomplete')}</option>
         </>}
-      </select>
+      </VersionFilters>
       {board.valid && !roster.archived && (candidates.length > 0 || roster.picked.length > 0) &&
       <button className="hmBtn" disabled={!enabled || roster.picked.join() === candidates.join()}
         onClick={() => { resetFilters(); update(candidates) }}>
@@ -255,14 +275,8 @@ export function Selection({ roster, lang: { t, fmt } }) {
         const { id, result: s } = r
         const picked = selected.includes(id)
         const dependency = !official && requiredParent(id,selected,plan.version)
-        const proposal = proposalFor(id)
-        const link = proposal ? futureLink(proposal.id,t('it','en')) : '#hypotheses/' + id + t('/it','/en')
         return <tr key={id} data-picked={picked}>
-          <td><input type="checkbox" checked={picked} disabled={!enabled || dependency}
-            aria-label={t('Includi in ','Include in ') + heading + ' ' + id} onChange={e => toggle(id,e.target.checked)} /></td>
-          <th scope="row"><a href={link}>{id} <ArrowUpRight /></a>
-            {manual.includes(id) && <span className="crManual">{t('Manuale','Manual')}</span>}
-            <small>{names[id]}{proposal && ' · ' + proposal.revision}</small></th>
+          <VersionCells {...{id,heading,names,t,toggle,picked}} disabled={!enabled || dependency} manual={manual.includes(id)} />
           <td data-title={t('Breve','Short')}><b>{score(s)}</b>{r.shortRevision ? <small>r{r.shortRevision}</small> : s && !s.complete && <small>{t('Parziale','Partial')}</small>}</td>
           <td data-title={t('Token','Tokens')}>{s?.tokens != null ? fmt(s.tokens) : '—'}</td>
           <td data-title={showLong ? t('Esteso','Long') : t('Est. prec.','Prior Long')}>{score(showLong ? r.measured : r.history)}
@@ -312,11 +326,17 @@ export function BatchLinks({ lang: {t}, long }) {
 
 export function BatchAnalysis({ lang, feed, plan }) {
   const { t } = lang
+  const short = plan.lanes[0].suite === 'gpqa-short'
   return <>
     <section className="crPane"><div className="crHead"><h2>{t('Passaggio di fase','Stage review')}</h2>
-      <a href={go(t,plan.lanes[0].suite === 'gpqa-short' ? 'ud-round-long' : 'official')}>{plan.lanes[0].suite === 'gpqa-short' ? t('Selezione Esteso','Long selection') : t('Benchmark ufficiali','Official benchmarks')} <ArrowRight /></a></div>
-      <p>{t('Applichiamo il filtro alla fine del gruppo. Le stesse domande sono state usate in precedenza. Una replica su domande nuove resta necessaria per confermare il risultato.',
-      'We apply the filter once the group is complete. These items have been seen before. Confirmation requires a repeat on new questions.')}</p>
+      <a href={go(t,short ? 'ud-round-long/plan' : 'decisions/confirmation')}>
+        {short ? t('Selezione Esteso','Long selection') : t('Conferma indipendente','Independent confirmation')} <ArrowRight />
+      </a></div>
+      <p>{short
+        ? t('A fine Breve rivedi le qualificate e le eccezioni manuali nel piano di Esteso.',
+          'Once Short is complete, review qualified versions and manual picks in the Long plan.')
+        : t('Le domande GPQA sono già note. Per confermare un risultato servono domande nuove e una replica. Scegli le candidate nel piano di conferma.',
+          'These GPQA questions have been seen before. Confirmation requires fresh questions and replication. Choose candidates in the confirmation plan.')}</p>
     </section>
     {plan === shortPlan && <ProbeSummary lang={lang} report={feed?.diagnostic} complete={feed?.state === 'complete'} />}
   </>
