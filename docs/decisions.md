@@ -36,6 +36,47 @@ On the development Mac, a [private assessment](../research/SCOUT.md) can resolve
 
 The 31 questions above are already exposed. The archived 12-question pilot and 84-question study used all 96 eligible GPQA Extended questions outside Main. Repeating a question with new seeds or reordered choices still measures the same group.
 
+### Choose a confirmation roster · 500 questions
+
+Open [Decisions → Confirmation](http://127.0.0.1:5173/#home/decisions/confirmation/en). Search by code, name or proposal as in GPQA. Filter by goal, change the checkboxes and review the included controls, trial count and time. **Save new round** on the provisioned Mac creates a revision without starting the model. The public page only previews changes. GPQA scores describe the [earlier screen](results/2026-12-17.json). None of these candidates has passed independent confirmation.
+
+The [registry](../benchmark/redux-clock-v2.json) pairs every candidate with Original and one prespecified control. The suggested roster asks four questions.
+
+| Candidate | Goal | Additional control | What would distinguish it? |
+| --- | --- | --- | --- |
+| H16.3 | Speed | Fixed Clock at 336 / 896 reasoning tokens | Does choosing when to finish beat a fixed schedule at comparable output cost? |
+| H16.5 | Quality | Deadline | Does its Long lead include explicit corrections beyond reserving answer space? |
+| H29 | Quality | H16.3 | Does the modified margin help at nominal strength? This cannot establish robustness across strengths. |
+| H3 | Quality | Deadline | Does the blend also fix mistakes? Retaining correct answers alone is insufficient. |
+
+Original closes naturally. Deadline reserves 32 tokens for the close and answer, at 992 / 4,064. The controls are counted once. Removing H16.3 while keeping H29 retains H16.3 only as a control. H1, H2, H16.1, H16.2 and H37 each add a matched clock for speed. P119, H39 and H39.1 require separate decoder support. The [four-version plan](../benchmark/redux-clock-v1.json) remains a separate record.
+
+Only the latest revision can run. A save against a stale selection fails. After first use the panel is locked. Later ideas need fresh groups and a new freeze. Each version uses Qwen4 UD-IQ3_XXS, llama.cpp b13267, 37 Metal layers, a 6,144-token context and high reasoning effort.
+
+If still reasoning at the indicated position, the [decoder](../benchmark/ud_clock.cpp) draws as usual. It keeps a natural close or stop. Otherwise it commits CLOSE once, then continues with the next random draw. Closing, answering and termination all count against the same cap. The prefix through the replaced draw must match Original. A natural stop before intervention requires identical output. Each question uses the same seed across versions and budgets, with rotating version order.
+
+**Selection.** The [selector](../research/screen/clock_pool.py) draws from ten other subjects in [MMLU-Redux 2.0](https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0), Edinburgh DAWG, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It keeps clean text questions with four distinct choices and excludes previous GPQA, English, math and transfer prompts and both earlier Redux subjects. It checks normalized stems independently of choice order and excludes similar word sets or character five-grams (Jaccard ≥0.60 or ≥0.50 respectively). The fit exclusion list conservatively includes all previous and reserved groups. Hash order assigns 25 questions per subject to validation and another 25 to replication. Preparation reads no new answer column. Keep the two phases separate. The same 250 questions within each phase run at both budgets. The suggested roster gives **500 × 2 budgets × 7 versions = 7,000 generations**. The estimate of **114 hours** uses wall times on 31 earlier GPQA questions. Deadline is priced like Original and each fixed clock like its matched candidate. Holds and changes in difficulty can extend that estimate.
+
+**Clock calibration.** Use only historical lengths. If Original was reasoning past a proposed clock, estimate output as that clock plus the candidate’s median nonempty answer tail, capped at the budget. Otherwise use actual output. Search from 32 in steps of 16 before Deadline, minimizing the absolute difference from the candidate’s total output and breaking ties earlier. Keep the clock fixed. An actual output difference over 10% in any panel leaves matched cost unresolved.
+
+**Decision.** Each selected claim enters one Holm family across both phases and budgets. Speed requires at least 10% less time and 15% fewer emitted and reasoning tokens against Original and a time advantage over the fixed clock. Include cold loading and grading, check active time separately and require savings on preserved correct answers. Quality requires at least two explicit corrections against Original with at most 10% additional time. Count recoveries from invalid or unfinished responses separately. Compare against both baselines, reject losses or new errors, and apply the full criteria below. Home withholds grades until both phases finish. Multiple-choice evidence alone cannot promote a candidate to open-ended benchmarks.
+
+**Operator path.** On the provisioned Mac use the pinned native Apple Silicon Python 3.12.13 environment with NumPy 2.5.5, tokenizers 0.23.3 and pyarrow 25.0.1. The [preparer](../benchmark/ud_clocks.py) requires historical local receipts, the GPQA archive, approved model assets and matching headers. It fetches missing pinned source files and runs a synthetic sampler check. Both commands below leave inference idle.
+
+```sh
+clock_plan() {
+  uv run --offline --no-project --python cpython-3.12.13-macos-aarch64-none \
+    --index-url https://pypi.org/simple --with numpy==2.5.5 --with tokenizers==0.23.3 \
+    --with pyarrow==25.0.1 python -B benchmark/ud_clocks.py "$@"
+}
+clock_plan --prepare "$headers"
+clock_plan --inspect
+```
+
+Keep both `.bench-cache/redux-clock-v1/` and `.bench-cache/redux-clock-v2/` private. Before exposure, an independent reviewer checks the actual ledger and paraphrases, records their identity in `reviewer`, copies `seal`, `registry` and `exposure` from the sealed files, and sets `checkedBeforeExposure`, `priorUse` and `paraphrases` to true only for completed, clean checks. Keep this JSON owner-only. A conflict requires a new revision. After explicit authorization only, the [runner](../benchmark/ud_clock_run.py) accepts `--approve SEAL --attestation FILE --deadline UNIX_SECONDS`. Resume with the same review and an additional `--resume-session SESSION` from the paused record. It checks the completed prefix, preserves partial attempts and shares the inference lock. The private evidence files are `rN/plan.json` and `run/trials.json`. Receipts establish consistency. Reviewer independence and authenticity need separate verification.
+
+### Earlier 40-question reserve
+
 The proposed replication pool uses [MMLU-Redux 2.0](https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0) by Edinburgh DAWG, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [selection script](../research/screen/fresh_pool.py) pins revision `372ea425445d51e1ba1188c56e5e893f8138621f`, checks source digests and screens against all 546 archived GPQA stems. It excludes exact and near duplicates using normalized character five-grams with Jaccard similarity at least 0.70. It ranks eligible groups by hash and reserves 10 college mathematics and 10 college physics questions for validation, then a different 10 + 10 for repetition. The script needs the private GPQA archive and pyarrow 25.0.1. Use `python3 -B research/screen/fresh_pool.py --sources DIR` with the pinned files or explicitly opt in to downloading them with `--fetch`. Only identities, digests and selection metadata are reserved.
 
 **Audit before scoring.** Check paraphrases, donor and training overlap, prior use and data permissions. Assign aliases the same canonical group. Record the full exposure ledger and have an independent reviewer attest to the freeze before observing results. Hash matching cannot establish this chronology, equivalent difficulty or freedom from pretraining exposure. A successful replication on these questions would support multiple-choice transfer under this protocol.

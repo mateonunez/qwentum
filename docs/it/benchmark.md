@@ -13,6 +13,7 @@ Da [Panoramica](http://127.0.0.1:5173/#home/live/it) puoi [gestire gli avvii pro
 | Dove andare | Cosa verificare |
 | --- | --- |
 | [GPQA Breve](http://127.0.0.1:5173/#home/ud-round-short/plan/it) ed [Esteso](http://127.0.0.1:5173/#home/ud-round-long/plan/it) | Controlla giro salvato, versioni e controlli. Ogni avvio GPQA richiede un via dedicato. Dopo aver programmato un avvio, le modifiche alla selezione entrano in un giro separato. |
+| [Conferma indipendente](http://127.0.0.1:5173/#home/decisions/confirmation/it) | Scegli le versioni per lo [studio da 500 domande](decisioni.md#conferma-indipendente). La selezione GPQA lascia invariate le versioni dello studio. |
 | [Benchmark ufficiali](http://127.0.0.1:5173/#home/official/plan/it) | Esamina il pilota proposto, candida le varianti o prenota un orario. La prenotazione lascia libero il modello. |
 | [Archivio](http://127.0.0.1:5173/#archivio/it) | Consulta [Future](future-gpqa.md), le prove precedenti su Unsloth e Compact Q8. Ogni confronto conserva il proprio denominatore. |
 | [Strumenti → Piani locali](http://127.0.0.1:5173/#home/plans/it) | Modifica bozze separate. Il [percorso per le formule](screening-gpqa.md) usa Compact e il suo registro. |

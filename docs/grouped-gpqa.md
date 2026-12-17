@@ -6,15 +6,17 @@
 
 | Stage | What you compare | Decision |
 | --- | --- | --- |
+| [Proposals and hypotheses](http://127.0.0.1:5173/#home/decisions/en) | Prediction, control, cost and a result that would refute the idea | Can we implement and test this revision? |
 | [Short](#1-screen-new-ideas-together) | 11 questions, up to 1,024 generated tokens per answer | Which ideas deserve a second test? |
 | [Long](#2-choose-one-long-group) | 20 different questions, up to 4,096 tokens | Does the gain hold up and which answers did we lose? |
+| [Independent confirmation](decisions.md#independent-confirmation) | One frozen comparison on two disjoint sets of fresh questions | Does the effect repeat against the simple control? |
 | [Task pilot](#3-review-before-transfer) | One selected task from each of three suites | Can Original finish and get a grade? |
 
 [Day Zero settings](#day-zero) · [Schedule a round](#schedule-a-round) · [Operator checks](#operator-checks) · [Answers outside the format](#reading-a-choice-outside-the-requested-format)
 
-## One workspace for all three stages
+## Follow one idea
 
-Start at [Overview](http://127.0.0.1:5173/#home/live/en). A fresh checkout previews Short, Long and the official task plan. For an example with recorded answers, open [H16.1 on E30](http://127.0.0.1:5173/#home/short/E30/H16.1/en) from the Compact archive. The steps below require the operator Mac.
+Start at [Overview](http://127.0.0.1:5173/#home/live/en). Write a [new proposal](http://127.0.0.1:5173/#home/propose/en) and follow its revision in **Decisions**. See [P112](http://127.0.0.1:5173/#home/decisions/P112/en) for an example of one proposal with two registered tests. For an idea still under review, see [Future-Weight Programming with Unsloth](#future-weight-programming-with-unsloth). A fresh checkout previews the plans. Saving a round requires the operator Mac.
 
 In **Plan** select the versions to include. **Questions & reasoning** pairs a trial with its local trace. **Ranking** uses shared questions and **Analysis** explains decisions. Before the run the plan opens first. Active runs open on questions, completed runs on ranking. **Choose versions** returns to the plan.
 
@@ -55,6 +57,12 @@ The first [Short](http://127.0.0.1:5173/#home/ud-round-short/r1/en) rotates Orig
 - Add or remove registered methods. Filter by **Manual picks** to inspect exceptions to the rule at selection time. Expand a Short decision to see fixes, recoveries and the changes per question. H39 and H39.1 carry their parent and masking control. Select **Use qualified only** to reset the list, then **Save new round** to save it on the operator Mac. A stale selection must be refreshed.
 - Each 37-layer Long requires the exact Short revision and digest recorded in its plan. Completion of Short permits a Long check. A separate approval is required to start it.
 
+### When to request confirmation
+
+Use GPQA to find regressions and decide what to investigate. The panels contain different, previously seen questions, so a change between panels cannot isolate the effect of budget. In the [37-layer comparison](results/2026-12-17.json), none of 12 candidates met the automatic Short rule. Ten beat Original's Long total. All ten recovered invalid or unfinished answers, and none corrected an explicit wrong answer on Long. Keep a separate record of manual picks and their rationale.
+
+Open [Confirmation](http://127.0.0.1:5173/#home/decisions/confirmation/en) and choose eligible versions using the same selector as GPQA. The [independent plan](decisions.md#independent-confirmation) suggests H16.3, H16.5, H29 and H3, sharing controls on 250 MMLU-Redux validation questions and 250 other questions for replication. Both budgets apply to each question. You can revise the roster until first use. Keep the 500 out of fitting and selection. Later ideas require unexposed questions.
+
 ## 3. Review before transfer
 
 In [Official benchmarks](http://127.0.0.1:5173/#home/official/en), open a version to compare Short and Long side by side. A Short result can justify another test. To nominate a method for a different benchmark, check the [efficiency thresholds](../benchmark/bench-ud-transfer-v1.json) **on each panel**.
@@ -66,6 +74,17 @@ In [Official benchmarks](http://127.0.0.1:5173/#home/official/en), open a versio
 Saving a nomination is a planning step. Transfer still requires [validation on fresh questions and an independent repeat](decisions.md#independent-confirmation), support for open-ended answers and operator approval.
 
 The [128K pilot](benchmarks.md#after-day-zero) uses Original on one selected task per suite. Its 31-layer configuration differs from Day Zero’s 37. The model window is 131,072 tokens, with up to 122,880 input and 8,192 generated per turn. The separate output budget is 131,072 across turns per task. The [transport preparation](../benchmark/ud_official_context.py) accepts `--headers` to compile and check the version offline. A synthetic wire test exercises 16 full turns with 122,880 input tokens each. It checks budget accounting only. No model or task runs during inspection. Validate memory at the new context, isolation, the end-to-end worker, time limits and verifier before release. The older Coq budget experiment retains a 16,384-token context. One task cannot establish a suite score.
+
+## Future-Weight Programming with Unsloth
+
+**Proposed development test.** Can the model tell when another 128 tokens will repair an explicit error? The [P118 pilot](../research/screen/NATIVE-STUDY.md) saved tokens but lost a correct answer. Start by testing the prediction without changing any live answer.
+
+1. On separate development questions, freeze a score that uses only the first 128 reasoning tokens and states available then. Log it before measuring answers at 128 and 256 on matched branches. Also retry at 128 to distinguish extra reasoning from another draw. Keep repairs, new errors, invalid answers and timeouts separate. Hold out entire questions across all seeds.
+2. At the same rate of continuing past 128, compare against random selection and a text-only predictor. Also report always stopping at 128 and always continuing to 256. Count correct answers lost and include the cost of the prediction. If a simple control ties or the gain disappears without the strongest question, stop here.
+3. If the signal survives, compare two equally costly LoRA adapters. Train one to follow the predicted decision to stop or continue. Shuffle those decisions within each question across development seeds for the control. Match training tokens and inference settings. Exclude all evaluation questions from training.
+4. Follow the [Unsloth Qwen4 guide](https://unsloth.ai/docs/models/qwen4/train). Keep the exact UD-IQ3_XXS base frozen. Start with attention and Gated DeltaNet LoRA at rank 16, batch 1, accumulation 4. Audit examples excluded by the 1,024-token training window. Save a separate Q8_0 adapter. Check device memory, native loading, disabled-adapter parity with Original and end-to-end cost before registering a GPQA variant.
+
+The [inference settings](https://unsloth.ai/docs/models/qwen4) already match Day Zero's thinking sampler. The 8 GB training example uses UD-Q4_K_XL plus 32 GB of host RAM. Training on a 24 GB unified-memory Mac and loading the adapter in the Qwentum runner remain unverified.
 
 ## Day Zero
 

@@ -13,6 +13,7 @@ Use [Overview](http://127.0.0.1:5173/#home/live/en) to [manage scheduled starts]
 | Where to go | What to check |
 | --- | --- |
 | [GPQA Short](http://127.0.0.1:5173/#home/ud-round-short/plan/en) and [Long](http://127.0.0.1:5173/#home/ud-round-long/plan/en) | Check the saved round, its versions and controls. Each GPQA start needs its own approval. A changed roster goes into a separate round once a start has been scheduled. |
+| [Independent confirmation](http://127.0.0.1:5173/#home/decisions/confirmation/en) | Choose versions for the [500-question study](decisions.md#independent-confirmation). A GPQA selection leaves this roster unchanged. |
 | [Official benchmarks](http://127.0.0.1:5173/#home/official/plan/en) | Review the proposed task pilot, nominate candidates or reserve a time. A reservation leaves the model free. |
 | [Archive](http://127.0.0.1:5173/#archivio/en) | Revisit [Future](future-gpqa.md), earlier Unsloth panels and Compact Q8. Each run keeps its own denominator. |
 | [Tools → Local plans](http://127.0.0.1:5173/#home/plans/en) | Edit separate drafts. The [formula workflow](gpqa-screening.md) uses Compact and its own registry. |

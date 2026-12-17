@@ -6,15 +6,17 @@
 
 | Fase | Cosa confronti | Decisione |
 | --- | --- | --- |
+| [Proposte e ipotesi](http://127.0.0.1:5173/#home/decisions/it) | Previsione, controllo, costo e risultato che smentirebbe l’idea | Possiamo implementare e verificare questa revisione? |
 | [Breve](#1-valuta-insieme-le-nuove-idee) | 11 domande, fino a 1.024 token generati per risposta | Quali idee meritano un secondo test? |
 | [Esteso](#2-crea-un-solo-gruppo-esteso) | 20 domande diverse, fino a 4.096 token | Il vantaggio regge e quali risposte si perdono? |
+| [Conferma indipendente](decisioni.md#conferma-indipendente) | Un confronto fissato in anticipo su due gruppi distinti di domande nuove | Il vantaggio sul controllo semplice si ripete? |
 | [Pilota sui compiti](#3-valuta-il-passaggio-agli-ufficiali) | Un compito selezionato per ciascuna delle tre suite | Originale riesce a completarlo e a farlo valutare? |
 
 [Configurazione Giorno zero](#giorno-zero) · [Programmare un giro](#programmare-un-giro) · [Controlli operativi](#controlli-operativi) · [Risposte fuori formato](#interpretare-le-scelte-fuori-formato)
 
-## Un’unica interfaccia per le tre fasi
+## Segui una singola idea
 
-Parti da [Panoramica](http://127.0.0.1:5173/#home/live/it). Una copia pulita mostra l’anteprima di Breve, Esteso e del piano ufficiale. Per vedere risposte già registrate apri [H16.1 sulla domanda E30](http://127.0.0.1:5173/#home/short/E30/H16.1/it) nell’archivio Compact. Per le operazioni seguenti serve il Mac dell’operatore.
+Parti da [Panoramica](http://127.0.0.1:5173/#home/live/it). Scrivi una [nuova proposta](http://127.0.0.1:5173/#home/propose/it) e seguine la revisione in **Decisioni**. [P112](http://127.0.0.1:5173/#home/decisions/P112/it) mostra come una proposta possa dare origine a due test registrati. Per un esempio ancora da valutare leggi [Future-Weight Programming con Unsloth](#future-weight-programming-con-unsloth). Una copia pulita mostra l’anteprima dei piani. Per salvare un giro serve il Mac dell’operatore.
 
 In **Piano** scegli le versioni da includere. **Domande e ragionamento** affianca ogni prova alla traccia locale. **Classifica** usa le domande comuni e **Analisi** spiega le decisioni. Prima dell’avvio si apre il piano. Durante l’esecuzione si aprono le domande e a fine prova la classifica. **Scegli versioni** riporta al piano.
 
@@ -55,6 +57,12 @@ Il primo [Breve](http://127.0.0.1:5173/#home/ud-round-short/r1/it) alterna Origi
 - Puoi aggiungere o rimuovere metodi registrati. Il filtro **Scelte manuali** mostra le eccezioni alla regola al momento della selezione. Apri un esito di Breve per vedere errori risolti, recuperi e variazioni per domanda. H39 e H39.1 portano con sé la variante di partenza e il controllo che maschera la seconda chiusura. **Usa solo qualificate** ripristina la regola e **Salva nuovo giro** memorizza la scelta sul Mac. Se cambia la selezione in un’altra finestra occorre aggiornarla.
 - Ogni Esteso a 37 strati richiede il Breve identificato dalla revisione e dall’impronta nel piano. Il completamento di Breve consente la verifica di Esteso. Il suo avvio richiede un’autorizzazione distinta.
 
+### Quando chiedere una conferma
+
+Usa GPQA per individuare regressioni e scegliere cosa approfondire. I due gruppi contengono domande diverse e già viste, quindi il confronto tra Breve ed Esteso non isola l’effetto del budget. Nel [confronto a 37 strati](../results/2026-12-17.json) nessuna delle 12 candidate avrebbe superato il filtro automatico di Breve. Dieci hanno superato il totale di Originale in Esteso. Tutte e dieci hanno recuperato risposte non valide o incomplete, senza correggere alcun errore esplicito in Esteso. Registra a parte le scelte manuali e la motivazione.
+
+Apri [Conferma](http://127.0.0.1:5173/#home/decisions/confirmation/it) e scegli le versioni compatibili con lo stesso selettore di GPQA. Il [piano indipendente](decisioni.md#conferma-indipendente) suggerisce H16.3, H16.5, H29 e H3, con controlli condivisi su 250 domande MMLU-Redux per la validazione e altre 250 per la replica. Ogni domanda usa entrambi i budget. Puoi cambiare le versioni fino al primo utilizzo. Tieni le 500 fuori da calibrazione e selezione. Per idee successive servono domande nuove.
+
 ## 3. Valuta il passaggio agli ufficiali
 
 In [Benchmark ufficiali](http://127.0.0.1:5173/#home/official/it) apri una versione e confronta Breve ed Esteso. Il passaggio da Breve a Esteso richiede una prima selezione. Per proporre una versione a un altro benchmark applica le [soglie di efficienza](../../benchmark/bench-ud-transfer-v1.json) **in ciascun gruppo**.
@@ -66,6 +74,17 @@ In [Benchmark ufficiali](http://127.0.0.1:5173/#home/official/it) apri una versi
 Salvare una candidatura serve a pianificare. Prima di trasferire un metodo servono [conferma su domande nuove e replica indipendente](decisioni.md#conferma-indipendente), compatibilità con risposte aperte e approvazione dell’operatore.
 
 Il [pilota da 128K](benchmark.md#dopo-giorno-zero) usa Originale su un compito selezionato per suite. Carica 31 strati su Metal. Giorno zero ne usa 37. La finestra del modello contiene 131.072 token, fino a 122.880 in ingresso e 8.192 in uscita per turno. Il budget separato è di 131.072 token generati su tutti i turni di ciascun compito. [La preparazione locale](../../benchmark/ud_official_context.py) accetta `--headers` per compilare e verificare la versione senza avviare prove. Una simulazione di 16 turni con 122.880 token in ingresso per turno verifica il conteggio del budget senza eseguire il modello o i compiti. Prima dell’avvio occorre validare la memoria al nuovo contesto, l’isolamento, il processo completo, i tempi massimi e il verificatore. Il pilota precedente su Coq conserva il contesto da 16.384. Un singolo compito non misura la suite intera.
+
+## Future-Weight Programming con Unsloth
+
+**Test di sviluppo proposto.** Il modello può riconoscere quando altri 128 token correggeranno un errore esplicito? Il [pilota P118](../../research/screen/NATIVE-STUDY.md) ha risparmiato token ma ha perso una risposta corretta. Verifica prima la previsione senza intervenire sulle risposte in corso.
+
+1. Su domande di sviluppo separate, fissa un punteggio che usi solo i primi 128 token di ragionamento e gli stati già disponibili. Registralo prima di misurare le risposte a 128 e 256 su due rami con lo stesso prefisso. Ripeti anche la risposta a 128 per distinguere il ragionamento aggiuntivo da un secondo tentativo. Separa correzioni, nuovi errori, esiti non validi e incompleti. Tieni tutti i semi della stessa domanda nello stesso gruppo.
+2. A parità di casi in cui si prosegue oltre 128, confronta il metodo con una scelta casuale e con una previsione basata sul solo testo. Riporta anche gli esiti chiudendo sempre a 128 e sempre a 256. Conta le risposte corrette perse e il costo della previsione. Fermati se un controllo semplice pareggia o se il vantaggio svanisce togliendo la domanda migliore.
+3. Se il segnale regge, confronta due adattatori LoRA a pari costo. Addestra il primo a seguire la decisione prevista di chiudere o continuare. Per il controllo, rimescola queste decisioni tra i semi di sviluppo della stessa domanda. Mantieni uguali il numero di token di addestramento e le impostazioni di inferenza. Escludi dall’addestramento tutte le domande di valutazione.
+4. Segui la [guida Unsloth per Qwen4](https://unsloth.ai/docs/models/qwen4/train). Conserva gli stessi pesi UD-IQ3_XXS. Parti da LoRA su attenzione e Gated DeltaNet con rango 16, batch 1 e accumulo 4. Controlla quali esempi esclude la finestra di addestramento di 1.024 token. Salva un adattatore Q8_0 separato. Prima di registrare una variante GPQA verifica memoria, caricamento nativo, equivalenza con Originale ad adattatore disattivato e costo complessivo.
+
+Il campionamento di Giorno zero segue già le [impostazioni di inferenza](https://unsloth.ai/docs/models/qwen4) per il ragionamento. L’esempio di addestramento da 8 GB di memoria video usa UD-Q4_K_XL e 32 GB di RAM di sistema. Restano da verificare l’addestramento su Mac con 24 GB di memoria unificata e il caricamento dell’adattatore nel motore di Qwentum.
 
 ## Giorno zero
 

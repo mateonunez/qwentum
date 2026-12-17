@@ -50,7 +50,7 @@ npm ci
 npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Parti da [Panoramica](http://127.0.0.1:5173/#home/live/it). Una copia pulita mostra l’anteprima delle tre fasi. Apri [Decisioni](http://127.0.0.1:5173/#home/decisions/it) per le proposte o [Archivio](http://127.0.0.1:5173/#archivio/it) per le prove precedenti. Il [gestore dei percorsi](../../src/routes.js) conserva i vecchi collegamenti.
+Parti da [Panoramica](http://127.0.0.1:5173/#home/live/it). Una copia pulita mostra [come seguire una proposta dallo screening alla conferma e ai benchmark ufficiali](gruppi-gpqa.md). Apri [Decisioni](http://127.0.0.1:5173/#home/decisions/it) per le proposte o [Archivio](http://127.0.0.1:5173/#archivio/it) per le prove precedenti. Il [gestore dei percorsi](../../src/routes.js) conserva i vecchi collegamenti.
 
 ### Sul Mac dell’operatore
 

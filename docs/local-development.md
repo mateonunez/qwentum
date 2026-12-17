@@ -50,7 +50,7 @@ npm ci
 npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Start at [Overview](http://127.0.0.1:5173/#home/live/en). A fresh checkout previews the three stages. Open [Decisions](http://127.0.0.1:5173/#home/decisions/en) for proposals or [Archive](http://127.0.0.1:5173/#archivio/en) for previous runs. The [route parser](../src/routes.js) preserves older bookmarks.
+Start at [Overview](http://127.0.0.1:5173/#home/live/en). A fresh checkout previews the [path from proposal through screening and confirmation to task benchmarks](grouped-gpqa.md). Open [Decisions](http://127.0.0.1:5173/#home/decisions/en) for proposals or [Archive](http://127.0.0.1:5173/#archivio/en) for previous runs. The [route parser](../src/routes.js) preserves older bookmarks.
 
 ### On the operator Mac
 

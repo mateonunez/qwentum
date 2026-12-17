@@ -36,6 +36,47 @@ Sul Mac di sviluppo, una [valutazione privata](../../research/SCOUT.md) può chi
 
 Le 31 domande sono già note. Il pilota da 12 e lo studio da 84 hanno utilizzato tutte le 96 domande ammissibili di GPQA Extended esterne a Main. Cambiare il seme o l’ordine delle opzioni lascia invariato il gruppo di appartenenza.
 
+### Scegli le versioni da confermare · 500 domande
+
+Apri [Decisioni → Conferma](http://127.0.0.1:5173/#home/decisions/confirmation/it). Cerca per codice, nome o proposta come in GPQA. Filtra per obiettivo, spunta le candidate e controlla i riferimenti inclusi, le prove e i tempi. Sul Mac configurato **Salva nuovo giro** crea una revisione senza avviare il modello. La pagina pubblica permette la sola anteprima. I risultati GPQA descrivono lo [screening precedente](../results/2026-12-17.json). Nessuna candidata ha ancora superato la conferma indipendente.
+
+Il [registro](../../benchmark/redux-clock-v2.json) confronta ciascuna candidata con Originale e un controllo fissato in anticipo. Il giro suggerito verifica quattro domande.
+
+| Candidata | Obiettivo | Secondo controllo | Che cosa vogliamo capire? |
+| --- | --- | --- | --- |
+| H16.3 | Velocità | Fixed Clock a 336 / 896 token di ragionamento | Scegliere quando concludere batte una soglia fissa a consumi comparabili? |
+| H16.5 | Qualità | Deadline | Il vantaggio su Esteso include correzioni esplicite anche rispetto a una semplice riserva per la risposta? |
+| H29 | Qualità | H16.3 | Il margine modificato aiuta a intensità standard? Questa prova lascia aperta la robustezza a intensità diverse. |
+| H3 | Qualità | Deadline | La miscela corregge anche errori? La sola conservazione delle corrette è insufficiente. |
+
+Originale termina liberamente. Deadline riserva 32 token per chiusura e risposta, a 992 / 4.064. Ogni controllo si conta una volta. Se togli H16.3 e mantieni H29, H16.3 resta solo come controllo. H1, H2, H16.1, H16.2 e H37 aggiungono ciascuna una soglia tarata per la velocità. P119, H39 e H39.1 richiedono un decodificatore dedicato. Il [piano a quattro versioni](../../benchmark/redux-clock-v1.json) resta conservato a parte.
+
+Solo l’ultima revisione può partire. Il salvataggio da una scheda con una selezione superata viene respinto. Dal primo utilizzo il gruppo si blocca. Per le idee successive servono altre domande e un nuovo piano fissato in anticipo. Tutte le versioni usano Qwen4 UD-IQ3_XXS, llama.cpp b13267, 37 strati Metal, contesto di 6.144 token e ragionamento alto.
+
+Se alla posizione indicata il modello sta ancora ragionando, il [decodificatore](../../benchmark/ud_clock.cpp) estrae un token come di consueto. Conserva una chiusura o una fine naturale. Altrimenti inserisce CLOSE una sola volta e prosegue dall’estrazione successiva. Chiusura, risposta e fine rientrano nel budget. Il prefisso e il token sostituito devono coincidere con Originale. Se la chiusura avviene prima dell’intervento, l’intera sequenza deve essere identica. Ogni domanda usa lo stesso seme per tutte le versioni e i due budget. L’ordine delle versioni ruota.
+
+**Selezione.** Il [selettore](../../research/screen/clock_pool.py) usa dieci altre materie di [MMLU-Redux 2.0](https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0), Edinburgh DAWG, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Tiene i quesiti testuali privi di errori segnalati con quattro opzioni distinte ed esclude le domande GPQA, inglesi, di matematica e di trasferimento già archiviate e le due materie Redux precedenti. Confronta i testi normalizzati a prescindere dall’ordine delle opzioni. Esclude insiemi di parole o sequenze di cinque caratteri simili (Jaccard ≥0,60 o ≥0,50 rispettivamente). L’elenco di esclusione per la calibrazione comprende per prudenza tutti i gruppi storici e riservati. L’ordine per impronta assegna 25 domande per materia alla validazione e altre 25 alla replica. La preparazione lascia chiusa la colonna delle nuove risposte. Le fasi restano separate. Ogni fase usa le stesse 250 domande ai due budget. Il giro suggerito comprende **500 × 2 budget × 7 versioni = 7.000 generazioni**. La stima di **114 ore** usa i tempi totali delle 31 domande GPQA precedenti. Stimiamo Deadline come Originale e ogni soglia fissa come la sua candidata. Pause e difficoltà possono allungare i tempi.
+
+**Calibrazione delle soglie.** Si usano solo le lunghezze storiche. Quando Originale ragionava oltre una soglia, stimiamo i token emessi con la soglia più la mediana delle code di risposta non vuote della candidata, entro il budget. Altrimenti conserviamo la lunghezza effettiva. Si parte da 32 a passi di 16 prima di Deadline, minimizzando la distanza dal totale della candidata. A parità vince la prima soglia. Resta fissa. Uno scarto reale superiore al 10% in un pannello lascia aperto il confronto a parità di costo.
+
+**Decisione.** Applichiamo la correzione di Holm all’insieme delle candidate, considerando entrambe le fasi e i budget. La velocità richiede almeno il 10% di tempo in meno e il 15% in meno di token emessi e di ragionamento rispetto a Originale, oltre a un vantaggio sulla soglia fissa. Includiamo caricamento e valutazione, controlliamo il tempo attivo a parte e richiediamo risparmio sulle corrette mantenute. La qualità richiede almeno due correzioni esplicite rispetto a Originale con al massimo il 10% di tempo aggiuntivo. Separiamo i recuperi da esiti non validi o incompleti. Applichiamo i criteri completi sotto indicati contro entrambi i riferimenti, escludendo perdite o nuovi errori. Home mostra i risultati solo alla fine delle due fasi. La sola scelta multipla è insufficiente per promuovere una candidata ai compiti aperti.
+
+**Per l’operatore.** Sul Mac configurato usa l’ambiente Python 3.12.13 nativo per Apple Silicon con NumPy 2.5.5, tokenizers 0.23.3 e pyarrow 25.0.1. La [preparazione](../../benchmark/ud_clocks.py) richiede le ricevute locali storiche, l’archivio GPQA, i file del modello approvato e le intestazioni corrispondenti. Scarica i file mancanti della revisione fissata ed esegue un controllo sintetico del campionatore. Entrambi i comandi lasciano fermo il modello.
+
+```sh
+clock_plan() {
+  uv run --offline --no-project --python cpython-3.12.13-macos-aarch64-none \
+    --index-url https://pypi.org/simple --with numpy==2.5.5 --with tokenizers==0.23.3 \
+    --with pyarrow==25.0.1 python -B benchmark/ud_clocks.py "$@"
+}
+clock_plan --prepare "$headers"
+clock_plan --inspect
+```
+
+Mantieni private le cartelle `.bench-cache/redux-clock-v1/` e `.bench-cache/redux-clock-v2/`. Prima delle misure un revisore indipendente verifica il registro reale e le parafrasi, inserisce la propria identità in `reviewer`, copia `seal`, `registry` e `exposure` dai file sigillati e imposta `checkedBeforeExposure`, `priorUse` e `paraphrases` a true solo dopo controlli conclusi senza conflitti. Riserva il JSON al proprietario. In caso di conflitto serve una nuova revisione. Solo dopo un via esplicito, l’[esecutore](../../benchmark/ud_clock_run.py) accetta `--approve SEAL --attestation FILE --deadline UNIX_SECONDS`. Per riprendere usa la stessa attestazione e aggiungi `--resume-session SESSION` dallo stato in pausa. L’esecutore verifica le prove completate, conserva i tentativi parziali e usa il blocco comune per l’inferenza. I file privati per l’analisi sono `rN/plan.json` e `run/trials.json`. Le ricevute verificano la coerenza. Indipendenza e autenticità richiedono un controllo distinto.
+
+### Riserva precedente di 40 domande
+
 La fonte proposta è [MMLU-Redux 2.0](https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0) di Edinburgh DAWG, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Lo [script di selezione](../../research/screen/fresh_pool.py) usa la revisione `372ea425445d51e1ba1188c56e5e893f8138621f`, verifica le impronte delle fonti e confronta i testi con tutte le 546 domande GPQA archiviate. Esclude duplicati e quasi duplicati con similarità di Jaccard di almeno 0,70 su sequenze normalizzate di cinque caratteri. Ordina per impronta i gruppi idonei e riserva 10 domande di matematica universitaria e 10 di fisica per validare, poi altre 10 + 10 per replicare. Servono l’archivio GPQA privato e pyarrow 25.0.1. Usa `python3 -B research/screen/fresh_pool.py --sources DIR` con i file previsti oppure scegli esplicitamente di scaricarli con `--fetch`. La selezione salva solo identità, impronte e metadati.
 
 **Controlli preliminari.** Verifica parafrasi, esempi usati per addestrare o suggerire risposte, usi precedenti e permessi sui dati. Assegna lo stesso gruppo alle varianti dello stesso problema. Registra tutte le esposizioni e fai attestare il piano da un revisore indipendente prima di osservare gli esiti. Le impronte da sole non provano la cronologia, la difficoltà equivalente o l’assenza di contaminazione nel preaddestramento. L’eventuale replica riguarderebbe la scelta multipla con questo protocollo.
