@@ -25,6 +25,8 @@ The examples use Qwen4. You can inspect the evidence on GitHub or run the viewer
 
 These are [recorded results from 13 December 2026](docs/edition.json). The [17 December study](docs/calibration.md) used a different quantization and runtime. It illustrates why we repeat the comparison before moving to coding tasks. Both studies used small, previously seen question sets.
 
+**Would simply asking for an answer sooner work as well?** None of the 14 changes tested on 17 December met the transfer criteria on both GPQA panels. The [next study](docs/decisions.md#independent-confirmation) compares four candidates with Original and two controls. Deadline saves the last 32 tokens for the answer. Fixed Clock ends reasoning at a preset token count. The study reserves 250 MMLU-Redux questions for validation and 250 others for replication. The 12-question rehearsal and earlier GPQA answers stay out of both scores.
+
 ## Quick start
 
 **On GitHub** open the [H16.1 card](public/docs/cards/method/H16.1.md#gpqa-short--1024-tokens) and find the row comparing it with Original. The [worked examples](docs/METHODS.md) explain the counts.

@@ -36,6 +36,8 @@ Sul Mac di sviluppo, una [valutazione privata](../../research/SCOUT.md) può chi
 
 Le 31 domande sono già note. Il pilota da 12 e lo studio da 84 hanno utilizzato tutte le 96 domande ammissibili di GPQA Extended esterne a Main. Cambiare il seme o l’ordine delle opzioni lascia invariato il gruppo di appartenenza.
 
+**Riparti da zero nel punteggio e conserva le prove.** Le 465 valutazioni di Giorno zero restano in archivio. Il [comando di avvio](../../benchmark/ud_clocks.py) controlla le ricevute e usa le lunghezze registrate per ricostruire le soglie fisse. Il [controllo delle esposizioni](../../research/screen/clock_pool.py) usa le domande precedenti per escludere quelle simili. Conserva questi dati nelle loro posizioni. Se li cancelli, perdi la possibilità di verificare quali domande erano già state viste.
+
 ### Scegli le versioni da confermare · 500 domande
 
 Apri [Decisioni → Conferma](http://127.0.0.1:5173/#home/decisions/confirmation/it). Cerca per codice, nome o proposta come in GPQA. Filtra per obiettivo, spunta le candidate e controlla i riferimenti inclusi, le prove e i tempi. Sul Mac configurato **Salva nuovo giro** crea una revisione senza avviare il modello. La pagina pubblica permette la sola anteprima. I risultati GPQA descrivono lo [screening precedente](../results/2026-12-17.json). Nessuna candidata ha ancora superato la conferma indipendente.

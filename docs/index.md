@@ -11,6 +11,7 @@ Qwentum compares language models one question at a time. You can check a recorde
 | I want to… | Start here | What I need |
 | --- | --- | --- |
 | Check the latest measured results | [Day Zero and the Original pilot](calibration.md) · [Count-only JSON](results/2026-12-17.json) | Just this repository |
+| Review the next study | [500-question design](decisions.md#independent-confirmation) · [External review](decisions.md#external-review-before-confirmation) | The design is public. Reviewing the questions requires supervised local access. |
 | Understand the scores | [Worked comparisons](METHODS.md) · [Glossary](../CONTEXT.md) | Just this repository |
 | Look up a method, study or proposal | [Catalog](../public/docs/README.md) · [Research films](films.md) | Cards, transcripts and video files are included |
 | Use the interactive app | [Quick start](../README.md#quick-start) · [Setup and troubleshooting](local-development.md) | Node.js 26 and npm |

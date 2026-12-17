@@ -36,6 +36,8 @@ On the development Mac, a [private assessment](../research/SCOUT.md) can resolve
 
 The 31 questions above are already exposed. The archived 12-question pilot and 84-question study used all 96 eligible GPQA Extended questions outside Main. Repeating a question with new seeds or reordered choices still measures the same group.
 
+**Start the score at zero and keep the evidence.** The 465 Day Zero grades stay in the archive. The [launcher](../benchmark/ud_clocks.py) checks their receipts and uses recorded lengths to reproduce the fixed clocks. The [exposure check](../research/screen/clock_pool.py) needs the earlier questions to exclude related items. Keep these records in place. Deleting them prevents verification and cannot make a question unseen again.
+
 ### Choose a confirmation roster · 500 questions
 
 Open [Decisions → Confirmation](http://127.0.0.1:5173/#home/decisions/confirmation/en). Search by code, name or proposal as in GPQA. Filter by goal, change the checkboxes and review the included controls, trial count and time. **Save new round** on the provisioned Mac creates a revision without starting the model. The public page only previews changes. GPQA scores describe the [earlier screen](results/2026-12-17.json). None of these candidates has passed independent confirmation.

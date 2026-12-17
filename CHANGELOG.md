@@ -6,6 +6,7 @@
 
 ### Lab and reports
 
+- The reviewed MMLU-Redux panel replaces 54 questions while preserving the other 446 assignments and the separate pilot. [Release checks](docs/decisions.md#external-review-before-confirmation) bind the external review to this panel and recheck pilot receipts before grading starts.
 - The [confirmation guide](docs/decisions.md) and [Italian edition](docs/it/decisioni.md) separate a 12-question rehearsal from the 500-question study. [Official benchmarks](docs/benchmarks.md) show which output limits to calibrate and which tasks still need exposure checks.
 - The [Day Zero review](docs/calibration.md) and [Italian guide](docs/it/calibrazione.md) report both GPQA panels and distinguish the graded Coq attempt from the two ungraded tasks. The [offline calibration preview](benchmark/ud_calibration.py) separates output per turn from total output.
 

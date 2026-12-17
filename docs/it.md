@@ -11,6 +11,7 @@ Qwentum è un’app locale per confrontare due versioni di un modello linguistic
 | Vorrei… | Da dove parto | Cosa mi serve |
 | --- | --- | --- |
 | Esaminare i risultati più recenti | [Giorno zero e il pilota di Originale](it/calibrazione.md) · [JSON aggregato](results/2026-12-17.json) | Solo questo repository |
+| Valutare il prossimo studio | [Piano su 500 domande](it/decisioni.md#conferma-indipendente) · [Verifica esterna](it/decisioni.md#verifica-esterna-prima-della-conferma) | Il piano è pubblico. Per esaminare le domande serve un accesso locale supervisionato. |
 | Capire i punteggi | [Esempi commentati](it/metodi.md) · [Glossario](it/glossario.md) | Solo questo repository |
 | Trovare un metodo, uno studio o una proposta | [Catalogo](../public/docs/index.it.md) · [Video di ricerca](it/video.md) | Schede, video e trascrizioni sono inclusi |
 | Usare l’app interattiva | [Avvio rapido](#avvio-rapido) · [Configurazione e problemi comuni](it/ambiente.md) | Node.js 26 e npm |
