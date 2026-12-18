@@ -80,7 +80,24 @@ Il [pilot tecnico Redux](../../benchmark/ud_clock_pilot.py) usa la domanda succe
 
 Apri il [pilot locale](http://127.0.0.1:5173/#home/decisions/pilot/it) per seguire la generazione o consultare una prova conclusa. Il processo salva la traccia ogni 128 token e alla fine della risposta. **Classifica** confronta le domande valutate per tutte le versioni al budget selezionato. **Performance** include tutte le prove valutate, quindi i conteggi possono differire durante una rotazione. La pagina mantiene riservate le chiavi e non legge le 500 risposte della conferma.
 
-#### Verifica delle somiglianze numeriche · 17 dicembre 2026
+### Verificare la nuova soglia su 32 domande
+
+[Segui il pilot v2 sul Mac](http://127.0.0.1:5173/#home/decisions/pilot/it) o [consulta il pilot v1](http://127.0.0.1:5173/#home/decisions/pilot-v1/it). Nel primo pilot la soglia di 896 token a 4K non è mai intervenuta. La nuova soglia di 352 deriva dalle sole lunghezze osservate sulle 12 domande. L’operatore conosceva gli esiti precedenti quando ha richiesto la revisione separata. Sul Breve resta la soglia di 336.
+
+La [revisione](../../benchmark/redux-pilot-v2.json) confronta Originale, Deadline, Fixed Clock, H16.3, H16.5 e H29 a 1K e 4K. H3 resta nello storico. Il [programma del solo pilot](../../benchmark/ud_clock_recheck.py) riserva tre gruppi per materia e altri due in ordine di hash. Esclude entrambi i pannelli di conferma, usi precedenti, riserve ritirate o esaminate e pilot v1. Controlla anche somiglianze con numeri mascherati e collisioni tra semi. I filtri automatici non escludono ogni possibile parafrasi.
+
+In **Performance** leggi lo scarto per ciascun budget. Si calcola dividendo la differenza di token generati (Fixed Clock meno H16.3) per i token di H16.3, sulle domande completate da tutte le versioni. Uno scarto finale oltre ±10% lascia irrisolta la comparabilità dei costi. Nessun adeguamento, promozione o trasferimento automatico. La proposta di conferma a sei versioni prevede 6.000 prove e resta disabilitata. L’impronta del piano non ne autorizza l’avvio. Serviranno una nuova revisione indipendente e il via esplicito. Il sigillo precedente a sette versioni non copre la modifica.
+
+**Esito della calibrazione · 18 dicembre 2026.** Tutte le 384 prove sono terminate. I prefissi dei controlli coincidono e nessun ciclo ha causato una pausa. Fixed Clock è intervenuto solo su 3 domande su 32 per ciascun budget. Le altre 29 risposte coincidono con Originale token per token.
+
+| Budget | Scarto pilot v1 (12 domande) | Token emessi nel pilot v2, Fixed Clock / H16.3 | Scarto pilot v2 (32 domande) |
+| --- | ---: | ---: | ---: |
+| 1K | −2,47% | 4.204 / 2.891 | +45,42% |
+| 4K | +34,16% | 4.071 / 4.306 | −5,46% |
+
+I due pilot usano domande diverse. A 4K, escludendo una sola domanda con 355 contro 2.439 token, lo scarto sale a +99,04%. I totali riportati includono tutte le domande. Questa sensibilità e lo scarto a 1K lasciano irrisolta la comparabilità dei costi. Le 500 domande restano riservate.
+
+### Verifica delle somiglianze numeriche · 17 dicembre 2026
 
 Il [controllo della riserva](../../benchmark/ud_clock_audit.py) ha riprodotto 826 domande idonee su 1.000, con 2.117 gruppi esclusi. Oscurando i numeri sono emerse 5 domande di validazione, 3 di replica e 0 del pilot. Due domande somigliavano ciascuna a più quesiti. **Nelle nove coppie distinte non abbiamo trovato duplicati.** Abbiamo confrontato i dati, l’operazione necessaria e il risultato richiesto, tenendo conto di parafrasi e opzioni riordinate. Non abbiamo consultato soluzioni o risposte del modello.
 

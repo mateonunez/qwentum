@@ -80,7 +80,24 @@ The [Redux technical pilot](../benchmark/ud_clock_pilot.py) uses the next questi
 
 Open the [local pilot dashboard](http://127.0.0.1:5173/#home/decisions/pilot/en) to follow generation or inspect a completed trial. The worker saves a trace every 128 tokens and at the end of the answer. **Ranking** compares questions graded for every version at the selected budget. **Performance** covers all graded trials, so counts can differ during a rotation. The dashboard keeps answer keys private and never reads the 500 confirmation answers.
 
-#### Review of numeric similarities · 17 December 2026
+### Check the revised clock on 32 new questions
+
+[Follow pilot v2 locally](http://127.0.0.1:5173/#home/decisions/pilot/en) or [inspect pilot v1](http://127.0.0.1:5173/#home/decisions/pilot-v1/en). The first pilot exposed a timing mismatch. The 896-token control never intervened at 4K. The revised 352-token clock uses those 12 questions for length calibration only. The operator saw the earlier outcomes before requesting this separate revision. The short clock stays at 336.
+
+The [revision](../benchmark/redux-pilot-v2.json) pairs Original, Deadline, Fixed Clock, H16.3, H16.5 and H29 at 1K and 4K. H3 remains in the previous record. The [pilot-only runner](../benchmark/ud_clock_recheck.py) reserves three groups per subject and two more by hash. It excludes both confirmation panels, prior uses, retired and reviewed reserves, and pilot v1. It also checks for masked numeric templates and seed collisions. Automated filters cannot rule out every paraphrase.
+
+In **Performance**, read the gap separately at each budget. It is the difference in total generated tokens (Fixed Clock minus H16.3) divided by H16.3 tokens, on questions finished by every version. A final gap outside ±10% leaves cost matching unresolved. No automatic adjustment, promotion or transfer follows. The proposed six-version confirmation has 6,000 trials and stays disabled. Its schedule digest does not authorize it. A new review and explicit release would be needed. The earlier seven-version seal does not cover this change.
+
+**Calibration outcome · 18 December 2026.** All 384 trials finished. The control prefixes matched and no loop triggered a hold. Fixed Clock intervened on only 3 of 32 questions at each budget. The other 29 outputs matched Original token for token.
+
+| Budget | Pilot v1 gap (12 questions) | Pilot v2 emitted tokens, Fixed Clock / H16.3 | Pilot v2 gap (32 questions) |
+| --- | ---: | ---: | ---: |
+| 1K | −2.47% | 4,204 / 2,891 | +45.42% |
+| 4K | +34.16% | 4,071 / 4,306 | −5.46% |
+
+The two pilots used different questions. At 4K, removing one question with 355 versus 2,439 tokens changes the gap to +99.04%. All questions remain in the reported totals. This sensitivity check and the 1K mismatch leave cost matching unresolved. Keep the 500 questions reserved.
+
+### Review of numeric similarities · 17 December 2026
 
 The [reservation audit](../benchmark/ud_clock_audit.py) reproduced 826 eligible questions out of 1,000 against 2,117 excluded groups. Masking numbers flagged 5 validation questions, 3 repeat questions and 0 pilot questions. Two questions each matched multiple others. **Across nine distinct pairs we found no duplicate.** We compared the inputs, the operation required and the requested result, allowing for paraphrases and reordered choices. We did not consult answer keys or model outputs.
 
