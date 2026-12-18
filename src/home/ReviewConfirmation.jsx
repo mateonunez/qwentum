@@ -25,7 +25,7 @@ function TechnicalPilot({ lang: { t, fmt }, plan, pilot, labels }) {
     complete: t('Pilot completato', 'Pilot complete'),
   }
   const speed = plan.picked.filter(id => family.members[id].goal === 'speed')
-  const hours = plan.hours * groups / (2 * phaseSize)
+  const hours = pilot?.estimateMs ? pilot.estimateMs / 3600000 : plan.hours * groups / (2 * phaseSize)
   return <section className="crProbe cvPilot" aria-labelledby="cv-pilot">
     <div className="crHead">
       <h3 id="cv-pilot"><FlaskConical />{t('Pilot tecnico', 'Technical pilot')}</h3>
@@ -36,7 +36,7 @@ function TechnicalPilot({ lang: { t, fmt }, plan, pilot, labels }) {
     {plan.picked.length > 0 && <div className="crProbeList">
       <span>{groups} {t('gruppi', 'groups')} × {budgets.length} {t('budget', 'budgets')} × {plan.variants.length} {t('versioni', 'versions')}</span>
       <span><b>{pilot && fmt(pilot.completed) + ' / '}{fmt(trials)}</b> {t('prove', 'trials')}</span>
-      <span>{checks ? t('Tempo misurato', 'Measured time') : t('Stima GPQA', 'GPQA estimate')}
+      <span>{checks ? t('Tempo misurato', 'Measured time') : pilot?.estimateMs ? t('Stima dal pilot v1','Pilot v1 estimate') : t('Stima GPQA', 'GPQA estimate')}
         <b>{checks ? fmt(checks.measuredMs / 3600000, 2) : '≈ ' + fmt(hours, 1)} h</b></span>
     </div>}
     <small>{t(
@@ -84,11 +84,16 @@ function ClockStudy({ lang, clock, pilotLocked, error, refresh }) {
     <p role="alert">{t('Impossibile verificare il piano di conferma sul Mac.', 'Cannot verify the confirmation plan on the Mac.')}</p>
     <button className="hmBtn" onClick={refresh}>{t('Riprova', 'Retry')}</button>
   </section>
-  const initial = clock?.picked ?? (clock ? study.arms.slice(-1) : family.defaults)
+  const proposal = clock?.state === 'prepared' && clock.proposal
+  const initial = proposal?.picked ?? clock?.picked ?? (clock ? study.arms.slice(-1) : family.defaults)
   const panel = clock?.panel
   const ids = draft?.ids ?? initial
   const plan = ids.length ? clockRoster(ids) : {
     picked: [], controls: ['Original', 'Deadline'], variants: ['Original', 'Deadline'], trials: 0,
+  }
+  if (proposal) {
+    plan.clocks = proposal.clocks
+    plan.hours = (clock.pilot.checks?.measuredMs ?? clock.pilot.estimateMs) * plan.trials / clock.pilot.total / 3600000
   }
   const budgets = Object.values(study.caps).map(n => fmt(n)).join(' / ')
   const labels = {
@@ -113,13 +118,16 @@ function ClockStudy({ lang, clock, pilotLocked, error, refresh }) {
           MMLU-Redux 2.0 · {fmt(2 * phaseSize)} {t('domande', 'questions')}
         </h2>
         <span role="status" className={clock?.state === 'complete' ? '' : 'cvPending'}>
-          {draft ? t('Bozza', 'Draft')
+          {proposal ? t('Nuova revisione · conferma disabilitata','New revision · confirmation disabled') : draft ? t('Bozza', 'Draft')
             : clock
               ? (labels[clock.state] ?? t('Da verificare', 'Review required'))
               : t('Anteprima del protocollo', 'Protocol preview')}
         </span>
       </div>
-      <p>{!clock || (clock.revision && clock.state === 'prepared' && !pilotLocked) ? t(
+      <p>{proposal ? t(
+        'Pilot v2 · Sei versioni. Fixed Clock a 336 token per 1K e 352 per 4K. Il piano precedente a sette versioni resta sigillato.',
+        'Pilot v2 · Six versions. Fixed Clock uses 336 tokens at 1K and 352 at 4K. The previous seven-version plan remains sealed.',
+      ) : !clock || (clock.revision && clock.state === 'prepared' && !pilotLocked) ? t(
         'Scegli quali risultati di GPQA verificare su domande nuove. Il salvataggio prepara il confronto senza avviarlo.',
         'Choose which GPQA findings to check on fresh questions. Saving prepares the comparison without starting it.',
       ) : t(
@@ -146,7 +154,7 @@ function ClockStudy({ lang, clock, pilotLocked, error, refresh }) {
             {clock && !draft ? fmt(clock.completed) + ' / ' : ''}
             {fmt(plan.trials)} {t('prove', 'trials')}
           </strong>
-          <span>{plan.hours ? '≈ ' + fmt(plan.hours, 1) + ' h · ' + t('stima GPQA senza pause', 'GPQA estimate excluding pauses') : '—'}</span>
+          <span>{plan.hours ? '≈ ' + fmt(plan.hours, 1) + ' h · ' + (proposal ? t('stima dal pilot senza pause','pilot estimate excluding pauses') : t('stima GPQA senza pause', 'GPQA estimate excluding pauses')) : '—'}</span>
         </div>
         <div>
           <span>{t('Validazione + replica', 'Validation + repeat')}</span>
@@ -163,8 +171,8 @@ function ClockStudy({ lang, clock, pilotLocked, error, refresh }) {
       <details>
         <summary>{t('Controlli e criteri di conferma', 'Controls and confirmation criteria')}</summary>
         <p>{t(
-          'Originale termina liberamente. Deadline riserva gli ultimi 32 token per chiusura e risposta. Fixed Clock usa una soglia per budget, stimata sui consumi GPQA della candidata. Ogni soglia interviene solo se il ragionamento è ancora aperto.',
-          'Original finishes naturally. Deadline reserves 32 tokens for closing and answering. Fixed Clock uses one threshold per budget based on the candidate’s GPQA usage. Clocks intervene only while reasoning is open.',
+          'Originale termina liberamente. Deadline riserva gli ultimi 32 token per chiusura e risposta. Fixed Clock usa una soglia per budget. Nel pilot v2 la soglia a 4K deriva dalle lunghezze osservate nel pilot v1. Le soglie intervengono solo se il ragionamento è ancora aperto.',
+          'Original finishes naturally. Deadline reserves 32 tokens for closing and answering. Fixed Clock uses one threshold per budget. Pilot v2 uses lengths from pilot v1 to set the 4K threshold. Clocks intervene only while reasoning is open.',
         )}</p>
         <p>{t(
           'Per la velocità servono risparmi di almeno il 10% sul tempo totale e attivo e del 15% sui token emessi e di ragionamento. Serve un vantaggio su Fixed Clock a consumi comparabili. Per la qualità servono almeno due correzioni di errori espliciti e al massimo il 10% di tempo aggiuntivo.',

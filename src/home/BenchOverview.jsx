@@ -93,6 +93,7 @@ function Sequence({ board, flow, lang: { t, fmt } }) {
   const unavailable = board.error || clock?.state === 'unavailable'
   const confirmationState = unavailable ? runStatus('unavailable',t)
     : board.loading ? t('Caricamento…','Loading…')
+    : clock?.proposed ? t('Conferma disabilitata','Confirmation disabled')
     : pendingPilot ? t('Dopo il pilot','After the pilot')
     : clock ? studyState(clock) : t('Anteprima','Preview')
   return <>

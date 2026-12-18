@@ -321,7 +321,7 @@ export default function Reasoning({
   const pilot = selected.suite.startsWith('redux-')
   const history = useLocal(
     row?.turns && !(pilot && live)
-      ? (pilot ? 'bench/technical-pilot/' : 'bench/') + plan.digest + '/turns/' + selected.index : null,
+      ? (pilot ? (plan.pilotRevision === 1 ? 'bench/technical-pilot/v1/' : 'bench/technical-pilot/') : 'bench/') + plan.digest + '/turns/' + selected.index : null,
     (live ? feed.updated : row?.tag) + '-' + revision,
   )
   const trace = pilot && live ? {data:feed.trace} : history

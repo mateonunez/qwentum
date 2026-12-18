@@ -10,6 +10,7 @@ import { freezeConfirmation } from '../research/screen/confirmation.js'
 import { reviewSubmission } from '../src/home/confirmationReview.js'
 import { digest } from '../src/home/campaign.js'
 import { family, study as clock, clockRoster } from '../research/screen/clockFamily.js'
+import recheck from '../benchmark/redux-pilot-v2.json' with { type: 'json' }
 import release from '../benchmark/redux-clock-release-v1.json' with { type: 'json' }
 
 const code = /^[a-z][a-z0-9-]{2,43}\.v[1-9]\d{0,3}$/
@@ -157,16 +158,31 @@ function progress(live, expected, total) {
 }
 
 // Decisions gets aggregate progress. The local pilot reader can also verify individual receipts.
-async function pilotSummary(root, parent, seal, reader) {
-  const dir = join(family.id, 'r' + parent.design.revision, 'pilot')
+async function pilotSummary(root, parent, seal, reader, previous) {
+  const dir = previous ? join(family.id, recheck.id) : join(family.id, 'r' + parent.design.revision, 'pilot')
   const pilot = await optionalStudy(root, dir)
   if (!pilot) return null
   const load = async name => JSON.parse(await privateText(join(pilot, name), maxBytes))
   const { seal: pilotSeal, ...packet } = await load('plan.json')
-  const groups = 12
+  if (previous) {
+    const roster = clockRoster(recheck.picked)
+    requireValue(isDeepStrictEqual(packet.spec, recheck) && !recheck.confirmationEnabled &&
+      isDeepStrictEqual(roster.variants, recheck.arms) && packet.previous === previous.seal &&
+      packet.previousChain === previous.chain && packet.runtime === parent.design.implementation &&
+      packet.comparison?.trials === roster.trials && packet.comparison.enabled === false &&
+      packet.trials === recheck.trials && packet.groups?.length === recheck.groups, 'pilot revision')
+    const seeds = new Set([...parent.validation, ...parent.repeat, ...previous.groups].map(r => r.seed))
+    const counts = Object.keys(clock.sources).map(s => packet.groups.filter(r => r.subject === s).length)
+    requireValue(counts.every(n => n === 3 || n === 4) && counts.reduce((x,y) => x+y) === recheck.groups &&
+      packet.groups.every(r => Number.isSafeInteger(r.seed) && r.seed > 0 && !seeds.has(r.seed) && seeds.add(r.seed)),
+      'pilot strata or seed reuse')
+    parent = {...parent, design:{...parent.design, arms:roster.variants, picked:roster.picked},
+      panels:Object.fromEntries(Object.entries(recheck.clocks).map(([k,clocks]) => [k,{clocks}]))}
+  }
+  const groups = previous ? recheck.groups : 12
   const total = groups * parent.design.arms.length * Object.keys(clock.caps).length
-  const used = new Set([...parent.validation, ...parent.repeat, ...parent.exposed].map(x => x.group))
-  requireValue(packet.id === 'redux-pilot-v1' && packet.parent === seal && packet.trials === total &&
+  const used = new Set([...parent.validation, ...parent.repeat, ...parent.exposed, ...(previous?.groups ?? [])].map(x => x.group))
+  requireValue(packet.id === (previous ? recheck.id : 'redux-pilot-v1') && packet.parent === seal && packet.trials === total &&
     packet.autoStart === false && packet.autoTransfer === false && await digest(packet) === pilotSeal &&
     packet.groups?.length === groups && packet.groups.every(({group}) =>
       hash.test(group) && !used.has(group) && used.add(group)), 'pilot plan')
@@ -231,7 +247,7 @@ async function reviewedPanel(root, load, parent, seal) {
 }
 
 // Roster revisions are planning records, never additional measurements.
-export async function clockStudy(root, pilotReader) {
+export async function clockStudy(root, pilotReader, historical = false) {
   const current = await optionalStudy(root, family.id)
   const revisions = current ? (await readdir(current)).filter(k => /^r[0-9]+$/.test(k)) : []
   const grouped = revisions.length > 0
@@ -257,7 +273,8 @@ export async function clockStudy(root, pilotReader) {
     total:(plan.validation.length + plan.repeat.length) * clock.arms.length * Object.keys(clock.caps).length,
   }
   const { total } = summary
-  if (pilotReader) return grouped ? pilotSummary(root, plan, seal, pilotReader) : null
+  const next = grouped && !historical && await optionalStudy(root, join(family.id, recheck.id))
+  if (pilotReader && !next) return grouped ? pilotSummary(root, plan, seal, pilotReader) : null
   if (grouped) {
     summary.pilot = await pilotSummary(root, plan, seal)
     const panel = await reviewedPanel(root, load, plan, seal)
@@ -269,6 +286,19 @@ export async function clockStudy(root, pilotReader) {
       summary.panel = panel.stats
       plan = panel.plan
       summary.seal = seal = panel.seal
+    }
+    if (next) {
+      requireValue(panel && panel.stats.revision === recheck.panelRevision && summary.pilot?.state === 'complete',
+        'missing reviewed pilot parent')
+      const previous = await load('r' + summary.revision + '/pilot/plan.json')
+      const {chain} = await load('r' + summary.revision + '/pilot/run/live.json')
+      requireValue(hash.test(chain) && previous.seal === plan.design.panelReview.pilot, 'previous pilot')
+      const pilot = await pilotSummary(root, plan, seal, pilotReader, {...previous,chain})
+      if (pilotReader) return pilot
+      summary.pilot = {...pilot, revision:recheck.revision,
+        estimateMs:Math.round(summary.pilot.checks.measuredMs * pilot.total / summary.pilot.total)}
+      summary.proposal = { revision:recheck.revision, picked:recheck.picked, clocks:recheck.clocks,
+        total:clockRoster(recheck.picked).trials, enabled:false }
     }
   }
   try {

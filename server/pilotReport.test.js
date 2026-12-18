@@ -109,3 +109,30 @@ test('Redux pilot rejects another protocol, ungraded history and mismatched rece
   packet.groups.reverse()
   await assert.rejects(read())
 })
+
+test('Pilot v2 keeps the new thresholds and rotation separate from v1', async () => {
+  const {default:spec} = await import('../benchmark/redux-pilot-v2.json', {with:{type:'json'}})
+  const {pilotLayout} = await import('./pilotReport.js')
+  const groups = Array.from({length:32},(_,i)=>({id:'private'+i,seed:123+i}))
+  const panels = Object.fromEntries(Object.entries(spec.clocks).map(([k,clocks])=>[k,{clocks}]))
+  const expected = []
+  for (const [lane,cap] of [['short',1024],['long',4096]]) {
+    for (const group of groups) {
+      const first = expected.length/6
+      for (let n=0;n<6;n++) {
+        const variant=spec.arms[(first+n)%6]
+        expected.push({...group,index:expected.length,suite:'redux-'+lane,phase:'pilot',cap,variant,
+          clock:spec.clocks[lane][variant] ?? -1})
+      }
+    }
+  }
+  const packet = {spec,groups,trials:384,jobs:await digest(expected)}
+  const parent = {design:{arms:spec.arms},panels}
+  const {plan,jobs} = pilotLayout(parent,packet,'v2')
+  assert.equal(plan.pilotRevision,2)
+  assert.deepEqual(plan.clocks,[336,352])
+  assert.equal(jobs.length,384)
+  assert.equal(jobs.at(-1).id,'Q32')
+  assert.equal(jobs.some(j=>j.variant==='H3'),false)
+  assert.throws(()=>pilotLayout({...parent,panels:{...panels,long:{clocks:{Deadline:4064,FixedClock:896}}}},packet,'v2'))
+})

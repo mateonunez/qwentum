@@ -60,10 +60,11 @@ export default function ClockRoster({ lang: { t, fmt }, plan, clock, pilotLocked
   }
   const heading = t('Conferma','Confirmation')
   const roster = {stage:'confirmation',plan,enabled,toggle}
-  const timing = id => Object.values(family.members[id].timing).map(r => fmt(r.fixed)).join(' / ')
+  const timing = id => Object.entries(family.members[id].timing)
+    .map(([lane,r]) => fmt(plan.clocks?.[lane]?.[family.members[id].control] ?? r.fixed)).join(' / ')
   return <section className="crPane crRoster cvRoster">
     <div className="crHead">
-      <h3><Layers /> {t('Versioni','Versions')} {clock?.revision && <small>r{clock.revision}</small>}</h3>
+      <h3><Layers /> {t('Versioni','Versions')} {clock?.revision && <small>r{clock.proposal?.revision ?? clock.revision}</small>}</h3>
       <div className="crTally" role="status">
         <span>{t('Candidate','Candidates')} <b>{picked.length}</b></span>
         <span>{t('Controlli','Controls')} <b>{plan.controls.length}</b></span>
@@ -127,8 +128,9 @@ export default function ClockRoster({ lang: { t, fmt }, plan, clock, pilotLocked
         onClick={() => { search(''); setFilter('all'); searchBox.current?.focus() }}>{t('Mostra tutte','Show all')}</button></p>}
     </div>
     {!!clock?.history?.length && <details className="crRules">
-      <summary>{t('Revisioni del piano','Plan revisions')} · {clock.history.length}</summary>
+      <summary>{t('Revisioni del piano','Plan revisions')} · {clock.history.length + Number(!!clock.proposal)}</summary>
       {clock.history.map(r => <p key={r.revision}><b>r{r.revision}</b> · {r.picked.join(' · ')}</p>)}
+      {clock.proposal && <p><b>r{clock.proposal.revision}</b> · {clock.proposal.picked.join(' · ')} · {t('Solo pilot', 'Pilot only')}</p>}
       <small>{t('Solo l’ultima revisione può partire, dopo il controllo indipendente e il via.',
         'Only the latest revision can run, after independent review and approval.')}</small>
     </details>}

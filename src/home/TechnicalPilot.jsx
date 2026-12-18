@@ -8,11 +8,12 @@ import RunBoard from './RunBoard.jsx'
 import { ReceiptCosts, Workline } from './RunOverview.jsx'
 import { RunQuestions, RunRanking } from './RunResults.jsx'
 import { scheduleSummary } from './runReport.js'
+import { runMatrix, runStandings } from './runResults.js'
 import { arm, runStatus } from './benchWorkspace.js'
 import { armNames } from './variants.js'
 import { summarize } from './budgetResults.js'
 
-function usePilot() {
+function usePilot(historical) {
   const [record, set] = useState()
   useEffect(() => {
     if (!import.meta.env.DEV) return
@@ -25,7 +26,7 @@ function usePilot() {
       pending = true
       let delay = 5000
       try {
-        const data = await localRead('bench/technical-pilot', controller.signal)
+        const data = await localRead(historical ? 'bench/technical-pilot/v1' : 'bench/technical-pilot', controller.signal)
         if (controller.signal.aborted) return
         set(data)
         if (data?.feed.state === 'running') delay = 1500
@@ -44,20 +45,30 @@ function usePilot() {
       clearTimeout(timer)
       document.removeEventListener('visibilitychange', read)
     }
-  }, [])
+  }, [historical])
   return record
 }
 
 function Performance({ lang, plan, jobs, feed, scope }) {
   const { t, fmt } = lang
   return plan.lanes.filter(l => !scope || l.suite === scope).map(lane => {
-    const summary = scheduleSummary(jobs.filter(j => j.suite === lane.suite), feed)
+    const list = jobs.filter(j => j.suite === lane.suite)
+    const summary = scheduleSummary(list, feed)
+    const {rows,shared} = runStandings(runMatrix({plan, jobs:list, feed}), false)
+    const target = rows.find(r => r.group.variant === 'H16.3')?.generated
+    const fixed = rows.find(r => r.group.variant === 'FixedClock')?.generated
+    const gap = shared && target && fixed ? 100 * (fixed - target) / target : null
     return <section className="hmPanel" key={lane.suite}>
       <div className="hmLine">
         <h2><ChartNoAxesColumn />{suiteLabel(lane.suite,t)} · {summary.done}/{summary.total}</h2>
       </div>
       {!summary.done ? <p>{t('In attesa della prima valutazione.', 'Waiting for the first grade.')}</p> : <>
         <ReceiptCosts summary={summary} lang={lang} />
+        {gap != null && <p><b>Fixed Clock / H16.3 · {gap > 0 ? '+' : ''}{fmt(gap,2)}%</b>
+          {' · '}{shared}/{lane.ids.length} {t('domande comuni', 'matched questions')}
+          {' · '}{t('Token generati', 'Emitted tokens')} {fmt(fixed)} / {fmt(target)}
+          {' · '}{t('Tolleranza', 'Tolerance')} ±10%
+        </p>}
         <p>{t('Totali su tutte le prove valutate. I tok/s usano il tempo attivo. Per confrontare le stesse domande usa Classifica.',
           'Totals cover all graded trials. Tokens per second use active time. Use Ranking for matched questions.')}</p>
         <div className="hmScroll rrRanking">
@@ -102,8 +113,8 @@ function Monitor({ lang, record: {plan, jobs, feed} }) {
   const props = {plan, jobs:list, feed, selected, lang, names, onPick:select, visit}
   const current = feed.current
   return <RunBoard lang={lang} kicker="QWEN4 · UD-IQ3_XXS / METAL 37"
-    title={'MMLU-Redux 2.0 · ' + t('Pilot tecnico','Technical pilot')}
-    subtitle={plan.lanes[0].ids.length + t(' domande · ', ' questions · ') + plan.lanes.length +
+    title={'MMLU-Redux 2.0 · ' + t('Pilot tecnico','Technical pilot') + ' v' + plan.pilotRevision}
+    subtitle={'Fixed Clock ' + plan.clocks.join(' / ') + ' tok · ' + plan.lanes[0].ids.length + t(' domande · ', ' questions · ') + plan.lanes.length +
       t(' budget · ', ' budgets · ') + plan.variants.length + t(' versioni. Risultati diagnostici separati dalla conferma sulle 500 domande.',
         ' versions. Diagnostic results separate from the 500-question study.')}
     status={runStatus(feed.state,t)} live={live}
@@ -129,15 +140,22 @@ function Monitor({ lang, record: {plan, jobs, feed} }) {
     </section>} />
 }
 
-export default function TechnicalPilot({ lang }) {
+export default function TechnicalPilot({ lang, historical }) {
   const { t } = lang
-  const record = usePilot()
+  const record = usePilot(historical)
   return <div className="hmHome bxHome wsHome udCampaign wsFocused">
     <WorkspaceNav section="decisions" t={t} />
     <div className="hmMain">
       <div className="bxTop"><a className="hmBtn" href={'#home/decisions/confirmation/' + t('it','en')}>
         <ArrowLeft />{t('Conferma e controlli', 'Confirmation and checks')}
-      </a></div>
+      </a>
+        {record?.plan?.pilotRevision === 2 && <a className="hmBtn" href={'#home/decisions/pilot-v1/' + t('it','en')}>
+          {t('Pilot precedente · 12 domande','Previous pilot · 12 questions')}
+        </a>}
+        {historical && <a className="hmBtn" href={'#home/decisions/pilot/' + t('it','en')}>
+          {t('Pilot attuale','Current pilot')}
+        </a>}
+      </div>
       {!import.meta.env.DEV || record === null ? <p>{t('Il pilot richiede registrazioni locali sul Mac.',
         'Pilot results require local records on the Mac.')}</p> :
         record?.error ? <p role="alert">{t('Impossibile verificare il pilot. Riprovo tra 5 s.',

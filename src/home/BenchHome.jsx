@@ -858,9 +858,9 @@ export default function BenchHome({ section, english }) {
     <UltimaTips key={section} />
     <BenchOverview lang={lang} saved={planForSection(repo, 'home/live')} blocked={blocked} />
   </>
-  if (section === 'home/decisions/pilot') return <Suspense fallback={<p role="status">…</p>}>
+  if (['home/decisions/pilot', 'home/decisions/pilot-v1'].includes(section)) return <Suspense fallback={<p role="status">…</p>}>
     <UltimaTips key={section} />
-    <TechnicalPilot lang={lang} />
+    <TechnicalPilot key={section} lang={lang} historical={section.endsWith('-v1')} />
   </Suspense>
   if (section.split('/')[1] === 'decisions') return <Suspense fallback={<p role="status">…</p>}>
     <Decisions lang={lang} selected={section.split('/')[2]} />

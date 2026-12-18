@@ -39,6 +39,7 @@ export function pilotLayout(parent, packet, pilotSeal) {
   })
   check(stamp(JSON.stringify(expected)) === packet.jobs && jobs.length === packet.trials)
   return {expected, jobs, plan:{digest:pilotSeal, variants, lanes, context:study.context,
+    pilotRevision:packet.spec?.revision ?? 1, clocks:lanes.map(({suite}) => parent.panels[suite.slice(6)].clocks.FixedClock),
     capture:true, turnCap:Math.max(...Object.values(study.caps))}}
 }
 
@@ -81,7 +82,7 @@ async function traceAt(read, index, protocol, attempt, turnsHash) {
 
 export function pilotReader(checkedTurns, studyReader = clockStudy) {
   const cache = new Map()
-  return async (root, digest, index) => studyReader(root, async ({parent, packet, pilotSeal, live, state, read}) => {
+  return async (root, digest, index, historical = false) => studyReader(root, async ({parent, packet, pilotSeal, live, state, read}) => {
     check(!digest || digest === pilotSeal)
     const {plan, jobs, expected} = pilotLayout(parent, packet, pilotSeal)
     const feed = {state, digest:pilotSeal, protocol:pilotSeal, updated:live.updated, rows:[], holds:[], current:null}
@@ -112,5 +113,5 @@ export function pilotReader(checkedTurns, studyReader = clockStudy) {
       }
     }
     return {plan, jobs, feed}
-  })
+  }, historical)
 }

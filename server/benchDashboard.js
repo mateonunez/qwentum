@@ -419,7 +419,8 @@ async function studyProgress(root) {
   if (!study) return null
   const { state, completed, total, panel, pilot } = study
   return {
-    state, completed, total, panelRevision:panel?.revision,
+    state, completed, total:study.proposal?.total ?? total, panelRevision:panel?.revision,
+    ...(study.proposal ? {proposed:true} : {}),
     pilot:pilot && { state:pilot.state, completed:pilot.completed, total:pilot.total, groups:pilot.groups },
   }
 }
@@ -776,9 +777,9 @@ export function benchDashboard(root, services = { inspect, start, nativeCheck })
           savingSelection = false
         }
       }
-      const pilotRoute = /^\/bench\/technical-pilot(?:\/([a-f0-9]{64})\/turns\/(0|[1-9]\d{0,2}))?$/.exec(req.url)
+      const pilotRoute = /^\/bench\/technical-pilot(\/v1)?(?:\/([a-f0-9]{64})\/turns\/(0|[1-9]\d{0,2}))?$/.exec(req.url)
       if (pilotRoute && req.method === 'GET')
-        return send(await technicalPilot(root, pilotRoute[1], Number(pilotRoute[2])))
+        return send(await technicalPilot(root, pilotRoute[2], Number(pilotRoute[3]), !!pilotRoute[1]))
       if (req.url === '/bench/confirmation-review' && req.method === 'GET')
         return send({ report: await localConfirmation(root) })
       if (req.url === '/bench/research-inbox' && req.method === 'GET') {
