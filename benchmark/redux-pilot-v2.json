@@ -1,0 +1,20 @@
+{
+  "id": "redux-pilot-v2",
+  "revision": 2,
+  "panelRevision": 2,
+  "picked": ["H16.3", "H16.5", "H29"],
+  "arms": ["Original", "Deadline", "FixedClock", "H16.3", "H16.5", "H29"],
+  "clocks": {
+    "short": {"Deadline": 992, "FixedClock": 336},
+    "long": {"Deadline": 4064, "FixedClock": 352}
+  },
+  "groups": 32,
+  "trials": 384,
+  "costTolerancePercent": 10,
+  "goal": "Check Fixed Clock output cost against H16.3 on new groups at each budget",
+  "selection": "Three per subject plus two fourth-ranked groups by hash after prior and masked exclusions",
+  "calibration": "Pilot v1 emitted lengths only for the revised long clock. Prior results were visible to the operator.",
+  "autoStart": false,
+  "autoTransfer": false,
+  "confirmationEnabled": false
+}
